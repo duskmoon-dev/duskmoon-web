@@ -1,6 +1,6 @@
 {
   "name": "@duskmoon-dev/visualization",
-  "version": "2.5.0",
+  "version": "2.5.1",
   "description": "Duskmoon chart components for React",
   "type": "module",
   "main": "./dist/index.js",
@@ -20,7 +20,7 @@
     "test": "bun test src"
   },
   "dependencies": {
-    "@duskmoon-dev/visualization-core": "2.5.0",
+    "@duskmoon-dev/visualization-core": "2.5.1",
     "@visx/scale": "4.0.0",
     "@visx/shape": "4.0.0"
   },

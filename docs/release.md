@@ -10,6 +10,13 @@ The unified Web release series starts at `2.0.0` with `2.0.0-rc.0` as its first 
 2. Run `bun install` to update the root lock and `node scripts/release.mjs check`. The checker rejects an omitted public workspace or any same-group dependency that resolves to another version.
 3. Record breaking changes, fixes and additions by package. The rest of the packages are version-alignment-only releases.
 
+## 2.5.1
+
+- Phoenix Storybook uses Bundler 10.1.16 to load its five React features on demand.
+  Opening the Data Grid loads its feature module and the shared React chunk.
+- Storybook updates its Gaoxy HTTP adapter to 0.16.7 for compatibility with
+  the toolchain's Plug requirement. The other public packages align at 2.5.1.
+
 ## 2.5.0
 
 - `@duskmoon-dev/data-grid-core` adds a shared query and view model for
