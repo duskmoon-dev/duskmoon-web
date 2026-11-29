@@ -10,6 +10,18 @@ The unified Web release series starts at `2.0.0` with `2.0.0-rc.0` as its first 
 2. Run `bun install` to update the root lock and `node scripts/release.mjs check`. The checker rejects an omitted public workspace or any same-group dependency that resolves to another version.
 3. Record breaking changes, fixes and additions by package. The rest of the packages are version-alignment-only releases.
 
+## 2.3.0
+
+- `@duskmoon-dev/core` and `@duskmoon-dev/components` align pagination arrows,
+  the page-size selector, and the page jumper across component sizes. Page-size
+  options display numbers with an accessible control label.
+- `@duskmoon-dev/el-pagination` adds opt-in page-size and jump controls. It can
+  derive page counts from an item total, and keeps pagination on a single row.
+- `duskmoon_phoenix` adds optional page-size and jump controls to the full and
+  thin pagers and preserves their event-driven and URL-based navigation.
+- The repository's `bun dev` command builds and serves the GitHub Pages sites.
+  The remaining public packages align at the coordinated Web version.
+
 ## 2.2.0
 
 - `@duskmoon-dev/visualization-core` and `@duskmoon-dev/visualization` add the
