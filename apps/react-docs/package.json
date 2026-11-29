@@ -13,7 +13,7 @@
     "@duskmoon-dev/art-components": "workspace:*",
     "@duskmoon-dev/components": "workspace:*",
     "@duskmoon-dev/core": "workspace:*",
-    "@duskmoon-dev/data-grid-core": "2.3.0",
+    "@duskmoon-dev/data-grid-core": "workspace:*",
     "@duskmoon-dev/visualization": "workspace:*",
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.4",

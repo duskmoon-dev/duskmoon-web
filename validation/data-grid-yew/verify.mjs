@@ -5,8 +5,9 @@ import { join, normalize, resolve } from "node:path";
 import { columns, makeRows } from "../../specs/data-grid/v1/scale.mjs";
 import fixture from "../../specs/data-grid/v1/fixture.json";
 
-const archive = resolve(process.argv[2] ?? "yew/target/package/yew-duskmoon-2.3.0.crate");
 const root = resolve(import.meta.dirname, "../..");
+const version = (await readFile(join(root, "VERSION"), "utf8")).trim();
+const archive = resolve(process.argv[2] ?? join(root, "yew/target/package", `yew-duskmoon-${version}.crate`));
 const temp = await mkdtemp(join(tmpdir(), "duskmoon-yew-packed-"));
 const run = async (args, options = {}) => {
   const child = Bun.spawn(args, { cwd: temp, stdin: "inherit", stdout: "inherit", stderr: "inherit", ...options });
