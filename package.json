@@ -19,6 +19,7 @@
     "yew/example"
   ],
   "scripts": {
+    "dev": "bash scripts/pages/dev.sh",
     "build": "bun run build:packages",
     "build:packages": "bun scripts/js/workspace.mjs build",
     "build:apps": "bun scripts/js/workspace.mjs build-apps",

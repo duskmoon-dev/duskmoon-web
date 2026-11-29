@@ -57,20 +57,20 @@ projects, and the React/Next.js example. The sites share a
 [navigation page](https://duskmoon-dev.github.io/duskmoon-web/). Phoenix runs
 separately in its Mix workspace.
 
-Build the same static tree locally with Node, Bun, Trunk 0.21.14, and the Rust
-`wasm32-unknown-unknown` target installed.
+Build and serve the same static tree locally with Node 24, Bun 1.4.0, Python 3,
+Trunk 0.21.14, and a Rust toolchain with the `wasm32-unknown-unknown` target.
 
 ```sh
 bun install --frozen-lockfile
-preview=$(mktemp -d)
-PAGES_ORIGIN=http://localhost:8000 bun scripts/pages/build.mjs "$preview/duskmoon-web"
-python3 -m http.server 8000 --directory "$preview"
+bun dev
 ```
 
-Open `http://localhost:8000/duskmoon-web/` to check the navigation and each
-project's subpath. The workflow gets the actual origin and base path from the
-GitHub Pages configuration. It uses Next.js static exports and Yew hash routing
-for the hosted builds.
+Open `http://localhost:8000/duskmoon-web/` after the build finishes. The server
+listens on all interfaces. From another device, use the host's IP address or
+hostname at port 8000. Set `PAGES_ORIGIN` to the URL origin used by those devices
+to generate matching canonical and sitemap URLs. Restart `bun dev` to pick up
+source changes. The workflow gets its origin and base path from the GitHub Pages
+configuration. Both builds use Next.js static exports and Yew hash routing.
 
 ## Change impact
 
