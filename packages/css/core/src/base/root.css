@@ -21,8 +21,12 @@ html {
   color: var(--color-base-content);
 }
 
-/* Focus ring utility; the integrated chat input uses its composer's ring. */
-:focus-visible:not(:where(.chat-composer .chat-composer-input, .chat-composer .chat-composer-editor)) {
+/* Composite fields draw their own focus ring. */
+:focus-visible:not(:where(
+  .chat-composer .chat-composer-input,
+  .chat-composer .chat-composer-editor,
+  .dm-datetime-fields > .datetime-picker-input
+)) {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }

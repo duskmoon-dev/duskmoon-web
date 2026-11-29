@@ -52,6 +52,38 @@ test.describe('Component example markup', () => {
     });
   }
 
+  for (const mode of ['date', 'time']) {
+    test(`${mode} picker renders the static panel and range error on phones`, async ({ page }) => {
+      await page.setViewportSize({ width: 360, height: 844 });
+      await page.goto(`/duskmoonui/docs/en/components/${mode}-picker/`);
+
+      const panel = page.locator('.dm-datetime-body');
+      await expect(panel).toBeVisible();
+      await expect(panel.locator('.datetime-picker-calendar')).toHaveCount(mode === 'date' ? 1 : 0);
+      await expect(panel.locator('.datetime-picker-time-panel')).toHaveCount(mode === 'time' ? 1 : 0);
+
+      const controls = await page.locator('.dm-datetime-picker :is(input, select)').evaluateAll(
+        (elements: (HTMLInputElement | HTMLSelectElement)[]) => elements.map((element) => ({
+          id: element.id,
+          labelled: Boolean(element.getAttribute('aria-label') || element.labels?.length),
+        })),
+      );
+      expect(controls).toHaveLength(mode === 'date' ? 3 : 6);
+      expect(controls.every(({ id, labelled }) => id && labelled)).toBe(true);
+      expect(new Set(controls.map(({ id }) => id)).size).toBe(controls.length);
+
+      const fields = page.locator('.dm-datetime-picker[data-range] .dm-datetime-fields');
+      await expect(fields).toHaveCSS('border-top-width', '1px');
+      await expect(fields).toHaveAttribute('data-invalid', '');
+      const outline = (await fields.boundingBox())!;
+      for (const control of await fields.locator('input, .dm-datetime-actions').all()) {
+        const bounds = (await control.boundingBox())!;
+        expect(bounds.x).toBeGreaterThanOrEqual(outline.x);
+        expect(bounds.x + bounds.width).toBeLessThanOrEqual(outline.x + outline.width);
+      }
+    });
+  }
+
   test('bottom sheet example images load successfully', async ({ page }) => {
     const failedImages: string[] = [];
 

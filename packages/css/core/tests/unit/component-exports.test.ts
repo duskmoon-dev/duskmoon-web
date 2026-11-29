@@ -47,4 +47,16 @@ describe('Component Exports', () => {
     expect(markdownBodyModule.styles).toBeNull();
     expect(markdownBodyModule.default).toBeNull();
   });
+
+  for (const picker of ['date-picker', 'time-picker']) {
+    it(`ships ${picker} with its shared field, panel, and button styles`, async () => {
+      const entry = packageJson.exports[`./components/${picker}`];
+      const stylesheet = await readFile(join(coreRoot, entry.style), 'utf8');
+      expect(stylesheet).not.toMatch(/^\s*@import/m);
+      expect(stylesheet).toContain('.dm-datetime-picker[data-mode]');
+      expect(stylesheet).toContain('.dm-datetime-picker[data-range] .dm-datetime-fields');
+      expect(stylesheet).toContain('.datepicker-dropdown');
+      expect(stylesheet).toContain('.btn-primary');
+    });
+  }
 });

@@ -289,6 +289,7 @@
         "@playwright/test": "1.64.0",
         "@types/bun": "latest",
         "axe-core": "4.14.0",
+        "dayjs": "1.11.23",
         "lightningcss": "1.33.0",
         "tailwindcss": "4.3.3",
         "typescript": "7.0.2",
