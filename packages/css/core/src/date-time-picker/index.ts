@@ -5,6 +5,7 @@ import { renderCalendar } from './calendar.js';
 import type {
   DateTimeDisabledTimeConfig,
   DateTimePickerController,
+  DateTimePickerInputOptions,
   DateTimePickerOptions,
   DateTimePreset,
   DateTimePrecision,
@@ -32,6 +33,7 @@ const TIME_PARTS = [
 type Endpoint = 0 | 1;
 type Draft = [string, string];
 type TimeUnit = (typeof TIME_PARTS)[number]['unit'];
+type InputContainers = readonly [HTMLElement, HTMLElement];
 
 export function wholeDayRange(days: number, daysAgo = 0): DateTimeRangeValue {
   if (!Number.isSafeInteger(days) || days < 1 || !Number.isSafeInteger(daysAgo) || daysAgo < 0) {
@@ -57,7 +59,7 @@ function readValue(text: unknown, minuteOnly = false): Dayjs | null {
 }
 
 export function normalizeDateTimeValue(value: unknown, precision: DateTimePrecision = 'second') {
-  return readValue(value, precision === 'minute')?.format(SECOND) ?? null;
+  return normalizeDateTimePickerValue(value, { precision });
 }
 
 function sameSelection(left: DateTimeSelection, right: DateTimeSelection) {
@@ -105,6 +107,50 @@ function readClock(text: string, format: string) {
   return readValue(`${CLOCK_DATE}T${String(hour).padStart(2, '0')}:${minute}:${second}`);
 }
 
+type DateTimeValueOptions = Pick<
+  DateTimePickerOptions,
+  'mode' | 'precision' | 'timeFormat' | 'use12Hours'
+>;
+
+function valueFormat(options: DateTimeValueOptions) {
+  if (options.mode === 'date') return DATE;
+  if (options.mode === 'time') return CLOCK;
+  return SECOND;
+}
+
+function displayFormat(options: DateTimeValueOptions) {
+  const minuteOnly = options.precision === 'minute';
+  if (options.mode === 'date') return DATE;
+  if (options.mode === 'time') {
+    if (options.timeFormat) return options.timeFormat;
+    if (options.use12Hours) return minuteOnly ? 'h:mm A' : 'h:mm:ss A';
+    return minuteOnly ? 'HH:mm' : CLOCK;
+  }
+  return minuteOnly ? `${DATE} HH:mm` : `${DATE} ${CLOCK}`;
+}
+
+function readPickerValue(text: unknown, options: DateTimeValueOptions, bounds = false) {
+  if (typeof text !== 'string') return null;
+  const value = text.trim();
+  const { mode } = options;
+  const minuteOnly = options.precision === 'minute' && !bounds;
+  if (mode === 'date') {
+    return /^\d{4}-\d\d-\d\d$/.test(value) ? readValue(`${value}T00:00:00`) : null;
+  }
+  if (mode === 'time') {
+    const clock = readClock(value, displayFormat(options));
+    return clock && (!minuteOnly || clock.second() === 0) ? clock : null;
+  }
+  return readValue(value, minuteOnly);
+}
+
+export function normalizeDateTimePickerValue(
+  value: unknown,
+  options: DateTimeValueOptions = {},
+): string | null {
+  return readPickerValue(value, options)?.format(valueFormat(options)) ?? null;
+}
+
 class Picker implements DateTimePickerController {
   #root: HTMLElement;
   #options: DateTimePickerOptions;
@@ -134,6 +180,9 @@ class Picker implements DateTimePickerController {
   #requestedOpen?: { index: Endpoint; source: HTMLElement; focus: boolean; text?: string };
   #restoreFocus = false;
   #reportedInvalid = false;
+  #resetTree?: Node;
+  #resetListeners = new AbortController();
+  #resetObserver?: MutationObserver;
 
   get value(): DateTimeSelection {
     return typeof this.#value === 'string' || this.#value === null ? this.#value : [...this.#value];
@@ -148,31 +197,27 @@ class Picker implements DateTimePickerController {
   }
 
   get #valueFormat() {
-    if (this.#options.mode === 'date') return DATE;
-    if (this.#options.mode === 'time') return CLOCK;
-    return SECOND;
+    return valueFormat(this.#options);
   }
 
   get #displayFormat() {
-    if (this.#options.mode === 'date') return DATE;
-    if (this.#options.mode === 'time') {
-      if (this.#options.timeFormat) return this.#options.timeFormat;
-      if (this.#options.use12Hours) return this.#minuteOnly ? 'h:mm A' : 'h:mm:ss A';
-      return this.#minuteOnly ? 'HH:mm' : CLOCK;
-    }
-    return this.#minuteOnly ? `${DATE} HH:mm` : `${DATE} ${CLOCK}`;
+    return displayFormat(this.#options);
   }
 
   get #fieldName() {
     return this.#options.mode ?? 'date and time';
   }
 
-  constructor(root: HTMLElement, options: DateTimePickerOptions) {
+  constructor(
+    root: HTMLElement,
+    options: DateTimePickerOptions,
+    inputContainers?: InputContainers,
+  ) {
     this.#root = root;
     this.#options = options;
     this.#initial = this.#normalize(options.defaultValue);
     this.#value = options.value === undefined ? this.#initial : this.#normalize(options.value);
-    this.#mount();
+    this.#mount(inputContainers);
     this.#syncOptions();
     this.#syncCommitted();
     if (options.open ?? options.defaultOpen) this.#open(this.#active, this.#trigger);
@@ -246,6 +291,8 @@ class Picker implements DateTimePickerController {
   destroy() {
     this.#close(false);
     this.#lifetime.abort();
+    this.#resetListeners.abort();
+    this.#resetObserver?.disconnect();
     this.#root.replaceChildren();
     this.#root.classList.remove('dm-datetime-picker');
     for (const name of ['data-mode', 'data-range', 'data-size', 'data-status']) {
@@ -253,7 +300,7 @@ class Picker implements DateTimePickerController {
     }
   }
 
-  #mount() {
+  #mount(inputContainers?: InputContainers) {
     this.#root.innerHTML = `
       <fieldset class="dm-datetime-fieldset">
         <legend class="dm-datetime-label"></legend>
@@ -307,6 +354,9 @@ class Picker implements DateTimePickerController {
 
     const find = <T extends HTMLElement>(selector: string) =>
       this.#root.querySelector<T>(selector)!;
+    inputContainers?.forEach((container, index) => {
+      find(`[data-input="${index}"]`).replaceWith(container);
+    });
     this.#label = find('.dm-datetime-label');
     this.#anchor = find('.dm-datetime-fields');
     this.#trigger = find('.dm-datetime-trigger');
@@ -327,35 +377,55 @@ class Picker implements DateTimePickerController {
     this.#trigger.setAttribute('aria-controls', this.#panel.id);
     this.#syncMode();
 
+    const { signal } = this.#lifetime;
     for (const index of [0, 1] as const) {
       const input = this.#inputs[index];
-      input.addEventListener('focus', () => {
-        if (this.#openListeners) this.#selectEndpoint(index);
-      });
-      input.addEventListener('click', () => this.#requestOpen(index, input));
-      input.addEventListener('input', (event) => {
-        event.stopPropagation();
-        const text = input.value;
-        this.#requestOpen(index, input, false, text);
-        if (this.#openListeners) this.#updateDraft(text);
-        else this.#syncInputs();
-      });
-      input.addEventListener('change', (event) => event.stopPropagation());
-      input.addEventListener('invalid', () => {
-        this.#reportedInvalid = true;
-        this.#syncInvalidState();
-      });
-      input.addEventListener('keydown', (event) => {
-        if (event.key === 'ArrowDown') {
-          event.preventDefault();
-          this.#requestOpen(index, input, true);
-        }
-        if (event.key === 'Enter' && this.#openListeners) {
-          event.preventDefault();
-          this.#confirm();
-        }
-      });
+      input.addEventListener(
+        'focus',
+        () => {
+          if (this.#openListeners) this.#selectEndpoint(index);
+        },
+        { signal },
+      );
+      input.addEventListener('click', () => this.#requestOpen(index, input), { signal });
+      input.addEventListener(
+        'input',
+        () => {
+          const text = input.value;
+          this.#requestOpen(index, input, false, text);
+          if (this.#openListeners) this.#updateDraft(text);
+          else this.#syncInputs();
+        },
+        { signal },
+      );
+      input.addEventListener(
+        'invalid',
+        () => {
+          this.#reportedInvalid = true;
+          this.#syncInvalidState();
+        },
+        { signal },
+      );
+      input.addEventListener(
+        'keydown',
+        (event) => {
+          if (event.key === 'ArrowDown') {
+            event.preventDefault();
+            this.#requestOpen(index, input, true);
+          }
+          if (event.key === 'Enter' && this.#openListeners) {
+            event.preventDefault();
+            this.#confirm();
+          }
+        },
+        { signal },
+      );
       this.#endpoints[index].addEventListener('click', () => this.#selectEndpoint(index));
+    }
+    // Adapters may delegate listeners at the input's container. Let them receive drafts
+    // before isolating those events from the form, which observes confirmed changes.
+    for (const type of ['input', 'change']) {
+      this.#anchor.addEventListener(type, (event) => event.stopPropagation(), { signal });
     }
 
     this.#trigger.addEventListener('click', () => {
@@ -368,10 +438,10 @@ class Picker implements DateTimePickerController {
       this.#inputs[this.#active].focus();
     });
     this.#now.addEventListener('click', () => {
-      const now = dayjs();
+      const now = this.#minuteOnly ? dayjs().startOf('minute') : dayjs();
       const text = now.format(this.#displayFormat);
       if (this.#options.mode === 'time') {
-        const clock = (this.#minuteOnly ? now.startOf('minute') : now).format(CLOCK);
+        const clock = now.format(CLOCK);
         if (this.#range) {
           this.#draft = [text, text];
           this.#clockDraft = [clock, clock];
@@ -385,7 +455,6 @@ class Picker implements DateTimePickerController {
     });
     this.#apply.addEventListener('click', () => this.#confirm());
     find('.dm-datetime-cancel').addEventListener('click', () => this.#requestClose(true));
-    const { signal } = this.#lifetime;
     this.#root.addEventListener(
       'keydown',
       (event) => {
@@ -406,29 +475,82 @@ class Picker implements DateTimePickerController {
       },
       { signal },
     );
-    this.#root.ownerDocument.addEventListener(
-      'reset',
-      (event) => {
-        if (event.target !== this.#inputs[0].form && event.target !== this.#inputs[1].form) return;
-        queueMicrotask(() => {
-          if (event.defaultPrevented || signal.aborted) return;
-          this.#reportedInvalid = false;
-          this.#requestClose(false);
-          if (this.#options.value === undefined) this.#value = this.#initial;
-          if (this.#openListeners) {
-            this.#resetDraft();
-            this.#syncInputs();
-            this.#selectEndpoint(this.#active, true);
-          }
-          this.#syncCommitted();
-        });
-      },
-      { signal },
-    );
+    this.#resetObserver = new MutationObserver((records) => {
+      const previousTree = this.#resetTree;
+      this.#syncResetTree();
+      if (previousTree !== this.#resetTree || this.#labelsChanged(records)) {
+        this.#syncAccessibleNames();
+      }
+    });
+    this.#syncResetTree();
   }
 
+  #syncResetTree = () => {
+    const tree = this.#root.getRootNode();
+    if (tree === this.#resetTree) return;
+    this.#resetTree = tree;
+    this.#resetListeners.abort();
+    this.#resetListeners = new AbortController();
+    tree.addEventListener('reset', this.#onReset, {
+      signal: this.#resetListeners.signal,
+      capture: true,
+    });
+    this.#resetObserver?.disconnect();
+    const observed = {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['id', 'for'],
+      attributeOldValue: true,
+    };
+    this.#resetObserver?.observe(tree, observed);
+    if (tree === this.#root) {
+      this.#resetObserver?.observe(this.#root.ownerDocument, observed);
+    }
+  };
+
+  #labelsChanged(records: MutationRecord[]) {
+    const ids = new Set(this.#inputs.map((input) => input.id).filter(Boolean));
+    return records.some((record) => {
+      if (record.type === 'attributes') {
+        if (this.#inputs.includes(record.target as HTMLInputElement)) return true;
+        const label = record.target as HTMLLabelElement;
+        return (
+          label.localName === 'label' && (ids.has(label.htmlFor) || ids.has(record.oldValue ?? ''))
+        );
+      }
+      return [...record.addedNodes, ...record.removedNodes].some((node) => {
+        if (node.contains(this.#root)) return true;
+        if (node.nodeType !== 1 || !ids.size) return false;
+        const element = node as Element;
+        const labels =
+          element.localName === 'label' ? [element] : element.querySelectorAll('label');
+        return Array.from(labels).some((label) => ids.has(label.getAttribute('for') ?? ''));
+      });
+    });
+  }
+
+  #onReset = (event: Event) => {
+    const associated =
+      event.target === this.#inputs[0].form ||
+      (this.#range && event.target === this.#inputs[1].form);
+    if (!associated) return;
+    queueMicrotask(() => {
+      if (event.defaultPrevented || this.#lifetime.signal.aborted) return;
+      this.#reportedInvalid = false;
+      this.#requestClose(false);
+      if (this.#options.value === undefined) this.#value = this.#initial;
+      if (this.#openListeners) {
+        this.#resetDraft();
+        this.#syncInputs();
+        this.#selectEndpoint(this.#active, true);
+      }
+      this.#syncCommitted();
+    });
+  };
+
   #normalize(selection?: DateTimeSelection): DateTimeSelection {
-    const parse = (text: string) => this.#read(text)?.format(this.#valueFormat) ?? null;
+    const parse = (text: string) => normalizeDateTimePickerValue(text, this.#options);
     if (!this.#range) return typeof selection === 'string' ? parse(selection) : null;
     if (!Array.isArray(selection)) return null;
     const start = parse(selection[0]);
@@ -439,18 +561,7 @@ class Picker implements DateTimePickerController {
   }
 
   #read(text: unknown, bounds = false) {
-    if (typeof text !== 'string') return null;
-    const value = text.trim();
-    const { mode } = this.#options;
-    const minuteOnly = this.#minuteOnly && !bounds;
-    if (mode === 'date') {
-      return /^\d{4}-\d\d-\d\d$/.test(value) ? readValue(`${value}T00:00:00`) : null;
-    }
-    if (mode === 'time') {
-      const clock = readClock(value, this.#displayFormat);
-      return clock && (!minuteOnly || clock.second() === 0) ? clock : null;
-    }
-    return readValue(value, minuteOnly);
+    return readPickerValue(text, this.#options, bounds);
   }
 
   #syncMode() {
@@ -466,6 +577,7 @@ class Picker implements DateTimePickerController {
   }
 
   #syncOptions() {
+    this.#syncResetTree();
     const { label, size, status, disabled, input, startInput, endInput } = this.#options;
     const fieldName = this.#fieldName;
     const defaultLabel = `${fieldName[0].toUpperCase()}${fieldName.slice(1)}`;
@@ -491,7 +603,6 @@ class Picker implements DateTimePickerController {
       const config = inputs[index];
       const visible = this.#inputs[index];
       const hidden = this.#formFields[index];
-      const inputLabel = this.#range ? `${index === 0 ? 'Start' : 'End'} ${fieldName}` : name;
       visible.disabled = Boolean(disabled);
       setAttribute(visible, 'autocomplete', config?.autoComplete ?? 'off');
       visible.placeholder = config?.placeholder ?? this.#displayFormat;
@@ -503,12 +614,35 @@ class Picker implements DateTimePickerController {
         [config?.ariaDescribedBy, this.#error.id].filter(Boolean).join(' '),
       );
       setAttribute(visible, 'aria-labelledby', config?.ariaLabelledBy);
-      setAttribute(visible, 'aria-label', config?.label ?? inputLabel);
       visible.required = Boolean(config?.required);
+      setAttribute(visible, 'aria-required', config?.required ? 'true' : undefined);
+      setAttribute(
+        visible,
+        'maxlength',
+        config?.maxLength === undefined ? undefined : String(config.maxLength),
+      );
       visible.readOnly = Boolean(config?.readOnly);
       hidden.disabled = Boolean(disabled);
       setAttribute(hidden, 'name', config?.name);
       setAttribute(hidden, 'form', config?.form);
+    }
+    this.#syncAccessibleNames();
+  }
+
+  #syncAccessibleNames() {
+    const configs = this.#range
+      ? [this.#options.startInput, this.#options.endInput]
+      : [this.#options.input];
+    for (const [index, input] of this.#inputs.entries()) {
+      const config = configs[index];
+      const fallback = this.#range
+        ? `${index === 0 ? 'Start' : 'End'} ${this.#fieldName}`
+        : (this.#label.textContent ?? undefined);
+      const hasLabel = Boolean(config?.ariaLabelledBy || input.labels?.length);
+      const label = config?.label ?? (hasLabel ? undefined : fallback);
+      if (input.getAttribute('aria-label') !== (label || null)) {
+        setAttribute(input, 'aria-label', label);
+      }
     }
   }
 
@@ -545,6 +679,43 @@ class Picker implements DateTimePickerController {
     for (const index of [0, 1] as const) {
       if (this.#inputs[index].value !== values[index]) this.#inputs[index].value = values[index];
     }
+    this.#syncRequired();
+  }
+
+  #syncRequired() {
+    const configs = this.#range
+      ? [this.#options.startInput, this.#options.endInput]
+      : [this.#options.input];
+    const value = typeof this.#value === 'string' ? [this.#value] : this.#value;
+    for (const [index, input] of this.#inputs.entries()) {
+      // An erased draft must not make the confirmed submitted value missing.
+      input.required = Boolean(configs[index]?.required && (!value?.[index] || input.value));
+    }
+  }
+
+  #inputValidation(value: string, config?: DateTimePickerInputOptions) {
+    if (!value) return config?.required ? `Choose a ${this.#fieldName}.` : '';
+    if (
+      config?.minLength !== undefined &&
+      config.minLength >= 0 &&
+      value.length < config.minLength
+    ) {
+      return `Use at least ${config.minLength} characters.`;
+    }
+    if (
+      config?.maxLength !== undefined &&
+      config.maxLength >= 0 &&
+      value.length > config.maxLength
+    ) {
+      return `Use at most ${config.maxLength} characters.`;
+    }
+    if (config?.pattern === undefined) return '';
+    const validator = this.#root.ownerDocument.createElement('input');
+    validator.pattern = config.pattern;
+    validator.value = value;
+    return validator.validity.patternMismatch
+      ? validator.validationMessage || 'Match the requested format.'
+      : '';
   }
 
   #syncCommitted() {
@@ -558,23 +729,26 @@ class Picker implements DateTimePickerController {
       ? [this.#options.startInput, this.#options.endInput]
       : [this.#options.input];
     const value = typeof this.#value === 'string' ? [this.#value] : this.#value;
+    const validation = this.#validation([value?.[0] ?? '', value?.[1] ?? '']);
+    const messages = config.map(
+      (input, index) => validation.message || this.#inputValidation(value?.[index] ?? '', input),
+    );
     for (const index of [0, 1] as const) {
       if (this.#inputs[index].defaultValue !== defaults[index]) {
         this.#inputs[index].defaultValue = defaults[index];
       }
       this.#formFields[index].value = value?.[index] ?? '';
-      this.#inputs[index].setCustomValidity(
-        config[index]?.required && !value?.[index] ? `Choose a ${this.#fieldName}.` : '',
-      );
+      this.#inputs[index].setCustomValidity(messages[index] ?? '');
     }
     this.#syncInputs();
-    if (!config.some((input, index) => input?.required && !value?.[index])) {
+    if (!messages.some(Boolean)) {
       this.#reportedInvalid = false;
     }
     this.#syncInvalidState();
   }
 
   #requestOpen(index: Endpoint, source: HTMLElement, focus = false, text?: string) {
+    this.#syncResetTree();
     if (this.#trigger.matches(':disabled')) return;
     if (this.#openListeners) {
       this.#open(index, source, focus, text);
@@ -613,10 +787,16 @@ class Picker implements DateTimePickerController {
       const { signal } = this.#openListeners;
       const document = this.#root.ownerDocument;
       const window = document.defaultView;
+      const internalPointerEvents = new WeakSet<Event>();
+      this.#root.addEventListener('pointerdown', (event) => internalPointerEvents.add(event), {
+        signal,
+      });
       document.addEventListener(
         'pointerdown',
         (event) => {
-          if (!event.composedPath().includes(this.#root)) this.#requestClose(false);
+          if (!internalPointerEvents.has(event) && !event.composedPath().includes(this.#root)) {
+            this.#requestClose(false);
+          }
         },
         { signal },
       );
@@ -684,6 +864,7 @@ class Picker implements DateTimePickerController {
     this.#clockDraft[this.#active] = clock;
     const input = this.#inputs[this.#active];
     if (input.value !== text) input.value = text;
+    this.#syncRequired();
     const date = this.#read(text, true);
     if (date) this.#month = date.format('YYYY-MM');
     this.#updatePanel();
@@ -876,6 +1057,12 @@ class Picker implements DateTimePickerController {
         option.value = String(value);
         select.add(option);
       }
+      select.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          this.#selectTime(unit, Number(select.value));
+        }
+      });
       select.addEventListener('input', (event) => event.stopPropagation());
       select.addEventListener('change', (event) => {
         event.stopPropagation();
@@ -1018,9 +1205,11 @@ class Picker implements DateTimePickerController {
   }
 }
 
+/** Adapters can supply containers with their own text inputs marked data-input="0" and "1". */
 export function mountDateTimePicker(
   root: HTMLElement,
   options: DateTimePickerOptions,
+  inputContainers?: InputContainers,
 ): DateTimePickerController {
-  return new Picker(root, options);
+  return new Picker(root, options, inputContainers);
 }

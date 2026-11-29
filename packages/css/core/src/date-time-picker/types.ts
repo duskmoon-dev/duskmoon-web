@@ -30,6 +30,9 @@ export interface DateTimePickerInputOptions {
   autoComplete?: string;
   form?: string;
   required?: boolean;
+  pattern?: string;
+  minLength?: number;
+  maxLength?: number;
   readOnly?: boolean;
   ariaInvalid?: boolean;
   ariaDescribedBy?: string;
