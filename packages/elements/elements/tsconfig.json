@@ -67,6 +67,9 @@
       "path": "../components/datepicker"
     },
     {
+      "path": "../components/date-time-picker"
+    },
+    {
       "path": "../components/datetime"
     },
     {

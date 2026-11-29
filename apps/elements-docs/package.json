@@ -25,6 +25,7 @@
     "@duskmoon-dev/el-cascader": "workspace:*",
     "@duskmoon-dev/el-circle-menu": "workspace:*",
     "@duskmoon-dev/el-chip": "workspace:*",
+    "@duskmoon-dev/el-date-time-picker": "workspace:*",
     "@duskmoon-dev/el-datepicker": "workspace:*",
     "@duskmoon-dev/el-datetime": "workspace:*",
     "@duskmoon-dev/el-dialog": "workspace:*",

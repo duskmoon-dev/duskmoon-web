@@ -1,0 +1,109 @@
+---
+import ComponentDemo from './ComponentDemo.astro';
+import '@duskmoon-dev/core/base.css';
+import '@duskmoon-dev/core/components/button.css';
+import '@duskmoon-dev/core/components/datepicker.css';
+import '@duskmoon-dev/core/components/date-time-picker.css';
+
+interface Props {
+  mode?: 'date' | 'time';
+  range?: boolean;
+}
+
+const { mode, range = false } = Astro.props;
+const label = mode === 'date' ? 'Date' : mode === 'time' ? 'Time' : 'Date and time';
+const start = mode === 'date' ? '2026-11-29' : mode === 'time' ? '09:30:00' : undefined;
+const end = mode === 'date' ? '2026-11-30' : mode === 'time' ? '16:00:00' : undefined;
+---
+
+<ComponentDemo title={mode ? (range ? `${label} range` : label) : range ? 'Quick ranges' : label}>
+  <form class="date-time-demo" data-date-time-demo>
+    {range ? (
+      <el-dm-date-time-picker
+        mode={mode}
+        range
+        label={mode ? `${label} range` : 'Activity range'}
+        start={start}
+        end={end}
+        start-name="start"
+        end-name="end"
+      ></el-dm-date-time-picker>
+    ) : (
+      <el-dm-date-time-picker
+        mode={mode}
+        label={mode ? label : 'Starts at'}
+        name={mode ?? 'starts_at'}
+        precision="minute"
+        use-12-hours={mode === 'time' ? '' : undefined}
+        value={start ?? '2026-11-29T09:30:00'}
+        min={mode ? undefined : '2026-11-29T09:00:00'}
+        max={mode ? undefined : '2026-11-29T17:00:00'}
+      ></el-dm-date-time-picker>
+    )}
+    <p>{range ? 'Confirmed range' : 'Confirmed value'} <output data-confirmed>None</output></p>
+    <div class="date-time-demo-actions">
+      <button class="btn btn-primary btn-sm" type="submit">Submit {range ? 'range' : label.toLowerCase()}</button>
+      <button class="btn btn-outline btn-sm" type="reset">Reset</button>
+    </div>
+    <p>Submitted form values <output data-submitted>None</output></p>
+  </form>
+</ComponentDemo>
+
+<script>
+  import '@duskmoon-dev/el-date-time-picker/register';
+  import type { ElDmDateTimePicker } from '@duskmoon-dev/el-date-time-picker';
+
+  const presets = [
+    ...[100, 30, 15, 7, 3].map((days) => ({
+      label: `${days} days`,
+      value: { days },
+    })),
+    { label: 'Yesterday', value: { days: 1, daysAgo: 1 } },
+    { label: 'Today', value: { days: 1 } },
+  ];
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-date-time-demo]')) {
+    const picker = form.querySelector<ElDmDateTimePicker>('el-dm-date-time-picker')!;
+    const confirmed = form.querySelector<HTMLOutputElement>('[data-confirmed]')!;
+    const submitted = form.querySelector<HTMLOutputElement>('[data-submitted]')!;
+
+    if (picker.range && picker.mode !== 'time') picker.presets = presets;
+
+    const syncConfirmed = () => {
+      const value = picker.value;
+      confirmed.value = typeof value === 'string' ? value : value?.join(' – ') ?? 'None';
+    };
+
+    syncConfirmed();
+    picker.addEventListener('change', syncConfirmed);
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const values = [...new FormData(form).values()];
+      submitted.value = values.map((value) => value || 'None').join(' – ');
+    });
+    form.addEventListener('reset', () => {
+      submitted.value = 'None';
+      requestAnimationFrame(syncConfirmed);
+    });
+  }
+</script>
+
+<style>
+  .date-time-demo {
+    display: grid;
+    gap: 0.75rem;
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .date-time-demo p {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .date-time-demo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+</style>
