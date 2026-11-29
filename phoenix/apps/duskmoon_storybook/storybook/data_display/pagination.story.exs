@@ -63,22 +63,17 @@ defmodule Storybook.DataDisplay.Pagination do
         }
       },
       %Variation{
-        id: :page_with_slot,
-        description: "Custom slot with page jumper form",
+        id: :page_controls,
+        description: "Inline page size and jump controls",
         attributes: %{
-          total: 1000,
-          page_num: 67,
-          page_size: 15,
-          page_url: "/blogs/{page}"
-        },
-        slots: [
-          """
-          <form class="w-12 join" action="/blogs/67" method="get">
-            <input class="join-item input input-sm" type="number" value={67} placeholder="input page number" />
-            <button class="join-item btn btn-sm btn-outline btn-accent"><.dm_mdi name="arrow-right-top" class="w-4 h-4" /></button>
-          </form>
-          """
-        ]
+          total: 90,
+          page_num: 2,
+          page_size: 20,
+          show_page_jumper: true,
+          show_size_changer: true,
+          update_event: "ignore",
+          page_size_event: "ignore"
+        }
       }
     ]
   end
@@ -113,6 +108,18 @@ defmodule Storybook.DataDisplay.Pagination do
       %{
         id: :show_total,
         label: "Show Total",
+        type: :boolean,
+        default: false
+      },
+      %{
+        id: :show_page_jumper,
+        label: "Show Page Jumper",
+        type: :boolean,
+        default: false
+      },
+      %{
+        id: :show_size_changer,
+        label: "Show Page Size",
         type: :boolean,
         default: false
       }

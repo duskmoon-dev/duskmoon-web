@@ -9,6 +9,9 @@ tags: ['pagination', 'components', 'material-design', 'navigation']
 
 import ComponentShowcase from '../../../../components/showcase/ComponentShowcase.astro';
 
+export const prevIcon = '<svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 19-7-7 7-7" /></svg>';
+export const nextIcon = '<svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7" /></svg>';
+
 # Pagination
 
 Pagination allows users to navigate through pages of content. @duskmoon-dev/core provides a complete set of Material Design 3 pagination styles with multiple variants and configurations.
@@ -16,13 +19,13 @@ Pagination allows users to navigate through pages of content. @duskmoon-dev/core
 ## Basic Usage
 
 <ComponentShowcase title="Basic Pagination" code={`<nav class="pagination" aria-label="Pagination">
-  <button class="pagination-prev" disabled>Previous</button>
+  <button class="pagination-prev" disabled aria-label="Previous page">${prevIcon}</button>
   <a href="#" class="pagination-item">1</a>
   <a href="#" class="pagination-item pagination-item-active" aria-current="page">2</a>
   <a href="#" class="pagination-item">3</a>
   <a href="#" class="pagination-item">4</a>
   <a href="#" class="pagination-item">5</a>
-  <button class="pagination-next">Next</button>
+  <button class="pagination-next" aria-label="Next page">${nextIcon}</button>
 </nav>`} />
 
 ## Variants
@@ -32,21 +35,11 @@ Pagination allows users to navigate through pages of content. @duskmoon-dev/core
 The default pagination uses circular buttons with subtle hover effects:
 
 <ComponentShowcase title="Default Variant with Icons" code={`<nav class="pagination">
-  <button class="pagination-prev">
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-    </svg>
-    Previous
-  </button>
+  <button class="pagination-prev" aria-label="Previous page">${prevIcon}</button>
   <a href="#" class="pagination-item">1</a>
   <a href="#" class="pagination-item pagination-item-active">2</a>
   <a href="#" class="pagination-item">3</a>
-  <button class="pagination-next">
-    Next
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-    </svg>
-  </button>
+  <button class="pagination-next" aria-label="Next page">${nextIcon}</button>
 </nav>`} />
 
 ### Outlined Variant
@@ -54,12 +47,12 @@ The default pagination uses circular buttons with subtle hover effects:
 Outlined pagination adds borders to page items:
 
 <ComponentShowcase title="Outlined Variant" code={`<nav class="pagination pagination-outlined">
-  <button class="pagination-prev">Previous</button>
+  <button class="pagination-prev" aria-label="Previous page">${prevIcon}</button>
   <a href="#" class="pagination-item">1</a>
   <a href="#" class="pagination-item pagination-item-active">2</a>
   <a href="#" class="pagination-item">3</a>
   <a href="#" class="pagination-item">4</a>
-  <button class="pagination-next">Next</button>
+  <button class="pagination-next" aria-label="Next page">${nextIcon}</button>
 </nav>`} />
 
 ### Tonal Variant
@@ -67,12 +60,12 @@ Outlined pagination adds borders to page items:
 Tonal pagination uses container colors for active states:
 
 <ComponentShowcase title="Tonal Variant" code={`<nav class="pagination pagination-tonal">
-  <button class="pagination-prev">Previous</button>
+  <button class="pagination-prev" aria-label="Previous page">${prevIcon}</button>
   <a href="#" class="pagination-item">1</a>
   <a href="#" class="pagination-item pagination-item-active">2</a>
   <a href="#" class="pagination-item">3</a>
   <a href="#" class="pagination-item">4</a>
-  <button class="pagination-next">Next</button>
+  <button class="pagination-next" aria-label="Next page">${nextIcon}</button>
 </nav>`} />
 
 ## Active Page Colors
@@ -106,31 +99,31 @@ Tonal pagination uses container colors for active states:
 ### Small
 
 <ComponentShowcase title="Small Size" code={`<nav class="pagination pagination-sm">
-  <button class="pagination-prev">Previous</button>
+  <button class="pagination-prev" aria-label="Previous page">${prevIcon}</button>
   <a href="#" class="pagination-item">1</a>
   <a href="#" class="pagination-item pagination-item-active">2</a>
   <a href="#" class="pagination-item">3</a>
-  <button class="pagination-next">Next</button>
+  <button class="pagination-next" aria-label="Next page">${nextIcon}</button>
 </nav>`} />
 
 ### Default (Medium)
 
 <ComponentShowcase title="Medium Size" code={`<nav class="pagination">
-  <button class="pagination-prev">Previous</button>
+  <button class="pagination-prev" aria-label="Previous page">${prevIcon}</button>
   <a href="#" class="pagination-item">1</a>
   <a href="#" class="pagination-item pagination-item-active">2</a>
   <a href="#" class="pagination-item">3</a>
-  <button class="pagination-next">Next</button>
+  <button class="pagination-next" aria-label="Next page">${nextIcon}</button>
 </nav>`} />
 
 ### Large
 
 <ComponentShowcase title="Large Size" code={`<nav class="pagination pagination-lg">
-  <button class="pagination-prev">Previous</button>
+  <button class="pagination-prev" aria-label="Previous page">${prevIcon}</button>
   <a href="#" class="pagination-item">1</a>
   <a href="#" class="pagination-item pagination-item-active">2</a>
   <a href="#" class="pagination-item">3</a>
-  <button class="pagination-next">Next</button>
+  <button class="pagination-next" aria-label="Next page">${nextIcon}</button>
 </nav>`} />
 
 ## Spacing
@@ -158,13 +151,13 @@ Minimal spacing between items:
 Use ellipsis to indicate more pages:
 
 <ComponentShowcase title="Pagination with Ellipsis" code={`<nav class="pagination">
-  <button class="pagination-prev">Previous</button>
+  <button class="pagination-prev" aria-label="Previous page">${prevIcon}</button>
   <a href="#" class="pagination-item">1</a>
   <a href="#" class="pagination-item pagination-item-active">2</a>
   <a href="#" class="pagination-item">3</a>
   <span class="pagination-ellipsis"></span>
   <a href="#" class="pagination-item">10</a>
-  <button class="pagination-next">Next</button>
+  <button class="pagination-next" aria-label="Next page">${nextIcon}</button>
 </nav>`} />
 
 ## Disabled State
@@ -172,11 +165,11 @@ Use ellipsis to indicate more pages:
 Disable navigation buttons when at boundaries:
 
 <ComponentShowcase title="Disabled Previous Button" code={`<nav class="pagination">
-  <button class="pagination-prev" disabled>Previous</button>
+  <button class="pagination-prev" disabled aria-label="Previous page">${prevIcon}</button>
   <a href="#" class="pagination-item pagination-item-active">1</a>
   <a href="#" class="pagination-item">2</a>
   <a href="#" class="pagination-item">3</a>
-  <button class="pagination-next">Next</button>
+  <button class="pagination-next" aria-label="Next page">${nextIcon}</button>
 </nav>`} />
 
 You can also disable individual page items:
@@ -196,11 +189,11 @@ Use the independent Join primitive when pagination should read as one connected 
 
 <ComponentShowcase title="Pagination composed with Join" code={`<nav aria-label="Pagination">
   <div class="join">
-    <a class="join-item pagination-prev" href="?page=1">Previous</a>
+    <a class="join-item pagination-prev" href="?page=1" aria-label="Previous page">${prevIcon}</a>
     <a class="join-item pagination-item" href="?page=1">1</a>
     <a class="join-item pagination-item" href="?page=2" aria-current="page">2</a>
     <a class="join-item pagination-item" href="?page=3">3</a>
-    <a class="join-item pagination-next" href="?page=3">Next</a>
+    <a class="join-item pagination-next" href="?page=3" aria-label="Next page">${nextIcon}</a>
   </div>
 </nav>`} />
 
@@ -210,29 +203,48 @@ Display current page information:
 
 <ComponentShowcase title="Pagination with Page Info" code={`<div class="pagination-info">
   <nav class="pagination">
-    <button class="pagination-prev">Previous</button>
+    <button class="pagination-prev" aria-label="Previous page">${prevIcon}</button>
     <a href="#" class="pagination-item">1</a>
     <a href="#" class="pagination-item pagination-item-active">2</a>
     <a href="#" class="pagination-item">3</a>
-    <button class="pagination-next">Next</button>
+    <button class="pagination-next" aria-label="Next page">${nextIcon}</button>
   </nav>
-  <span class="pagination-info-text">Page 2 of 10</span>
+  <span class="pagination-info-text tabular-nums">2 / 10</span>
 </div>`} />
 
-## With Page Jump
+## Page Jump and Page Size
 
-Allow users to jump to a specific page:
+Pair the pagination with a page-size select and a page-number input. Connect the controls to your application's pagination state.
 
-<ComponentShowcase title="Pagination with Page Jump" code={`<nav class="pagination">
-  <button class="pagination-prev">Previous</button>
-  <a href="#" class="pagination-item">1</a>
-  <a href="#" class="pagination-item pagination-item-active">2</a>
-  <a href="#" class="pagination-item">3</a>
-  <span class="pagination-input">
-    <span>Go to</span>
-    <input type="number" name="page-number" min="1" max="10" value="2" aria-label="Page number" />
-  </span>
-  <button class="pagination-next">Next</button>
+<ComponentShowcase title="Pagination with Page Jump and Page Size" code={`<nav class="flex max-w-full items-center gap-2 overflow-x-auto p-1" aria-label="Pagination">
+  <div class="pagination pagination-sm shrink-0 gap-0.5">
+    <button type="button" class="pagination-prev" aria-label="Previous page">${prevIcon}</button>
+    <a href="#" class="pagination-item">1</a>
+    <a href="#" class="pagination-item" aria-current="page">2</a>
+    <a href="#" class="pagination-item">3</a>
+    <button type="button" class="pagination-next" aria-label="Next page">${nextIcon}</button>
+  </div>
+  <div class="flex shrink-0 items-center gap-1 border-s border-outline ps-2">
+    <label class="relative inline-flex items-center">
+      <svg class="pointer-events-none absolute start-1.5 text-on-surface-variant" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+        <path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" />
+      </svg>
+      <select class="select select-outlined h-8 w-16 bg-none py-0 ps-6 pe-4 text-xs tabular-nums" aria-label="Page size">
+        <option value="10">10</option>
+        <option value="20">20</option>
+        <option value="50">50</option>
+      </select>
+      <svg class="pointer-events-none absolute end-1 text-on-surface-variant" aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </label>
+    <label class="relative inline-flex items-center">
+      <svg class="pointer-events-none absolute start-1.5 text-on-surface-variant" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+        <path d="M4 12h12m-5-5 5 5-5 5m9-12v14" />
+      </svg>
+      <input class="input input-outlined h-8 w-14 appearance-[textfield] py-0 ps-6 pe-1 text-center text-xs tabular-nums [&::-webkit-inner-spin-button]:appearance-none" type="number" name="page-number" min="1" max="10" value="2" aria-label="Jump to page" />
+    </label>
+  </div>
 </nav>`} />
 
 ## Responsive
@@ -240,7 +252,7 @@ Allow users to jump to a specific page:
 Pagination that wraps on smaller screens:
 
 <ComponentShowcase title="Responsive Pagination" code={`<nav class="pagination pagination-responsive">
-  <button class="pagination-prev">Previous</button>
+  <button class="pagination-prev" aria-label="Previous page">${prevIcon}</button>
   <a href="#" class="pagination-item">1</a>
   <a href="#" class="pagination-item pagination-item-active">2</a>
   <a href="#" class="pagination-item">3</a>
@@ -248,7 +260,7 @@ Pagination that wraps on smaller screens:
   <a href="#" class="pagination-item">5</a>
   <a href="#" class="pagination-item">6</a>
   <a href="#" class="pagination-item">7</a>
-  <button class="pagination-next">Next</button>
+  <button class="pagination-next" aria-label="Next page">${nextIcon}</button>
 </nav>`} />
 
 ## Advanced Examples
@@ -259,26 +271,16 @@ Combining multiple features:
 
 <ComponentShowcase title="Complete Pagination" code={`<div class="pagination-info">
   <nav class="pagination pagination-outlined">
-    <button class="pagination-prev">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-      </svg>
-      Previous
-    </button>
+    <button class="pagination-prev" aria-label="Previous page">${prevIcon}</button>
     <a href="#" class="pagination-item">1</a>
     <a href="#" class="pagination-item">2</a>
     <a href="#" class="pagination-item pagination-item-active-primary">3</a>
     <a href="#" class="pagination-item">4</a>
     <span class="pagination-ellipsis"></span>
     <a href="#" class="pagination-item">20</a>
-    <button class="pagination-next">
-      Next
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-      </svg>
-    </button>
+    <button class="pagination-next" aria-label="Next page">${nextIcon}</button>
   </nav>
-  <span class="pagination-info-text">Showing 21-30 of 200 items</span>
+  <span class="pagination-info-text tabular-nums">21–30 / 200</span>
 </div>`} />
 
 ### Minimal Pagination
@@ -286,17 +288,9 @@ Combining multiple features:
 Simple previous/next navigation:
 
 <ComponentShowcase title="Minimal Pagination" code={`<nav class="pagination">
-  <button class="pagination-prev">
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-    </svg>
-  </button>
+  <button class="pagination-prev" aria-label="Previous page">${prevIcon}</button>
   <span class="pagination-info-text">2 / 10</span>
-  <button class="pagination-next">
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-    </svg>
-  </button>
+  <button class="pagination-next" aria-label="Next page">${nextIcon}</button>
 </nav>`} />
 
 ## Best Practices
@@ -317,7 +311,7 @@ Show a reasonable number of pages (typically 5-7) to avoid overwhelming users:
 
 <ComponentShowcase title="Appropriate Page Range" code={`<!-- Good: Limited page numbers -->
 <nav class="pagination">
-  <button class="pagination-prev">Previous</button>
+  <button class="pagination-prev" aria-label="Previous page">${prevIcon}</button>
   <a href="#" class="pagination-item">1</a>
   <span class="pagination-ellipsis"></span>
   <a href="#" class="pagination-item">8</a>
@@ -327,7 +321,7 @@ Show a reasonable number of pages (typically 5-7) to avoid overwhelming users:
   <a href="#" class="pagination-item">12</a>
   <span class="pagination-ellipsis"></span>
   <a href="#" class="pagination-item">50</a>
-  <button class="pagination-next">Next</button>
+  <button class="pagination-next" aria-label="Next page">${nextIcon}</button>
 </nav>`} />
 
 ### Accessibility
@@ -335,11 +329,11 @@ Show a reasonable number of pages (typically 5-7) to avoid overwhelming users:
 Ensure pagination is accessible:
 
 <ComponentShowcase title="Accessible Pagination" code={`<nav aria-label="Pagination" class="pagination">
-  <button class="pagination-prev" aria-label="Go to previous page">Previous</button>
+  <button class="pagination-prev" aria-label="Go to previous page">${prevIcon}</button>
   <a href="#" class="pagination-item" aria-label="Go to page 1">1</a>
   <a href="#" class="pagination-item pagination-item-active" aria-current="page" aria-label="Page 2, current page">2</a>
   <a href="#" class="pagination-item" aria-label="Go to page 3">3</a>
-  <button class="pagination-next" aria-label="Go to next page">Next</button>
+  <button class="pagination-next" aria-label="Go to next page">${nextIcon}</button>
 </nav>`} />
 
 ### Mobile Considerations
@@ -348,21 +342,13 @@ Use compact or responsive variants on mobile devices:
 
 <ComponentShowcase title="Mobile-Friendly Pagination" code={`<!-- Mobile-friendly with fewer visible pages -->
 <nav class="pagination pagination-sm pagination-responsive">
-  <button class="pagination-prev">
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-    </svg>
-  </button>
+  <button class="pagination-prev" aria-label="Previous page">${prevIcon}</button>
   <a href="#" class="pagination-item">1</a>
   <a href="#" class="pagination-item pagination-item-active">2</a>
   <a href="#" class="pagination-item">3</a>
   <span class="pagination-ellipsis"></span>
   <a href="#" class="pagination-item">10</a>
-  <button class="pagination-next">
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-    </svg>
-  </button>
+  <button class="pagination-next" aria-label="Next page">${nextIcon}</button>
 </nav>`} />
 
 ## Framework Examples
@@ -411,8 +397,9 @@ export function Pagination({
         className="pagination-prev"
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
+        aria-label="Previous page"
       >
-        Previous
+        <svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m15 19-7-7 7-7" /></svg>
       </button>
 
       {startPage > 1 && (
@@ -448,8 +435,9 @@ export function Pagination({
         className="pagination-next"
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
+        aria-label="Next page"
       >
-        Next
+        <svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m9 5 7 7-7 7" /></svg>
       </button>
     </nav>
   );
@@ -474,8 +462,9 @@ export function Pagination({
       class="pagination-prev"
       @click="$emit('update:currentPage', currentPage - 1)"
       :disabled="currentPage === 1"
+      aria-label="Previous page"
     >
-      Previous
+      <svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 19-7-7 7-7" /></svg>
     </button>
 
     <a
@@ -512,8 +501,9 @@ export function Pagination({
       class="pagination-next"
       @click="$emit('update:currentPage', currentPage + 1)"
       :disabled="currentPage === totalPages"
+      aria-label="Next page"
     >
-      Next
+      <svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7" /></svg>
     </button>
   </nav>
 </template>

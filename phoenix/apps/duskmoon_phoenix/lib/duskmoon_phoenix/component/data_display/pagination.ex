@@ -30,6 +30,23 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Pagination do
   attr(:page_num, :integer, default: 1, doc: "Current page number")
   attr(:total, :integer, default: 0, doc: "Total number of items")
   attr(:show_total, :boolean, default: false, doc: "Show total count")
+  attr(:show_page_jumper, :boolean, default: false, doc: "Show the page number input")
+  attr(:show_size_changer, :boolean, default: false, doc: "Show the items-per-page selector")
+
+  attr(:page_size_event, :string,
+    default: "update_page_size",
+    doc: "LiveView event receiving the selected page_size"
+  )
+
+  attr(:page_size_label, :string,
+    default: "Page size",
+    doc: "Accessible label for the size selector"
+  )
+
+  attr(:jump_to_page_label, :string,
+    default: "Jump to page",
+    doc: "Accessible label for the page jumper input"
+  )
 
   attr(:update_event, :string,
     default: "update_current_page",
@@ -112,7 +129,11 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Pagination do
     ~H"""
     <nav
       id={@id}
-      class={["relative flex items-center gap-2", @class]}
+      class={[
+        "relative flex items-center gap-2",
+        (@show_page_jumper || @show_size_changer) && "max-w-full overflow-x-auto p-1",
+        @class
+      ]}
       aria-label={@pagination_label}
       {@rest}
     >
@@ -126,7 +147,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Pagination do
         data-color={@el_color}
         style={@color_style}
       >
-        <li>
+        <li class="flex items-center">
           <button
             :if={is_nil(@page_url) || @page_num == 1}
             type="button"
@@ -168,12 +189,12 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Pagination do
         </li>
 
         <%= for p <- @pages do %>
-          <li :if={is_binary(p)}>
+          <li :if={is_binary(p)} class="flex items-center">
             <span class="pagination-ellipsis" style={@control_size_style}>
               <span class="sr-only">{@ellipsis_label}</span>
             </span>
           </li>
-          <li :if={!is_binary(p)}>
+          <li :if={!is_binary(p)} class="flex items-center">
             <button
               :if={is_nil(@page_url)}
               type="button"
@@ -209,7 +230,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Pagination do
           </li>
         <% end %>
 
-        <li>
+        <li class="flex items-center">
           <button
             :if={is_nil(@page_url) || @page_num == @max_page}
             type="button"
@@ -249,6 +270,28 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Pagination do
             <.dm_mdi name="page-next" class="w-5 h-5" />
           </.link>
         </li>
+        <li :if={@show_size_changer} class="flex items-center">
+          <.pagination_size_changer
+            id={@id && "#{@id}-size"}
+            page_size={@page_size}
+            event={@page_size_event}
+            target={@rest[:"phx-target"]}
+            label={@page_size_label}
+            disabled={false}
+          />
+        </li>
+        <li :if={@show_page_jumper} class="flex items-center">
+          <.pagination_jumper
+            id={@id && "#{@id}-jumper"}
+            page_num={@page_num}
+            max_page={@max_page}
+            event={@update_event}
+            change_event={nil}
+            target={@rest[:"phx-target"]}
+            label={@jump_to_page_label}
+            disabled={false}
+          />
+        </li>
       </ul>
       {render_slot(@inner_block)}
     </nav>
@@ -270,6 +313,18 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Pagination do
   attr(:class, :any, default: nil, doc: "additional CSS classes")
   attr(:loading, :boolean, default: false, doc: "show loading state")
   attr(:show_page_jumper, :boolean, default: false, doc: "show page number input")
+  attr(:show_size_changer, :boolean, default: false, doc: "Show the items-per-page selector")
+
+  attr(:page_size_event, :string,
+    default: "update_page_size",
+    doc: "LiveView event receiving the selected page_size"
+  )
+
+  attr(:page_size_label, :string,
+    default: "Page size",
+    doc: "Accessible label for the size selector"
+  )
+
   attr(:page_size, :integer, default: 10, doc: "items per page")
   attr(:page_num, :integer, default: 1, doc: "current page number")
   attr(:total, :integer, default: 0, doc: "total number of items")
@@ -322,7 +377,11 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Pagination do
     ~H"""
     <nav
       id={@id}
-      class={["relative pagination", @class]}
+      class={[
+        "relative pagination",
+        (@show_page_jumper || @show_size_changer) && "max-w-full overflow-x-auto p-1",
+        @class
+      ]}
       aria-label={@pagination_label}
       aria-busy={@loading && "true"}
       {@rest}
@@ -368,28 +427,85 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Pagination do
         <.dm_mdi name="chevron-right" class="w-5 h-5" />
       </button>
 
-      <div :if={@show_page_jumper} class="pagination-input">
-        <.dm_mdi name="arrow-right-top" class="w-4 h-4" />
-        <form id={@id && "#{@id}-jumper"} phx-change={!@loading && @update_event}>
-          <input
-            type="number"
-            name="current"
-            aria-label={@jump_to_page_label}
-            min={1}
-            max={@max_page}
-            phx-debounce={300}
-            oninput={"this.value = Math.round(this.value);if(this.value<1){this.value=1}if(this.value>#{@max_page}){this.value=#{@max_page}}"}
-            value={@page_num}
-          />
-        </form>
-      </div>
+      <.pagination_size_changer
+        :if={@show_size_changer}
+        id={@id && "#{@id}-size"}
+        page_size={@page_size}
+        event={@page_size_event}
+        target={@rest[:"phx-target"]}
+        label={@page_size_label}
+        disabled={@loading}
+      />
+      <.pagination_jumper
+        :if={@show_page_jumper}
+        id={@id && "#{@id}-jumper"}
+        page_num={@page_num}
+        max_page={@max_page}
+        event={@update_event}
+        change_event={@update_event}
+        target={@rest[:"phx-target"]}
+        label={@jump_to_page_label}
+        disabled={@loading}
+      />
     </nav>
+    """
+  end
+
+  defp pagination_size_changer(assigns) do
+    assigns =
+      assign(
+        assigns,
+        :options,
+        Enum.sort(Enum.uniq([10, 20, 50, 100, max(assigns.page_size, 1)]))
+      )
+
+    ~H"""
+    <form id={@id} class="pagination-size-changer" phx-change={!@disabled && @event} phx-target={@target}>
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" />
+      </svg>
+      <select name="page_size" aria-label={@label} disabled={@disabled}>
+        <option :for={size <- @options} value={size} selected={size == max(@page_size, 1)}>{size}</option>
+      </select>
+      <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </form>
+    """
+  end
+
+  defp pagination_jumper(assigns) do
+    ~H"""
+    <form
+      id={@id}
+      class="pagination-input pagination-jumper"
+      phx-change={!@disabled && @change_event}
+      phx-submit={!@disabled && @event}
+      phx-target={@target}
+    >
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 12h12m-5-5 5 5-5 5m9-12v14" />
+      </svg>
+      <input
+        type="number"
+        name="current"
+        aria-label={@label}
+        min={1}
+        max={@max_page}
+        phx-debounce={@change_event && 300}
+        oninput={@change_event && "this.value = Math.round(this.value);if(this.value<1){this.value=1}if(this.value>#{@max_page}){this.value=#{@max_page}}"}
+        value={@page_num}
+        required
+        disabled={@disabled}
+      />
+    </form>
     """
   end
 
   defp page_url(url, marker, page), do: String.replace(url, marker, "#{page}")
 
   defp pagination_class("sm"), do: "pagination pagination-sm"
+  defp pagination_class("xs"), do: "pagination pagination-xs"
   defp pagination_class("lg"), do: "pagination pagination-lg"
   defp pagination_class(_size), do: "pagination"
 

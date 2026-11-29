@@ -8,11 +8,18 @@
   {{> page-header}}
 
   <section>
+    <h2>Page Jump and Page Size</h2>
+    <div class="demo-row">
+      <el-dm-pagination total-items="90" current="2" show-size-changer show-quick-jumper></el-dm-pagination>
+    </div>
+  </section>
+
+  <section>
     <h2>Basic Pagination</h2>
     <div class="demo-row">
       <el-dm-pagination id="basic-pagination" total="10" current="1"></el-dm-pagination>
     </div>
-    <p id="basic-status">Current page: 1</p>
+    <p id="basic-status">1 / 10</p>
   </section>
 
   <section>
@@ -60,7 +67,7 @@
     <div class="demo-row">
       <el-dm-pagination id="many-pages" total="100" current="50"></el-dm-pagination>
     </div>
-    <p id="many-status">Current page: 50 / 100</p>
+    <p id="many-status">50 / 100</p>
   </section>
 
   <section>
@@ -112,7 +119,7 @@
         <el-dm-button onclick="document.getElementById('interactive-pagination').current = 10">Go to Middle</el-dm-button>
         <el-dm-button onclick="document.getElementById('interactive-pagination').current = 20">Go to Last</el-dm-button>
       </div>
-      <p id="interactive-status">Page: 1 / 20</p>
+      <p id="interactive-status">1 / 20</p>
     </div>
   </section>
 
@@ -124,17 +131,17 @@
 
     // Basic pagination event
     document.getElementById('basic-pagination').addEventListener('change', (e) => {
-      document.getElementById('basic-status').textContent = 'Current page: ' + e.detail.page;
+      document.getElementById('basic-status').textContent = e.detail.page + ' / 10';
     });
 
     // Many pages event
     document.getElementById('many-pages').addEventListener('change', (e) => {
-      document.getElementById('many-status').textContent = 'Current page: ' + e.detail.page + ' / 100';
+      document.getElementById('many-status').textContent = e.detail.page + ' / 100';
     });
 
     // Interactive pagination event
     document.getElementById('interactive-pagination').addEventListener('change', (e) => {
-      document.getElementById('interactive-status').textContent = 'Page: ' + e.detail.page + ' / 20';
+      document.getElementById('interactive-status').textContent = e.detail.page + ' / 20';
     });
   </script>
 </body>

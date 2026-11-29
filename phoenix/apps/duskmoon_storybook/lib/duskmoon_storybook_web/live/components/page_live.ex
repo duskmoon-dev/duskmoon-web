@@ -10,6 +10,8 @@ defmodule DuskmoonStorybookWeb.Components.PageLive do
 
   alias DuskmoonStorybookWeb.ComponentNavigation
 
+  @pagination_totals %{"full" => 100, "thin" => 50, "jumper" => 100}
+
   @views %{
     "overview" => DuskmoonStorybookWeb.PageHTML,
     "action" => DuskmoonStorybookWeb.Components.ActionHTML,
@@ -25,7 +27,9 @@ defmodule DuskmoonStorybookWeb.Components.PageLive do
   def mount(_params, _session, socket) do
     {:ok,
      assign(socket,
+       pagination_totals: @pagination_totals,
        pagination_pages: %{"full" => 3, "thin" => 2, "jumper" => 1},
+       pagination_sizes: %{"full" => 10, "thin" => 10, "jumper" => 10},
        show_removable_chip: true,
        chat_messages: [],
        demo_theme: ""
@@ -66,10 +70,26 @@ defmodule DuskmoonStorybookWeb.Components.PageLive do
       when variant in ["full", "thin", "jumper"] do
     case Integer.parse(current) do
       {page, ""} ->
-        max_page = if variant == "thin", do: 5, else: 10
-        page = page |> max(1) |> min(max_page)
+        page = clamp_page(page, variant, socket.assigns.pagination_sizes[variant])
         pages = Map.put(socket.assigns.pagination_pages, variant, page)
         {:noreply, assign(socket, :pagination_pages, pages)}
+
+      _ ->
+        {:noreply, socket}
+    end
+  end
+
+  def handle_event("paginate_size_" <> variant, %{"page_size" => value}, socket)
+      when variant in ["full", "thin", "jumper"] do
+    case Integer.parse(value) do
+      {page_size, ""} when page_size in [10, 20, 50, 100] ->
+        page = clamp_page(socket.assigns.pagination_pages[variant], variant, page_size)
+
+        {:noreply,
+         assign(socket,
+           pagination_sizes: Map.put(socket.assigns.pagination_sizes, variant, page_size),
+           pagination_pages: Map.put(socket.assigns.pagination_pages, variant, page)
+         )}
 
       _ ->
         {:noreply, socket}
@@ -96,5 +116,10 @@ defmodule DuskmoonStorybookWeb.Components.PageLive do
   @impl true
   def render(assigns) do
     Phoenix.Template.render(assigns.page_module, assigns.page_template, "html", assigns)
+  end
+
+  defp clamp_page(page, variant, page_size) do
+    max_page = div(Map.fetch!(@pagination_totals, variant) + page_size - 1, page_size)
+    page |> max(1) |> min(max_page)
   end
 end

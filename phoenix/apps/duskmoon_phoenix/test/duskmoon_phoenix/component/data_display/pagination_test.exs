@@ -584,6 +584,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.PaginationTest do
       assert result =~ ~s[min="1"]
       assert result =~ ~s[max="10"]
       assert result =~ ~s[value="5"]
+      assert result =~ "pagination-jumper"
     end
 
     test "page jumper has debounce" do
@@ -794,6 +795,31 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.PaginationTest do
 
       assert result =~ ~s[aria-label="Jump to page"]
     end
+  end
+
+  test "full pagination renders optional numeric controls with their LiveView events" do
+    html =
+      render_component(&dm_pagination/1, %{
+        id: "result-pages",
+        page_num: 2,
+        page_size: 15,
+        total: 90,
+        show_size_changer: true,
+        show_page_jumper: true,
+        page_size_event: "resize-results",
+        update_event: "change-page",
+        page_size_label: "Taille",
+        jump_to_page_label: "Aller à la page"
+      })
+
+    assert html =~ ~s[id="result-pages-size"]
+    assert html =~ ~s[class="pagination-size-changer"]
+    assert html =~ ~s[phx-change="resize-results"]
+    assert html =~ ~s[<option value="15" selected>15</option>]
+    assert html =~ ~s[aria-label="Taille"]
+    assert html =~ ~s[id="result-pages-jumper"]
+    assert html =~ ~s[phx-submit="change-page"]
+    assert html =~ ~s[aria-label="Aller à la page"]
   end
 
   describe "generate_pages boundary cases" do

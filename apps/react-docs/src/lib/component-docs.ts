@@ -930,7 +930,7 @@ function demoCode(
   }
 
   if (target.id.includes("pagination")) {
-    return `<${name} total={120} current={1} pageSize={10} />`;
+    return `<${name} total={90} defaultCurrent={1} defaultPageSize={10} showQuickJumper showSizeChanger />`;
   }
 
   if (target.id === "anchor") {

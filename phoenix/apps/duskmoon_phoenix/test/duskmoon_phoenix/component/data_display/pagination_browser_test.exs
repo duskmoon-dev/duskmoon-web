@@ -153,6 +153,53 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.PaginationBrowserTest do
     end
   end
 
+  test "full and thin jump and size controls align with page buttons", %{
+    browser: browser,
+    layout_css: css
+  } do
+    {:ok, page} = CDPBrowser.new_page(browser)
+    on_exit(fn -> CDPBrowser.close_page(page) end)
+
+    for {component, extra, height} <- [
+          {&dm_pagination/1, %{el_size: "xs"}, 24},
+          {&dm_pagination/1, %{el_size: "sm"}, 32},
+          {&dm_pagination/1, %{el_size: "lg"}, 48},
+          {&dm_pagination_thin/1, %{}, 40}
+        ] do
+      rendered =
+        render_component(
+          component,
+          Map.merge(
+            %{
+              page_num: 2,
+              page_size: 10,
+              total: 50,
+              show_page_jumper: true,
+              show_size_changer: true
+            },
+            extra
+          )
+        )
+
+      html = """
+      <!doctype html><html lang="en" data-theme="sunshine"><head><style>#{css}</style></head>
+      <body>#{rendered}</body></html>
+      """
+
+      assert :ok = CDPBrowser.goto(page, "data:text/html;base64," <> Base.encode64(html))
+
+      assert {:ok, %{"heights" => [^height, ^height, ^height], "singleLine" => true}} =
+               CDPBrowser.evaluate(page, """
+               (() => {
+                 const controls = document.querySelectorAll('.pagination-next, .pagination-size-changer select, .pagination-jumper input');
+                 const rects = [...controls].map(control => control.getBoundingClientRect());
+                 return {heights: rects.map(rect => rect.height),
+                   singleLine: new Set(rects.map(rect => rect.top)).size === 1};
+               })()
+               """)
+    end
+  end
+
   test "secondary current buttons and links retain their theme color on hover", %{
     browser: browser,
     css: css

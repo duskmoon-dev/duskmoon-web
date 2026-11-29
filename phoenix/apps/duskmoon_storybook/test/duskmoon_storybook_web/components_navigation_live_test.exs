@@ -198,6 +198,22 @@ defmodule DuskmoonStorybookWeb.ComponentsNavigationLiveTest do
     assert find_live_child(view, sidebar_id).pid == sidebar.pid
   end
 
+  test "pagination size changes recompute page limits and the full jumper submits", %{conn: conn} do
+    {:ok, view, _html} = live(conn, "/components/data-display/pagination")
+
+    view |> form("#pagination-full-demo-jumper", %{current: "8"}) |> render_submit()
+    assert_pagination_pages(view, 8, 2, 1)
+
+    view |> form("#pagination-full-demo-size", %{page_size: "20"}) |> render_change()
+    assert_pagination_pages(view, 5, 2, 1)
+    assert has_element?(view, "#pagination-full-demo-size option[value='20'][selected]")
+    assert has_element?(view, "#pagination-full-demo-jumper input[max='5']")
+
+    view |> form("#pagination-jumper-demo-jumper", %{current: "9"}) |> render_change()
+    view |> form("#pagination-jumper-demo-size", %{page_size: "50"}) |> render_change()
+    assert_pagination_pages(view, 5, 2, 2)
+  end
+
   test "invalid and empty pagination inputs leave each demo's current page intact", %{conn: conn} do
     {:ok, view, html} = live(conn, "/components/data-display/pagination")
     [sidebar_id] = html |> LazyHTML.from_document() |> sticky_sidebar_ids()

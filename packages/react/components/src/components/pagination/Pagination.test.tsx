@@ -72,6 +72,27 @@ describe("Pagination", () => {
     ).toBe(true);
   });
 
+  test("renders named icon-only navigation buttons", () => {
+    render(<Pagination total={30} defaultCurrent={2} />);
+
+    const previous = screen.getByRole("button", { name: "Previous page" });
+    const next = screen.getByRole("button", { name: "Next page" });
+
+    for (const button of [previous, next]) {
+      expect(button.textContent).toBe("");
+      expect(button.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
+    }
+
+    fireEvent.click(next);
+    expect(
+      screen.getByRole("button", { name: "Page 3", current: "page" }),
+    ).toBeTruthy();
+    fireEvent.click(previous);
+    expect(
+      screen.getByRole("button", { name: "Page 2", current: "page" }),
+    ).toBeTruthy();
+  });
+
   test("supports size and className", () => {
     const { container } = render(
       <Pagination total={20} size="lg" className="custom-pagination" />,
@@ -123,7 +144,13 @@ describe("Pagination", () => {
       />,
     );
 
-    const input = screen.getByLabelText("Jump to page");
+    const input = screen.getByRole("spinbutton", { name: "Jump to page" });
+    expect(
+      input.parentElement?.querySelector('svg[aria-hidden="true"]'),
+    ).toBeTruthy();
+
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(nextPage).toBe(0);
 
     fireEvent.change(input, { target: { value: "7" } });
     fireEvent.keyDown(input, { key: "Enter" });
@@ -148,7 +175,11 @@ describe("Pagination", () => {
       />,
     );
 
-    fireEvent.change(screen.getByLabelText("Page size"), {
+    const size = screen.getByRole("combobox", { name: "Page size" });
+
+    expect(screen.getByRole("option", { name: "20", exact: true })).toBeTruthy();
+
+    fireEvent.change(size, {
       target: { value: "20" },
     });
 

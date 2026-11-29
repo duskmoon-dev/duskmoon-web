@@ -55,6 +55,61 @@ describe('ElDmPagination', () => {
     expect(navBtns?.length).toBe(4);
   });
 
+  test('optional controls preserve the existing total page count contract', () => {
+    const el = createPagination({ total: 5 });
+    container.appendChild(el);
+    expect(el.shadowRoot.querySelector('input, select')).toBeNull();
+    expect(el.shadowRoot.querySelectorAll('[data-page]')).toHaveLength(5);
+  });
+
+  test('jumps with Enter and preserves focus across updates', async () => {
+    const el = createPagination({ total: 10, showQuickJumper: true });
+    container.appendChild(el);
+    const input = el.shadowRoot.querySelector<HTMLInputElement>('input')!;
+    const changes: number[] = [];
+    el.addEventListener('change', (event) => changes.push((event as CustomEvent).detail.page));
+    input.focus();
+    input.value = '7';
+    input.dispatchEvent(
+      new window.KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, composed: true }),
+    );
+    expect(el.current).toBe(1);
+    input.dispatchEvent(
+      new window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, composed: true }),
+    );
+    await Promise.resolve();
+
+    expect(changes).toEqual([7]);
+    expect(el.shadowRoot.activeElement?.getAttribute('part')).toBe('page-jump');
+    expect(el.shadowRoot.querySelector<HTMLInputElement>('input')?.value).toBe('');
+    expect(el.shadowRoot.querySelector('[aria-current="page"]')?.textContent).toBe('7');
+  });
+
+  test('changing item page size clamps the active page and emits both values', async () => {
+    const el = createPagination({ totalItems: 90, current: 8, showSizeChanger: true });
+    container.appendChild(el);
+    const select = el.shadowRoot.querySelector<HTMLSelectElement>('select')!;
+    const changes: unknown[] = [];
+    el.addEventListener('page-size-change', (event) => changes.push((event as CustomEvent).detail));
+    expect(Array.from(select.options, (option) => option.textContent)).toEqual([
+      '10',
+      '20',
+      '50',
+      '100',
+    ]);
+
+    select.value = '20';
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+    await Promise.resolve();
+
+    expect(el.current).toBe(5);
+    expect(el.getAttribute('page-size')).toBe('20');
+    expect(changes).toEqual([{ page: 5, pageSize: 20 }]);
+    expect(el.shadowRoot.querySelector<HTMLButtonElement>('[data-action="next"]')?.disabled).toBe(
+      true,
+    );
+  });
+
   test('projects declarative server controls and preserves their attributes', () => {
     const el = createPagination({ total: 3, current: 2 });
     const previous = document.createElement('a');

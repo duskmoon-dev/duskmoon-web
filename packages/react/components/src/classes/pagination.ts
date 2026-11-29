@@ -12,6 +12,8 @@ export const paginationCompactClass = "pagination-compact";
 export const paginationInfoClass = "pagination-info";
 export const paginationInfoTextClass = "pagination-info-text";
 export const paginationInputClass = "pagination-input";
+export const paginationJumperClass = "pagination-jumper";
+export const paginationSizeChangerClass = "pagination-size-changer";
 export const paginationResponsiveClass = "pagination-responsive";
 
 export const paginationSizeClasses: Record<PaginationSize, string> = {

@@ -44,7 +44,11 @@ customElements.define('my-pagination', ElDmPagination);
 
 | Attribute | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `total` | `number` | `0` | Total number of pages |
+| `total` | `number` | `1` | Total number of pages when `total-items` is omitted |
+| `total-items` | `number` | — | Item count used to calculate the number of pages |
+| `page-size` | `number` | `10` | Items per page |
+| `show-size-changer` | `boolean` | `false` | Display the page-size selector |
+| `show-quick-jumper` | `boolean` | `false` | Display the page number input |
 | `current` | `number` | `1` | Current page number |
 | `siblings` | `number` | `1` | Pages shown on each side of current |
 | `boundaries` | `number` | `1` | Pages shown at start/end |
@@ -59,12 +63,15 @@ customElements.define('my-pagination', ElDmPagination);
 | `button` | All page buttons |
 | `page` | Page number buttons |
 | `ellipsis` | The ellipsis element |
+| `page-size` | Page-size selector |
+| `page-jump` | Page number input |
 
 ## Events
 
 | Event | Detail | Description |
 |-------|--------|-------------|
 | `change` | `{ page }` | Fired when page changes |
+| `page-size-change` | `{ page, pageSize }` | Fired when the user selects a new page size |
 
 ## Examples
 
