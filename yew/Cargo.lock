@@ -1263,6 +1263,7 @@ dependencies = [
  "code-engine",
  "gloo-utils 0.1.7",
  "htmlize",
+ "js-sys",
  "log",
  "pulldown-cmark",
  "serde",

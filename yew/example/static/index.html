@@ -7,8 +7,13 @@
     <link data-trunk rel="css" href="./tailwind.css">
     <link data-trunk rel="copy-dir" href="./assets">
     <link data-trunk rel="copy-dir" href="./tree-sitter">
+    <link data-trunk rel="copy-file" href="../../../node_modules/@duskmoon-dev/core/dist/date-time-picker.js">
     <base data-trunk-public-url />
     <title>Duskmoon UI</title>
+    <script type="module">
+      import { mountDateTimePicker } from './date-time-picker.js';
+      globalThis.DuskmoonDateTimePicker = { mountDateTimePicker };
+    </script>
   </head>
   <body>
     <link data-trunk rel="rust" href="../Cargo.toml" data-target-name="yew-duskmoon-ui-demo" />

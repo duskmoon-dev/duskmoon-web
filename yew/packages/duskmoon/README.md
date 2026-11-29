@@ -76,6 +76,53 @@ fn app() -> Html {
 }
 ```
 
+### Date and time pickers
+
+`DateTimePicker`, `DateTimeRangePicker`, `DateOnlyPicker`, `DateRangePicker`,
+`TimePicker`, and `TimeRangePicker` use the same Core styles and browser
+controller. Register the browser controller from the matching
+`@duskmoon-dev/core` package before starting the Yew application.
+
+```js
+import { mountDateTimePicker } from '@duskmoon-dev/core/date-time-picker';
+
+globalThis.DuskmoonDateTimePicker = { mountDateTimePicker };
+```
+
+With Trunk, copy `@duskmoon-dev/core/dist/date-time-picker.js` into the served
+directory using `rel="copy-file"`. Import `./date-time-picker.js` in a module
+script before the Trunk Rust entry. Resolve the relative path against Trunk's
+public base URL when deploying on a subpath.
+
+```rust
+use yew::prelude::*;
+use yew_duskmoon::{DateTimeRangePicker, DateTimeRangePreset};
+
+html! {
+    <DateTimeRangePicker
+        label="Activity range"
+        presets={vec![
+            DateTimeRangePreset::whole_days("7 days", 7, 0),
+            DateTimeRangePreset::whole_days("Yesterday", 1, 1),
+            DateTimeRangePreset::whole_days("Today", 1, 0),
+        ]}
+    />
+}
+```
+
+Values are local date-times in `YYYY-MM-DDTHH:mm:ss` format. Omit `value`
+for an uncontrolled picker or pass `Some(None)` for a controlled empty
+value. Use `on_change` to receive a committed value or the cleared state.
+Give each range endpoint its own `DateTimePickerInput.name` to include both
+committed values in native form data. Presets fill a draft. Apply
+commits the range.
+
+The calendar-only pickers commit `YYYY-MM-DD`. The clock-only pickers commit
+`HH:mm:ss`, including when `use_12_hours` displays a 12-hour clock.
+`DateOnlyPicker` is the interactive single-date component. The existing
+`Datepicker` and `DatePicker` names expose the structural calendar wrapper,
+and `TimeInput` provides a structural time-input wrapper.
+
 ## Data-management primitives
 
 `Color` provides the shared core palette (`Primary`, `Secondary`, `Tertiary`, `Accent`, `Neutral`, `Base`, `Info`, `Success`, `Warning`, and `Error`) for components whose CSS contracts support it. Legacy `variant` strings and custom classes remain available as escape hatches.
