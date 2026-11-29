@@ -1,0 +1,62 @@
+---
+title: Date and Time Picker
+description: Select a local date and time in one field
+order: 16.1
+section: input
+component: '@duskmoon-dev/el-date-time-picker'
+---
+
+import DateTimePickerDemo from '../../../components/DateTimePickerDemo.astro';
+
+# Date and Time Picker
+
+`<el-dm-date-time-picker>` combines an editable local date-time field with a calendar
+and time controls. Apply confirms the value for form submission.
+Select the month heading to browse years, then choose a year to return to the calendar.
+
+For single-mode fields, see the
+[Date Picker](/duskmoon-elements/docs/components/date-picker) and
+[Time Picker](/duskmoon-elements/docs/components/time-picker).
+
+## Installation
+
+```bash
+npm install @duskmoon-dev/el-date-time-picker @duskmoon-dev/core
+```
+
+```javascript
+import '@duskmoon-dev/core/standalone.css';
+import '@duskmoon-dev/el-date-time-picker/register';
+```
+
+## Usage
+
+```html
+<el-dm-date-time-picker
+  label="Starts at"
+  name="starts_at"
+  precision="minute"
+  value="2026-11-29T09:30:00"
+  min="2026-11-29T09:00:00"
+  max="2026-11-29T17:00:00"
+></el-dm-date-time-picker>
+```
+
+<DateTimePickerDemo />
+
+## Attributes and events
+
+| Attribute        | Purpose                                                         |
+| ---------------- | --------------------------------------------------------------- |
+| `label`          | Visible label for the control and accessible name for the input |
+| `value`          | Initial local date-time                                         |
+| `name`           | Field name in native form data                                  |
+| `precision`      | `second` by default, or `minute` to show hours and minutes      |
+| `min` and `max`  | Inclusive local date-time bounds                                |
+| `status="error"` | Marks the field invalid for application validation              |
+| `disabled`       | Disables the picker and omits its value from form data          |
+
+The JavaScript `value` property reads the committed timestamp or `null` after clear.
+The bubbling `change` event exposes the same value as `event.detail.value`.
+Committed values use `YYYY-MM-DDTHH:mm:ss` without a time-zone offset.
+Escape or Cancel restores the last committed value.

@@ -29,7 +29,6 @@ export * from "./dm-drawer";
 export * from "./dm-layout";
 export * from "./dm-menu";
 export * from "./dm-message";
-export * from "./dm-date-picker";
 export * from "./dm-infinite-scroll";
 export * from "./dm-page-header";
 export * from "./dm-pagination";

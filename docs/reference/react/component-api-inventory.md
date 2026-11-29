@@ -5,9 +5,8 @@ Snapshot date: 2026-07-03
 This inventory defines what `@duskmoon-dev/components` should implement in this
 repo.
 
-Current parity status: 105/105 public targets complete, split across 71
-standard components, 21 DuskMoon workflow components, and 13 infrastructure
-exports.
+Run `bun run parity:components` in `packages/react/components` to check the
+current public targets.
 
 ## Implementation Policy
 
@@ -139,8 +138,6 @@ These DuskMoon-prefixed components make up the workflow-oriented public APIs.
 | `DmTable`               | search + table composition, derived search items, column settings, pagination, page-size persistence |
 | `usePersistedPageSize`  | local page-size persistence with `_pageSize` suffix                                                  |
 | `DmPagination`          | pagination display wrapper, page-size behavior, locale-aware labels                                  |
-| `DmDatePicker`          | default formats, range/month/year/week pickers, moment/dayjs conversion semantics                    |
-| `setDmDatePickerLocale` | date picker locale setter mapped to the DuskMoon public API                                          |
 | `DmProTable`            | ag-grid style table API, legacy column conversion, toolbar, persisted column state                   |
 | `DmTree`                | common tree and option/tab tree modes, toolbar, empty state, auto/fixed width behavior               |
 | `DmTabs`                | tabs wrapper, item normalization, DuskMoon styling                                                   |

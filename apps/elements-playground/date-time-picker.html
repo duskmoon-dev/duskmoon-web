@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    {{> head}}
+    <link rel="stylesheet" href="./date-time-picker.css" />
+    <style>
+      body {
+        background-color: var(--color-surface-container-low);
+        color: var(--color-on-surface);
+      }
+
+      h1,
+      section h2 {
+        color: var(--color-on-surface);
+      }
+
+      h1 code,
+      .description {
+        color: var(--color-on-surface-variant);
+      }
+
+      section {
+        background-color: var(--color-surface);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .picker-example {
+        max-inline-size: 42rem;
+      }
+
+      .picker-help {
+        margin-block: 0 1rem;
+        color: var(--color-on-surface-variant);
+      }
+
+      .picker-result {
+        margin-block: 1rem 0;
+        font-size: 0.875rem;
+      }
+
+      .picker-result output {
+        display: block;
+        color: var(--color-on-surface-variant);
+        overflow-wrap: anywhere;
+      }
+
+      .picker-form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-block-start: 1rem;
+      }
+
+      #booking-result {
+        font-family: ui-monospace, monospace;
+        white-space: pre-wrap;
+      }
+
+      @media (max-width: 36rem) {
+        body,
+        section {
+          padding: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body data-theme="sunshine">
+    {{> nav}} {{> page-header}}
+
+    <section>
+      <h2>Single date and time</h2>
+      <p class="picker-help">
+        Choose a day and time, or type a value like <code>2026-11-29 09:30:00</code>.
+      </p>
+      <div class="picker-example">
+        <el-dm-date-time-picker
+          id="single-picker"
+          label="Starts at"
+          value="2026-11-29T09:30:00"
+        ></el-dm-date-time-picker>
+        <p class="picker-result">
+          Confirmed value
+          <output id="single-result"><code>2026-11-29T09:30:00</code></output>
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Date and time range</h2>
+      <p class="picker-help">
+        Set both times independently. Confirm to apply the two values together.
+      </p>
+      <div class="picker-example">
+        <el-dm-date-time-picker
+          id="range-picker"
+          range
+          label="Maintenance window"
+          start="2026-11-29T21:30:00"
+          end="2026-11-30T02:00:00"
+        ></el-dm-date-time-picker>
+        <p class="picker-result">
+          Confirmed range
+          <output id="range-result"><code>2026-11-29T21:30:00 – 2026-11-30T02:00:00</code></output>
+        </p>
+      </div>
+    </section>
+
+    <section id="quick-ranges">
+      <h2>Quick date and time ranges</h2>
+      <p class="picker-help">
+        Numbered ranges include today, and Apply confirms the selected whole days in your local
+        time.
+      </p>
+      <div class="picker-example">
+        <el-dm-date-time-picker
+          id="quick-range-picker"
+          range
+          label="Activity range"
+        ></el-dm-date-time-picker>
+        <p class="picker-result">
+          Confirmed range
+          <output id="quick-range-result"><code>None</code></output>
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Booking form</h2>
+      <p class="picker-help">
+        Pick times to the minute between 09:00 on November 29 and 17:00 on December 2, 2026.
+      </p>
+      <form class="picker-example" id="booking-form">
+        <el-dm-date-time-picker
+          id="booking-picker"
+          range
+          precision="minute"
+          label="Booking window"
+          start="2026-11-29T09:30:00"
+          end="2026-11-29T16:00:00"
+          min="2026-11-29T09:00:00"
+          max="2026-12-02T17:00:00"
+          start-name="start"
+          end-name="end"
+        ></el-dm-date-time-picker>
+        <div class="picker-form-actions">
+          <el-dm-button variant="primary" type="submit">Submit booking</el-dm-button>
+          <el-dm-button variant="outline" type="reset">Reset</el-dm-button>
+        </div>
+        <p class="picker-result">
+          Submitted values
+          <output id="booking-result">No submission yet</output>
+        </p>
+      </form>
+    </section>
+
+    <section id="date">
+      <h2>Date Picker</h2>
+      <div class="picker-example">
+        <el-dm-date-time-picker
+          id="date-picker"
+          mode="date"
+          label="Arrival date"
+          value="2026-11-29"
+        ></el-dm-date-time-picker>
+        <p class="picker-result">
+          Confirmed date
+          <output id="date-result"><code>2026-11-29</code></output>
+        </p>
+      </div>
+    </section>
+
+    <section id="date-range">
+      <h2>Date Range Picker</h2>
+      <div class="picker-example">
+        <el-dm-date-time-picker
+          id="date-range-picker"
+          mode="date"
+          range
+          label="Stay"
+          start="2026-11-29"
+          end="2026-11-30"
+        ></el-dm-date-time-picker>
+        <p class="picker-result">
+          Confirmed range
+          <output id="date-range-result"><code>2026-11-29 – 2026-11-30</code></output>
+        </p>
+      </div>
+    </section>
+
+    <section id="time">
+      <h2>Time Picker</h2>
+      <div class="picker-example">
+        <el-dm-date-time-picker
+          id="time-picker"
+          mode="time"
+          label="Opens at"
+          precision="minute"
+          use-12-hours
+          value="09:30:00"
+        ></el-dm-date-time-picker>
+        <p class="picker-result">
+          Confirmed time
+          <output id="time-result"><code>09:30:00</code></output>
+        </p>
+      </div>
+    </section>
+
+    <section id="time-range">
+      <h2>Time Range Picker</h2>
+      <div class="picker-example">
+        <el-dm-date-time-picker
+          id="time-range-picker"
+          mode="time"
+          range
+          label="Office hours"
+          start="09:30:00"
+          end="16:00:00"
+        ></el-dm-date-time-picker>
+        <p class="picker-result">
+          Confirmed range
+          <output id="time-range-result"><code>09:30:00 – 16:00:00</code></output>
+        </p>
+      </div>
+    </section>
+
+    <script type="module">
+      import '@duskmoon-dev/el-date-time-picker/register';
+      import { register as registerButton } from '../../packages/elements/components/button/src/index.ts';
+
+      registerButton();
+
+      document.getElementById('quick-range-picker').presets = [
+        ...[100, 30, 15, 7, 3].map((days) => ({
+          label: `${days} days`,
+          value: { days },
+        })),
+        { label: 'Yesterday', value: { days: 1, daysAgo: 1 } },
+        { label: 'Today', value: { days: 1 } },
+      ];
+
+      for (const id of [
+        'single',
+        'range',
+        'quick-range',
+        'date',
+        'date-range',
+        'time',
+        'time-range',
+      ]) {
+        const picker = document.getElementById(`${id}-picker`);
+        const result = document.querySelector(`#${id}-result code`);
+
+        picker.addEventListener('change', (event) => {
+          if (!(event instanceof CustomEvent)) return;
+          const { value } = event.detail;
+          result.textContent = Array.isArray(value) ? value.join(' – ') : (value ?? 'None');
+        });
+      }
+
+      const form = document.getElementById('booking-form');
+      const bookingResult = document.getElementById('booking-result');
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        bookingResult.value = JSON.stringify(Object.fromEntries(new FormData(form)), null, 2);
+      });
+    </script>
+  </body>
+</html>

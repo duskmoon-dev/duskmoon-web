@@ -2,6 +2,10 @@
 
 These tags and classes come from the registration functions of the Web leaf packages. Import the leaf's `/register` entry to define its tags. Check the leaf source and docs for its attributes, slots, events, and CSS parts.
 
+`el-dm-date-time-picker` uses `mode="date"` for calendar dates and `mode="time"`
+for clock times. Omit `mode` for date-time values. Add `range` in any mode to
+use independent start and end fields.
+
 | Leaf package | Registered tags | Classes |
 | --- | --- | --- |
 | `@duskmoon-dev/el-accordion` | `el-dm-accordion`, `el-dm-accordion-item` | `ElDmAccordion`, `ElDmAccordionItem` |
@@ -24,6 +28,7 @@ These tags and classes come from the registration functions of the Web leaf pack
 | `@duskmoon-dev/el-console-page` | `el-dm-console-page` | `ElDmConsolePage` |
 | `@duskmoon-dev/el-countdown` | `el-dm-countdown` | `ElDmCountdown` |
 | `@duskmoon-dev/el-datepicker` | `el-dm-datepicker` | `ElDmDatepicker` |
+| `@duskmoon-dev/el-date-time-picker` | `el-dm-date-time-picker` | `ElDmDateTimePicker` |
 | `@duskmoon-dev/el-datetime` | `el-dm-datetime` | `ElDmDatetime` |
 | `@duskmoon-dev/el-dialog` | `el-dm-dialog` | `ElDmDialog` |
 | `@duskmoon-dev/el-diff` | `el-dm-diff` | `ElDmDiff` |

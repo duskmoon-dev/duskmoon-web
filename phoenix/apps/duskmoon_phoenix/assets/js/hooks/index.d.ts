@@ -62,6 +62,7 @@ export declare const DuskmoonSplitPane: LiveViewHook<HTMLElement>;
 
 export declare const DuskmoonMenu: LiveViewHook<HTMLElement>;
 export declare const DuskmoonTabs: LiveViewHook<HTMLElement>;
+export declare const DuskmoonDateTimePicker: LiveViewHook<HTMLElement>;
 
 interface NativeControlLifecycle {
   update(): void;

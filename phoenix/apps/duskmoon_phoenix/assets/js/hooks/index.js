@@ -24,6 +24,7 @@
  * - DuskmoonLeftMenu: Collapsible sidebar with persistent group and scroll state
  * - DuskmoonLeftMenuNavigation: Active-page synchronization for sticky left menus
  * - DuskmoonSplitPane: Accessible client-owned split-pane resizing
+ * - DuskmoonDateTimePicker: Date-time selection with atomic range form values
  */
 
 // Registers the delegated handler for native confirmations.
@@ -39,3 +40,4 @@ export { DuskmoonLeftMenuNavigation } from "./left_menu_navigation.js";
 export { DuskmoonSplitPane } from "./split_pane.js";
 export { DuskmoonMenu, initMenu } from "./menu.js";
 export { DuskmoonTabs, initTabs } from "./tabs.js";
+export { DuskmoonDateTimePicker } from "./date_time_picker.js";

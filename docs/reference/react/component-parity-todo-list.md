@@ -4,10 +4,10 @@ Generated from parity manifest and component-api-inventory.
 
 Snapshot date: 2026-07-03
 
-Current parity status from `bun run parity:components`: 105/105 public targets
-complete.
+Run `bun run parity:components` in `packages/react/components` to check the
+current public targets.
 
-Source of record: `packages/components/scripts/parity/component-api.manifest.json`
+Source of record: `packages/react/components/scripts/parity/component-api.manifest.json`
 
 ## Public Targets
 
@@ -92,7 +92,6 @@ Source of record: `packages/components/scripts/parity/component-api.manifest.jso
 
 | [x] | dm-workflow-component | duskmoon | `dm-auxiliary` | `DmAuxiliary` | See component-api-inventory.md |
 | [x] | dm-workflow-component | duskmoon | `dm-breadcrumb` | `DmBreadcrumb` | See component-api-inventory.md |
-| [x] | dm-workflow-component | duskmoon | `dm-date-picker` | `DmDatePicker` | See component-api-inventory.md |
 | [x] | dm-workflow-component | duskmoon | `dm-drawer` | `DmDrawer` | See component-api-inventory.md |
 | [x] | dm-workflow-component | duskmoon | `dm-infinite-scroll` | `DmInfiniteScroll` | See component-api-inventory.md |
 | [x] | dm-workflow-component | duskmoon | `dm-layout` | `DmLayout` | See component-api-inventory.md |
@@ -120,7 +119,6 @@ Source of record: `packages/components/scripts/parity/component-api.manifest.jso
 | [x] | infrastructure-export | duskmoon | `get-props` | `GetProps` | See component-api-inventory.md |
 | [x] | infrastructure-export | duskmoon | `get-ref` | `GetRef` | See component-api-inventory.md |
 | [x] | infrastructure-export | duskmoon | `on-dm-theme-update` | `onDmThemeUpdate` | `onThemeUpdate` |
-| [x] | infrastructure-export | duskmoon | `set-dm-date-picker-locale` | `setDmDatePickerLocale` | See component-api-inventory.md |
 | [x] | infrastructure-export | duskmoon | `set-dm-prefix-cls` | `setDmPrefixCls` | See component-api-inventory.md |
 | [x] | infrastructure-export | duskmoon | `set-dm-primary-color` | `setDmPrimaryColor` | See component-api-inventory.md |
 | [x] | infrastructure-export | duskmoon | `theme` | `theme` | token access, algorithms, global token shape, component token mapping |

@@ -34,13 +34,19 @@ const controlGuides = [
     id: "date-picker",
     title: "DatePicker",
     output: "String",
-    contract: "Real calendar date in YYYY-MM-DD.",
+    contract: "Confirmed calendar date in YYYY-MM-DD.",
   },
   {
-    id: "dm-date-picker",
-    title: "DmDatePicker",
-    output: "String",
-    contract: "Same date contract with Dm presentation.",
+    id: "date-time-picker",
+    title: "DateTimePicker",
+    output: "Local datetime string",
+    contract: "Confirmed value in YYYY-MM-DDTHH:mm:ss.",
+  },
+  {
+    id: "date-time-range-picker",
+    title: "DateTimeRangePicker",
+    output: "Array of two local datetime strings",
+    contract: "Confirmed [start, end] with the end on or after the start.",
   },
   {
     id: "input",
@@ -111,7 +117,7 @@ const controlGuides = [
     id: "time-picker",
     title: "TimePicker",
     output: "String",
-    contract: "Local 24-hour HH:mm:ss; no timezone conversion.",
+    contract: "Confirmed local clock time in 24-hour HH:mm:ss.",
   },
   {
     id: "transfer",
@@ -249,6 +255,7 @@ const compiled = compileForm(schemaFromBackend);
             <p>Radio group and Checkbox group support <code>orientation</code> in <code>x-widget-options</code>: <code>"horizontal"</code> places options side by side and wraps them on narrow screens; <code>"vertical"</code> stacks them. Omitting orientation uses vertical. Both example pages show the two directions.</p>
             <DocsCode label="Horizontal radio group schema" code={JSON.stringify({ type: "string", title: "Delivery", "x-widget": "radio-group", "x-widget-options": { orientation: "horizontal" }, enum: ["daily", "weekly", "monthly"], default: "weekly" }, null, 2)} />
             <p>Widget contracts apply alongside Ajv validation. Color requires six hex digits; date pickers require real calendar dates; TimePicker requires a complete local 24-hour time; OTP requires exactly its configured number of digits; Cascader requires a complete enabled path to a leaf. An empty Cascader path is valid unless array constraints such as <code>minItems</code> prohibit it. Required fields, enums, numeric bounds, and array constraints remain enforced.</p>
+            <p>Datetime pickers store local calendar times without offsets or timezone conversion. Use the explicit widget on the string or range field and omit <code>format: "date-time"</code> on those strings. Standard <code>format: "date-time"</code> fields enforce RFC 3339 and require a timezone offset.</p>
           </section>
           <section class="section" aria-labelledby="form-options">
             <h2 id="form-options">Labels and control options</h2>
@@ -262,6 +269,7 @@ const compiled = compileForm(schemaFromBackend);
                 <tr><td><code>otp-input</code></td><td><code>length</code>: integer 1–8, default 6.</td></tr>
                 <tr><td><code>rate</code></td><td><code>count</code>: integer 1–20, default 5. <code>allowHalf</code>: boolean, default false; integer Rate schemas cannot enable it.</td></tr>
                 <tr><td><code>slider</code></td><td>Finite <code>min</code>, <code>max</code>, and positive <code>step</code>, with min below max. Defaults use <code>minimum ?? 0</code>, <code>maximum ?? 100</code>, and <code>multipleOf ?? 1</code>. Integer Slider settings must all be integers.</td></tr>
+                <tr><td><code>date-time-picker</code>, <code>date-time-range-picker</code></td><td><code>precision</code> is <code>"minute"</code> or <code>"second"</code>. <code>min</code> and <code>max</code> are inclusive local datetime strings. <code>presets</code> entries have a label and a local datetime, an ordered pair for ranges, or a relative range such as <code>{'{"days": 7}'}</code>.</td></tr>
               </tbody>
             </table></div>
             <p>Put these settings in <code>x-widget-options</code>. Other configuration keys and settings on other controls are rejected. Function callbacks, arbitrary component props, remote requests, and JSX option labels are not schema options.</p>
@@ -274,6 +282,7 @@ const compiled = compileForm(schemaFromBackend);
           <section class="section" aria-labelledby="form-defaults">
             <h2 id="form-defaults">Defaults, empty values, and reset</h2>
             <p>Explicit defaults are copied into JSON state and restored on reset. Their types must match the schema, including descendants, but they may still fail other constraints and remain editable. Without explicit defaults, Rate starts at 0, Slider at its minimum, Segmented at its first enabled choice, and ColorPicker at <code>#000000</code>. Booleans, arrays, and objects keep their existing false, empty-array, and recursive defaults.</p>
+            <p>A datetime range starts without a value unless it has a default. Clearing either datetime picker omits its property. Choosing a preset fills the draft, and Apply confirms it before the form submits.</p>
             <p>An ancestor object default is authoritative. If it omits a child, the renderer does not inject that child's natural control value; controls that need a value show a Set action until you act. Normalized or blank control displays do not silently coerce or discard invalid stored defaults. When a control cannot show its candidate faithfully, the raw value is disclosed so it can be corrected before submitting.</p>
             <p>Text and mention clearing leaves an empty string. Clearing scalar numeric, date, time, or enum values omits that property; missing required properties must be corrected. Clearing an array entry keeps its row for validation; Remove deletes a row. Empty selections in multiple controls remain arrays. Reset clears validation errors and Submitted JSON.</p>
           </section>

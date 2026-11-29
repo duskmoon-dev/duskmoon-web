@@ -96,6 +96,8 @@ const targetCategories: Record<string, DocCategoryId> = {
   checkbox: "data-entry",
   "color-picker": "data-entry",
   "date-picker": "data-entry",
+  "date-time-picker": "data-entry",
+  "date-time-range-picker": "data-entry",
   form: "data-entry",
   "json-schema-form": "data-entry",
   input: "data-entry",
@@ -113,7 +115,6 @@ const targetCategories: Record<string, DocCategoryId> = {
   "tree-select": "data-entry",
   upload: "data-entry",
   transfer: "data-entry",
-  "dm-date-picker": "data-entry",
   "dm-query": "data-entry",
   "dm-search": "data-entry",
 
@@ -171,7 +172,6 @@ const targetCategories: Record<string, DocCategoryId> = {
   "on-dm-theme-update": "theming",
   "set-dm-prefix-cls": "theming",
   "set-dm-primary-color": "theming",
-  "set-dm-date-picker-locale": "theming",
 
   version: "utilities",
   "unstable-set-render": "utilities",

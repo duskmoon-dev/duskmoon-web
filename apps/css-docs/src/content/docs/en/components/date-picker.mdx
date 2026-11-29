@@ -1,0 +1,26 @@
+---
+title: Date Picker
+description: Core CSS for a calendar field, year panel, and date range
+category: components
+order: 22
+published: true
+tags: ['calendar', 'date-picker', 'range', 'forms']
+---
+
+import PickerStyleExamples from '../../../../components/showcase/PickerStyleExamples.astro';
+
+# Date Picker
+
+Use `data-mode="date"` on `.dm-datetime-picker` for a calendar field. Add `data-range` to place both endpoints and the action icons inside one border.
+
+```css
+@import "@duskmoon-dev/core/base.css";
+@import "@duskmoon-dev/core/themes/sunshine";
+@import "@duskmoon-dev/core/components/date-picker.css";
+```
+
+The component stylesheet includes the shared picker, calendar, and button rules. The full Core stylesheet already includes these rules. The examples use static HTML to show the field, open panels, and validation state. The picker controller handles year navigation, date validation, and Apply, with `YYYY-MM-DD` values.
+
+<PickerStyleExamples mode="date" />
+
+[Time Picker](/duskmoonui/docs/en/components/time-picker/) · [Native date input and calendar](/duskmoonui/docs/en/components/datepicker/)

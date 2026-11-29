@@ -107,6 +107,10 @@
       "types": "./dist/components/date-picker/index.d.ts",
       "import": "./dist/components/date-picker/index.js"
     },
+    "./date-time-picker": {
+      "types": "./dist/components/date-time-picker/index.d.ts",
+      "import": "./dist/components/date-time-picker/index.js"
+    },
     "./descriptions": {
       "types": "./dist/components/descriptions/index.d.ts",
       "import": "./dist/components/descriptions/index.js"
@@ -158,10 +162,6 @@
     "./dm-message": {
       "types": "./dist/components/dm-message/index.d.ts",
       "import": "./dist/components/dm-message/index.js"
-    },
-    "./dm-date-picker": {
-      "types": "./dist/components/dm-date-picker/index.d.ts",
-      "import": "./dist/components/dm-date-picker/index.js"
     },
     "./dm-infinite-scroll": {
       "types": "./dist/components/dm-infinite-scroll/index.d.ts",

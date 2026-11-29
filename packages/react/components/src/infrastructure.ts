@@ -29,7 +29,6 @@ let renderOverride:
   ((node: unknown, container: Element | DocumentFragment) => void) | undefined;
 let primaryColor = "#0065ff";
 let prefixCls = "dm";
-let datePickerLocale: "zh" | "en" = "en";
 const themeUpdateCallbacks = new Set<() => void>();
 
 function emitThemeUpdate() {
@@ -111,14 +110,6 @@ export function getDmTheme() {
       },
     },
   };
-}
-
-export function setDmDatePickerLocale(locale: "zh" | "en") {
-  datePickerLocale = locale;
-}
-
-export function getDmDatePickerLocale() {
-  return datePickerLocale;
 }
 
 const pageSizeSuffix = "_pageSize";

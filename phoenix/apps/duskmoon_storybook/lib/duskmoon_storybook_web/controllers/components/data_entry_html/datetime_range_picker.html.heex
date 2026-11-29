@@ -1,0 +1,69 @@
+<.dm_breadcrumb class="px-4">
+  <:crumb to={~p"/components"}>Data Entry</:crumb>
+  <:crumb>Date and Time Range Picker</:crumb>
+</.dm_breadcrumb>
+
+<.dm_card class="w-full h-full overflow-auto" body_class="p-4">
+  <:title class="flex flex-wrap justify-center items-center gap-3">
+    <span class="text-4xl text-primary">Date and Time Range Picker</span>
+    <span class="text-sm opacity-60">dm_datetime_range_picker</span>
+  </:title>
+
+  <.dm_markdown_body source={"""
+  ## Overview
+
+  Edit the start and end date-times independently in one picker. Apply commits both named form fields
+  together. Quick ranges use the browser's local calendar, and include today unless you set an offset.
+
+  ## Usage
+
+  ```heex
+  <.dm_datetime_range_picker
+    id="activity-range"
+    label="Activity range"
+    start_name="activity[start]"
+    end_name="activity[end]"
+    presets={[
+      %{label: "7 days", value: %{days: 7}},
+      %{label: "Yesterday", value: %{days: 1, days_ago: 1}}
+    ]}
+  />
+  ```
+  """} />
+
+  <% presets =
+    Enum.map([100, 30, 15, 7, 3], &%{label: "#{&1} days", value: %{days: &1}}) ++
+      [
+        %{label: "Yesterday", value: %{days: 1, days_ago: 1}},
+        %{label: "Today", value: %{days: 1}}
+      ] %>
+
+  <h3 class="text-xl font-semibold mt-8 mb-4">Range with quick selections</h3>
+  <form id="component-datetime-range-picker-form" class="flex flex-col gap-3 max-w-xl">
+    <.dm_datetime_range_picker
+      id="component-datetime-range-picker"
+      label="Activity range"
+      start_name="activity[start]"
+      end_name="activity[end]"
+      start_value="2026-11-29T21:30:00"
+      end_value="2026-11-30T02:00:00"
+      presets={presets}
+      required
+    />
+    <div>
+      <button type="reset" class="btn btn-sm btn-outline">Reset</button>
+    </div>
+  </form>
+
+  <h3 class="text-xl font-semibold mt-8 mb-4">Error state</h3>
+  <div class="max-w-xl">
+    <.dm_datetime_range_picker
+      id="component-datetime-range-picker-error"
+      label="Unavailable range"
+      start_value="2026-11-29T08:00:00"
+      end_value="2026-11-29T09:30:00"
+      status="error"
+    />
+    <p class="mt-2 text-sm text-error">Choose a different range.</p>
+  </div>
+</.dm_card>

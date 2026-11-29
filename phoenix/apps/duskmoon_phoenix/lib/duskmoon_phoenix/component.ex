@@ -97,6 +97,7 @@ defmodule DuskmoonPhoenix.Component do
       import DuskmoonPhoenix.Component.DataEntry.ReactForm
       import DuskmoonPhoenix.Component.DataEntry.Checkbox
       import DuskmoonPhoenix.Component.DataEntry.CompactInput
+      import DuskmoonPhoenix.Component.DataEntry.DatetimePicker
       import DuskmoonPhoenix.Component.DataEntry.Input
       import DuskmoonPhoenix.Component.DataEntry.MultiSelect
       import DuskmoonPhoenix.Component.DataEntry.OtpInput

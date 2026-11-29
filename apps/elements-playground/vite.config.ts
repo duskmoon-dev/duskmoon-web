@@ -83,6 +83,12 @@ const pageData = {
     description:
       'Accessible chip component with display, link, action, selection, deletion, and disabled modes.',
   },
+  '/date-time-picker.html': {
+    title: 'Date and Time Pickers',
+    name: 'Date and Time Pickers',
+    tag: 'el-dm-date-time-picker',
+    description: 'Select dates, times, and local date-times as single values or ranges.',
+  },
   '/datetime.html': {
     title: 'Datetime',
     name: 'Datetime',
@@ -273,6 +279,7 @@ export default defineConfig({
         'code-engine-sizing': resolve(import.meta.dirname, 'code-engine-sizing.html'),
         cascader: resolve(import.meta.dirname, 'cascader.html'),
         chip: resolve(import.meta.dirname, 'chip.html'),
+        'date-time-picker': resolve(import.meta.dirname, 'date-time-picker.html'),
         datetime: resolve(import.meta.dirname, 'datetime.html'),
         input: resolve(import.meta.dirname, 'input.html'),
         markdown: resolve(import.meta.dirname, 'markdown.html'),

@@ -1,0 +1,38 @@
+---
+title: Date Range Picker
+description: Confirm start and end calendar dates together
+order: 16.4
+section: input
+component: '@duskmoon-dev/el-date-time-picker'
+---
+
+import DateTimePickerDemo from '../../../components/DateTimePickerDemo.astro';
+
+# Date Range Picker
+
+Combine `mode="date"` with `range` to edit two calendar dates in one field group.
+Apply confirms both dates together, and the start must be on or before the end.
+
+```javascript
+import '@duskmoon-dev/core/standalone.css';
+import '@duskmoon-dev/el-date-time-picker/register';
+```
+
+```html
+<el-dm-date-time-picker
+  mode="date"
+  range
+  label="Stay"
+  start="2026-11-29"
+  end="2026-11-30"
+  start-name="check_in"
+  end-name="check_out"
+></el-dm-date-time-picker>
+```
+
+<DateTimePickerDemo mode="date" range />
+
+The `value` property and the bubbling `change` event's `detail.value` expose
+the `[start, end]` pair in `YYYY-MM-DD` format. `start-name` and `end-name`
+submit those dates as separate form entries. A preset can provide a fixed
+pair, a callback returning a pair, or a relative calendar-day rule.

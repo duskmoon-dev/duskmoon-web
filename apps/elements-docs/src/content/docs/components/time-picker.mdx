@@ -1,0 +1,36 @@
+---
+title: Time Picker
+description: Select hours, minutes, and seconds in an editable field
+order: 16.5
+section: input
+component: '@duskmoon-dev/el-date-time-picker'
+---
+
+import DateTimePickerDemo from '../../../components/DateTimePickerDemo.astro';
+
+# Time Picker
+
+Use `mode="time"` to select a clock time. Set `precision="minute"` to show
+hours and minutes. `use-12-hours` enables a 12-hour display.
+
+```javascript
+import '@duskmoon-dev/core/standalone.css';
+import '@duskmoon-dev/el-date-time-picker/register';
+```
+
+```html
+<el-dm-date-time-picker
+  mode="time"
+  label="Opens at"
+  name="opens_at"
+  precision="minute"
+  use-12-hours
+  value="09:30:00"
+></el-dm-date-time-picker>
+```
+
+<DateTimePickerDemo mode="time" />
+
+Apply confirms the time. The `value` property, `change` event detail, and form
+values use 24-hour `HH:mm:ss`. Use `time-format` to customize the display and
+`min` or `max` for inclusive time bounds.

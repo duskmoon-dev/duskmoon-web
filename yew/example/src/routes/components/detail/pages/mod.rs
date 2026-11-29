@@ -23,6 +23,8 @@ pub fn component_page(slug: &str) -> Option<ComponentPage> {
         "code-block" => code_block::page(spec),
         "code-engine" => code_engine::page(spec),
         "collapse" => collapse::page(spec),
+        "date-picker" => date_or_time_picker::date_page(spec),
+        "date-time-picker" => date_time_picker::page(spec),
         "datepicker" => datepicker::page(spec),
         "dialog" => dialog::page(spec),
         "divider" => divider::page(spec),
@@ -59,6 +61,7 @@ pub fn component_page(slug: &str) -> Option<ComponentPage> {
         "tabs" => tabs::page(spec),
         "textarea" => textarea::page(spec),
         "time-input" => time_input::page(spec),
+        "time-picker" => date_or_time_picker::time_page(spec),
         "timeline" => timeline::page(spec),
         "toast" => toast::page(spec),
         "toggle" => toggle::page(spec),
@@ -119,6 +122,8 @@ mod code_engine;
 mod collapse;
 mod console_page;
 mod countdown;
+mod date_or_time_picker;
+mod date_time_picker;
 mod datepicker;
 mod dialog;
 mod diff;

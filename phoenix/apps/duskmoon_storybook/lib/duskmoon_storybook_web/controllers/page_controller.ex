@@ -32,9 +32,18 @@ defmodule DuskmoonStorybookWeb.PageController do
     {"Data Entry", "Autocomplete", "/components/data-entry/autocomplete", "dm_autocomplete"},
     {"Data Entry", "Checkbox", "/components/data-entry/checkbox", "dm_checkbox"},
     {"Data Entry", "Compact Input", "/components/data-entry/compact-input", "dm_compact_input"},
+    {"Data Entry", "Date Picker", "/components/data-entry/date-picker", "dm_date_picker"},
+    {"Data Entry", "Date Range Picker", "/components/data-entry/date-range-picker",
+     "dm_date_range_picker"},
+    {"Data Entry", "Date and Time Picker", "/components/data-entry/datetime-picker",
+     "dm_datetime_picker"},
+    {"Data Entry", "Date and Time Range Picker", "/components/data-entry/datetime-range-picker",
+     "dm_datetime_range_picker"},
     {"Data Entry", "File Upload", "/components/data-entry/file-upload", "dm_file_upload"},
     {"Data Entry", "Form", "/components/data-entry/form", "dm_form"},
     {"Data Entry", "React Form", "/components/data-entry/react-form", "dm_react_form"},
+    {"Data Entry", "Date and Time Schema Form", "/components/data-entry/date-time-schema-form",
+     "dm_react_form"},
     {"Data Entry", "Input", "/components/data-entry/input", "dm_input"},
     {"Data Entry", "OTP Input", "/components/data-entry/otp-input", "dm_otp_input"},
     {"Data Entry", "Rating", "/components/data-entry/rating", "dm_rating"},
@@ -46,6 +55,9 @@ defmodule DuskmoonStorybookWeb.PageController do
     {"Data Entry", "Switch", "/components/data-entry/switch", "dm_switch"},
     {"Data Entry", "Textarea", "/components/data-entry/textarea", "dm_textarea"},
     {"Data Entry", "Time Input", "/components/data-entry/time-input", "dm_time_input"},
+    {"Data Entry", "Time Picker", "/components/data-entry/time-picker", "dm_time_picker"},
+    {"Data Entry", "Time Range Picker", "/components/data-entry/time-range-picker",
+     "dm_time_range_picker"},
     {"Data Entry", "PIN Input", "/components/data-entry/pin-input", "dm_pin_input"},
     {"Data Entry", "Multi Select", "/components/data-entry/multi-select", "dm_multi_select"},
     {"Data Entry", "Tree Select", "/components/data-entry/tree-select", "dm_tree_select"},
@@ -103,6 +115,22 @@ defmodule DuskmoonStorybookWeb.PageController do
 
   defp description("dm_react_form"),
     do: "Nested typed JSON form with React fields, native controls, validation, and reset events."
+
+  defp description("dm_date_picker"), do: "Select a date and submit it as YYYY-MM-DD."
+
+  defp description("dm_date_range_picker"),
+    do: "Select two dates with a calendar or choose a quick range."
+
+  defp description("dm_datetime_picker"),
+    do: "Edit a local date and time with a calendar, time columns, and validation states."
+
+  defp description("dm_datetime_range_picker"),
+    do: "Select a quick range or edit both times independently, then apply them together."
+
+  defp description("dm_time_picker"), do: "Select a time in a 12-hour or 24-hour display."
+
+  defp description("dm_time_range_picker"),
+    do: "Set start and end times in one control, then apply them together."
 
   defp description(function), do: "Interactive UI demo for #{function}."
 end

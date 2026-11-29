@@ -1,0 +1,65 @@
+---
+title: Date and Time Range Picker
+description: Select independently editable endpoints with optional quick ranges
+order: 16.2
+section: input
+component: '@duskmoon-dev/el-date-time-picker'
+---
+
+import DateTimePickerDemo from '../../../components/DateTimePickerDemo.astro';
+
+# Date and Time Range Picker
+
+Add `range` to `<el-dm-date-time-picker>` to show two fields in a shared outline.
+Edit both endpoints and apply the range together.
+Select the month heading to browse years for the active endpoint.
+
+For single-mode ranges, see the
+[Date Range Picker](/duskmoon-elements/docs/components/date-range-picker) and
+[Time Range Picker](/duskmoon-elements/docs/components/time-range-picker).
+
+## Usage
+
+```javascript
+import '@duskmoon-dev/core/standalone.css';
+import '@duskmoon-dev/el-date-time-picker/register';
+```
+
+```html
+<el-dm-date-time-picker
+  id="activity-range"
+  range
+  label="Activity range"
+  start-name="start"
+  end-name="end"
+></el-dm-date-time-picker>
+```
+
+```javascript
+const picker = document.querySelector('#activity-range');
+
+picker.presets = [
+  ...[100, 30, 15, 7, 3].map((days) => ({
+    label: `${days} days`,
+    value: { days },
+  })),
+  { label: 'Yesterday', value: { days: 1, daysAgo: 1 } },
+  { label: 'Today', value: { days: 1 } },
+];
+```
+
+<DateTimePickerDemo range />
+
+## Range values and presets
+
+- `start` and `end` set the initial endpoints. Both are required to initialize a range.
+- `start-name` and `end-name` submit the confirmed timestamps as separate native form fields.
+- Each `presets` entry has a `label` and a `value`. The value can be a fixed pair,
+  a function returning a pair, or a relative whole-day rule with `days` and optional
+  `daysAgo`. Rules default to ending today and use the browser's local calendar.
+- Picking a preset fills a draft. Apply commits only a complete ordered range
+  within the configured bounds. Cancel and Escape restore the committed range.
+
+The `value` property and `change` event expose the committed
+`[start, end]` pair or `null` after clear. Each timestamp uses
+`YYYY-MM-DDTHH:mm:ss` without a time-zone offset.

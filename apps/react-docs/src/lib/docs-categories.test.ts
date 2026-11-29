@@ -34,7 +34,13 @@ describe("documentation categories", () => {
       "date-picker",
     );
     expect(groups.get("Data Entry")?.map(({ id }) => id)).toContain(
-      "dm-date-picker",
+      "date-time-picker",
+    );
+    expect(groups.get("Data Entry")?.map(({ id }) => id)).toContain(
+      "date-time-range-picker",
+    );
+    expect(groups.get("Data Entry")?.map(({ id }) => id)).toContain(
+      "time-picker",
     );
     expect(groups.get("Layout")?.map(({ id }) => id)).toContain("layout");
     expect(groups.get("Layout")?.map(({ id }) => id)).toContain("dm-layout");
@@ -54,7 +60,7 @@ describe("documentation categories", () => {
     const docs = getComponentDocs();
     const categoryIds = new Set(DOC_CATEGORIES.map(({ id }) => id));
 
-    expect(docs).toHaveLength(132);
+    expect(docs).toHaveLength(133);
     expect(new Set(docs.map(({ id }) => id)).size).toBe(docs.length);
     expect(new Set(docs.map(({ route }) => route)).size).toBe(docs.length);
     expect(docs.every(({ categoryId }) => categoryIds.has(categoryId))).toBe(

@@ -65,6 +65,11 @@
       "style": "./dist/index.css",
       "types": "./dist/types/types/index.d.ts"
     },
+    "./date-time-picker": {
+      "types": "./dist/types/date-time-picker/index.d.ts",
+      "import": "./dist/date-time-picker.js",
+      "default": "./dist/date-time-picker.js"
+    },
     "./components/stat": {
       "types": "./dist/esm/components/stat.d.ts",
       "style": "./dist/components/stat.css",
@@ -263,11 +268,23 @@
       "import": "./dist/esm/components/console-page.js",
       "default": "./dist/esm/components/console-page.js"
     },
+    "./components/date-picker": {
+      "types": "./dist/esm/components/date-picker.d.ts",
+      "style": "./dist/components/date-picker.css",
+      "import": "./dist/esm/components/date-picker.js",
+      "default": "./dist/esm/components/date-picker.js"
+    },
     "./components/datepicker": {
       "types": "./dist/esm/components/datepicker.d.ts",
       "style": "./dist/components/datepicker.css",
       "import": "./dist/esm/components/datepicker.js",
       "default": "./dist/esm/components/datepicker.js"
+    },
+    "./components/time-picker": {
+      "types": "./dist/esm/components/time-picker.d.ts",
+      "style": "./dist/components/time-picker.css",
+      "import": "./dist/esm/components/time-picker.js",
+      "default": "./dist/esm/components/time-picker.js"
     },
     "./components/dialog": {
       "types": "./dist/esm/components/dialog.d.ts",
@@ -589,8 +606,9 @@
   ],
   "scripts": {
     "dev": "bun run build --watch",
-    "build": "bun run clean && bun run build:css && bun run build:types",
+    "build": "bun run clean && bun run build:css && bun run build:date-time-picker && bun run build:types",
     "build:css": "bun run scripts/build-css.ts",
+    "build:date-time-picker": "bun run scripts/build-date-time-picker.ts",
     "build:types": "tsc --emitDeclarationOnly --outDir dist/types",
     "clean": "rm -rf dist",
     "typecheck": "tsc --noEmit",
@@ -639,6 +657,7 @@
     "@playwright/test": "1.64.0",
     "@types/bun": "latest",
     "axe-core": "4.14.0",
+    "dayjs": "1.11.23",
     "lightningcss": "1.33.0",
     "tailwindcss": "4.3.3",
     "typescript": "7.0.2",

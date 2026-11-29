@@ -138,6 +138,7 @@
         "@duskmoon-dev/el-code-engine": "workspace:*",
         "@duskmoon-dev/el-console-page": "workspace:*",
         "@duskmoon-dev/el-countdown": "workspace:*",
+        "@duskmoon-dev/el-date-time-picker": "workspace:*",
         "@duskmoon-dev/el-datepicker": "workspace:*",
         "@duskmoon-dev/el-datetime": "workspace:*",
         "@duskmoon-dev/el-dialog": "workspace:*",
@@ -203,6 +204,7 @@
       "version": "0.0.1",
       "dependencies": {
         "@duskmoon-dev/code-engine": "workspace:*",
+        "@duskmoon-dev/core": "workspace:*",
         "@duskmoon-dev/el-art-atom": "workspace:*",
         "@duskmoon-dev/el-art-cat-stargazer": "workspace:*",
         "@duskmoon-dev/el-art-circular-gallery": "workspace:*",
@@ -218,6 +220,7 @@
         "@duskmoon-dev/el-card": "workspace:*",
         "@duskmoon-dev/el-chat": "workspace:*",
         "@duskmoon-dev/el-code-engine": "workspace:*",
+        "@duskmoon-dev/el-date-time-picker": "workspace:*",
         "@duskmoon-dev/el-input": "workspace:*",
         "@duskmoon-dev/el-markdown": "workspace:*",
       },
@@ -289,6 +292,7 @@
         "@playwright/test": "1.64.0",
         "@types/bun": "latest",
         "axe-core": "4.14.0",
+        "dayjs": "1.11.23",
         "lightningcss": "1.33.0",
         "tailwindcss": "4.3.3",
         "typescript": "7.0.2",
@@ -714,6 +718,16 @@
       "dependencies": {
         "@duskmoon-dev/core": "2.0.0-rc.4",
         "@duskmoon-dev/el-base": "2.0.0-rc.4",
+      },
+      "devDependencies": {
+        "typescript": "6.0.3",
+      },
+    },
+    "packages/elements/components/date-time-picker": {
+      "name": "@duskmoon-dev/el-date-time-picker",
+      "version": "2.3.0",
+      "dependencies": {
+        "@duskmoon-dev/core": "2.3.0",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1351,6 +1365,7 @@
         "@duskmoon-dev/el-code-engine": "2.0.0-rc.4",
         "@duskmoon-dev/el-console-page": "2.0.0-rc.4",
         "@duskmoon-dev/el-countdown": "2.0.0-rc.4",
+        "@duskmoon-dev/el-date-time-picker": "2.3.0",
         "@duskmoon-dev/el-datepicker": "2.0.0-rc.4",
         "@duskmoon-dev/el-datetime": "2.0.0-rc.4",
         "@duskmoon-dev/el-dialog": "2.0.0-rc.4",
@@ -1821,6 +1836,8 @@
     "@duskmoon-dev/el-console-page": ["@duskmoon-dev/el-console-page@workspace:packages/elements/components/console-page"],
 
     "@duskmoon-dev/el-countdown": ["@duskmoon-dev/el-countdown@workspace:packages/elements/components/countdown"],
+
+    "@duskmoon-dev/el-date-time-picker": ["@duskmoon-dev/el-date-time-picker@workspace:packages/elements/components/date-time-picker"],
 
     "@duskmoon-dev/el-datepicker": ["@duskmoon-dev/el-datepicker@workspace:packages/elements/components/datepicker"],
 

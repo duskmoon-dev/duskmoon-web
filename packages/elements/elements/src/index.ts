@@ -67,6 +67,10 @@ import { ElDmSlider, register as registerSlider } from '@duskmoon-dev/el-slider'
 import { ElDmFileUpload, register as registerFileUpload } from '@duskmoon-dev/el-file-upload';
 import { ElDmAutocomplete, register as registerAutocomplete } from '@duskmoon-dev/el-autocomplete';
 import { ElDmDatepicker, register as registerDatepicker } from '@duskmoon-dev/el-datepicker';
+import {
+  ElDmDateTimePicker,
+  register as registerDateTimePicker,
+} from '@duskmoon-dev/el-date-time-picker';
 import { ElDmSelect, register as registerSelect } from '@duskmoon-dev/el-select';
 import { ElDmCascader, register as registerCascader } from '@duskmoon-dev/el-cascader';
 
@@ -217,6 +221,18 @@ export type { FileUploadSize, UploadedFile } from '@duskmoon-dev/el-file-upload'
 export { ElDmAutocomplete, registerAutocomplete };
 export type { AutocompleteSize, AutocompleteOption } from '@duskmoon-dev/el-autocomplete';
 export { ElDmDatepicker, registerDatepicker };
+export { ElDmDateTimePicker, registerDateTimePicker };
+export type {
+  DateTimePickerChangeDetail,
+  DateTimePickerMode,
+  DateTimePrecision,
+  DateTimePreset,
+  DateTimeRangePreset,
+  DateTimeRangeValue,
+  DateTimeSelection,
+  DateTimeSinglePreset,
+  DateTimeValue,
+} from '@duskmoon-dev/el-date-time-picker';
 export type { DatepickerSize } from '@duskmoon-dev/el-datepicker';
 export { ElDmSelect, registerSelect };
 export type {
@@ -401,6 +417,7 @@ export function registerAll(): void {
   registerFileUpload();
   registerAutocomplete();
   registerDatepicker();
+  registerDateTimePicker();
   // Navigation elements
   registerBottomNavigation();
   registerCircleMenu();

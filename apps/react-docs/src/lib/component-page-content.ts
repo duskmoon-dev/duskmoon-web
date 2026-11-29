@@ -93,6 +93,8 @@ const formIds = new Set([
   "checkbox",
   "color-picker",
   "date-picker",
+  "date-time-picker",
+  "date-time-range-picker",
   "form",
   "input",
   "otp-input",
@@ -108,7 +110,6 @@ const formIds = new Set([
   "time-picker",
   "tree-select",
   "upload",
-  "dm-date-picker",
   "dm-query",
   "dm-search",
 ]);
@@ -388,7 +389,11 @@ const purposeById: Record<string, string> = {
     "captures theme colors, brand swatches, or user-selected color values.",
   "config-provider": "passes component configuration through a subtree.",
   "date-picker":
-    "captures single dates and related date-picker states with typed callbacks.",
+    "chooses a calendar date or an ordered date range, with year navigation and an Apply action.",
+  "date-time-picker":
+    "chooses a local date and time, with an explicit Apply action and configurable bounds.",
+  "date-time-range-picker":
+    "chooses two independent local datetimes in one field, with configurable quick ranges and a single Apply action.",
   descriptions:
     "presents labeled record fields for summaries, details, and review screens.",
   divider: "separates dense content while preserving visual rhythm.",
@@ -396,8 +401,6 @@ const purposeById: Record<string, string> = {
     "shows supporting content with optional actions and a close control.",
   "dm-breadcrumb":
     "shows page location with compact trails and optional stored navigation history.",
-  "dm-date-picker":
-    "selects dates or ranges through day, week, month, quarter, and year picker variants.",
   "dm-drawer":
     "opens a side panel with configurable footer and submit controls.",
   "dm-infinite-scroll":
@@ -477,8 +480,6 @@ const purposeById: Record<string, string> = {
   segmented: "switches between a small number of sibling modes.",
   select: "chooses one or more values from a bounded option set.",
   swap: "switches between two decorative indicators using one native checkbox.",
-  "set-dm-date-picker-locale":
-    "sets the shared date picker locale to English or Chinese.",
   "set-dm-prefix-cls":
     "sets the DuskMoon CSS class prefix and notifies theme listeners.",
   "set-dm-primary-color":
@@ -498,7 +499,8 @@ const purposeById: Record<string, string> = {
   tag: "labels records with compact metadata or removable filters.",
   theme:
     "exposes default tokens, theme algorithms, and current design token helpers.",
-  "time-picker": "captures time values with typed parsing and status state.",
+  "time-picker":
+    "chooses a local clock time or an ordered time range using hours, minutes, and seconds.",
   timeline: "shows ordered events, milestones, or audit history.",
   tooltip: "adds short explanatory text to compact controls.",
   tour: "walks users through key areas of an interface.",

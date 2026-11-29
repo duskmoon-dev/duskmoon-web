@@ -20,7 +20,8 @@ describe("JSON Form presets", () => {
       "checkbox",
       "color-picker",
       "date-picker",
-      "dm-date-picker",
+      "date-time-picker",
+      "date-time-range-picker",
       "mentions",
       "otp-input",
       "radio",
@@ -136,8 +137,8 @@ describe("JSON Form presets", () => {
 
   test("all added control presets start with explicit valid defaults", () => {
     const added = JSON_FORM_PRESETS.slice(11);
-    expect(added).toHaveLength(16);
-    expect(new Set(JSON_FORM_PRESETS.map(({ id }) => id)).size).toBe(27);
+    expect(added).toHaveLength(17);
+    expect(new Set(JSON_FORM_PRESETS.map(({ id }) => id)).size).toBe(28);
     for (const preset of added) {
       const form = compileForm(preset.schema);
       for (const field of Object.values(preset.schema.properties)) {
@@ -233,7 +234,8 @@ describe("JSON Form presets", () => {
       "checkbox",
       "color-picker",
       "date-picker",
-      "dm-date-picker",
+      "date-time-picker",
+      "date-time-range-picker",
       "mentions",
       "otp-input",
       "radio",

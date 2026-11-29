@@ -1305,6 +1305,38 @@
       }
     },
     {
+      "name": "@duskmoon-dev/el-date-time-picker",
+      "family": "elements",
+      "registry": "npm",
+      "sourceRepository": "duskmoon-web",
+      "sourcePath": "packages/elements/components/date-time-picker",
+      "path": "packages/elements/components/date-time-picker",
+      "sourceRuntimeDependencies": {
+        "dependencies": {
+          "@duskmoon-dev/core": "2.3.0"
+        }
+      },
+      "sourceAssets": [
+        "dist",
+        "README.md"
+      ],
+      "sourceChecks": [
+        "build",
+        "test",
+        "typecheck"
+      ],
+      "sourceDocs": [
+        "packages/elements/components/date-time-picker/README.md",
+        "apps/elements-docs/src/content/docs/components/date-time-picker.mdx",
+        "apps/elements-docs/src/content/docs/components/date-time-range-picker.mdx"
+      ],
+      "sourceLicense": "MIT",
+      "published": {
+        "status": 404,
+        "checkedOn": "2026-11-29"
+      }
+    },
+    {
       "name": "@duskmoon-dev/el-datepicker",
       "family": "elements",
       "registry": "npm",

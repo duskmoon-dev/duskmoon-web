@@ -1,0 +1,33 @@
+---
+title: Date Picker
+description: Select a calendar date in an editable field
+order: 16.3
+section: input
+component: '@duskmoon-dev/el-date-time-picker'
+---
+
+import DateTimePickerDemo from '../../../components/DateTimePickerDemo.astro';
+
+# Date Picker
+
+Use `mode="date"` to select a calendar date. Apply confirms the date, and
+Escape or Cancel restores the last confirmed value.
+
+```javascript
+import '@duskmoon-dev/core/standalone.css';
+import '@duskmoon-dev/el-date-time-picker/register';
+```
+
+```html
+<el-dm-date-time-picker
+  mode="date"
+  name="arrival"
+  label="Arrival"
+  value="2026-11-29"
+></el-dm-date-time-picker>
+```
+
+<DateTimePickerDemo mode="date" />
+
+The `value` property, the bubbling `change` event's `detail.value`, and the
+named form field use `YYYY-MM-DD`. Use `min` and `max` for inclusive dates.

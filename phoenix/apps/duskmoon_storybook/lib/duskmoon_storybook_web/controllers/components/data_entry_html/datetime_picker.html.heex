@@ -1,0 +1,54 @@
+<.dm_breadcrumb class="px-4">
+  <:crumb to={~p"/components"}>Data Entry</:crumb>
+  <:crumb>Date and Time Picker</:crumb>
+</.dm_breadcrumb>
+
+<.dm_card class="w-full h-full overflow-auto" body_class="p-4">
+  <:title class="flex flex-wrap justify-center items-center gap-3">
+    <span class="text-4xl text-primary">Date and Time Picker</span>
+    <span class="text-sm opacity-60">dm_datetime_picker</span>
+  </:title>
+
+  <.dm_markdown_body source={"""
+  ## Overview
+
+  Select a local date and time from the calendar and time columns, or type it directly. Apply commits
+  the value as an ISO local date-time such as `2026-11-29T09:30:00`.
+
+  ## Usage
+
+  ```heex
+  <.dm_datetime_picker
+    id="event-starts-at"
+    name="event[starts_at]"
+    label="Starts at"
+    value="2026-11-29T09:30:00"
+  />
+  ```
+  """} />
+
+  <h3 class="text-xl font-semibold mt-8 mb-4">Single date and time</h3>
+  <form id="component-datetime-picker-form" class="flex flex-col gap-3 max-w-xl">
+    <.dm_datetime_picker
+      id="component-datetime-picker"
+      label="Starts at"
+      name="event[starts_at]"
+      value="2026-11-29T09:30:00"
+      required
+    />
+    <div>
+      <button type="reset" class="btn btn-sm btn-outline">Reset</button>
+    </div>
+  </form>
+
+  <h3 class="text-xl font-semibold mt-8 mb-4">Error state</h3>
+  <div class="max-w-xl">
+    <.dm_datetime_picker
+      id="component-datetime-picker-error"
+      label="Reserved start time"
+      value="2026-11-29T00:00:00"
+      status="error"
+    />
+    <p class="mt-2 text-sm text-error">This start time is reserved.</p>
+  </div>
+</.dm_card>

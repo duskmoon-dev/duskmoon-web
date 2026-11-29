@@ -2156,6 +2156,7 @@ version = "2.3.0"
 dependencies = [
  "code-engine",
  "htmlize",
+ "js-sys",
  "log",
  "pulldown-cmark",
  "serde",

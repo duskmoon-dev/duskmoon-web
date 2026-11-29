@@ -50,6 +50,9 @@ The demo uses Tailwind CSS 4 with `@duskmoon-dev/core`:
 
 The demo uses Core from the Web Bun workspace. An independent consumer should install the Core CSS package at the same released Web version as `yew-duskmoon`. See the [crate's CSS setup](packages/duskmoon/README.md#core-css) and [Code Engine asset export](packages/code-engine/README.md).
 
+The interactive date, time, and range pickers also use an opt-in browser
+module from Core. Follow the [date and time picker asset setup](packages/duskmoon/README.md#date-and-time-pickers).
+
 Core supplies component styling and native HTML contracts. Layout primitives use structural modifiers; they do not all have color variants. The new colorable primitives support `primary`, `secondary`, `tertiary`, `info`, `success`, `warning`, and `error`; use only modifiers supported by the component's Core CSS.
 
 If your CSS build removes unused classes, make sure it scans your Yew source files and the component sources you use.
