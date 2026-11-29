@@ -2,13 +2,25 @@
 
 Every formal Web release publishes the entire public inventory at the version in root [VERSION](../VERSION). This includes the npm TypeScript engine and Elements adapter, both Phoenix distributions, and the `code-engine` and `yew-duskmoon` crates. For an unchanged package, describe the release as version alignment only. An incompatible stable API change bumps the group major. Compatible additions bump the minor and compatible fixes bump the patch.
 
-The unified Web release series starts at `2.0.0` with `2.0.0-rc.0` as its first release candidate. Candidates use `X.Y.Z-rc.N`, the npm `rc` dist-tag, and GitHub's prerelease flag. Test with an exact published version. The inventory covers 102 distributions across 99 npm packages, one Hex package, and two crates. Historical registry observations appear in [the source inventory](package-inventory.json). Design, Duskmoon Bundler, and Bundler's Hologram fork have independent release versions.
+The unified Web release series starts at `2.0.0` with `2.0.0-rc.0` as its first release candidate. Candidates use `X.Y.Z-rc.N`, the npm `rc` dist-tag, and GitHub's prerelease flag. Test with an exact published version. The inventory covers 103 distributions across 100 npm packages, one Hex package, and two crates. Historical registry observations appear in [the source inventory](package-inventory.json). Design, Duskmoon Bundler, and Bundler's Hologram fork have independent release versions.
 
 ## Update a release
 
 1. Edit `VERSION` and run `node scripts/release.mjs sync` with Cargo available. Commit the updated public manifests, generated Phoenix `VERSION` file, and Cargo locks.
 2. Run `bun install` to update the root lock and `node scripts/release.mjs check`. The checker rejects an omitted public workspace or any same-group dependency that resolves to another version.
 3. Record breaking changes, fixes and additions by package. The rest of the packages are version-alignment-only releases.
+
+## 2.5.0
+
+- `@duskmoon-dev/data-grid-core` adds a shared query and view model for
+  client and server pagination, sorting, filtering, selection and virtual rows.
+- Core adds Data Grid styles and a copyable HTML showcase. React, Elements,
+  Phoenix and Yew expose quick and advanced search, column settings and pinning,
+  and grouped page navigation that stays visible while loading.
+- The interactive demos use icon actions and support editing or deleting
+  selected records across pages. Yew also displays rich action hints in
+  browsers without native interest invokers.
+- The remaining public packages align at 2.5.0.
 
 ## 2.4.0
 
