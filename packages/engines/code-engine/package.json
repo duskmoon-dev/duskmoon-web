@@ -1,6 +1,6 @@
 {
   "name": "@duskmoon-dev/code-engine",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "description": "Deep fork of CodeMirror 6 + Lezer ecosystem — single package, zero dependencies",
   "type": "module",
   "license": "MIT",

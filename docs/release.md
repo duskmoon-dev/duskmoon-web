@@ -10,6 +10,12 @@ The unified Web release series starts at `2.0.0` with `2.0.0-rc.0` as its first 
 2. Run `bun install` to update the root lock and `node scripts/release.mjs check`. The checker rejects an omitted public workspace or any same-group dependency that resolves to another version.
 3. Record breaking changes, fixes and additions by package. The rest of the packages are version-alignment-only releases.
 
+## 2.4.1
+
+- The Web release workflow publishes `@duskmoon-dev/el-date-time-picker` through
+  npm's trusted publisher. All 102 distributions align at 2.4.1 with the same
+  public APIs as 2.4.0.
+
 ## 2.4.0
 
 - **Breaking React change.** `@duskmoon-dev/components` removes `DmDatePicker`, its
@@ -71,6 +77,11 @@ The unified Web release series starts at `2.0.0` with `2.0.0-rc.0` as its first 
 - GitHub Pages now hosts a project directory with the Web docs, demos, and examples.
 
 ## Verify a release candidate
+
+For a maintenance release after `main` has moved to a newer version, dispatch
+the same workflow on the exact `vX.Y.Z` tag. The tagged source must already be
+in the history of `main`. Verify the Pages deployment selected the maintenance
+tag if it is the newest published release.
 
 Dispatch **Web release** on `main` with the full SHA at that ref and the exact version. Leave `publish` disabled to stage and verify. The workflow uses the locked precompiled Bundler toolchain for Phoenix and Cargo's temporary workspace registry to package both crates before their release versions exist on crates.io. Isolated npm consumers exercise the TypeScript engine on its own and with its Elements adapter in desktop Chrome. The Yew consumer checks the unpacked crates for native Markdown/Mermaid, Wasm compilation, Core CSS, and syntax resource export. The dry-run simulates interrupted publication and recovery for each registry.
 
