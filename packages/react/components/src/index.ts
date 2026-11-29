@@ -77,6 +77,7 @@ export * from "./components/collapse";
 export * from "./components/config-provider";
 export * from "./components/color-picker";
 export * from "./components/date-picker";
+export * from "./components/date-time-picker";
 export * from "./components/descriptions";
 export * from "./components/divider";
 export * from "./components/drawer";

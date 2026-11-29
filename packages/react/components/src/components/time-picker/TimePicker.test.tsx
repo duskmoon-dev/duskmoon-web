@@ -1,33 +1,35 @@
 import React from "react";
-import { describe, expect, test } from "bun:test";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, mock, test } from "bun:test";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { TimePicker } from "./TimePicker";
 
+const applyButton = () =>
+  screen.getByRole<HTMLButtonElement>("button", { name: "Apply" });
+const column = (name: string) =>
+  screen.getByLabelText<HTMLSelectElement>(name, { selector: "select" });
+
 describe("TimePicker", () => {
-  test("opens default time columns without Now and selects a complete local time", () => {
-    let changed = "";
+  test("stages time column changes and commits only when applied", () => {
+    const onChange = mock();
     render(
       <TimePicker
         defaultValue="09:15:20"
         showNow={false}
-        onChange={(_, text) => {
-          changed = text;
-        }}
+        onChange={onChange}
       />,
     );
     const trigger = screen.getByRole("button", { name: "Open time picker" });
     fireEvent.click(trigger);
     expect(screen.getByRole("dialog", { name: "Choose time" })).toBeTruthy();
-    const hour = screen.getByRole("option", { name: "Hour 10" });
-    fireEvent.blur(screen.getByPlaceholderText("Select time"), {
-      relatedTarget: hour,
-    });
-    fireEvent.click(hour);
-    fireEvent.click(screen.getByRole("option", { name: "Minute 30" }));
-    fireEvent.click(screen.getByRole("option", { name: "Second 45" }));
-    expect(changed).toBe("10:30:45");
+    expect(screen.queryByRole("button", { name: "Now" })).toBeNull();
+    fireEvent.change(column("Hour"), { target: { value: "10" } });
+    fireEvent.change(column("Minute"), { target: { value: "30" } });
+    fireEvent.change(column("Second"), { target: { value: "45" } });
     expect(screen.getByDisplayValue("10:30:45")).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Done" }));
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.click(applyButton());
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange).toHaveBeenCalledWith("10:30:45", "10:30:45");
     expect(screen.queryByRole("dialog")).toBeNull();
     fireEvent.click(screen.getByPlaceholderText("Select time"));
     fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
@@ -38,152 +40,160 @@ describe("TimePicker", () => {
   });
 
   test("disables panel choices and honors controlled open", () => {
-    const changes: boolean[] = [];
+    const onOpenChange = mock();
     const { rerender } = render(
-      <TimePicker open={false} onOpenChange={(open) => changes.push(open)} />,
+      <TimePicker open={false} onOpenChange={onOpenChange} />,
     );
     fireEvent.click(screen.getByRole("button", { name: "Open time picker" }));
-    expect(changes).toEqual([true]);
+    expect(onOpenChange).toHaveBeenCalledWith(true);
     expect(screen.queryByRole("dialog")).toBeNull();
     rerender(
       <TimePicker open disabledTime={() => ({ disabledHours: () => [13] })} />,
     );
     expect(
-      (screen.getByRole("option", { name: "Hour 13" }) as HTMLButtonElement)
-        .disabled,
+      within(column("Hour")).getByRole<HTMLOptionElement>("option", {
+        name: "13",
+      }).disabled,
     ).toBe(true);
     rerender(<TimePicker open disabled />);
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
-  test("renders value with format, size, status, and classes", () => {
+  test("preserves Date seconds when selecting a displayed hour or minute", () => {
+    const onChange = mock();
     const { container } = render(
       <TimePicker
-        value="13:05:09"
+        defaultValue={new Date(2026, 10, 29, 13, 5, 9)}
+        defaultOpen
         format="HH:mm"
+        use12Hours
         size="lg"
         status="error"
         className="custom-time"
+        onChange={onChange}
       />,
     );
-
-    const root = container.querySelector(".time-picker") as HTMLElement;
-
-    expect(root.className).toContain("custom-time");
-    expect(root.className).toContain("time-picker-lg");
-    expect(root.className).toContain("time-picker-error");
+    const root = container.firstElementChild as HTMLElement;
+    expect(root.classList.contains("custom-time")).toBe(true);
+    expect(root.dataset).toMatchObject({
+      mode: "time",
+      size: "lg",
+      status: "error",
+    });
     expect(screen.getByDisplayValue("13:05")).toBeTruthy();
+    expect(
+      within(column("Hour")).getByRole("option", { name: "1 PM" }),
+    ).toBeTruthy();
+    expect(
+      screen.queryByLabelText("Second", { selector: "select" }),
+    ).toBeNull();
+    fireEvent.change(column("Minute"), { target: { value: "18" } });
+    fireEvent.click(applyButton());
+    expect(onChange).toHaveBeenCalledWith("13:18:09", "13:18");
   });
 
-  test("supports uncontrolled changes and clear", () => {
-    let changedValue = "12:00:00";
-    let changedString = "12:00:00";
-
+  test("clears the legacy single value", () => {
+    const onChange = mock();
     render(
-      <TimePicker
-        allowClear
-        defaultValue="12:00:00"
-        onChange={(value, timeString) => {
-          changedValue = String(value ?? "");
-          changedString = timeString;
-        }}
-      />,
+      <TimePicker allowClear defaultValue="12:00:00" onChange={onChange} />,
     );
-
-    fireEvent.click(screen.getByLabelText("Clear time"));
-
-    expect(changedValue).toBe("");
-    expect(changedString).toBe("");
+    fireEvent.click(screen.getByRole("button", { name: "Clear selection" }));
+    expect(onChange).toHaveBeenCalledWith(undefined, "");
   });
 
-  test("supports showNow while open", () => {
-    let changedString = "";
-
-    render(
-      <TimePicker
-        defaultOpen
-        onChange={(_, timeString) => {
-          changedString = timeString;
-        }}
-      />,
-    );
-
-    fireEvent.focus(screen.getByPlaceholderText("Select time"));
+  test("stages Now and applies a local time", () => {
+    const onChange = mock();
+    render(<TimePicker defaultOpen onChange={onChange} />);
     fireEvent.click(screen.getByRole("button", { name: "Now" }));
-
-    expect(changedString).toMatch(/^\d{2}:\d{2}:\d{2}$/);
+    expect(onChange).not.toHaveBeenCalled();
+    const now =
+      screen.getByPlaceholderText<HTMLInputElement>("Select time").value;
+    expect(now).toMatch(/^\d{2}:\d{2}:\d{2}$/);
+    fireEvent.click(applyButton());
+    expect(onChange).toHaveBeenCalledWith(now, now);
   });
 
-  test("supports 12-hour display values", () => {
-    render(<TimePicker use12Hours value="13:05:00" format="h:mm A" />);
-
-    expect(screen.getByDisplayValue("1:05 PM")).toBeTruthy();
+  test("supports legacy clock input forms and modern 12-hour display", () => {
+    const onChange = mock();
+    const { rerender } = render(
+      <TimePicker
+        use12Hours
+        value="1:05 pm"
+        format="h:mm A"
+        onChange={onChange}
+      />,
+    );
+    const input = screen.getByPlaceholderText<HTMLInputElement>("Select time");
+    expect(input.value).toBe("1:05 PM");
+    fireEvent.input(input, { target: { value: "2:15 PM" } });
+    fireEvent.click(applyButton());
+    expect(onChange).toHaveBeenCalledWith("14:15:00", "2:15 PM");
+    expect(input.value).toBe("1:05 PM");
+    rerender(<TimePicker use12Hours value="14:15" format="h:mm A" />);
+    expect(input.value).toBe("2:15 PM");
   });
 
-  test("blocks disabled time values", () => {
-    let changedString = "";
-
+  test("validates typed values with disabledTime and native bounds", () => {
+    const onChange = mock();
     render(
       <TimePicker
+        inputProps={{ min: "08:00", max: "17:00" }}
         disabledTime={() => ({
           disabledHours: () => [13],
           disabledMinutes: () => [30],
         })}
-        onChange={(_, timeString) => {
-          changedString = timeString;
-        }}
+        onChange={onChange}
       />,
     );
-
-    fireEvent.change(screen.getByPlaceholderText("Select time"), {
-      target: { value: "13:15:00" },
-    });
-    expect(changedString).toBe("");
-
-    fireEvent.change(screen.getByPlaceholderText("Select time"), {
-      target: { value: "12:30:00" },
-    });
-    expect(changedString).toBe("");
-
-    fireEvent.change(screen.getByPlaceholderText("Select time"), {
-      target: { value: "12:15:00" },
-    });
-    expect(changedString).toBe("12:15:00");
+    const input = screen.getByPlaceholderText("Select time");
+    for (const value of ["13:15:00", "12:30:00", "07:59:00", "17:00:01"]) {
+      fireEvent.input(input, { target: { value } });
+      expect(applyButton().disabled).toBe(true);
+    }
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.input(input, { target: { value: "12:15:00" } });
+    fireEvent.click(applyButton());
+    expect(onChange).toHaveBeenCalledWith("12:15:00", "12:15:00");
   });
 
-  test("supports range picker values", () => {
-    let changedValue: [string | Date | undefined, string | Date | undefined] = [
-      undefined,
-      undefined,
-    ];
-    let changedStrings: [string, string] = ["", ""];
-
+  test("confirms the full ordered range and clears both values", () => {
+    const onChange = mock();
     render(
       <TimePicker.RangePicker
-        onChange={(value, timeStrings) => {
-          changedValue = value;
-          changedStrings = timeStrings;
-        }}
+        defaultValue={[new Date(2026, 10, 29, 9, 0), undefined]}
+        allowClear
+        showNow
+        onChange={onChange}
       />,
     );
+    const start = screen.getByPlaceholderText<HTMLInputElement>("Start time");
+    const end = screen.getByPlaceholderText<HTMLInputElement>("End time");
+    fireEvent.click(start);
+    fireEvent.click(screen.getByRole("button", { name: "Now" }));
+    expect(start.value).toMatch(/^\d{2}:\d{2}:\d{2}$/);
+    expect(start.value).toBe(end.value);
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(start.value).toBe("09:00:00");
+    expect(end.value).toBe("");
 
-    fireEvent.change(screen.getByPlaceholderText("Start time"), {
-      target: { value: "09:00:00" },
-    });
-    fireEvent.change(screen.getByPlaceholderText("End time"), {
-      target: { value: "18:30:00" },
-    });
-
-    expect(changedValue).toEqual(["09:00:00", "18:30:00"]);
-    expect(changedStrings).toEqual(["09:00:00", "18:30:00"]);
+    fireEvent.input(end, { target: { value: "08:30:00" } });
+    expect(applyButton().disabled).toBe(true);
+    fireEvent.input(end, { target: { value: "18:30:00" } });
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.click(applyButton());
+    expect(onChange).toHaveBeenCalledWith(
+      ["09:00:00", "18:30:00"],
+      ["09:00:00", "18:30:00"],
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Clear selection" }));
+    expect(onChange).toHaveBeenLastCalledWith([undefined, undefined], ["", ""]);
   });
 
-  test("keeps controlled partial time text editable and forwards native input attributes", () => {
-    let changed: unknown;
-    let formatted = "initial";
-    let ignored = false;
+  test("keeps partial controlled text editable and forwards native input attributes", () => {
+    const ignored = mock();
+    const changes = mock();
     function ControlledTime() {
-      const [value, setValue] = React.useState<string | Date | undefined>("");
+      const [value, setValue] = React.useState<string | Date>("");
       return (
         <TimePicker
           value={value}
@@ -191,35 +201,37 @@ describe("TimePicker", () => {
             id: "clock",
             "aria-label": "Meeting time",
             "aria-invalid": true,
+            ...{ "data-analytics-id": "meeting-clock" },
+            inputMode: "numeric",
             value: "wrong",
-            onChange: () => {
-              ignored = true;
-            },
+            onChange: ignored,
           }}
           onChange={(next, text) => {
-            changed = next;
-            formatted = text;
+            changes(next, text);
             setValue(next ?? "");
           }}
         />
       );
     }
     render(<ControlledTime />);
-    const input = screen.getByRole("textbox", {
+    const input = screen.getByRole<HTMLInputElement>("textbox", {
       name: "Meeting time",
-    }) as HTMLInputElement;
+    });
     expect(input.id).toBe("clock");
     expect(input.type).toBe("text");
     expect(input.getAttribute("aria-invalid")).toBe("true");
+    expect(input.getAttribute("inputmode")).toBe("numeric");
+    expect(input.dataset.analyticsId).toBe("meeting-clock");
     for (const value of ["1", "12", "12:", "12:3"]) {
-      fireEvent.change(input, { target: { value } });
+      fireEvent.input(input, { target: { value } });
       expect(input.value).toBe(value);
-      expect(changed).toBe(value);
-      expect(formatted).toBe("");
+      expect(applyButton().disabled).toBe(true);
     }
-    fireEvent.change(input, { target: { value: "12:30:05" } });
+    expect(changes).not.toHaveBeenCalled();
+    fireEvent.input(input, { target: { value: "12:30:05" } });
+    fireEvent.keyDown(input, { key: "Enter" });
     expect(input.value).toBe("12:30:05");
-    expect(formatted).toBe("12:30:05");
-    expect(ignored).toBe(false);
+    expect(changes).toHaveBeenCalledWith("12:30:05", "12:30:05");
+    expect(ignored).not.toHaveBeenCalled();
   });
 });

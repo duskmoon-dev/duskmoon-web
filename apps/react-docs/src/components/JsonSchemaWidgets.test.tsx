@@ -168,26 +168,28 @@ describe("generated schema controls", () => {
     expect(form.submit()).toEqual({ field: 1.5 });
   });
 
-  test.each(["date-picker"])(
-    "%s returns ISO calendar strings and clears",
-    (widget) => {
-      const form = show({ type: "string", "x-widget": widget });
-      const input = screen.getByLabelText("Field");
-      fireEvent.change(input, { target: { value: "2026-10-06" } });
-      expect(form.submit()).toEqual({ field: "2026-10-06" });
-      fireEvent.click(screen.getByRole("button", { name: "Clear date" }));
-      expect(form.submit()).toEqual({});
-    },
-  );
+  test("date picker confirms an ISO calendar string and clears", () => {
+    const form = show({ type: "string", "x-widget": "date-picker" });
+    const input = screen.getByLabelText("Field");
+    fireEvent.input(input, { target: { value: "2026-10-06" } });
+    fireEvent.click(screen.getByRole("button", { name: "Apply" }));
+    expect(form.submit()).toEqual({ field: "2026-10-06" });
+    fireEvent.click(screen.getByRole("button", { name: /^Clear / }));
+    expect(form.submit()).toEqual({});
+  });
 
-  test("time picker normalizes valid local clocks and retains partial edits for validation", () => {
+  test("time picker confirms a local clock and blocks incomplete drafts", () => {
     const form = show({ type: "string", "x-widget": "time-picker" });
     const input = screen.getByLabelText("Field");
-    fireEvent.change(input, { target: { value: "09:30" } });
+    fireEvent.input(input, { target: { value: "09:30:00" } });
+    fireEvent.keyDown(input, { key: "Enter" });
     expect(form.submit()).toEqual({ field: "09:30:00" });
-    fireEvent.change(input, { target: { value: "09:" } });
-    form.submit();
-    expect(screen.getByRole("alert").textContent).toContain("HH:mm:ss");
+    fireEvent.input(input, { target: { value: "09:" } });
+    expect(input.getAttribute("aria-invalid")).toBe("true");
+    expect(
+      (screen.getByRole("button", { name: "Apply" }) as HTMLButtonElement)
+        .disabled,
+    ).toBe(true);
     expect((input as HTMLInputElement).value).toBe("09:");
   });
 

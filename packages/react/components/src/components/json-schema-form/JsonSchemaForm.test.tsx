@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { describe, expect, test } from "bun:test";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import {
   JsonSchemaForm,
   compileForm,
@@ -180,5 +180,139 @@ describe("published JSON Schema form contract", () => {
         },
       }),
     ).toThrow('unsupported x-widget "dm-date-picker"');
+  });
+
+  test("edits and submits local datetime widgets as confirmed JSON values", () => {
+    const start = "2028-02-29T09:30:00";
+    const end = "2028-02-29T16:00:00";
+    const schema = {
+      type: "object",
+      required: ["departure", "window"],
+      properties: {
+        departure: {
+          type: "string",
+          title: "Departure",
+          description: "Use local time.",
+          "x-widget": "date-time-picker",
+          "x-widget-options": { precision: "minute", min: start, max: end },
+        },
+        window: {
+          type: "array",
+          title: "Window",
+          description: "Choose both endpoints.",
+          items: { type: "string" },
+          "x-widget": "date-time-range-picker",
+          "x-widget-options": {
+            presets: [{ label: "Maintenance", value: [start, end] }],
+          },
+        },
+      },
+    } satisfies RenderableSchema;
+    const compiled = compileForm(schema);
+    expect(compiled.initialValue()).toEqual({});
+
+    const changes: FormValue[] = [];
+    const submissions: FormValue[] = [];
+    render(
+      <JsonSchemaForm
+        compiled={compiled}
+        onChange={(value) => changes.push(value)}
+        onSubmit={(value) => submissions.push(value)}
+      />,
+    );
+    const submit = screen.getByRole("button", { name: /^Submit$/ });
+    const departure = screen.getByRole<HTMLInputElement>("textbox", {
+      name: "Departure",
+    });
+    const rangeStart = screen.getByRole("textbox", { name: "Window start" });
+    const rangeEnd = screen.getByRole("textbox", { name: "Window end" });
+    fireEvent.click(submit);
+    expect(departure.getAttribute("aria-invalid")).toBe("true");
+    expect(departure.required).toBe(true);
+    expect(rangeStart.getAttribute("aria-describedby")).toBe(
+      rangeEnd.getAttribute("aria-describedby"),
+    );
+    expect(rangeStart.getAttribute("aria-invalid")).toBe("true");
+    expect(document.activeElement).toBe(departure);
+
+    fireEvent.input(departure, { target: { value: "2028-02-29 09:30" } });
+    expect(changes).toEqual([]);
+    fireEvent.keyDown(departure, { key: "Enter" });
+    expect(changes).toEqual([{ departure: start }]);
+    fireEvent.click(
+      screen.getByRole("button", { name: "Open date and time range picker" }),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Maintenance" }));
+    expect(changes).toEqual([{ departure: start }]);
+    fireEvent.click(screen.getByRole("button", { name: "Apply" }));
+    expect(changes.at(-1)).toEqual({ departure: start, window: [start, end] });
+    fireEvent.click(submit);
+    expect(submissions).toEqual([{ departure: start, window: [start, end] }]);
+
+    fireEvent.click(
+      within(rangeStart.closest<HTMLElement>(".dm-datetime-picker")!).getByRole(
+        "button",
+        { name: "Clear selection" },
+      ),
+    );
+    expect(changes.at(-1)).toEqual({ departure: start });
+    fireEvent.click(submit);
+    expect(submissions).toHaveLength(1);
+    expect(rangeEnd.getAttribute("aria-invalid")).toBe("true");
+  });
+
+  test("validates canonical complete local datetimes without changing RFC 3339 formats", () => {
+    const first = "2028-02-29T09:30:00";
+    const last = "2028-02-29T17:00:00";
+    const schema = {
+      type: "object",
+      properties: {
+        start: {
+          type: "string",
+          "x-widget": "date-time-picker",
+          "x-widget-options": { precision: "minute", min: first },
+        },
+        range: {
+          type: "array",
+          items: { type: "string" },
+          "x-widget": "date-time-range-picker",
+          "x-widget-options": { max: last },
+        },
+        standard: { type: "string", format: "date-time" },
+      },
+    };
+    const { validate } = compileForm(schema);
+    expect(
+      validate({ start: first, range: [first, last], standard: `${first}Z` })
+        .valid,
+    ).toBe(true);
+    expect(
+      validate({ start: "2028-02-29T09:30:01" }).errors["/start"],
+    ).toContain("zero seconds");
+    expect(
+      validate({ start: "2028-02-29T09:29:00" }).errors["/start"],
+    ).toContain(`on or after ${first}`);
+    for (const invalid of [
+      "2028-02-30T09:30:00",
+      "2028-02-29T09:30",
+      "2028-02-29 09:30:00",
+      `${first}Z`,
+    ])
+      expect(validate({ start: invalid }).errors["/start"]).toContain(
+        "valid local datetime",
+      );
+    expect(validate({ range: [first] }).errors["/range"]).toContain(
+      "two valid local datetimes",
+    );
+    expect(validate({ range: [last, first] }).errors["/range"]).toContain(
+      "end must be on or after start",
+    );
+    expect(
+      validate({ range: [first, "2028-02-29T17:00:01"] }).errors["/range"],
+    ).toContain(`on or before ${last}`);
+    expect(validate({ range: [first, first] }).valid).toBe(true);
+    expect(validate({ standard: first }).errors["/standard"]).toContain(
+      "date-time",
+    );
   });
 });

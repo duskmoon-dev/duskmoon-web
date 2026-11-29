@@ -7,9 +7,13 @@ import {
 } from "./ArtContractPreviews";
 import { ButtonPreview, isButtonPreviewDemo } from "./ButtonPreviews";
 import { chatShowcasePreviews } from "./ChatPreviews";
+import { DatePickerPreview } from "./DatePickerPreview";
+import { DateTimePickerPreview } from "./DateTimePickerPreview";
+import { DateTimeRangePickerPreview } from "./DateTimeRangePickerPreview";
 import { DropdownPreview, isDropdownPreviewDemo } from "./DropdownPreviews";
 import { DmLayoutPreview } from "./DmLayoutPreviews";
 import { SettingsPreview } from "./SettingsPreview";
+import { TimePickerPreview } from "./TimePickerPreview";
 import {
   PopoverFormPreview,
   PopconfirmAsyncPreview,
@@ -1073,6 +1077,18 @@ export default function DemoRenderer({
 
   if (componentId === "settings") {
     return <SettingsPreview />;
+  }
+  if (componentId === "date-picker") {
+    return <DatePickerPreview />;
+  }
+  if (componentId === "date-time-picker") {
+    return <DateTimePickerPreview />;
+  }
+  if (componentId === "date-time-range-picker") {
+    return <DateTimeRangePickerPreview />;
+  }
+  if (componentId === "time-picker") {
+    return <TimePickerPreview />;
   }
 
   // Handle special case utility/hook/types

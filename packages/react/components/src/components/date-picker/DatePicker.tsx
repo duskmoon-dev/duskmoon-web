@@ -1,6 +1,10 @@
 import React, { forwardRef, useMemo, useState } from "react";
 import { Calendar } from "../calendar";
 import type { CalendarMode } from "../calendar";
+import {
+  legacyPickerInputOptions,
+  PickerHost,
+} from "../date-time-picker/DateTimePicker";
 import { usePickerDropdown } from "./usePickerDropdown";
 import {
   datePickerClearClass,
@@ -55,7 +59,7 @@ function normalizeDateValue(value: unknown) {
   return typeof value === "string" && value.length > 0 ? value : undefined;
 }
 
-const DatePickerRoot = forwardRef<HTMLDivElement, DatePickerProps>(
+const SpecializedDatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
   (
     {
       allowClear,
@@ -269,9 +273,7 @@ const DatePickerRoot = forwardRef<HTMLDivElement, DatePickerProps>(
   },
 );
 
-DatePickerRoot.displayName = "DatePicker";
-
-const RangePicker = forwardRef<HTMLDivElement, RangePickerProps>(
+const SpecializedRangePicker = forwardRef<HTMLDivElement, RangePickerProps>(
   (
     {
       allowClear,
@@ -372,6 +374,136 @@ const RangePicker = forwardRef<HTMLDivElement, RangePickerProps>(
           </button>
         ) : null}
       </div>
+    );
+  },
+);
+
+const DatePickerRoot = forwardRef<HTMLDivElement, DatePickerProps>(
+  function DatePicker(props, ref) {
+    const { picker = "date", presets } = props;
+    if (
+      picker !== "date" ||
+      presets?.some(
+        ({ label }) => typeof label !== "string" && typeof label !== "number",
+      )
+    ) {
+      return <SpecializedDatePicker {...props} ref={ref} />;
+    }
+
+    const {
+      format: _format,
+      picker: _picker,
+      presets: _presets,
+      inputProps,
+      placeholder = "Select date",
+      value,
+      defaultValue,
+      onChange,
+      onBlur,
+      onFocus,
+      showNow,
+      allowClear = false,
+      size = "md",
+      ...hostProps
+    } = props;
+
+    return (
+      <PickerHost
+        {...hostProps}
+        ref={ref}
+        size={size}
+        allowClear={allowClear}
+        min={inputProps?.min?.toString()}
+        max={inputProps?.max?.toString()}
+        legacyInputs={[inputProps]}
+        onInputBlur={onBlur}
+        onInputFocus={onFocus}
+        options={{
+          mode: "date",
+          value,
+          defaultValue,
+          input: legacyPickerInputOptions(inputProps, placeholder),
+          showNow,
+          presets: presets?.map(({ label, value }) => ({
+            label: String(label),
+            value,
+          })),
+          onChange(next, text) {
+            if (
+              (next === null || typeof next === "string") &&
+              typeof text === "string"
+            ) {
+              onChange?.(next ?? undefined, text);
+            }
+          },
+        }}
+      />
+    );
+  },
+);
+
+function dateRange(value: DatePickerRangeValue | undefined) {
+  return value && ([value[0] ?? "", value[1] ?? ""] as const);
+}
+
+const RangePicker = forwardRef<HTMLDivElement, RangePickerProps>(
+  function RangePicker(props, ref) {
+    if (props.picker && props.picker !== "date") {
+      return <SpecializedRangePicker {...props} ref={ref} />;
+    }
+
+    const {
+      format: _format,
+      picker: _picker,
+      presets: _presets,
+      inputProps,
+      placeholder,
+      separator = "-",
+      value,
+      defaultValue,
+      onChange,
+      onBlur,
+      onFocus,
+      showNow,
+      allowClear = false,
+      size = "md",
+      ...hostProps
+    } = props;
+
+    return (
+      <PickerHost
+        {...hostProps}
+        ref={ref}
+        size={size}
+        allowClear={allowClear}
+        min={inputProps?.min?.toString()}
+        max={inputProps?.max?.toString()}
+        legacyInputs={[inputProps, inputProps]}
+        rangeSeparator={separator}
+        onInputBlur={inputProps?.onBlur ?? onBlur}
+        onInputFocus={inputProps?.onFocus ?? onFocus}
+        options={{
+          mode: "date",
+          range: true,
+          value: dateRange(value),
+          defaultValue: dateRange(defaultValue),
+          startInput: legacyPickerInputOptions(
+            inputProps,
+            placeholder?.[0] ?? "Start date",
+          ),
+          endInput: legacyPickerInputOptions(
+            inputProps,
+            placeholder?.[1] ?? "End date",
+            "-end",
+          ),
+          showNow,
+          onChange(next, text) {
+            if (typeof next !== "string" && typeof text !== "string") {
+              onChange?.([next?.[0], next?.[1]], [text[0], text[1]]);
+            }
+          },
+        }}
+      />
     );
   },
 );

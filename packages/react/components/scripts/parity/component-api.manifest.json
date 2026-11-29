@@ -256,6 +256,28 @@
       "status": "implemented"
     },
     {
+      "id": "date-time-picker",
+      "kind": "standard-component",
+      "source": "duskmoon",
+      "exportName": "DateTimePicker",
+      "directory": "date-time-picker",
+      "rootExport": "./components/date-time-picker",
+      "packageSubpath": "./date-time-picker",
+      "buildEntrypoint": "src/components/date-time-picker/index.ts",
+      "status": "implemented"
+    },
+    {
+      "id": "date-time-range-picker",
+      "kind": "standard-component",
+      "source": "duskmoon",
+      "exportName": "DateTimeRangePicker",
+      "directory": "date-time-picker",
+      "rootExport": "./components/date-time-picker",
+      "packageSubpath": "./date-time-picker",
+      "buildEntrypoint": "src/components/date-time-picker/index.ts",
+      "status": "implemented"
+    },
+    {
       "id": "descriptions",
       "kind": "standard-component",
       "source": "duskmoon",

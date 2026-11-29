@@ -510,7 +510,7 @@ function parseApi(typeFile: string | null, name: string): ApiSection[] {
 }
 
 /** Read readonly properties and multiline callbacks without truncating their types. */
-function parseComposerApi(typeFile: string, names: string[]): ApiSection[] {
+function parseSelectedApi(typeFile: string, names: string[]): ApiSection[] {
   const source = ts.createSourceFile(
     typeFile,
     fs.readFileSync(typeFile, "utf8"),
@@ -1088,15 +1088,6 @@ function demoCode(
 </${name}>`;
   }
 
-  if (target.id === "date-picker") {
-    return `<${name}
-  defaultValue="2026-05-25"
-  size="lg"
-  status="success"
-  onChange={(value) => console.log(value)}
-/>`;
-  }
-
   if (target.id === "color-picker") {
     return `<${name}
   defaultValue="#1677ff"
@@ -1311,14 +1302,6 @@ function demoCode(
     { key: "usage", label: "Usage", children: "Tabs organize related views." },
     { key: "api", label: "API", children: "Document props and events." }
   ]}
-/>`;
-  }
-
-  if (target.id === "time-picker") {
-    return `<${name}
-  defaultValue="09:30:00"
-  format="HH:mm:ss"
-  allowClear
 />`;
   }
 
@@ -1721,6 +1704,31 @@ const actionMenu = {
   ];
 }
 
+const pickerDemos: Partial<
+  Record<string, Pick<DemoSpec, "title" | "description">>
+> = {
+  "date-picker": {
+    title: "Calendar date and date range",
+    description:
+      "Select a day or edit the date in YYYY-MM-DD format. Click the month heading to browse years. For a range, choose a start and an end on or after the start. Apply confirms the selection.",
+  },
+  "time-picker": {
+    title: "Clock time and time range",
+    description:
+      "Choose hours, minutes, and seconds or edit the HH:mm:ss field. For a range, set an end time on or after the start. Apply confirms the selection.",
+  },
+  "date-time-picker": {
+    title: "Required, minute-precision editing",
+    description:
+      "Enter a time outside 09:00–17:00 on November 29, 2026 to see draft validation. Apply a valid time to see the success state. Clear or Reset restores the required error.",
+  },
+  "date-time-range-picker": {
+    title: "Quick ranges and validation",
+    description:
+      "Choose independent times or fill both required fields with a quick range. Numbered ranges include today in local time. Apply shows the success state, Submit reads both named fields, and Reset restores the required error.",
+  },
+};
+
 function demosFor(
   target: Target,
   name: string,
@@ -1749,6 +1757,21 @@ function demosFor(
         title: "Application settings",
         description:
           "Try a control, then reset the example to restore the defaults. Read-only values, descriptions and labeled custom controls use the same grouped layout.",
+        code: 'import "@duskmoon-dev/components/styles.css";\n' + preview.trimEnd(),
+        source: "authored",
+      },
+    ];
+  }
+
+  const pickerDemo = pickerDemos[target.id];
+  if (pickerDemo) {
+    const preview = fs.readFileSync(
+      path.join(repoRoot, `apps/react-docs/src/components/${name}Preview.tsx`),
+      "utf8",
+    );
+    return [
+      {
+        ...pickerDemo,
         code: 'import "@duskmoon-dev/components/styles.css";\n' + preview.trimEnd(),
         source: "authored",
       },
@@ -2198,9 +2221,13 @@ function toDoc(target: Target): ComponentDoc {
   const typeFile = findTypeFile(target, name);
   const testFile = findTestFile(target, name);
   const composer = composerDocSources.get(target.id);
+  const apiNames = composer?.apiNames ??
+    (target.directory === "date-time-picker"
+      ? [`${name}Props`, "DateTimePickerBaseProps", "DateTimePickerInputProps"]
+      : null);
   const api =
-    composer && typeFile
-      ? parseComposerApi(typeFile, composer.apiNames)
+    apiNames && typeFile
+      ? parseSelectedApi(typeFile, apiNames)
       : parseApi(typeFile, name);
   const scenarios =
     target.manualScenarios?.map(sentenceCase) ?? scenariosFromTest(testFile);

@@ -107,6 +107,10 @@
       "types": "./dist/components/date-picker/index.d.ts",
       "import": "./dist/components/date-picker/index.js"
     },
+    "./date-time-picker": {
+      "types": "./dist/components/date-time-picker/index.d.ts",
+      "import": "./dist/components/date-time-picker/index.js"
+    },
     "./descriptions": {
       "types": "./dist/components/descriptions/index.d.ts",
       "import": "./dist/components/descriptions/index.js"

@@ -93,6 +93,8 @@ const formIds = new Set([
   "checkbox",
   "color-picker",
   "date-picker",
+  "date-time-picker",
+  "date-time-range-picker",
   "form",
   "input",
   "otp-input",
@@ -387,7 +389,11 @@ const purposeById: Record<string, string> = {
     "captures theme colors, brand swatches, or user-selected color values.",
   "config-provider": "passes component configuration through a subtree.",
   "date-picker":
-    "captures single dates and related date-picker states with typed callbacks.",
+    "chooses a calendar date or an ordered date range, with year navigation and an Apply action.",
+  "date-time-picker":
+    "chooses a local date and time, with an explicit Apply action and configurable bounds.",
+  "date-time-range-picker":
+    "chooses two independent local datetimes in one field, with configurable quick ranges and a single Apply action.",
   descriptions:
     "presents labeled record fields for summaries, details, and review screens.",
   divider: "separates dense content while preserving visual rhythm.",
@@ -493,7 +499,8 @@ const purposeById: Record<string, string> = {
   tag: "labels records with compact metadata or removable filters.",
   theme:
     "exposes default tokens, theme algorithms, and current design token helpers.",
-  "time-picker": "captures time values with typed parsing and status state.",
+  "time-picker":
+    "chooses a local clock time or an ordered time range using hours, minutes, and seconds.",
   timeline: "shows ordered events, milestones, or audit history.",
   tooltip: "adds short explanatory text to compact controls.",
   tour: "walks users through key areas of an interface.",

@@ -28,6 +28,48 @@ describe("schema widget contracts", () => {
       "does not accept",
     ],
     [
+      { type: "string", "x-widget": "date-time-picker", format: "date-time" },
+      "omit the RFC 3339 date-time format",
+    ],
+    [
+      {
+        type: "array",
+        "x-widget": "date-time-range-picker",
+        items: { type: "string", format: "date-time" },
+      },
+      "omit the RFC 3339 date-time format",
+    ],
+    [
+      {
+        type: "array",
+        "x-widget": "date-time-range-picker",
+        items: { type: "number" },
+      },
+      "requires an array of plain string items",
+    ],
+    [
+      {
+        type: "array",
+        "x-widget": "date-time-range-picker",
+        items: { type: "string" },
+        "x-widget-options": {
+          presets: [{ label: "Zero days", value: { days: 0 } }],
+        },
+      },
+      "days must be a positive integer",
+    ],
+    [
+      {
+        type: "string",
+        "x-widget": "date-time-picker",
+        "x-widget-options": {
+          min: "2028-02-29T12:00:00",
+          max: "2028-02-29T09:00:00",
+        },
+      },
+      "min must be on or before max",
+    ],
+    [
       {
         type: "string",
         "x-widget": "otp-input",

@@ -10,6 +10,7 @@ async function runBuild() {
     target: "browser",
     format: "esm",
     external: [
+      "@duskmoon-dev/core/date-time-picker",
       "react",
       "react/*",
       "react-dom",
@@ -94,6 +95,7 @@ async function runBuild() {
       "src/components/config-provider/index.ts",
       "src/components/color-picker/index.ts",
       "src/components/date-picker/index.ts",
+      "src/components/date-time-picker/index.ts",
       "src/components/descriptions/index.ts",
       "src/components/divider/index.ts",
       "src/components/drawer/index.ts",

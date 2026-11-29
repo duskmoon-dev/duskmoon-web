@@ -12,6 +12,7 @@ import {
   type WidgetOption,
   type WidgetConfig,
 } from "./json-form-widgets";
+import type { DateTimeWidgetConfig } from "./json-form-date-time";
 
 export type JsonValue =
   null | boolean | number | string | JsonValue[] | { [key: string]: JsonValue };
@@ -45,7 +46,7 @@ export type RenderableSchema = {
   multipleOf?: number;
   "x-widget"?: WidgetName;
   "x-options"?: WidgetOption[];
-  "x-widget-options"?: WidgetConfig;
+  "x-widget-options"?: WidgetConfig | DateTimeWidgetConfig;
 };
 
 /** Errors keyed by escaped JSON Pointer, with an empty key for form errors. */
@@ -238,6 +239,7 @@ function inspect(schema: unknown, location: string): RenderableSchema {
 
 function initial(schema: RenderableSchema): JsonValue | undefined {
   if (schema.default !== undefined) return clone(schema.default);
+  if (schema["x-widget"] === "date-time-range-picker") return undefined;
   const widgetValue = naturalWidgetValue(schema);
   if (widgetValue !== undefined) return widgetValue;
   if (schema.type === "boolean") return false;

@@ -96,6 +96,8 @@ const targetCategories: Record<string, DocCategoryId> = {
   checkbox: "data-entry",
   "color-picker": "data-entry",
   "date-picker": "data-entry",
+  "date-time-picker": "data-entry",
+  "date-time-range-picker": "data-entry",
   form: "data-entry",
   "json-schema-form": "data-entry",
   input: "data-entry",

@@ -21,6 +21,10 @@ export {
   widgetValueError,
 } from "./json-form-widgets";
 export type {
+  DateTimeWidgetConfig,
+  DateTimeWidgetPreset,
+} from "./json-form-date-time";
+export type {
   OrientationWidgetConfig,
   WidgetConfig,
   WidgetName,

@@ -416,7 +416,7 @@ export const JSON_FORM_PRESETS = [
     title: "DatePicker",
     description: "Choose a calendar date as a JSON string.",
     detail:
-      "Pick a date and submit a real calendar date in YYYY-MM-DD format, without a timezone conversion. The date widget validates its date contract as well as any schema constraints. Clearing omits the property; because this example requires it, select another date before submitting. Reset restores the default.",
+      "Choose a calendar date or enter a date in YYYY-MM-DD format, then use Apply or Enter to confirm it. Submit sends the confirmed date. Clearing omits the property, and a required date must be filled before submitting. Reset restores the default.",
     schema: {
       type: "object",
       title: "DatePicker example",
@@ -431,6 +431,73 @@ export const JSON_FORM_PRESETS = [
         },
       },
       required: ["dueDate"],
+    },
+  },
+  {
+    id: "date-time-picker",
+    title: "DateTimePicker",
+    description: "Choose and submit a local date and time as one string.",
+    detail:
+      "Choose a preset or enter a time from 09:00 to 17:00 on November 29, 2026. Apply confirms a string in YYYY-MM-DDTHH:mm:ss format. Minute precision keeps seconds at 00. The required field must be filled after clearing, and reset restores its default.",
+    schema: {
+      type: "object",
+      title: "DateTimePicker example",
+      additionalProperties: false,
+      properties: {
+        startsAt: {
+          type: "string",
+          title: "Starts at",
+          description: "Local time on November 29, 2026.",
+          "x-widget": "date-time-picker",
+          "x-widget-options": {
+            precision: "minute",
+            min: "2026-11-29T09:00:00",
+            max: "2026-11-29T17:00:00",
+            presets: [
+              { label: "Morning", value: "2026-11-29T09:30:00" },
+              { label: "Afternoon", value: "2026-11-29T14:30:00" },
+            ],
+          },
+          default: "2026-11-29T09:30:00",
+        },
+      },
+      required: ["startsAt"],
+    },
+  },
+  {
+    id: "date-time-range-picker",
+    title: "DateTimeRangePicker",
+    description: "Choose two local datetimes and submit an ordered JSON array.",
+    detail:
+      "Choose a fixed range, select relative local days, or edit the endpoints. Apply writes one [start, end] array in YYYY-MM-DDTHH:mm:ss format. The end must be on or after the start. Clear omits the property and reset restores the overnight range.",
+    schema: {
+      type: "object",
+      title: "DateTimeRangePicker example",
+      additionalProperties: false,
+      properties: {
+        activity: {
+          type: "array",
+          title: "Activity range",
+          description:
+            "Both endpoints are required. Numbered quick ranges include today.",
+          items: { type: "string" },
+          minItems: 2,
+          maxItems: 2,
+          default: ["2026-11-29T21:30:00", "2026-11-30T02:00:00"],
+          "x-widget": "date-time-range-picker",
+          "x-widget-options": {
+            presets: [
+              {
+                label: "Overnight",
+                value: ["2026-11-29T21:30:00", "2026-11-30T02:00:00"],
+              },
+              { label: "7 days", value: { days: 7 } },
+              { label: "Yesterday", value: { days: 1, daysAgo: 1 } },
+            ],
+          },
+        },
+      },
+      required: ["activity"],
     },
   },
   {
@@ -716,7 +783,7 @@ export const JSON_FORM_PRESETS = [
     title: "TimePicker",
     description: "Enter a local 24-hour clock time without a timezone.",
     detail:
-      "TimePicker requires a string in HH:mm:ss, using a real 24-hour time. Submit keeps the local clock string, such as 09:30:00, without converting it to a Date or inventing a timezone. Partial input remains editable and fails validation until complete. Clearing omits the property; reset restores the default.",
+      "Choose a time in the hours, minutes, and seconds columns or enter a 24-hour clock time. Apply or Enter confirms a local HH:mm:ss string such as 09:30:00. Apply is disabled for incomplete or invalid times. Clearing omits the property, and Reset restores the default.",
     schema: {
       type: "object",
       title: "TimePicker example",

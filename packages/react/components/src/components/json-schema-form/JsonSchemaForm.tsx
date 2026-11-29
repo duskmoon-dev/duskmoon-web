@@ -6,7 +6,7 @@ import { Radio } from "../radio";
 import { Switch } from "../switch";
 import { Input } from "../input";
 import { JsonSchemaWidget, specializedWidgets } from "./JsonSchemaWidget";
-import { naturalWidgetValue, optionsFor } from "./json-form-widgets";
+import { naturalWidgetValue, optionsFor, widgetConfig } from "./json-form-widgets";
 import { compileForm } from "./json-schema-form";
 import type {
   CompiledForm,
@@ -231,6 +231,7 @@ export function JsonSchemaForm({
             label={label}
             path={key}
             describedBy={describedBy}
+            required={required}
             invalid={Boolean(error)}
           />
           {error ? (
@@ -250,7 +251,7 @@ export function JsonSchemaForm({
       const orientation =
         widget === "radio"
           ? undefined
-          : (schema["x-widget-options"]?.orientation ?? "vertical");
+          : (widgetConfig(schema).orientation ?? "vertical");
       const entries = Array.isArray(current) ? current : [];
       const options = isRadio ? schema.enum! : schema.items!.enum!;
       // Constraint-invalid defaults stay visible and removable instead of disappearing.

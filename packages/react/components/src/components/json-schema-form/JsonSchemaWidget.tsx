@@ -3,6 +3,7 @@ import { Button } from "../button";
 import { Cascader } from "../cascader";
 import { ColorPicker } from "../color-picker";
 import { DatePicker } from "../date-picker";
+import { DateTimePicker, DateTimeRangePicker } from "../date-time-picker";
 import { Input } from "../input";
 import { InputNumber } from "../input-number";
 import { Mentions } from "../mentions";
@@ -15,6 +16,12 @@ import { TimePicker } from "../time-picker";
 import { Transfer } from "../transfer";
 import { TreeSelect, type TreeSelectDataNode } from "../tree-select";
 import { Upload, type UploadFile } from "../upload";
+import {
+  canonicalDateTime,
+  canonicalDateTimeRange,
+  dateTimeWidgetConfig,
+  type DateTimeWidgetPreset,
+} from "./json-form-date-time";
 import {
   naturalWidgetValue,
   optionsFor,
@@ -30,6 +37,7 @@ export type JsonSchemaWidgetProps = {
   label: string;
   path: string;
   describedBy?: string;
+  required?: boolean;
   invalid: boolean;
 };
 
@@ -38,6 +46,8 @@ export const specializedWidgets = new Set([
   "input-number",
   "color-picker",
   "date-picker",
+  "date-time-picker",
+  "date-time-range-picker",
   "mentions",
   "otp-input",
   "rate",
@@ -59,6 +69,7 @@ export function JsonSchemaWidget({
   label,
   path,
   describedBy,
+  required,
   invalid,
 }: JsonSchemaWidgetProps) {
   const widget = schema["x-widget"]!;
@@ -143,18 +154,74 @@ export function JsonSchemaWidget({
       control = (
         <DatePicker
           value={typeof value === "string" ? value : ""}
-          inputProps={common}
+          inputProps={{ ...common, required }}
           allowClear
           status={invalid ? "error" : undefined}
           onChange={(next) => onChange(next)}
         />
       );
       break;
+    case "date-time-picker": {
+      const { presets, ...config } = dateTimeWidgetConfig(schema);
+      control = (
+        <DateTimePicker
+          {...config}
+          value={canonicalDateTime(value, config.precision)}
+          inputProps={{
+            id,
+            required,
+            "aria-label": label,
+            "aria-describedby": describedBy,
+          }}
+          presets={presets?.filter(
+            (
+              preset,
+            ): preset is Extract<DateTimeWidgetPreset, { value: string }> =>
+              typeof preset.value === "string",
+          )}
+          allowClear
+          status={invalid ? "error" : undefined}
+          onChange={(next) => onChange(next ?? undefined)}
+        />
+      );
+      break;
+    }
+    case "date-time-range-picker": {
+      const { presets, ...config } = dateTimeWidgetConfig(schema);
+      control = (
+        <DateTimeRangePicker
+          {...config}
+          value={canonicalDateTimeRange(value, config.precision)}
+          startInputProps={{
+            id: `${id}-start`,
+            required,
+            "aria-label": `${label} start`,
+            "aria-describedby": describedBy,
+          }}
+          endInputProps={{
+            id: `${id}-end`,
+            required,
+            "aria-label": `${label} end`,
+            "aria-describedby": describedBy,
+          }}
+          presets={presets?.filter(
+            (
+              preset,
+            ): preset is Exclude<DateTimeWidgetPreset, { value: string }> =>
+              typeof preset.value !== "string",
+          )}
+          allowClear
+          status={invalid ? "error" : undefined}
+          onChange={(next) => onChange(next ? [...next] : undefined)}
+        />
+      );
+      break;
+    }
     case "time-picker":
       control = (
         <TimePicker
           value={typeof value === "string" ? value : ""}
-          inputProps={common}
+          inputProps={{ ...common, required }}
           format="HH:mm:ss"
           allowClear
           status={invalid ? "error" : undefined}
@@ -385,6 +452,8 @@ export function JsonSchemaWidget({
     value !== undefined &&
     [
       "date-picker",
+      "date-time-picker",
+      "date-time-range-picker",
       "time-picker",
       "rate",
       "slider",

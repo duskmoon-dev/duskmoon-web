@@ -1,4 +1,9 @@
 import type { JsonValue, RenderableSchema } from "./json-schema-form";
+import {
+  dateTimeWidgetValueError,
+  inspectDateTimeWidget,
+  isDateTimeWidget,
+} from "./json-form-date-time";
 
 export const widgetNames = [
   "input",
@@ -9,6 +14,8 @@ export const widgetNames = [
   "checkbox-group",
   "color-picker",
   "date-picker",
+  "date-time-picker",
+  "date-time-range-picker",
   "mentions",
   "otp-input",
   "rate",
@@ -55,15 +62,17 @@ export const flattenOptions = (options: WidgetOption[]): WidgetOption[] =>
   ]);
 
 export function widgetConfig(schema: RenderableSchema): WidgetConfig {
+  if (isDateTimeWidget(schema["x-widget"])) return {};
+  const options = schema["x-widget-options"] as WidgetConfig | undefined;
   if (schema["x-widget"] === "slider") {
     return {
       min: schema.minimum ?? 0,
       max: schema.maximum ?? 100,
       step: schema.multipleOf ?? 1,
-      ...schema["x-widget-options"],
+      ...options,
     };
   }
-  return schema["x-widget-options"] ?? {};
+  return options ?? {};
 }
 
 export function naturalWidgetValue(
@@ -110,6 +119,10 @@ export function inspectWidgets(
   }
   if (!widgetNames.includes(widget))
     fail(`unsupported x-widget "${String(widget)}"`);
+  if (isDateTimeWidget(widget)) {
+    inspectDateTimeWidget(schema, location);
+    return;
+  }
   const type = schema.type;
   const isEnum = schema.enum !== undefined;
   const item = schema.items;
@@ -353,6 +366,9 @@ export function widgetValueError(
   value: JsonValue,
 ): string | undefined {
   switch (schema["x-widget"]) {
+    case "date-time-picker":
+    case "date-time-range-picker":
+      return dateTimeWidgetValueError(schema, value);
     case "color-picker":
       if (typeof value !== "string" || !/^#[0-9a-f]{6}$/i.test(value))
         return "must be a six-digit hex color";
