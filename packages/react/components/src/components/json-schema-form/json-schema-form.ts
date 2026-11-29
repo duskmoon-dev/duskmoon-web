@@ -237,7 +237,7 @@ function inspect(schema: unknown, location: string): RenderableSchema {
   return schema as RenderableSchema;
 }
 
-function initial(schema: RenderableSchema): JsonValue | undefined {
+export function initial(schema: RenderableSchema): JsonValue | undefined {
   if (schema.default !== undefined) return clone(schema.default);
   if (schema["x-widget"] === "date-time-range-picker") return undefined;
   const widgetValue = naturalWidgetValue(schema);

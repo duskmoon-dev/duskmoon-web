@@ -6,8 +6,8 @@ import { Radio } from "../radio";
 import { Switch } from "../switch";
 import { Input } from "../input";
 import { JsonSchemaWidget, specializedWidgets } from "./JsonSchemaWidget";
-import { naturalWidgetValue, optionsFor, widgetConfig } from "./json-form-widgets";
-import { compileForm } from "./json-schema-form";
+import { optionsFor, widgetConfig } from "./json-form-widgets";
+import { compileForm, initial } from "./json-schema-form";
 import type {
   CompiledForm,
   FormErrors,
@@ -64,26 +64,9 @@ function removeItem(value: FormValue, path: Path): FormValue {
 }
 
 function newItem(schema: RenderableSchema): JsonValue {
-  if (schema.default !== undefined)
-    return JSON.parse(JSON.stringify(schema.default)) as JsonValue;
-  const natural = naturalWidgetValue(schema);
-  if (natural !== undefined) return natural;
-  if (schema.type === "object") {
-    const result: FormValue = {};
-    for (const [name, child] of Object.entries(schema.properties ?? {})) {
-      if (
-        child.default !== undefined ||
-        child.type === "object" ||
-        child.type === "array" ||
-        child.type === "boolean" ||
-        naturalWidgetValue(child) !== undefined
-      )
-        result[name] = newItem(child);
-    }
-    return result;
-  }
+  const value = initial(schema);
+  if (value !== undefined) return value;
   if (schema.type === "array") return [];
-  if (schema.type === "boolean") return false;
   if (schema.type === "number" || schema.type === "integer") return 0;
   return "";
 }

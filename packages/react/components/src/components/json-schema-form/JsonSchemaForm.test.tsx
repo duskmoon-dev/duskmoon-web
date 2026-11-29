@@ -315,4 +315,49 @@ describe("published JSON Schema form contract", () => {
       "date-time",
     );
   });
+
+  test("omits unset optional datetime ranges in newly added rows", () => {
+    const window = {
+      type: "array",
+      items: { type: "string" },
+      "x-widget": "date-time-range-picker",
+    } satisfies RenderableSchema;
+    const defaultWindow = ["2028-02-29T09:30:00", "2028-02-29T17:00:00"];
+    const schema = {
+      type: "object",
+      properties: {
+        rows: {
+          type: "array",
+          title: "Rows",
+          items: {
+            type: "object",
+            properties: {
+              window,
+              nested: { type: "object", properties: { window } },
+              scheduled: { ...window, default: defaultWindow },
+              tags: { type: "array", items: { type: "string" } },
+            },
+          },
+        },
+      },
+    } satisfies RenderableSchema;
+    const changes: FormValue[] = [];
+    const submissions: FormValue[] = [];
+    render(
+      <JsonSchemaForm
+        schema={schema}
+        onChange={(value) => changes.push(value)}
+        onSubmit={(value) => submissions.push(value)}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Add Rows" }));
+    const expected = {
+      rows: [{ nested: {}, scheduled: defaultWindow, tags: [] }],
+    };
+    expect(changes).toEqual([expected]);
+    fireEvent.click(screen.getByRole("button", { name: "Submit" }));
+    expect(submissions).toEqual([expected]);
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
 });
