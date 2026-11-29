@@ -43,8 +43,8 @@ export function getTableClasses({
   return cn(
     tableBaseClass,
     bordered && tableBorderedClass,
-    size === "small" && tableSmallClass,
-    size === "large" && tableLargeClass,
+    size === "small" && [tableSmallClass, "table-compact"],
+    size === "large" && [tableLargeClass, "table-comfortable"],
   );
 }
 

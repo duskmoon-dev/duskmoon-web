@@ -355,6 +355,10 @@
       "types": "./dist/components/tag/index.d.ts",
       "import": "./dist/components/tag/index.js"
     },
+    "./data-grid": {
+      "types": "./dist/components/data-grid/index.d.ts",
+      "import": "./dist/components/data-grid/index.js"
+    },
     "./table": {
       "types": "./dist/components/table/index.d.ts",
       "import": "./dist/components/table/index.js"
@@ -489,6 +493,9 @@
     "@lexical/plain-text": "0.53.0"
   },
   "dependencies": {
+    "@duskmoon-dev/data-grid-core": "2.3.0",
+    "@tanstack/react-table": "8.21.3",
+    "@tanstack/react-virtual": "3.14.28",
     "clsx": "^2.1.1",
     "react-markdown": "^10.1.0",
     "remark-breaks": "^4.0.0",

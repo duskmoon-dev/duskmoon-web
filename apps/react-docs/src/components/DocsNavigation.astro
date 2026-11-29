@@ -14,9 +14,22 @@ interface Props {
   currentId?: string;
   currentTool?: UtilityToolId;
   section: DocSectionId;
+  pageLinks?: readonly { href: string; label: string }[];
 }
 
-const { categories, currentId, currentTool, section } = Astro.props;
+const {
+  categories,
+  currentId,
+  currentTool,
+  section,
+  pageLinks = [
+    { href: "#overview", label: "Overview" },
+    { href: "#usage", label: "Usage" },
+    { href: "#features", label: "Features" },
+    { href: "#demos", label: "Demos" },
+    { href: "#api", label: "API" },
+  ],
+} = Astro.props;
 const sectionPath = docsPath(sectionById(section).path);
 ---
 
@@ -24,11 +37,7 @@ const sectionPath = docsPath(sectionById(section).path);
   <div class="nav-section">
     {currentId && (
       <nav aria-label="On this page" class="section-links">
-        <a href="#overview">Overview</a>
-        <a href="#usage">Usage</a>
-        <a href="#features">Features</a>
-        <a href="#demos">Demos</a>
-        <a href="#api">API</a>
+        {pageLinks.map(({ href, label }) => <a href={href}>{label}</a>)}
       </nav>
     )}
     <a href={sectionPath}>Overview</a>

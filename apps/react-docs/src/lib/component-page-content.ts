@@ -388,6 +388,8 @@ const purposeById: Record<string, string> = {
   "color-picker":
     "captures theme colors, brand swatches, or user-selected color values.",
   "config-provider": "passes component configuration through a subtree.",
+  "data-grid":
+    "presents records with search, filters, sorting, and column settings.",
   "date-picker":
     "chooses a calendar date or an ordered date range, with year navigation and an Apply action.",
   "date-time-picker":

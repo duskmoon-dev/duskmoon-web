@@ -89,6 +89,38 @@ describe("Popover", () => {
     expect(getSurface().hasAttribute("data-native-open")).toBe(true);
   });
 
+  test("manual mode leaves trigger interactions to the caller and reports native dismissal", () => {
+    const changes: boolean[] = [];
+    let clicks = 0;
+    render(
+      <Popover
+        trigger="manual"
+        defaultOpen
+        content="Details"
+        onOpenChange={(open) => changes.push(open)}
+      >
+        <button type="button" onClick={() => clicks++}>
+          Target
+        </button>
+      </Popover>,
+    );
+
+    const trigger = screen.getByRole("button", { name: "Target" });
+    fireEvent.mouseLeave(trigger);
+    fireEvent.click(trigger);
+    expect(clicks).toBe(1);
+    expect(getSurface().hasAttribute("data-native-open")).toBe(true);
+    expect(changes).toEqual([]);
+
+    const surface = getSurface();
+    surface.removeAttribute("data-native-open");
+    fireEvent(
+      surface,
+      Object.assign(new Event("toggle"), { newState: "closed" }),
+    );
+    expect(changes).toEqual([false]);
+  });
+
   test("reports native light dismissal", () => {
     const changes: boolean[] = [];
     render(

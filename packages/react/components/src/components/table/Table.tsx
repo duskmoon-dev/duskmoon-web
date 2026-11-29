@@ -1,8 +1,18 @@
+import {
+  getCoreRowModel,
+  getFilteredRowModel,
+  getPaginationRowModel,
+  getSortedRowModel,
+  useReactTable,
+  type ColumnDef,
+  type FilterFn,
+} from "@tanstack/react-table";
 import React, {
   forwardRef,
   useMemo,
   useState,
   type ChangeEvent,
+  type CSSProperties,
   type ReactElement,
   type ReactNode,
 } from "react";
@@ -56,6 +66,26 @@ interface HeaderCell<T> {
 
 const defaultPageSize = 10;
 const defaultSortDirections: SortOrder[] = ["ascend", "descend", null];
+const legacyFilterColumn = "$legacyFilter";
+const coreRows = getCoreRowModel();
+const filteredRows = getFilteredRowModel();
+const sortedRows = getSortedRowModel();
+const paginatedRows = getPaginationRowModel();
+
+type LegacyRowFilter<T> = (record: T) => boolean;
+
+interface LegacyFilter<T> {
+  columnFilters: readonly LegacyRowFilter<T>[];
+  rowFilter?: LegacyRowFilter<T>;
+}
+
+const filterLegacyRow: FilterFn<TableRecord> = (
+  row,
+  _,
+  value: LegacyFilter<TableRecord>,
+) =>
+  value.columnFilters.every((filter) => filter(row.original)) &&
+  (value.rowFilter?.(row.original) ?? true);
 
 function hasNode(node: ReactNode) {
   return node !== undefined && node !== null && node !== false;
@@ -140,6 +170,31 @@ function leafColumns<T>(columns: NormalizedColumn<T>[]): NormalizedColumn<T>[] {
   );
 }
 
+function legacyPinStyles<T>(leaves: NormalizedColumn<T>[]) {
+  const styles = new Map<TableKey, CSSProperties>();
+  for (const direction of ["left", "right"] as const) {
+    const pinned = leaves.filter(
+      (column) =>
+        column.fixed === direction ||
+        (direction === "left" && column.fixed === true),
+    );
+    if (direction === "right") pinned.reverse();
+    const occupied: string[] = [];
+    for (const column of pinned) {
+      const width = column.width ?? 160;
+      styles.set(column.columnKey, {
+        position: "sticky",
+        [direction]: occupied.length ? `calc(${occupied.join(" + ")})` : 0,
+        zIndex: 1,
+        width,
+        minWidth: width,
+      });
+      occupied.push(typeof width === "number" ? `${width}px` : width);
+    }
+  }
+  return styles;
+}
+
 function getDepth<T>(columns: NormalizedColumn<T>[]): number {
   if (columns.length === 0) {
     return 1;
@@ -211,7 +266,8 @@ function sortOrderFor<T>(
     return column.sortOrder;
   }
 
-  return sortStates[String(column.columnKey)] ?? column.defaultSortOrder;
+  const state = sortStates[String(column.columnKey)];
+  return state === undefined ? column.defaultSortOrder : state;
 }
 
 function filterValueFor<T>(
@@ -368,6 +424,9 @@ function TableRoot<T extends TableRecord = TableRecord>(
     bordered,
     size = "middle",
     pagination,
+    dataMode = "client",
+    rowFilter,
+    paginationRender,
     rowSelection,
     expandable,
     summary,
@@ -393,6 +452,7 @@ function TableRoot<T extends TableRecord = TableRecord>(
     () => leafColumns(normalizedColumns),
     [normalizedColumns],
   );
+  const pinStyles = useMemo(() => legacyPinStyles(leaves), [leaves]);
   const headerRows = useMemo(
     () => buildHeaderRows(normalizedColumns, getDepth(normalizedColumns)),
     [normalizedColumns],
@@ -403,8 +463,17 @@ function TableRoot<T extends TableRecord = TableRecord>(
   const [filterStates, setFilterStates] = useState<
     Record<string, FilterValue | null>
   >({});
-  const [internalCurrent, setInternalCurrent] = useState(1);
-  const [internalPageSize, setInternalPageSize] = useState(defaultPageSize);
+  const [internalCurrent, setInternalCurrent] = useState(
+    (pagination || undefined)?.defaultCurrent ?? 1,
+  );
+  const [internalPageSize, setInternalPageSize] = useState(
+    (pagination || undefined)?.defaultPageSize ?? defaultPageSize,
+  );
+  const [previousRowFilter, setPreviousRowFilter] = useState({ rowFilter });
+  if (previousRowFilter.rowFilter !== rowFilter) {
+    setPreviousRowFilter({ rowFilter });
+    setInternalCurrent(1);
+  }
   const [internalSelectedKeys, setInternalSelectedKeys] = useState<TableKey[]>(
     rowSelection?.defaultSelectedRowKeys ?? [],
   );
@@ -442,71 +511,107 @@ function TableRoot<T extends TableRecord = TableRecord>(
       order: sortOrderFor(column, sortStates) ?? null,
     };
   }, [leaves, sortStates]);
-  const filteredData = useMemo(() => {
-    return leaves.reduce<T[]>((records, column) => {
-      const values = filterValueFor(column, filterStates);
-
-      if (!values?.length || !column.onFilter) {
-        return records;
-      }
-
-      return records.filter((record) =>
-        values.some((value) => column.onFilter?.(value, record)),
-      );
-    }, dataSource);
-  }, [dataSource, filterStates, leaves]);
-  const sortedData = useMemo(() => {
-    const sorterColumn = leaves.find((column) =>
-      sortOrderFor(column, sortStates),
-    );
-    const order = sorterColumn ? sortOrderFor(sorterColumn, sortStates) : null;
-    const compare = sorterColumn ? sortCompare(sorterColumn.sorter) : undefined;
-
-    if (!sorterColumn || !order || !compare) {
-      return filteredData;
-    }
-
-    return [...filteredData].sort((first, second) => {
-      const result = compare(first, second);
-      return order === "descend" ? -result : result;
+  const definitions = useMemo(
+    (): ColumnDef<T>[] => [
+      {
+        id: legacyFilterColumn,
+        accessorFn: () => true,
+        filterFn: filterLegacyRow as FilterFn<T>,
+      },
+      ...leaves.map((column, index): ColumnDef<T> => {
+        const compare = sortCompare(column.sorter);
+        return {
+          id: `column-${index}`,
+          accessorFn: (row) => getValue(row, column.dataIndex),
+          enableSorting: compare !== undefined,
+          sortUndefined: false,
+          sortingFn: compare && ((a, b) => compare(a.original, b.original)),
+        };
+      }),
+    ],
+    [leaves],
+  );
+  const columnFilters = useMemo(() => {
+    const matchers = leaves.flatMap((column): LegacyRowFilter<T>[] => {
+      const values = activeFilters[String(column.columnKey)];
+      const matches = column.onFilter;
+      return values?.length && matches
+        ? [(row) => values.some((value) => matches(value, row))]
+        : [];
     });
-  }, [filteredData, leaves, sortStates]);
-  const paginationConfig = resolvePagination(pagination, sortedData.length);
+    return matchers.length || rowFilter
+      ? [
+          {
+            id: legacyFilterColumn,
+            value: { columnFilters: matchers, rowFilter },
+          },
+        ]
+      : [];
+  }, [activeFilters, leaves, rowFilter]);
+  const sorting = useMemo(() => {
+    const index = leaves.findIndex((column) => column === activeSorter.column);
+    return index !== -1 && sortCompare(leaves[index].sorter)
+      ? [{ id: `column-${index}`, desc: activeSorter.order === "descend" }]
+      : [];
+  }, [leaves, activeSorter]);
+  const paginationConfig = resolvePagination(pagination, dataSource.length);
   const pageSize = Math.max(
     1,
-    Math.floor(
-      paginationConfig?.pageSize ??
-        (internalPageSize === defaultPageSize
-          ? paginationConfig?.defaultPageSize
-          : internalPageSize) ??
-        defaultPageSize,
-    ),
+    Math.floor(paginationConfig?.pageSize ?? internalPageSize),
   );
+  const requestedPage = Math.max(
+    1,
+    Math.floor(paginationConfig?.current ?? internalCurrent),
+  );
+  const table = useReactTable<T>({
+    data: dataSource,
+    columns: definitions,
+    state: {
+      columnFilters,
+      sorting,
+      pagination: { pageIndex: requestedPage - 1, pageSize },
+    },
+    getCoreRowModel: coreRows as ReturnType<typeof getCoreRowModel<T>>,
+    getFilteredRowModel: filteredRows as ReturnType<
+      typeof getFilteredRowModel<T>
+    >,
+    getSortedRowModel: sortedRows as ReturnType<typeof getSortedRowModel<T>>,
+    getPaginationRowModel: paginatedRows as ReturnType<
+      typeof getPaginationRowModel<T>
+    >,
+    manualFiltering: dataMode === "server",
+    manualSorting: dataMode === "server",
+    manualPagination: dataMode === "server" || pagination === false,
+    autoResetPageIndex: false,
+  });
+  const sortedRowsModel = table.getPrePaginationRowModel();
+  const sortedData = useMemo(
+    () => sortedRowsModel.rows.map((row) => row.original),
+    [sortedRowsModel],
+  );
+  if (paginationConfig)
+    paginationConfig.total =
+      typeof pagination === "object" && pagination.total !== undefined
+        ? pagination.total
+        : sortedData.length;
   const pageCount = paginationConfig
-    ? Math.max(
-        1,
-        Math.ceil(
-          Math.max(0, paginationConfig.total ?? sortedData.length) / pageSize,
-        ),
-      )
+    ? Math.max(1, Math.ceil(Math.max(0, paginationConfig.total) / pageSize))
     : 1;
-  const current = paginationConfig
-    ? Math.min(
-        pageCount,
-        Math.max(
-          1,
-          Math.floor(
-            paginationConfig.current ??
-              internalCurrent ??
-              paginationConfig.defaultCurrent ??
-              1,
-          ),
-        ),
-      )
-    : 1;
-  const pageData = paginationConfig
-    ? sortedData.slice((current - 1) * pageSize, current * pageSize)
-    : sortedData;
+  const current = Math.min(requestedPage, pageCount);
+  if (current !== requestedPage) {
+    table.setOptions((options) => ({
+      ...options,
+      state: {
+        ...options.state,
+        pagination: { pageIndex: current - 1, pageSize },
+      },
+    }));
+  }
+  const rowModel = table.getRowModel();
+  const pageData = useMemo(
+    () => rowModel.rows.map((row) => row.original),
+    [rowModel],
+  );
   const selectedKeys = rowSelection?.selectedRowKeys ?? internalSelectedKeys;
   const selectedKeySet = new Set(normalizeKeys(selectedKeys));
   const expandedKeys = expandable?.expandedRowKeys ?? internalExpandedKeys;
@@ -563,7 +668,12 @@ function TableRoot<T extends TableRecord = TableRecord>(
     }
 
     const nextOrder = nextSortOrder(column, sortOrderFor(column, sortStates));
-    const nextSortStates = { [String(column.columnKey)]: nextOrder };
+    const nextSortStates = Object.fromEntries(
+      leaves.map((item) => [
+        String(item.columnKey),
+        item === column ? nextOrder : null,
+      ]),
+    );
     const nextSorter: SorterResult<T> = nextOrder
       ? {
           column,
@@ -785,6 +895,7 @@ function TableRoot<T extends TableRecord = TableRecord>(
         style={{
           width: column.width,
           textAlign: column.align,
+          ...pinStyles.get(column.columnKey),
           ...headerProps.style,
         }}
       >
@@ -845,7 +956,11 @@ function TableRoot<T extends TableRecord = TableRecord>(
         {...cellProps}
         key={String(column.columnKey)}
         className={cn(tableCellClass, column.className, cellProps.className)}
-        style={{ textAlign: column.align, ...cellProps.style }}
+        style={{
+          textAlign: column.align,
+          ...pinStyles.get(column.columnKey),
+          ...cellProps.style,
+        }}
       >
         {hasNode(rendered) ? rendered : null}
       </td>
@@ -961,7 +1076,10 @@ function TableRoot<T extends TableRecord = TableRecord>(
       <tbody>
         {bodyEmpty ? (
           <tr>
-            <td className={tableEmptyClass} colSpan={structuralColumnCount}>
+            <td
+              className={tableEmptyClass}
+              colSpan={Math.max(1, structuralColumnCount)}
+            >
               {locale?.emptyText ?? "No data"}
             </td>
           </tr>
@@ -969,7 +1087,7 @@ function TableRoot<T extends TableRecord = TableRecord>(
           pageData.map(renderRow)
         )}
       </tbody>
-      {renderSummary(summary, pageData, structuralColumnCount)}
+      {renderSummary(summary, pageData, Math.max(1, structuralColumnCount))}
     </table>
   );
 
@@ -1001,35 +1119,46 @@ function TableRoot<T extends TableRecord = TableRecord>(
       ) : null}
       {paginationConfig &&
       !(paginationConfig.hideOnSinglePage && pageCount <= 1) ? (
-        <nav className={tablePaginationClass} aria-label="Table pagination">
-          <button
-            type="button"
-            className={tablePaginationButtonClass}
-            disabled={paginationConfig.disabled || current <= 1}
-            onClick={() => changePage(current - 1)}
-          >
-            Previous
-          </button>
-          <span className={tablePaginationInfoClass}>
-            {paginationConfig.showTotal
-              ? paginationConfig.showTotal(
-                  paginationConfig.total ?? sortedData.length,
-                  [
-                    bodyEmpty ? 0 : (current - 1) * pageSize + 1,
-                    Math.min(current * pageSize, sortedData.length),
-                  ],
-                )
-              : `${current} / ${pageCount}`}
-          </span>
-          <button
-            type="button"
-            className={tablePaginationButtonClass}
-            disabled={paginationConfig.disabled || current >= pageCount}
-            onClick={() => changePage(current + 1)}
-          >
-            Next
-          </button>
-        </nav>
+        paginationRender ? (
+          paginationRender({
+            current,
+            pageSize,
+            total: paginationConfig.total ?? sortedData.length,
+            onChange: changePage,
+          })
+        ) : (
+          <nav className={tablePaginationClass} aria-label="Table pagination">
+            <button
+              type="button"
+              className={tablePaginationButtonClass}
+              disabled={paginationConfig.disabled || current <= 1}
+              onClick={() => changePage(current - 1)}
+            >
+              Previous
+            </button>
+            <span className={tablePaginationInfoClass}>
+              {paginationConfig.showTotal
+                ? paginationConfig.showTotal(
+                    paginationConfig.total ?? sortedData.length,
+                    [
+                      bodyEmpty ? 0 : (current - 1) * pageSize + 1,
+                      bodyEmpty
+                        ? 0
+                        : (current - 1) * pageSize + pageData.length,
+                    ],
+                  )
+                : `${current} / ${pageCount}`}
+            </span>
+            <button
+              type="button"
+              className={tablePaginationButtonClass}
+              disabled={paginationConfig.disabled || current >= pageCount}
+              onClick={() => changePage(current + 1)}
+            >
+              Next
+            </button>
+          </nav>
+        )
       ) : null}
     </div>
   );

@@ -93,6 +93,19 @@ describe("Pagination", () => {
     ).toBeTruthy();
   });
 
+  test("keeps the default single page without availability information", () => {
+    render(<Pagination current={3} showQuickJumper />);
+
+    expect(
+      screen.getByRole("button", { name: "Page 1", current: "page" }),
+    ).toBeTruthy();
+    expect(
+      screen
+        .getByRole("spinbutton", { name: "Jump to page" })
+        .getAttribute("max"),
+    ).toBe("1");
+  });
+
   test("supports size and className", () => {
     const { container } = render(
       <Pagination total={20} size="lg" className="custom-pagination" />,
@@ -177,7 +190,7 @@ describe("Pagination", () => {
 
     const size = screen.getByRole("combobox", { name: "Page size" });
 
-    expect(screen.getByRole("option", { name: "20", exact: true })).toBeTruthy();
+    expect(screen.getByRole("option", { name: "20" })).toBeTruthy();
 
     fireEvent.change(size, {
       target: { value: "20" },

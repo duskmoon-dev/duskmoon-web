@@ -60,7 +60,7 @@ describe("documentation categories", () => {
     const docs = getComponentDocs();
     const categoryIds = new Set(DOC_CATEGORIES.map(({ id }) => id));
 
-    expect(docs).toHaveLength(133);
+    expect(docs).toHaveLength(135);
     expect(new Set(docs.map(({ id }) => id)).size).toBe(docs.length);
     expect(new Set(docs.map(({ route }) => route)).size).toBe(docs.length);
     expect(docs.every(({ categoryId }) => categoryIds.has(categoryId))).toBe(
@@ -89,6 +89,15 @@ describe("documentation categories", () => {
     expect(doc?.categoryId).toBe("data-entry");
     expect(doc?.route).toBe("/utilities/form/");
     expect(doc?.importPath).toBe("@duskmoon-dev/components/json-schema-form");
+  });
+
+  test("links DataGrid's live examples from the Data Display catalog", () => {
+    const doc = getDocsByCategory()
+      .get("Data Display")
+      ?.find(({ id }) => id === "data-grid");
+    expect(doc?.title).toBe("DataGrid");
+    expect(doc?.route).toBe("/components/data-grid");
+    expect(doc?.importPath).toBe("@duskmoon-dev/components/data-grid");
   });
 
   test("keeps API references, art, and unknown targets explicit", () => {

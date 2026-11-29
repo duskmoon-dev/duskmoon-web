@@ -1,4 +1,13 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import {
+  createGridDefaults,
+  createViewSnapshot,
+  normalizeText,
+  normalizeView,
+  readViewSnapshot,
+  reduceGridState,
+  type ViewState,
+} from "@duskmoon-dev/data-grid-core";
 import {
   dmTableCardClass,
   dmTableColumnSettingClass,
@@ -11,10 +20,14 @@ import {
   dmTableTitleClass,
   getDmTableClasses,
 } from "../../classes/dm-table";
-import { Button } from "../button";
+import {
+  ColumnSettings,
+  type ColumnSettingsAction,
+} from "../data-grid/ColumnSettings";
+import { applyTableColumnView, tableColumnSpecs } from "./column-settings";
 import { Card } from "../card";
 import { DmPagination } from "../dm-pagination";
-import { DmSearch } from "../dm-search";
+import { DmSearch, type DmSearchItem } from "../dm-search";
 import { Table } from "../table";
 import type { TableRecord } from "../table/Table.types";
 import type {
@@ -76,6 +89,47 @@ function searchItems<T>(columns: DmTableColumnsType<T>) {
     }));
 }
 
+function searchValue(record: unknown, field: string) {
+  if (record != null && Object.hasOwn(Object(record), field)) {
+    return (record as Record<string, unknown>)[field];
+  }
+  return field
+    .split(/[.,]/)
+    .reduce<unknown>(
+      (value, part) =>
+        value == null ? undefined : (value as Record<string, unknown>)[part],
+      record,
+    );
+}
+
+function matchesSearch(
+  value: unknown,
+  expected: unknown,
+  type: DmSearchItem["search"]["type"],
+) {
+  if (expected === undefined || expected === null || expected === "")
+    return true;
+  if (type === "input") {
+    return (
+      value != null &&
+      normalizeText(String(value)).includes(normalizeText(String(expected)))
+    );
+  }
+  if (type === "input-number")
+    return value != null && Number(value) === Number(expected);
+  if (type === "dateRange" && Array.isArray(expected)) {
+    return (
+      value != null &&
+      (!expected[0] || String(value) >= String(expected[0])) &&
+      (!expected[1] || String(value) <= String(expected[1]))
+    );
+  }
+  if (type === "custom") return true;
+  return Array.isArray(expected)
+    ? !expected.length || expected.includes(value)
+    : value === expected;
+}
+
 export function DmTable<T extends TableRecord = TableRecord>({
   name,
   extra,
@@ -96,25 +150,89 @@ export function DmTable<T extends TableRecord = TableRecord>({
     () => mapAndFilter(inputColumns, filterDmTableColumn),
     [inputColumns],
   );
-  const [columns, setColumns] = useState(tableColumns);
-  const [columnSettingsOpen, setColumnSettingsOpen] = useState(false);
-  const items = searchProps?.items?.length
-    ? searchProps.items
-    : searchItems(inputColumns);
+  const specs = useMemo(() => tableColumnSpecs(tableColumns), [tableColumns]);
+  const defaults = useMemo(() => createGridDefaults(specs), [specs]);
+  const persistenceKey = columnState?.persistenceKey;
+  const [savedView, setSavedView] = useState<ViewState>();
+  useEffect(() => {
+    setSavedView(undefined);
+    if (!persistenceKey) return;
+    try {
+      const snapshot = globalThis.localStorage?.getItem(persistenceKey);
+      if (snapshot)
+        setSavedView(
+          readViewSnapshot(JSON.parse(snapshot), persistenceKey, specs).view,
+        );
+    } catch {
+      // The browser may restrict storage or a previously stored value may use another schema.
+    }
+  }, [persistenceKey]);
+  const view = useMemo(
+    () => normalizeView(savedView ?? defaults.view, specs),
+    [savedView, defaults, specs],
+  );
+  const columns = useMemo(
+    () =>
+      savedView
+        ? applyTableColumnView(tableColumns, view, defaults.view)
+        : tableColumns,
+    [savedView, tableColumns, view, defaults],
+  );
+  const items = useMemo(
+    () =>
+      searchProps?.items?.length
+        ? searchProps.items
+        : searchItems(inputColumns),
+    [inputColumns, searchProps?.items],
+  );
   const paginationObj = typeof pagination === "object" ? pagination : undefined;
-  const paginationProps = paginationObj
-    ? Object.fromEntries(
-        Object.entries(paginationObj).filter(([key]) => key !== "ref"),
-      )
-    : {};
-  const total = paginationObj?.total ?? dataSource?.length ?? 0;
+  const { ref: _paginationRef, ...paginationProps } = paginationObj ?? {};
+  const [filters, setFilters] = useState<Record<string, unknown>>();
+  const localSearch = props.dataMode !== "server" && !searchProps?.onSearch;
+  const rowFilter = useMemo(() => {
+    if (!localSearch || !filters) return props.rowFilter;
+    const allItems = searchProps?.fastFilterItem
+      ? [searchProps.fastFilterItem, ...items]
+      : items;
+    return (record: T) =>
+      (props.rowFilter?.(record) ?? true) &&
+      allItems.every((item) =>
+        matchesSearch(
+          searchValue(record, item.dataIndex),
+          filters[item.dataIndex],
+          item.search.type,
+        ),
+      );
+  }, [
+    filters,
+    items,
+    localSearch,
+    props.rowFilter,
+    searchProps?.fastFilterItem,
+  ]);
   const selectedTotal = rowSelection?.selectedRowKeys?.length ?? 0;
 
-  function resetColumns() {
-    setColumns(tableColumns);
-    onColumnsChange?.(tableColumns);
-    if (columnState?.persistenceKey) {
-      globalThis.localStorage?.removeItem(columnState.persistenceKey);
+  function changeColumns(action: ColumnSettingsAction) {
+    const state = { ...defaults, view };
+    const next = reduceGridState(state, action, specs, defaults);
+    if (next === state && action.type !== "reset") return;
+    setSavedView(action.type === "reset" ? undefined : next.view);
+    onColumnsChange?.(
+      applyTableColumnView(tableColumns, next.view, defaults.view),
+    );
+    if (!persistenceKey) return;
+    try {
+      if (action.type === "reset") {
+        globalThis.localStorage?.removeItem(persistenceKey);
+      } else {
+        const snapshot = createViewSnapshot(persistenceKey, 1, next.view);
+        globalThis.localStorage?.setItem(
+          persistenceKey,
+          JSON.stringify(snapshot),
+        );
+      }
+    } catch {
+      // The in-memory view remains usable when storage is restricted.
     }
   }
 
@@ -122,7 +240,24 @@ export function DmTable<T extends TableRecord = TableRecord>({
     <div className={getDmTableClasses({ className })}>
       {items.length > 0 || searchProps?.fastFilterItem ? (
         <Card className={dmTableSearchClass} padding="md">
-          <DmSearch {...searchProps} items={items} />
+          <DmSearch
+            {...searchProps}
+            items={items}
+            onSearch={
+              localSearch
+                ? (values) => {
+                    setFilters(values);
+                  }
+                : searchProps?.onSearch
+            }
+            onReset={
+              searchProps?.onReset &&
+              ((values) => {
+                if (localSearch) setFilters(values);
+                searchProps.onReset?.(values);
+              })
+            }
+          />
         </Card>
       ) : null}
       {indicators ? (
@@ -135,24 +270,14 @@ export function DmTable<T extends TableRecord = TableRecord>({
             <div className={dmTableExtraClass}>
               {extra}
               {columnSettingVisible ? (
-                <Button
-                  type="button"
-                  color="secondary"
-                  appearance="outline"
+                <ColumnSettings
                   className={dmTableColumnSettingClass}
-                  onClick={() => setColumnSettingsOpen((open) => !open)}
-                >
-                  Columns
-                </Button>
+                  columns={specs}
+                  view={view}
+                  onChange={changeColumns}
+                />
               ) : null}
             </div>
-          </div>
-        ) : null}
-        {columnSettingsOpen ? (
-          <div role="dialog" aria-label="Column settings">
-            <Button type="button" onClick={resetColumns}>
-              Reset columns
-            </Button>
           </div>
         ) : null}
         {tableExtra ? (
@@ -162,6 +287,7 @@ export function DmTable<T extends TableRecord = TableRecord>({
           {...props}
           dataSource={dataSource}
           rowSelection={rowSelection}
+          rowFilter={rowFilter}
           size={props.size ?? "small"}
           scroll={props.scroll ?? { x: 680 }}
           columns={columns}
@@ -172,21 +298,26 @@ export function DmTable<T extends TableRecord = TableRecord>({
                   defaultCurrent: paginationObj?.defaultCurrent,
                   pageSize: paginationObj?.pageSize,
                   defaultPageSize: paginationObj?.defaultPageSize,
-                  total,
+                  total: paginationObj?.total,
+                  disabled: paginationObj?.disabled,
                   onChange: paginationObj?.onChange,
                 }
               : false
           }
+          paginationRender={
+            pagination
+              ? (page) => (
+                  <DmPagination
+                    {...paginationProps}
+                    {...page}
+                    className={dmTablePaginationClass}
+                    selectedTotal={selectedTotal}
+                    showSizeChanger={paginationObj?.showSizeChanger ?? true}
+                  />
+                )
+              : undefined
+          }
         />
-        {pagination ? (
-          <DmPagination
-            {...paginationProps}
-            className={dmTablePaginationClass}
-            total={total}
-            selectedTotal={selectedTotal}
-            showSizeChanger
-          />
-        ) : null}
       </Card>
     </div>
   );

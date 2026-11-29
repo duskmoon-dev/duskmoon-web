@@ -124,6 +124,7 @@ const targetCategories: Record<string, DocCategoryId> = {
   carousel: "data-display",
   chat: "data-display",
   "chat-authoritative-queue": "data-display",
+  "data-grid": "data-display",
   descriptions: "data-display",
   image: "data-display",
   list: "data-display",

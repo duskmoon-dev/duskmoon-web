@@ -89,8 +89,8 @@ function getPageTokens(current: number, pageCount: number): PageToken[] {
   }, []);
 }
 
-function getSizeOptions(pageSize: number) {
-  return Array.from(new Set([...defaultPageSizeOptions, pageSize])).sort(
+function getSizeOptions(pageSize: number, options: readonly number[]) {
+  return Array.from(new Set([...options, pageSize])).sort(
     (first, second) => first - second,
   );
 }
@@ -102,11 +102,14 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
       defaultCurrent = 1,
       pageSize,
       defaultPageSize = 10,
-      total = 0,
+      total: suppliedTotal,
+      hasNextPage,
       onChange,
       disabled,
+      navigationDisabled = false,
       simple,
       showSizeChanger,
+      pageSizeOptions = defaultPageSizeOptions,
       showQuickJumper,
       showTotal,
       size = "md",
@@ -125,20 +128,24 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
       pageSize ?? internalPageSize,
       defaultPageSize,
     );
-    const pageCount = getPageCount(total, mergedPageSize);
-    const mergedCurrent = clampPage(
-      toPositiveInteger(current ?? internalCurrent, defaultCurrent),
-      pageCount,
+    const selectedPage = toPositiveInteger(
+      current ?? internalCurrent,
+      defaultCurrent,
     );
+    const total = suppliedTotal ?? 0;
+    const unknownTotal =
+      suppliedTotal === undefined && hasNextPage !== undefined;
+    const pageCount = unknownTotal ? null : getPageCount(total, mergedPageSize);
+    const maxPage = pageCount ?? selectedPage + (hasNextPage ? 1 : 0);
+    const mergedCurrent = clampPage(selectedPage, maxPage);
     const pageTokens = useMemo(
-      () => getPageTokens(mergedCurrent, pageCount),
+      () => (pageCount === null ? [] : getPageTokens(mergedCurrent, pageCount)),
       [mergedCurrent, pageCount],
     );
-    const range = getRange(mergedCurrent, mergedPageSize, total);
 
     function changePage(nextPage: number, nextPageSize = mergedPageSize) {
-      const nextPageCount = getPageCount(total, nextPageSize);
-      const normalizedPage = clampPage(nextPage, nextPageCount);
+      const limit = unknownTotal ? maxPage : getPageCount(total, nextPageSize);
+      const normalizedPage = clampPage(nextPage, limit);
 
       if (!isCurrentControlled) {
         setInternalCurrent(normalizedPage);
@@ -156,12 +163,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
         Number(event.currentTarget.value),
         mergedPageSize,
       );
-      const nextPage = clampPage(
-        mergedCurrent,
-        getPageCount(total, nextPageSize),
-      );
-
-      changePage(nextPage, nextPageSize);
+      changePage(mergedCurrent, nextPageSize);
     }
 
     function jumpToInputPage(value: string) {
@@ -170,6 +172,12 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
       const nextPage = Number(value);
 
       if (!Number.isFinite(nextPage)) {
+        return;
+      }
+      if (
+        unknownTotal &&
+        (!Number.isInteger(nextPage) || nextPage < 1 || nextPage > maxPage)
+      ) {
         return;
       }
 
@@ -182,11 +190,13 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
         return;
       }
 
+      event.preventDefault();
       jumpToInputPage(event.currentTarget.value);
     }
 
-    const previousDisabled = disabled || mergedCurrent <= 1;
-    const nextDisabled = disabled || mergedCurrent >= pageCount;
+    const navigationLocked = disabled || navigationDisabled;
+    const previousDisabled = navigationLocked || mergedCurrent <= 1;
+    const nextDisabled = navigationLocked || mergedCurrent >= maxPage;
 
     return (
       <nav
@@ -194,10 +204,10 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
         ref={ref}
         className={getPaginationClasses({ size, compact: simple, className })}
       >
-        {showTotal ? (
+        {showTotal && !unknownTotal ? (
           <div className={paginationInfoClass}>
             <span className={paginationInfoTextClass}>
-              {showTotal(total, range)}
+              {showTotal(total, getRange(mergedCurrent, mergedPageSize, total))}
             </span>
           </div>
         ) : null}
@@ -230,9 +240,9 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
               aria-label="Current page"
               type="number"
               min={1}
-              max={pageCount}
+              max={maxPage}
               value={quickJumpValue || String(mergedCurrent)}
-              disabled={disabled}
+              disabled={navigationLocked}
               onChange={(event) => setQuickJumpValue(event.currentTarget.value)}
               onKeyDown={handleQuickJumpKeyDown}
               onBlur={(event) => {
@@ -241,8 +251,19 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
                 }
               }}
             />
-            <span className={paginationInfoTextClass}>/ {pageCount}</span>
+            {pageCount !== null && (
+              <span className={paginationInfoTextClass}>/ {pageCount}</span>
+            )}
           </div>
+        ) : pageCount === null ? (
+          <span
+            className={getPaginationItemClasses({ active: true })}
+            aria-current="page"
+            aria-live="polite"
+          >
+            <span className="sr-only">Page </span>
+            {mergedCurrent}
+          </span>
         ) : (
           pageTokens.map((pageToken, index) =>
             pageToken === "ellipsis" ? (
@@ -257,9 +278,9 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
                 type="button"
                 className={getPaginationItemClasses({
                   active: pageToken === mergedCurrent,
-                  disabled,
+                  disabled: navigationLocked,
                 })}
-                disabled={disabled}
+                disabled={navigationLocked}
                 aria-current={pageToken === mergedCurrent ? "page" : undefined}
                 aria-label={`Page ${pageToken}`}
                 onClick={() => changePage(pageToken)}
@@ -313,7 +334,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
               disabled={disabled}
               onChange={handlePageSizeChange}
             >
-              {getSizeOptions(mergedPageSize).map((option) => (
+              {getSizeOptions(mergedPageSize, pageSizeOptions).map((option) => (
                 <option key={option} value={option}>
                   {option}
                 </option>
@@ -354,9 +375,9 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
               aria-label="Jump to page"
               type="number"
               min={1}
-              max={pageCount}
+              max={maxPage}
               value={quickJumpValue}
-              disabled={disabled}
+              disabled={navigationLocked}
               onChange={(event) => setQuickJumpValue(event.currentTarget.value)}
               onKeyDown={handleQuickJumpKeyDown}
             />

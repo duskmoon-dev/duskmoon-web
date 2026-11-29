@@ -399,3 +399,44 @@ allowHalf, min, max, and step where supported. `widgetNames`, `WidgetName`,
 contract; `compileForm` checks widget/type/config compatibility. Upload widgets
 submit JSON file metadata (`name`, `size`, `type`, `lastModified`), with file
 transfer owned by the application.
+
+## DataGrid
+
+Import the native grid and its standalone controls from `@duskmoon-dev/components/data-grid`. Import `@duskmoon-dev/components/styles.css` for the shared Core styles. Browse the runnable cases under **Components → DataGrid** in the React docs.
+
+```tsx
+import { DataGrid, type DataGridColumn } from "@duskmoon-dev/components/data-grid";
+
+type Order = { id: string; customer: string; amount: number };
+const columns: DataGridColumn<Order>[] = [
+  { id: "customer", field: "customer", label: "Customer", valueType: "text", searchable: true, filter: {}, sort: {} },
+  { id: "amount", field: "amount", label: "Amount", valueType: "number", filter: {}, sort: {} },
+];
+const getRowId = (order: Order) => order.id;
+
+<DataGrid
+  gridId="orders"
+  columns={columns}
+  rows={orders}
+  getRowId={getRowId}
+  selectable
+  defaultView={{ density: "compact", fontSize: 13 }}
+  virtual={{ height: 440, overscan: 5 }}
+/>
+```
+
+Supply `query`, `view`, or `selection` with their matching change callback to control that state. Defaults initialize the state and are used for explicit reset. Column and row arrays and callbacks should have stable references across renders. `renderCell` receives an original record and original field value and can render arbitrary React content. Keep state that needs to survive virtual row unmounts in application state keyed by the record ID. The viewport retains the focused row during scroll and receives focus when the focused row or cell disappears.
+
+When a remote owner acknowledges edits asynchronously, keep the accepted slices in `query`, `view` and `selection`. Pass unacknowledged proposals through `pendingState` to compose rapid actions while the table continues to render the accepted values. Clear each proposed slice when its owner accepts or rejects it.
+
+Type in the search bar for a quick keyword search. The sliders button opens **Advanced search**. Fill in several fields and select **Search** to apply the keyword and all conditions together. **Cancel** or Escape discards the draft. The **Query details** button beside the search bar shows the applied conditions and sort order on hover or click.
+
+For a custom list, pass the current keyword and a submit callback to `Search`. `FilterBar` accepts column definitions and emits typed rules through `onAdd`. Give `FilterChips` the current keyword and filter rules with removal callbacks. `ColumnSettings` consumes the current view and emits column actions. The `useDataGridModel` hook derives rows, ordered visible columns, and page information for a custom renderer.
+
+Set a column's `pin` to `"left"` or `"right"` to keep it visible during horizontal scrolling. Users can change the pinned side in **Columns**. Supplying `onRowAction` adds a right-pinned **Actions** column with an **Open** icon button. For additional actions, pass `rowActions` entries with a stable `name`, a short `label`, a `description`, and an optional React `icon`. Use an icon for each distinct action. Hover or keyboard focus shows its name and description. Clicking a button calls `onRowAction(row, rowId, name)`.
+
+In server mode an application can pass guarded `rows`, `rowCount` or `hasNextPage`, and loading and error state directly. To let the grid guard results, pass the application's expected `request` and the corresponding `result` envelope. Use a fresh instance ID for each mount and increment request IDs and result revisions. The backend should independently validate allowed fields and operators and include a stable ID as the final sort key. The current page selection operates on the loaded page and keeps selections from other pages by ID.
+
+Use a `DataGridHandle` ref to read or restore a versioned view snapshot, reset state, or scroll to a visible row ID. The application chooses where to store a snapshot. Set `pagination={false}` for an unpaginated result, which is useful when virtualizing the entire local dataset. To customize typography, use `defaultView.fontSize` or the Core table font variables. The fixed-row mode truncates body content to one row and measures the CSS-derived row height.
+
+Existing `Table`, `DmTable` and `DmProTable` consumers keep their column, renderer, summary and expandable props. Legacy `size="small"` maps to compact spacing and `size="large"` to comfortable spacing. Legacy pages are one-based. Use `dataMode="server"` on legacy table components when the source has already processed the page. `DmTable` renders one pager, and its Columns control lets users show, hide, size and pin columns. Grouped leaves retain their original positions. If a `DmSearch` search callback is supplied, it owns data fetching or filtering. Without it, the legacy table applies the built-in field controls to its client rows. The new DataGrid uses column metadata and zero-based queries.

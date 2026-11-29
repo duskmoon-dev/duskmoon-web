@@ -1,7 +1,8 @@
 import type { ComponentProps, ReactNode } from "react";
 
 export type PopoverPlacement = "top" | "bottom" | "left" | "right";
-export type PopoverTrigger = "hover" | "focus" | "click" | "contextmenu";
+export type PopoverTrigger =
+  "hover" | "focus" | "click" | "contextmenu" | "manual";
 
 export interface PopoverProps extends Omit<
   ComponentProps<"span">,

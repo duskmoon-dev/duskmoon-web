@@ -60,4 +60,26 @@ describe("DmTable", () => {
   test("exports table column filter helper", () => {
     expect(filterDmTableColumn(columns[2])).toBe(false);
   });
+
+  test("uses one custom pager for the displayed legacy page", () => {
+    const changes: Array<[number, number]> = [];
+    render(
+      <DmTable
+        columns={columns.slice(0, 2)}
+        dataSource={dataSource}
+        rowKey="id"
+        pagination={{
+          defaultCurrent: 2,
+          defaultPageSize: 1,
+          onChange: (page, size) => changes.push([page, size]),
+        }}
+      />,
+    );
+    expect(screen.getAllByRole("navigation")).toHaveLength(1);
+    expect(screen.getByText("Beta")).toBeTruthy();
+    expect(screen.queryByText("Alpha")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Previous page" }));
+    expect(screen.getByText("Alpha")).toBeTruthy();
+    expect(changes).toEqual([[1, 1]]);
+  });
 });

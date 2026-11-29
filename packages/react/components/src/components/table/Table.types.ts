@@ -153,6 +153,17 @@ export interface TableProps<T = TableRecord> extends Omit<
   bordered?: boolean;
   size?: TableSize;
   pagination?: false | TablePaginationConfig;
+  /** Use already filtered, sorted and paginated records supplied by the caller. */
+  dataMode?: "client" | "server";
+  /** Additional client-side predicate, combined with column filters. */
+  rowFilter?: (row: T) => boolean;
+  /** Render a pager for this table's pagination state. */
+  paginationRender?: (page: {
+    current: number;
+    pageSize: number;
+    total: number;
+    onChange: (current: number, pageSize: number) => void;
+  }) => ReactNode;
   rowSelection?: TableRowSelection<T>;
   expandable?: TableExpandableConfig<T>;
   summary?: (pageData: readonly T[]) => ReactNode;

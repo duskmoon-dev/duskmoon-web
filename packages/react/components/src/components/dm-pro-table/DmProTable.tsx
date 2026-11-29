@@ -1,12 +1,10 @@
 import React from "react";
 import {
-  dmProTableColumnSettingClass,
   dmProTableHeaderClass,
   dmProTableTitleClass,
   dmProTableToolbarClass,
   getDmProTableClasses,
 } from "../../classes/dm-pro-table";
-import { Button } from "../button";
 import { DmTable } from "../dm-table";
 import { DmToolbar } from "../dm-toolbar";
 import type { TableRecord } from "../table/Table.types";
@@ -25,6 +23,8 @@ export function DmProTable<T extends TableRecord = TableRecord>({
   columnSettingVisible,
   className,
   rowData,
+  onSortChanged,
+  onChange,
   ...props
 }: DmProTableProps<T>) {
   return (
@@ -38,22 +38,22 @@ export function DmProTable<T extends TableRecord = TableRecord>({
             ) : (
               renderToolbar(toolBarRender)
             )}
-            {columnSettingVisible ? (
-              <Button
-                type="button"
-                color="secondary"
-                appearance="outline"
-                className={dmProTableColumnSettingClass}
-              >
-                Columns
-              </Button>
-            ) : null}
           </div>
         </div>
       ) : null}
       <DmTable
         {...props}
-        columnSettingVisible={showTitleBar ? false : columnSettingVisible}
+        columnSettingVisible={columnSettingVisible ?? !showTitleBar}
+        onChange={(pagination, filters, sorter, extra) => {
+          onChange?.(pagination, filters, sorter, extra);
+          if (extra.action === "sort") {
+            onSortChanged?.(
+              sorter.order
+                ? [{ columnKey: sorter.columnKey, order: sorter.order }]
+                : [],
+            );
+          }
+        }}
         dataSource={rowData}
       />
     </div>

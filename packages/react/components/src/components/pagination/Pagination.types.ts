@@ -16,10 +16,15 @@ export interface PaginationProps extends Omit<
   pageSize?: number;
   defaultPageSize?: number;
   total?: number;
+  /** Enables unknown-total navigation when total is omitted. */
+  hasNextPage?: boolean;
   onChange?: (page: number, pageSize: number) => void;
   disabled?: boolean;
+  /** Disable page navigation while leaving page size changes available. */
+  navigationDisabled?: boolean;
   simple?: boolean;
   showSizeChanger?: boolean;
+  pageSizeOptions?: readonly number[];
   showQuickJumper?: boolean;
   showTotal?: PaginationShowTotal;
   size?: PaginationSize;

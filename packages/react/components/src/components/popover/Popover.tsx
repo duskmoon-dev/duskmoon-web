@@ -39,6 +39,8 @@ function getHandlersByTrigger(
   open: boolean,
   setOpen: (nextOpen: boolean) => void,
 ): PopoverTriggerHandlers {
+  if (trigger === "manual") return {};
+
   if (trigger === "hover") {
     return {
       onMouseEnter: () => setOpen(true),

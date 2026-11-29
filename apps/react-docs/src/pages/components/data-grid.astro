@@ -1,0 +1,81 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import DocsNavigation from "../../components/DocsNavigation.astro";
+import { LocalDataGrid, DenseDataGrid, ServerDataGrid, LargeDataGrid } from "../../components/DataGridExamples";
+import { getComponentDocs } from "../../lib/component-docs";
+import { categoriesForSection } from "../../lib/docs-sections";
+
+const categories = categoriesForSection("components", getComponentDocs());
+const pageLinks = [
+  { href: "#overview", label: "Overview" },
+  { href: "#local-data", label: "Local data" },
+  { href: "#saved-view", label: "Compact table and saved view" },
+  { href: "#server-data", label: "Server data" },
+  { href: "#virtualized-data", label: "Virtualized data" },
+];
+---
+
+<DocsLayout title="DataGrid" description="Native React data grid, query controls, and column settings">
+  <div class="doc-shell" data-docs-browser>
+    <DocsNavigation categories={categories} currentId="data-grid" section="components" pageLinks={pageLinks} />
+    <article class="doc-content grid-examples">
+      <header id="overview" class="doc-title">
+        <h1>DataGrid</h1>
+        <p>Search, filter, sort and select records with <code>@duskmoon-dev/components/data-grid</code>.</p>
+      </header>
+
+      <section id="local-data">
+        <h2>Local data</h2>
+        <p>Type Alpha or 中文 to search, or press Enter to search immediately. Use Advanced search to combine filters, such as a Name match and an Amount range starting at zero. Hold Shift while sorting to add a sort rule. Selection persists across pages.</p>
+        <LocalDataGrid client:load />
+      </section>
+      <section id="saved-view">
+        <DenseDataGrid client:load />
+      </section>
+      <section id="server-data">
+        <h2>Server data</h2>
+        <p>This source alternates slow and fast responses. Type to search or press Enter to submit two different searches in succession. Switch to known totals or simulate an error, then retry.</p>
+        <ServerDataGrid client:load />
+      </section>
+      <section id="virtualized-data">
+        <h2>Virtualized data</h2>
+        <p>Load the seeded 12-column dataset, jump to a stable row ID, then change density or font size while scrolled.</p>
+        <LargeDataGrid client:load />
+      </section>
+    </article>
+  </div>
+</DocsLayout>
+
+<style>
+  .grid-examples {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+  }
+  .grid-examples > section {
+    min-width: 0;
+  }
+  .grid-examples h2,
+  #saved-view :global(.record-demo-heading h2) {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+  .grid-examples p,
+  #saved-view :global(.record-demo-intro) {
+    max-width: 80ch;
+    overflow-wrap: anywhere;
+    margin: 0.4rem 0 1rem;
+    color: var(--dm-muted);
+  }
+  #saved-view :global(.record-demo-heading) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  #saved-view :global(.record-demo-actions) {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+</style>

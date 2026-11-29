@@ -222,6 +222,16 @@ function readManifest(): Manifest {
   return JSON.parse(fs.readFileSync(manifestPath, "utf8")) as Manifest;
 }
 
+const dataGridTarget: Target = {
+  id: "data-grid",
+  kind: "standard-component",
+  source: "duskmoon",
+  exportName: "DataGrid",
+  directory: "data-grid",
+  packageSubpath: "./data-grid",
+  status: "implemented",
+};
+
 function titleCase(id: string) {
   return id
     .split("-")
@@ -2269,11 +2279,11 @@ function toDoc(target: Target): ComponentDoc {
 
 export function getComponentDocs() {
   const manifest = readManifest();
-  return [
-    ...manifest.publicTargets,
-    ...manifest.internalTargets,
-    ...artComponentTargets,
-  ]
+  const targets = [...manifest.publicTargets, ...manifest.internalTargets];
+  if (!targets.some(({ id }) => id === dataGridTarget.id)) {
+    targets.push(dataGridTarget);
+  }
+  return [...targets, ...artComponentTargets]
     .filter((target) => target.status === "implemented")
     .map(toDoc)
     .sort((a, b) => a.id.localeCompare(b.id));
