@@ -51,6 +51,9 @@ import {
   registerGridColumn,
   registerGridColumnGroup,
   registerProDataGrid,
+  registerGridSearch,
+  registerGridFilter,
+  registerGridColumnSettings,
 } from '@duskmoon-dev/el-pro-data-grid';
 import { register as registerCodeBlock } from '@duskmoon-dev/el-code-block';
 import { register as registerFormGroup } from '@duskmoon-dev/el-form-group';
@@ -134,9 +137,12 @@ registerBottomSheet();
 registerPopover();
 registerDatetime();
 registerTable();
-registerProDataGrid();
 registerGridColumn();
 registerGridColumnGroup();
+registerProDataGrid();
+registerGridSearch();
+registerGridFilter();
+registerGridColumnSettings();
 registerMarkdownInput();
 registerSelect();
 registerCascader();

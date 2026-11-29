@@ -224,4 +224,17 @@ const version = `v${pkg.version}`;
       display: none;
     }
   }
+
+  @media (max-width: 480px) {
+    .header-content {
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      gap: 0.5rem 0.75rem;
+      padding-inline: 1rem;
+    }
+
+    .header-nav {
+      flex-basis: calc(100% - 3rem);
+    }
+  }
 </style>

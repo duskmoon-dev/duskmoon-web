@@ -19,7 +19,7 @@
     "prebuild": "bun run clean",
     "build": "bun run build:esm && bun run build:cjs && bun run build:types",
     "build:esm": "bun build ./src/index.ts --outdir ./dist/esm --format esm --sourcemap",
-    "build:cjs": "bun build ./src/index.ts --outdir ./dist/cjs --format cjs --sourcemap",
+    "build:cjs": "bun build ./src/index.ts --outdir ./dist/cjs --format cjs --sourcemap && bun -e 'await Bun.write(\"./dist/cjs/package.json\", JSON.stringify({ type: \"commonjs\" }))'",
     "build:types": "tsc --emitDeclarationOnly --outDir ./dist/types",
     "dev": "bun build ./src/index.ts --outdir ./dist/esm --format esm --sourcemap --watch",
     "clean": "del-cli dist",

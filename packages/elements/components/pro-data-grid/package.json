@@ -18,13 +18,14 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "THIRD_PARTY_NOTICES.txt"
   ],
   "scripts": {
     "prebuild": "bun run clean",
     "build": "bun run build:esm && bun run build:cjs && bun run build:types",
-    "build:esm": "bun build ./src/index.ts ./src/register.ts --outdir ./dist/esm --format esm --sourcemap --external @duskmoon-dev/el-base",
-    "build:cjs": "bun build ./src/index.ts ./src/register.ts --outdir ./dist/cjs --format cjs --sourcemap --external @duskmoon-dev/el-base",
+    "build:esm": "bun build ./src/index.ts ./src/register.ts --outdir ./dist/esm --format esm --splitting --sourcemap --external @duskmoon-dev/el-base --external @duskmoon-dev/data-grid-core --external @duskmoon-dev/data-grid-core/browser",
+    "build:cjs": "bun build ./src/index.ts --outdir ./dist/cjs --format cjs --sourcemap --external @duskmoon-dev/el-base && cp ./src/register.cjs ./dist/cjs/register.js && bun -e 'await Bun.write(\"./dist/cjs/package.json\", JSON.stringify({ type: \"commonjs\" }))'",
     "build:types": "tsc --emitDeclarationOnly --outDir ./dist/types",
     "dev": "bun build ./src/index.ts --outdir ./dist/esm --format esm --sourcemap --external @duskmoon-dev/el-base --watch",
     "clean": "del-cli dist",
@@ -37,7 +38,8 @@
     "lint:fix": "eslint src --fix"
   },
   "dependencies": {
-    "@duskmoon-dev/el-base": "2.4.0"
+    "@duskmoon-dev/el-base": "2.4.0",
+    "@duskmoon-dev/data-grid-core": "2.3.0"
   },
   "devDependencies": {
     "typescript": "6.0.3"

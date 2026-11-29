@@ -15,6 +15,14 @@
  */
 
 import { BaseElement } from '@duskmoon-dev/el-base';
+import type {
+  DataResult,
+  GridAction,
+  GridState as ProtocolGridState,
+  ViewSnapshot,
+} from '@duskmoon-dev/data-grid-core';
+import { DataGridElementRuntime, type GridElementConfig } from './data-grid.js';
+import { dataGridStyles } from './styles/data-grid.css.js';
 import { VirtualScroller } from './core/virtual-scroller.js';
 import { SortEngine } from './core/sort-engine.js';
 import { FilterEngine } from './core/filter-engine.js';
@@ -77,6 +85,7 @@ import type { ElDmGridColumnGroup } from './grid-column-group.js';
 
 export class ElDmProDataGrid extends BaseElement {
   static properties = {
+    gridConfig: { type: Object, attribute: false as const },
     rowHeight: { type: Number, reflect: true, attribute: 'row-height', default: 40 },
     headerHeight: { type: Number, reflect: true, attribute: 'header-height', default: 48 },
     pageSize: { type: Number, reflect: true, attribute: 'page-size', default: 0 },
@@ -190,6 +199,19 @@ export class ElDmProDataGrid extends BaseElement {
     },
   };
 
+  declare gridConfig?: GridElementConfig;
+
+  #runtime?: DataGridElementRuntime;
+  #savedRuntime?: { id: string; state: ProtocolGridState };
+  #legacyListeners?: AbortController;
+  #legacyDrag?: AbortController;
+  #legacyScrollTop = 0;
+  #legacyDataDirty = false;
+  #onColumnDefChange = () => {
+    this.#readColumnChildren();
+    this.#renderContent();
+  };
+
   // ─── Private State ───────────────────────────
 
   #data: Row[] = [];
@@ -263,6 +285,7 @@ export class ElDmProDataGrid extends BaseElement {
     super();
     this.attachStyles([
       gridStyles,
+      dataGridStyles,
       headerStyles,
       cellStyles,
       paginationStyles,
@@ -300,6 +323,11 @@ export class ElDmProDataGrid extends BaseElement {
 
   set data(value: Row[]) {
     this.#data = value;
+    if (this.gridConfig) {
+      this.#legacyDataDirty = true;
+      if (this.isConnected) this.update();
+      return;
+    }
     this.#processData();
     this.#renderContent();
   }
@@ -325,7 +353,7 @@ export class ElDmProDataGrid extends BaseElement {
 
   set sortModel(value: SortItem[]) {
     this.#sortModel = value;
-    this.#columnController.applySortModel(value);
+    if (!this.gridConfig) this.#columnController.applySortModel(value);
     this.#processData();
     this.#renderContent();
     this.emit('sort-change', { sortModel: value });
@@ -343,12 +371,45 @@ export class ElDmProDataGrid extends BaseElement {
   }
 
   get selectedRows(): Row[] {
-    return this.#selectionManager.getSelectedRows(this.#processedRows);
+    return (
+      this.#runtime?.selectedRows ?? this.#selectionManager.getSelectedRows(this.#processedRows)
+    );
   }
 
   // ─── Public Methods ──────────────────────────
 
+  get gridState(): ProtocolGridState | undefined {
+    return this.#runtime?.state;
+  }
+
+  dispatchGridAction(action: GridAction): void {
+    this.#runtime?.dispatch(action);
+  }
+
+  applyGridResult(result: DataResult<Row>): boolean {
+    if (!this.gridConfig || !this.isConnected) return false;
+    // Honor a controlled query set in the same turn before accepting a response.
+    if (this.#runtime?.config !== this.gridConfig) this.update();
+    return this.#runtime?.applyResult(result) ?? false;
+  }
+
+  getViewSnapshot(): ViewSnapshot | undefined {
+    return this.#runtime?.getViewSnapshot();
+  }
+
+  restoreViewSnapshot(snapshot: unknown): void {
+    this.#runtime?.restoreView(snapshot);
+  }
+
+  scrollToRowId(id: string): void {
+    this.#runtime?.scrollToRow(id);
+  }
+
   setQuickFilterText(text: string): void {
+    if (this.#runtime) {
+      this.#runtime.dispatch({ type: 'keyword', keyword: text });
+      return;
+    }
     this.#quickFilter.text = text;
     this.#processData();
     this.#renderContent();
@@ -356,16 +417,24 @@ export class ElDmProDataGrid extends BaseElement {
   }
 
   getQuickFilterText(): string {
-    return this.#quickFilter.text;
+    return this.#runtime?.state.query.keyword ?? this.#quickFilter.text;
   }
 
   scrollToRow(index: number): void {
+    if (this.#runtime) {
+      this.#runtime.scrollToIndex(index);
+      return;
+    }
     if (!this.#viewport) return;
     const top = this.#scroller.getScrollTopForRow(index);
     this.#viewport.scrollTop = top;
   }
 
   selectAll(): void {
+    if (this.#runtime) {
+      this.#runtime.setPageSelected(true);
+      return;
+    }
     const { added } = this.#selectionManager.selectAll(this.#processedRows);
     this.#renderContent();
     this.emit('selection-change', {
@@ -376,6 +445,10 @@ export class ElDmProDataGrid extends BaseElement {
   }
 
   deselectAll(): void {
+    if (this.#runtime) {
+      this.#runtime.setPageSelected(false);
+      return;
+    }
     const { removed } = this.#selectionManager.deselectAll(this.#processedRows);
     this.#renderContent();
     this.emit('selection-change', {
@@ -423,6 +496,7 @@ export class ElDmProDataGrid extends BaseElement {
   // ─── Editing API ──────────────────────────
 
   startEditingCell(rowIndex: number, field: string, keyChar?: string): void {
+    if (this.gridConfig) return;
     const row = this.#paginatedRows[rowIndex];
     const colState = this.#columnController.getColumn(field);
     if (!row || !colState) return;
@@ -434,6 +508,7 @@ export class ElDmProDataGrid extends BaseElement {
   }
 
   stopEditingCell(cancel = false): void {
+    if (this.gridConfig) return;
     const change = this.#cellEditor.stopEditing(cancel);
     if (change) {
       this.#applyCellChange(change);
@@ -442,6 +517,7 @@ export class ElDmProDataGrid extends BaseElement {
   }
 
   undo(): CellChange | null {
+    if (this.gridConfig) return null;
     const change = this.#undoRedo.undo();
     if (change) {
       this.#applyCellChange(change, false);
@@ -451,6 +527,7 @@ export class ElDmProDataGrid extends BaseElement {
   }
 
   redo(): CellChange | null {
+    if (this.gridConfig) return null;
     const change = this.#undoRedo.redo();
     if (change) {
       this.#applyCellChange(change, false);
@@ -684,9 +761,7 @@ export class ElDmProDataGrid extends BaseElement {
     remove: Row[];
   } {
     const { rows, result } = this.#transactionManager.apply(this.#data, tx);
-    this.#data = rows;
-    this.#processData();
-    this.#renderContent();
+    this.data = rows;
     this.emit('row-data-updated', {
       add: result.add,
       update: result.update.map((u) => u.newRow),
@@ -759,34 +834,73 @@ export class ElDmProDataGrid extends BaseElement {
 
   // ─── Lifecycle ───────────────────────────────
 
-  override connectedCallback(): void {
-    super.connectedCallback();
-    this.#readColumnChildren();
-    this.addEventListener('column-def-change', () => this.#readColumnChildren());
-    this.#setupInitialRender();
-  }
-
   override disconnectedCallback(): void {
     super.disconnectedCallback();
-    this.#resizeObserver?.disconnect();
-    if (this.#animFrameId !== null) {
-      cancelAnimationFrame(this.#animFrameId);
+    if (this.#runtime) {
+      this.#savedRuntime = { id: this.#runtime.id, state: this.#runtime.state };
+      this.#runtime.destroy();
+      this.#runtime = undefined;
     }
+    this.#releaseLegacy();
+  }
+
+  #releaseLegacy(): void {
+    if (this.#viewport) this.#legacyScrollTop = this.#viewport.scrollTop;
+    this.removeEventListener('column-def-change', this.#onColumnDefChange);
+    this.#legacyListeners?.abort();
+    this.#legacyDrag?.abort();
+    this.#resizeObserver?.disconnect();
+    if (this.#animFrameId !== null) cancelAnimationFrame(this.#animFrameId);
+    this.#animFrameId = null;
     this.#focusManager.detach();
     this.#columnMenu.close();
     for (const timer of this.#filterDebounceTimers.values()) clearTimeout(timer);
     this.#filterDebounceTimers.clear();
     if (this.#quickFilterDebounceTimer) clearTimeout(this.#quickFilterDebounceTimer);
+    this.#viewport = this.#scrollContainer = this.#body = this.#headerRow = null;
+    this.#paginationEl = this.#floatingFilterRow = this.#quickFilterBar = null;
   }
 
   // ─── Rendering (overrides BaseElement) ───────
 
   protected override update(): void {
-    // Initial DOM creation — called once by BaseElement connectedCallback
+    const config = this.gridConfig;
+    if (config) {
+      if (
+        !this.#runtime ||
+        config.id !== this.#runtime.id ||
+        (config.mode ?? 'client') !== this.#runtime.mode
+      ) {
+        this.#legacyDataDirty = true;
+        this.#cellEditor.cancelEditing();
+        this.#releaseLegacy();
+        this.#runtime?.destroy();
+        const saved = this.#savedRuntime?.id === config.id ? this.#savedRuntime.state : undefined;
+        this.#savedRuntime = undefined;
+        this.#runtime = new DataGridElementRuntime(this, config, this.#data, saved);
+      }
+      this.#runtime.update(
+        config,
+        this.#data,
+        this.hasAttribute('loading'),
+        this.getAttribute('empty-text') ?? 'No data',
+      );
+      return;
+    }
+    if (this.#runtime) {
+      this.#runtime.destroy();
+      this.#runtime = undefined;
+    }
+    this.#savedRuntime = undefined;
     if (!this.#viewport) {
+      this.#readColumnChildren();
+      this.#columnController.applySortModel(this.#sortModel);
+      if (this.#legacyDataDirty) this.#processData();
       this.shadowRoot.innerHTML = this.#renderShell();
       this.#cacheElements();
       this.#setupListeners();
+      this.addEventListener('column-def-change', this.#onColumnDefChange);
+      this.#setupInitialRender();
     }
     this.#renderContent();
   }
@@ -800,8 +914,12 @@ export class ElDmProDataGrid extends BaseElement {
 
   #setupInitialRender(): void {
     // Wait a frame to get layout dimensions
+    const viewport = this.#viewport;
+    if (!viewport) return;
     requestAnimationFrame(() => {
+      if (this.gridConfig || this.#viewport !== viewport) return;
       this.#updateViewportSize();
+      viewport.scrollTop = this.#legacyScrollTop;
       this.#renderContent();
     });
   }
@@ -813,10 +931,11 @@ export class ElDmProDataGrid extends BaseElement {
     const defs: ColumnDef[] = [];
     for (const child of Array.from(this.children)) {
       if (child.tagName === 'EL-DM-GRID-COLUMN') {
-        defs.push((child as ElDmGridColumn).columnDef);
+        const column = (child as ElDmGridColumn).columnDef;
+        if (column) defs.push(column);
       } else if (child.tagName === 'EL-DM-GRID-COLUMN-GROUP') {
         const group = child as ElDmGridColumnGroup;
-        for (const colDef of group.columnDefs) {
+        for (const colDef of group.columnDefs ?? []) {
           defs.push(colDef);
         }
       }
@@ -867,6 +986,10 @@ export class ElDmProDataGrid extends BaseElement {
   }
 
   #setupListeners(): void {
+    const controller = new AbortController();
+    this.#legacyListeners = controller;
+    const { signal } = controller;
+
     // Scroll handler — uses requestAnimationFrame for smooth rendering
     this.#viewport?.addEventListener('scroll', () => {
       if (this.#animFrameId !== null) return;
@@ -1074,16 +1197,20 @@ export class ElDmProDataGrid extends BaseElement {
     });
 
     // Group panel chip removal
-    this.shadowRoot?.addEventListener('click', (e) => {
-      const removeBtn = (e.target as HTMLElement).closest(
-        '[data-remove-group]',
-      ) as HTMLElement | null;
-      if (removeBtn) {
-        const field = removeBtn.dataset.removeGroup!;
-        const newCols = this.#rowGrouping.groupColumns.filter((f) => f !== field);
-        this.rowGroupColumns = newCols;
-      }
-    });
+    this.shadowRoot?.addEventListener(
+      'click',
+      (e) => {
+        const removeBtn = (e.target as HTMLElement).closest(
+          '[data-remove-group]',
+        ) as HTMLElement | null;
+        if (removeBtn) {
+          const field = removeBtn.dataset.removeGroup!;
+          const newCols = this.#rowGrouping.groupColumns.filter((f) => f !== field);
+          this.rowGroupColumns = newCols;
+        }
+      },
+      { signal },
+    );
 
     // Cell selection via mousedown + drag
     this.#body?.addEventListener('mousedown', (e) => {
@@ -1138,27 +1265,40 @@ export class ElDmProDataGrid extends BaseElement {
         this.emit('cell-selection-change', { ranges: this.#cellSelection.ranges });
       };
 
-      document.addEventListener('mousemove', onMouseMove);
-      document.addEventListener('mouseup', onMouseUp);
+      this.#legacyDrag?.abort();
+      this.#legacyDrag = new AbortController();
+      const options = { signal: this.#legacyDrag.signal };
+      document.addEventListener('mousemove', onMouseMove, options);
+      document.addEventListener('mouseup', onMouseUp, options);
     });
 
     // Undo/Redo keyboard shortcut (Ctrl+Z / Ctrl+Shift+Z)
-    this.addEventListener('keydown', (e) => {
-      const event = e as KeyboardEvent;
-      if ((event.ctrlKey || event.metaKey) && event.key === 'z') {
-        event.preventDefault();
-        if (event.shiftKey) {
-          this.redo();
-        } else {
-          this.undo();
+    this.addEventListener(
+      'keydown',
+      (e) => {
+        const event = e as KeyboardEvent;
+        if ((event.ctrlKey || event.metaKey) && event.key === 'z') {
+          event.preventDefault();
+          if (event.shiftKey) {
+            this.redo();
+          } else {
+            this.undo();
+          }
         }
-      }
-    });
+      },
+      { signal },
+    );
   }
 
   // ─── Private: Data Processing ────────────────
 
   #processData(): void {
+    if (this.gridConfig) {
+      // Reconcile changes to legacy settings when that renderer next owns the grid.
+      this.#legacyDataDirty = true;
+      return;
+    }
+    this.#legacyDataDirty = false;
     let rows = [...this.#data];
     const colDefs = this.#columnController.columns.map((c) => c.def);
 
@@ -1261,10 +1401,11 @@ export class ElDmProDataGrid extends BaseElement {
   // ─── Private: Rendering ──────────────────────
 
   #renderContent(): void {
-    if (this.#isRendering) return;
+    if (this.#isRendering || this.gridConfig) return;
     this.#isRendering = true;
     queueMicrotask(() => {
       this.#isRendering = false;
+      if (this.gridConfig || !this.isConnected) return;
       this.#renderGroupPanel();
       this.#renderQuickFilterBar();
       this.#renderHeader();
@@ -1762,8 +1903,11 @@ export class ElDmProDataGrid extends BaseElement {
       document.removeEventListener('mouseup', onMouseUp);
     };
 
-    document.addEventListener('mousemove', onMouseMove);
-    document.addEventListener('mouseup', onMouseUp);
+    this.#legacyDrag?.abort();
+    this.#legacyDrag = new AbortController();
+    const options = { signal: this.#legacyDrag.signal };
+    document.addEventListener('mousemove', onMouseMove, options);
+    document.addEventListener('mouseup', onMouseUp, options);
   }
 
   // ─── Private: Pagination Rendering ──────────

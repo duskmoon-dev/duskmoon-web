@@ -8,6 +8,16 @@ export { ElDmProDataGrid, registerProDataGrid } from './pro-data-grid.js';
 export { ElDmGridColumn, registerGridColumn } from './grid-column.js';
 export { ElDmGridColumnGroup, registerGridColumnGroup } from './grid-column-group.js';
 export * from './types.js';
+export { ElDmGridSearch, registerGridSearch } from './grid-search.js';
+export { ElDmGridFilter, ElDmGridFilterChips, registerGridFilter } from './grid-filter.js';
+export { ElDmGridColumnSettings, registerGridColumnSettings } from './grid-column-settings.js';
+export type { GridSearchMode } from './grid-search.js';
+export type {
+  GridElementColumn,
+  GridElementConfig,
+  GridElementRequest,
+  GridElementRowAction,
+} from './data-grid.js';
 
 // Core engines (for advanced usage / testing)
 export { VirtualScroller } from './core/virtual-scroller.js';
@@ -88,9 +98,15 @@ export type {
 import { registerProDataGrid } from './pro-data-grid.js';
 import { registerGridColumn } from './grid-column.js';
 import { registerGridColumnGroup } from './grid-column-group.js';
+import { registerGridSearch } from './grid-search.js';
+import { registerGridFilter } from './grid-filter.js';
+import { registerGridColumnSettings } from './grid-column-settings.js';
 
 export function register(): void {
-  registerProDataGrid();
   registerGridColumn();
   registerGridColumnGroup();
+  registerProDataGrid();
+  registerGridSearch();
+  registerGridFilter();
+  registerGridColumnSettings();
 }

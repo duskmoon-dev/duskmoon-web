@@ -9,6 +9,10 @@
  * // <el-dm-pro-data-grid>
  * // <el-dm-grid-column>
  * // <el-dm-grid-column-group>
+ * // <el-dm-grid-search>
+ * // <el-dm-grid-filter>
+ * // <el-dm-grid-filter-chips>
+ * // <el-dm-grid-column-settings>
  * ```
  */
 import { register } from './index.js';

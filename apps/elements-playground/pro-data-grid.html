@@ -50,6 +50,28 @@
   {{> page-header}}
 
   <section>
+    <h2>DataGrid v1 · Local data</h2>
+    <p>Search, filter, sort, and select records. Shift-click a second column to add it to the sort. Open Grid settings to adjust your view. Try the <a href="data-grid.html">Orders demo</a> for editing across pages.</p>
+    <div class="controls">
+      <button id="v1-save" type="button">Save view</button>
+      <button id="v1-restore" type="button">Restore view</button>
+      <span id="v1-selection" aria-live="polite"></span>
+    </div>
+    <el-dm-pro-data-grid id="grid-v1-local"></el-dm-pro-data-grid>
+  </section>
+  <section>
+    <h2>Virtual rows</h2>
+    <p>Scroll through all 1,000 records and change density or text size.</p>
+    <el-dm-pro-data-grid id="grid-v1-virtual"></el-dm-pro-data-grid>
+  </section>
+  <section>
+    <h2>Server data</h2>
+    <p>The simulated source returns one page at a time with an unknown total. Submit “slow” followed by another query to exercise late responses. Submit “retry” to exercise an error and retry.</p>
+    <el-dm-pro-data-grid id="grid-v1-server"></el-dm-pro-data-grid>
+  </section>
+  <script type="module" src="./data-grid-demo.ts"></script>
+
+  <section>
     <h2>Basic Grid with Virtual Scrolling</h2>
     <p>1,000 rows rendered with virtual scrolling — only visible rows are in the DOM.</p>
     <div class="demo-grid">
@@ -143,7 +165,7 @@
   </section>
 
   <script type="module">
-    import { register } from '../../packages/elements/components/pro-data-grid/src/index.ts';
+    import { register } from '@duskmoon-dev/el-pro-data-grid';
     register();
 
     // ─── Sample Data ────────────────────────────

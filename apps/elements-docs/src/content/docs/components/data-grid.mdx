@@ -1,0 +1,70 @@
+---
+title: Data Grid
+description: Search, filter, sort and edit orders with the native Elements Data Grid.
+order: 2
+section: data-display
+component: "@duskmoon-dev/el-pro-data-grid"
+---
+
+import OrdersGridDemo from '../../../components/OrdersGridDemo.astro';
+
+# Data Grid
+
+Use quick search to find orders, or open **Advanced search** to add conditions. The gear opens display and column settings. Select orders on more than one page to edit fields or confirm removal in one operation.
+
+<OrdersGridDemo />
+
+## Set up the grid
+
+Install `@duskmoon-dev/el-pro-data-grid` and import the registration entry. Assign a JavaScript object to `gridConfig` and the records to `data`.
+
+```html
+<el-dm-pro-data-grid id="orders"></el-dm-pro-data-grid>
+
+<script type="module">
+  import '@duskmoon-dev/el-pro-data-grid/register';
+
+  const grid = document.querySelector('#orders');
+  grid.addEventListener('grid-change', ({ detail }) => {
+    if (detail.type === 'row') {
+      console.log(detail.action, detail.rowId);
+    }
+  });
+  grid.gridConfig = {
+    id: 'orders',
+    label: 'Orders',
+    selectable: true,
+    columns: [
+      {
+        id: 'order', field: 'id', label: 'Order', valueType: 'text',
+        searchable: true, hideable: false, pin: 'left'
+      },
+      {
+        id: 'customer', field: 'customer', label: 'Customer', valueType: 'text',
+        searchable: true, filter: {}, sort: {}
+      },
+      {
+        id: 'amount', field: 'amount', label: 'Amount', valueType: 'number',
+        align: 'right', filter: {}, sort: {}
+      },
+      {
+        id: 'payment', field: 'paid', label: 'Payment', valueType: 'boolean',
+        filter: {}
+      }
+    ],
+    rowActions: [
+      { name: 'open', label: 'Open', description: 'View the order details.' },
+      { name: 'edit', label: 'Edit', description: 'Change this order.' },
+      { name: 'delete', label: 'Delete', description: 'Review and confirm removal.' }
+    ]
+  };
+  grid.data = [
+    { id: '1001', customer: 'Ana Reyes', amount: 4.99, paid: true },
+    { id: '1002', customer: 'Béla Nagy', amount: 37.56, paid: false }
+  ];
+</script>
+```
+
+Use stable IDs for selection and row actions. A selection event carries `detail.selection.rowIds` across all pages. Update the records through `data` and remove deleted IDs from the selection. The live example stores changes in memory for this page.
+
+See [Pro Data Grid](../pro-data-grid/) for the existing grouping, editing, export and other APIs.

@@ -34,7 +34,9 @@ export class ElDmGridColumnGroup extends HTMLElement {
    */
   get columnDefs(): ColumnDef[] {
     const children = Array.from(this.children) as ElDmGridColumn[];
-    return children.filter((el) => el.tagName === 'EL-DM-GRID-COLUMN').map((el) => el.columnDef);
+    return children.flatMap((element) =>
+      element.tagName === 'EL-DM-GRID-COLUMN' && element.columnDef ? [element.columnDef] : [],
+    );
   }
 
   attributeChangedCallback(): void {

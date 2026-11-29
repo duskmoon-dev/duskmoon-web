@@ -5,7 +5,13 @@
  * comparison, numeric sorting, date sorting, and custom comparators.
  */
 
+import { createGridDefaults, createGridModel, type Column } from '@duskmoon-dev/data-grid-core';
 import type { Row, SortItem, ColumnDef } from '../types.js';
+
+interface LegacySortRow {
+  row: Row;
+  index: number;
+}
 
 export class SortEngine {
   #collator = new Intl.Collator(undefined, { sensitivity: 'base', numeric: true });
@@ -17,19 +23,32 @@ export class SortEngine {
   sort(rows: Row[], sortModel: SortItem[], columns: ColumnDef[]): Row[] {
     if (sortModel.length === 0) return rows;
 
-    const columnMap = new Map(columns.map((c) => [c.field, c]));
-    const sorted = [...rows];
-
-    sorted.sort((a, b) => {
-      for (const sortItem of sortModel) {
-        const col = columnMap.get(sortItem.field);
-        const result = this.#compare(a, b, sortItem, col);
-        if (result !== 0) return result;
-      }
-      return 0;
+    const columnMap = new Map(columns.map((column) => [column.field, column]));
+    const sortColumns = sortModel.map<Column<LegacySortRow>>((item, index) => ({
+      id: `legacy-sort-${index}`,
+      field: item.field || `legacy-sort-${index}`,
+      label: item.field,
+      valueType: 'text',
+      sort: {},
+      accessor: ({ row }) => row[item.field],
+      // The comparator supplies the signed legacy result. The model's direction
+      // stays ascending so null placement and the comparator's direction flag survive.
+      compare: (_left, _right, a, b) =>
+        this.#compare(a.row, b.row, item, columnMap.get(item.field)),
+    }));
+    const state = createGridDefaults(sortColumns, {
+      query: { sorting: sortColumns.map(({ id }) => ({ columnId: id, direction: 'asc' })) },
     });
-
-    return sorted;
+    const model = createGridModel({
+      columns: sortColumns,
+      // Legacy callers are allowed to omit IDs or reuse a record. Use a local
+      // occurrence ID for this operation and return the original row references.
+      rows: rows.map((row, index) => ({ row, index })),
+      getRowId: ({ index }) => String(index),
+      state,
+      pagination: false,
+    });
+    return model.snapshot().rows.map(({ original }) => original.row);
   }
 
   /**

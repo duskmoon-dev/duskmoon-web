@@ -28,7 +28,9 @@
     "@duskmoon-dev/el-art-color-spin": "workspace:*",
     "@duskmoon-dev/el-art-synthwave-starfield": "workspace:*",
     "@duskmoon-dev/el-art-circular-gallery": "workspace:*",
-    "@duskmoon-dev/el-art-snow": "workspace:*"
+    "@duskmoon-dev/el-art-snow": "workspace:*",
+    "@duskmoon-dev/data-grid-core": "workspace:*",
+    "@duskmoon-dev/el-pro-data-grid": "workspace:*"
   },
   "devDependencies": {
     "vite": "8.2.1",

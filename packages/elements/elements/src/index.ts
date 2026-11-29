@@ -111,6 +111,13 @@ import {
   registerGridColumn,
   ElDmGridColumnGroup,
   registerGridColumnGroup,
+  ElDmGridSearch,
+  ElDmGridFilter,
+  ElDmGridFilterChips,
+  ElDmGridColumnSettings,
+  registerGridSearch,
+  registerGridFilter,
+  registerGridColumnSettings,
 } from '@duskmoon-dev/el-pro-data-grid';
 import {
   ElDmMarkdownInput,
@@ -295,6 +302,13 @@ export {
   registerGridColumn,
   ElDmGridColumnGroup,
   registerGridColumnGroup,
+  ElDmGridSearch,
+  ElDmGridFilter,
+  ElDmGridFilterChips,
+  ElDmGridColumnSettings,
+  registerGridSearch,
+  registerGridFilter,
+  registerGridColumnSettings,
 };
 export type {
   Row,
@@ -308,6 +322,10 @@ export type {
   FilterChangeDetail,
   PageChangeDetail,
   SelectionChangeDetail,
+  GridSearchMode,
+  GridElementColumn,
+  GridElementConfig,
+  GridElementRequest,
 } from '@duskmoon-dev/el-pro-data-grid';
 export { ElDmMarkdownInput, registerMarkdownInput, MarkdownInputHook };
 export type { Suggestion } from '@duskmoon-dev/el-markdown-input';
@@ -435,9 +453,12 @@ export function registerAll(): void {
   // Data display elements
   registerDatetime();
   registerTable();
-  registerProDataGrid();
   registerGridColumn();
   registerGridColumnGroup();
+  registerProDataGrid();
+  registerGridSearch();
+  registerGridFilter();
+  registerGridColumnSettings();
   registerMarkdownInput();
   registerSelect();
   registerCascader();

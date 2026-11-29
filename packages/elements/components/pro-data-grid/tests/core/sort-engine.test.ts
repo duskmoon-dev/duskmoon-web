@@ -102,6 +102,36 @@ describe('SortEngine', () => {
     expect(sorted[0].name).toBe('Charlie'); // 7 chars
   });
 
+  it('retains legacy coercion, null placement and duplicate row identity', () => {
+    const repeated: Row = { id: 'same', age: '2' };
+    const high: Row = { id: 'same', age: 10 };
+    const missing: Row = { age: null };
+    const sorted = engine.sort(
+      [repeated, missing, high, repeated],
+      [{ field: 'age', direction: 'desc' }],
+      columns,
+    );
+    expect(sorted[0]).toBe(high);
+    expect(sorted[1]).toBe(repeated);
+    expect(sorted[2]).toBe(repeated);
+    expect(sorted[3]).toBe(missing);
+  });
+
+  it('retains the legacy comparator direction and original arguments', () => {
+    const custom: ColumnDef = {
+      field: 'age',
+      header: 'Age',
+      comparator: (a, b, left, right, desc) => {
+        expect(desc).toBe(true);
+        expect(left.age).toBe(a);
+        expect(right.age).toBe(b);
+        return Number(a) - Number(b);
+      },
+    };
+    const sorted = engine.sort(rows, [{ field: 'age', direction: 'desc' }], [custom]);
+    expect(sorted.map(({ age }) => age)).toEqual([35, 30, 28, 25]);
+  });
+
   describe('nextSortDirection', () => {
     it('cycles null → asc → desc → null', () => {
       expect(engine.nextSortDirection(null)).toBe('asc');
@@ -117,38 +147,22 @@ describe('SortEngine', () => {
     });
 
     it('single sort: cycles existing field', () => {
-      const result = engine.updateSortModel(
-        [{ field: 'name', direction: 'asc' }],
-        'name',
-        false,
-      );
+      const result = engine.updateSortModel([{ field: 'name', direction: 'asc' }], 'name', false);
       expect(result).toEqual([{ field: 'name', direction: 'desc' }]);
     });
 
     it('single sort: clears on third click', () => {
-      const result = engine.updateSortModel(
-        [{ field: 'name', direction: 'desc' }],
-        'name',
-        false,
-      );
+      const result = engine.updateSortModel([{ field: 'name', direction: 'desc' }], 'name', false);
       expect(result).toEqual([]);
     });
 
     it('single sort: replaces when clicking different field', () => {
-      const result = engine.updateSortModel(
-        [{ field: 'name', direction: 'asc' }],
-        'age',
-        false,
-      );
+      const result = engine.updateSortModel([{ field: 'name', direction: 'asc' }], 'age', false);
       expect(result).toEqual([{ field: 'age', direction: 'asc' }]);
     });
 
     it('multi sort: adds to model', () => {
-      const result = engine.updateSortModel(
-        [{ field: 'name', direction: 'asc' }],
-        'age',
-        true,
-      );
+      const result = engine.updateSortModel([{ field: 'name', direction: 'asc' }], 'age', true);
       expect(result).toEqual([
         { field: 'name', direction: 'asc' },
         { field: 'age', direction: 'asc' },

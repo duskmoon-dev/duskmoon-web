@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{> head}}
+  <link rel="stylesheet" href="./orders-grid-demo.css">
+  <style>
+    body {
+      max-width: 100%;
+      padding: clamp(1rem, 3vw, 2rem);
+      color: var(--color-on-surface);
+      background: var(--color-surface);
+      --color-error-content: white;
+      --color-scrim: rgb(0 0 0 / .6);
+    }
+    main {
+      min-width: 0;
+    }
+  </style>
+</head>
+<body>
+  {{> nav}}
+  <main aria-label="Data Grid playground">
+    <div data-orders-demo></div>
+  </main>
+  <script type="module" src="./orders-grid-demo.ts"></script>
+</body>
+</html>

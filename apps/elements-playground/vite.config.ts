@@ -124,6 +124,7 @@ const pageData = {
     description:
       'Select component with single, multi-select, and tree-select modes with search and filtering support.',
   },
+  '/data-grid.html': { title: 'Data Grid' },
   '/pro-data-grid.html': {
     title: 'Pro Data Grid',
     name: 'Pro Data Grid',
@@ -285,6 +286,7 @@ export default defineConfig({
         markdown: resolve(import.meta.dirname, 'markdown.html'),
         'markdown-input': resolve(import.meta.dirname, 'markdown-input.html'),
         select: resolve(import.meta.dirname, 'select.html'),
+        'data-grid': resolve(import.meta.dirname, 'data-grid.html'),
         'pro-data-grid': resolve(import.meta.dirname, 'pro-data-grid.html'),
         'art-moon': resolve(import.meta.dirname, 'art-moon.html'),
         'art-sun': resolve(import.meta.dirname, 'art-sun.html'),

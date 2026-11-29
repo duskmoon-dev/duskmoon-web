@@ -10,13 +10,131 @@ import ComponentDemo from '../../../components/ComponentDemo.astro';
 
 # Pro Data Grid
 
-The Pro Data Grid is an enterprise-grade data grid web component with virtual scrolling, multi-column sorting, filtering, inline editing, row grouping, pivoting, cell selection, clipboard support, and data export. It handles 1M+ rows via virtualized rendering.
+The Pro Data Grid is an enterprise-grade data grid web component with virtual scrolling, multi-column sorting, filtering, inline editing, row grouping, pivoting, cell selection, clipboard support, and data export.
 
 ## Installation
 
 ```bash
 npm install @duskmoon-dev/el-pro-data-grid
 ```
+
+## DataGrid v1
+
+See [Data Grid](../data-grid/) for the interactive Orders example and row actions.
+
+Set the `gridConfig` property to use the shared Duskmoon column and state protocol.
+The grid, search, filter, condition chips, and column settings are native Elements.
+Register all five controls with the leaf’s `/register` entry or the Elements
+aggregate registration entry.
+
+```html
+<el-dm-pro-data-grid id="accounts"></el-dm-pro-data-grid>
+
+<script type="module">
+  import '@duskmoon-dev/el-pro-data-grid/register';
+
+  const grid = document.querySelector('#accounts');
+  grid.gridConfig = {
+    id: 'accounts',
+    schemaVersion: 1,
+    label: 'Customer accounts',
+    selectable: true,
+    defaultState: { view: { density: 'compact', fontSize: 13 }, query: { pageSize: 20 } },
+    columns: [
+      {
+        id: 'account-name', field: 'name', label: 'Name', valueType: 'text',
+        searchable: true, filter: {}, sort: {}, hideable: false, pin: 'left'
+      },
+      { id: 'visits', field: 'visits', label: 'Visits', valueType: 'number', filter: {}, sort: {} },
+      { id: 'active', field: 'active', label: 'Active', valueType: 'boolean', filter: {} }
+    ]
+  };
+  grid.data = [
+    { id: 'acct-1', name: '李华', visits: 10, active: true },
+    { id: 'acct-2', name: 'Amira', visits: 0, active: false }
+  ];
+</script>
+```
+
+`gridConfig` and control collections are JavaScript properties. Simple legacy
+attributes use strings, numbers, or boolean presence. Use `row-key` or
+`gridConfig.getRowId` for a stable record ID. Supply new array and object
+references when updating your data, schema, or state. A column's `accessor`
+defines the value for search, filter and sort. Its `renderCell`, `renderHeader`
+and `renderFooter` callbacks can return text or native DOM nodes.
+
+### Query and view controls
+
+- Sort using the column buttons. Shift-click adds a secondary sort rule.
+  Use the conditions list to remove a filter or sort, including rules for hidden
+  columns. Configure available directions with `sort.directions`.
+- Open **Grid settings** to find, show, hide, move, resize or pin columns. Drag a handle
+  to reorder or use the move buttons from the keyboard. Escape closes the panel. Column flags
+  `hideable`, `movable`, `resizable`, and `pinOptions` constrain changes.
+- `getViewSnapshot()` gives you a persistable view envelope.
+  Pass its object or JSON string to `restoreViewSnapshot()`. The grid applies
+  current column bounds and locks when restoring a snapshot.
+- Query, view and selection are separately controllable. Set those slices under
+  `gridConfig.state` and apply proposals from the bubbling `grid-change` event.
+  The event detail has a `type` of `query`, `view`, `selection`, `row`, `reset`
+  or `restore`. Defaults seed state on initialization and explicit reset.
+  Changing data or applying external state does not echo a change.
+- To use the controls independently, use `el-dm-grid-search`,
+  `el-dm-grid-filter`, `el-dm-grid-filter-chips`, or
+  `el-dm-grid-column-settings`. Set the relevant `columns`, `queryState`,
+  `view`, or `value` properties and listen for `grid-control` actions or
+  `search-submit` keyword commits. Search supports `mode="immediate"`,
+  `mode="debounce"` and `mode="submit"`. Set `draft` and listen for
+  `draft-change` to control the search input separately.
+
+### Server pages and virtualization
+
+Set `mode: 'server'` to receive `grid-request` events. Read
+`event.detail.query` for the normalized zero-based page query. Validate filter
+operators and map column IDs to backend-approved fields before querying. Add a
+stable ID tie-breaker on the backend and apply the returned page with
+`grid.applyGridResult({ request, revision: 0, rows, rowCount })`. Echo the
+event's `request` token. For unknown totals, supply `hasNextPage` in place of
+`rowCount`. For an error, supply `error` and page information alongside an
+empty page. The grid rejects late responses, repeated revisions, and responses
+from a previous mount. Its Retry button issues a fresh token. Page-level
+selection adds or removes only loaded row IDs. Server facet choices belong
+in `facets[columnId]` and require a column filter with `source: 'server'`.
+
+Use `virtual: { height: 320, overscan: 5 }` for fixed-height virtual rows.
+Set `pagination: false` on a local grid to virtualize the whole result.
+The adapter constrains cell content to the measured row height and anchors
+the visible row when density or font size changes. `scrollToRowId(id)`
+locates a record in the current result window. For local datasets of 10,000
+or more rows, user-driven search, filter, and sort actions show an updating
+status before computing the new result. When the focused row leaves
+the virtual window, focus moves to the scroll region.
+
+The grid consumes the Core `--dm-table-*` properties through its shadow root.
+A host-level `--dm-table-font-size` can override the selected body font size.
+Use the header font size, weight and line-height tokens for separate
+header typography. The `--grid-border-color`, `--grid-header-bg`,
+`--grid-row-bg`, `--grid-row-bg-hover`, and `--grid-row-bg-selected`
+properties provide legacy theme fallbacks. The current view tracks
+font size independently of spacing density.
+
+### Existing consumers
+
+The examples below use the existing `columns`, `data`, `sortModel`,
+`filterModel`, and one-based pagination APIs. Keep this configuration for
+existing editing, grouping, pivoting, tree and expanded rows, clipboard,
+exports, pinned rows, datasource/infinite scrolling, transactions, and
+advanced-filter features. These engines and their public exports remain
+available. Legacy sorting also uses the shared TanStack row model and retains
+locale comparison, null-last placement, legacy coercion, custom comparators,
+and stable ties. Legacy filters, grouping, paging, and rendering retain their
+current compatibility rules. Supplying `gridConfig` selects the v1 renderer and its single
+query pipeline. Clear the property to return to the legacy API with the current records and legacy configuration. When migrating an existing column, map `field` to
+`field`, `header` to `label`, `colId ?? field` to `id`,
+`type` to `valueType`, and `renderer` to `renderCell`
+with a wrapper for its arguments. Legacy padding and row-height settings
+apply to the existing renderer. Use the Core tokens and
+`gridConfig.virtual.height` for v1.
 
 ## Usage
 
