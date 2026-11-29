@@ -25,6 +25,7 @@ pub fn component_page(slug: &str) -> Option<ComponentPage> {
         "collapse" => collapse::page(spec),
         "date-picker" => date_or_time_picker::date_page(spec),
         "date-time-picker" => date_time_picker::page(spec),
+        "data-grid" => data_grid::page(spec),
         "datepicker" => datepicker::page(spec),
         "dialog" => dialog::page(spec),
         "divider" => divider::page(spec),
@@ -122,6 +123,8 @@ mod code_engine;
 mod collapse;
 mod console_page;
 mod countdown;
+mod data_grid;
+mod data_grid_demo;
 mod date_or_time_picker;
 mod date_time_picker;
 mod datepicker;

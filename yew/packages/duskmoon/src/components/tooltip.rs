@@ -78,12 +78,26 @@ pub struct TooltipProps {
 ///
 /// The trigger must use this tooltip's `id` as its `interestfor` value and a
 /// matching CSS `anchor-name`; the button components' tooltip integration
-/// supplies both. Display and positioning rely on browser support for the
-/// Popover API, `interestfor`, and CSS Anchor Positioning. Keep an accessible
-/// trigger name independent of this surface.
+/// supplies both. Browsers with the Popover API can also open and dismiss the
+/// tooltip on hover or focus when native interest invokers are unavailable.
+/// Positioning uses CSS Anchor Positioning.
 #[function_component(Tooltip)]
 pub fn tooltip(props: &TooltipProps) -> Html {
-    tooltip_view(props)
+    let surface = use_node_ref();
+    #[cfg(target_arch = "wasm32")]
+    {
+        let surface = surface.clone();
+        use_effect_with(
+            (props.id.clone(), props.interactive),
+            move |(id, interactive)| {
+                let fallback = surface
+                    .cast::<web_sys::HtmlElement>()
+                    .and_then(|element| fallback::Listeners::install(element, id, *interactive));
+                move || drop(fallback)
+            },
+        );
+    }
+    tooltip_view(props, surface)
 }
 
 /// Build the anchor name shared by a tooltip surface and its trigger.
@@ -141,9 +155,10 @@ fn tooltip_classes(props: &TooltipProps) -> Classes {
     classes
 }
 
-fn tooltip_view(props: &TooltipProps) -> Html {
+fn tooltip_view(props: &TooltipProps, surface: NodeRef) -> Html {
     html! {
         <div
+            ref={surface}
             id={props.id.clone()}
             popover="hint"
             role="tooltip"
@@ -152,6 +167,162 @@ fn tooltip_view(props: &TooltipProps) -> Html {
         >
             { for props.children.iter() }
         </div>
+    }
+}
+
+#[cfg(target_arch = "wasm32")]
+mod fallback {
+    use wasm_bindgen::{closure::Closure, JsCast, JsValue};
+    use web_sys::{
+        Element, Event, EventTarget, HtmlElement, KeyboardEvent, NodeList, PointerEvent,
+    };
+
+    struct Listener {
+        target: EventTarget,
+        name: &'static str,
+        callback: Closure<dyn FnMut(Event)>,
+    }
+
+    pub(super) struct Listeners {
+        surface: HtmlElement,
+        listeners: Vec<Listener>,
+    }
+
+    fn matching_trigger(element: Element, id: &str) -> Option<HtmlElement> {
+        if element.get_attribute("interestfor").as_deref() == Some(id) {
+            return element.dyn_into().ok();
+        }
+        None
+    }
+
+    fn find_in(nodes: NodeList, id: &str) -> Option<HtmlElement> {
+        (0..nodes.length())
+            .filter_map(|index| nodes.item(index)?.dyn_into::<Element>().ok())
+            .find_map(|element| matching_trigger(element, id))
+    }
+
+    fn find_trigger(surface: &HtmlElement, id: &str) -> Option<HtmlElement> {
+        surface
+            .previous_element_sibling()
+            .and_then(|element| matching_trigger(element, id))
+            .or_else(|| {
+                let parent = surface.parent_element()?;
+                find_in(parent.query_selector_all("[interestfor]").ok()?, id)
+            })
+            .or_else(|| {
+                let document = surface.owner_document()?;
+                find_in(document.query_selector_all("[interestfor]").ok()?, id)
+            })
+    }
+
+    fn hide(surface: &HtmlElement) {
+        if surface.matches(":popover-open").unwrap_or(false) {
+            let _ = surface.hide_popover();
+        }
+    }
+
+    fn close_when_outside(trigger: HtmlElement, surface: HtmlElement, interactive: bool) {
+        let Some(window) = web_sys::window() else {
+            return;
+        };
+        let check = Closure::once_into_js(move || {
+            let active =
+                |element: &HtmlElement| element.matches(":hover, :focus-within").unwrap_or(false);
+            if !active(&trigger) && !(interactive && active(&surface)) {
+                hide(&surface);
+            }
+        });
+        let delay = if interactive { 160 } else { 0 };
+        let _ = window
+            .set_timeout_with_callback_and_timeout_and_arguments_0(check.unchecked_ref(), delay);
+    }
+
+    impl Listeners {
+        fn listen(
+            &mut self,
+            target: &EventTarget,
+            name: &'static str,
+            callback: impl FnMut(Event) + 'static,
+        ) {
+            let callback = Closure::<dyn FnMut(Event)>::new(callback);
+            if target
+                .add_event_listener_with_callback(name, callback.as_ref().unchecked_ref())
+                .is_ok()
+            {
+                self.listeners.push(Listener {
+                    target: target.clone(),
+                    name,
+                    callback,
+                });
+            }
+        }
+
+        pub(super) fn install(surface: HtmlElement, id: &str, interactive: bool) -> Option<Self> {
+            if id.is_empty() || !JsValue::from_str("showPopover").js_in(surface.as_ref()) {
+                return None;
+            }
+            let trigger = find_trigger(&surface, id)?;
+            if JsValue::from_str("interestForElement").js_in(trigger.as_ref()) {
+                return None;
+            }
+            let document = surface.owner_document()?;
+            let mut fallback = Self {
+                surface: surface.clone(),
+                listeners: Vec::new(),
+            };
+            for name in ["pointerenter", "focusin"] {
+                let surface = surface.clone();
+                let trigger_node = trigger.clone();
+                fallback.listen(trigger.as_ref(), name, move |event| {
+                    let touch = event
+                        .dyn_ref::<PointerEvent>()
+                        .is_some_and(|e| e.pointer_type() == "touch");
+                    if surface.is_connected()
+                        && trigger_node.is_connected()
+                        && !touch
+                        && !trigger_node.matches(":disabled").unwrap_or(false)
+                    {
+                        let _ = surface.show_popover();
+                    }
+                });
+            }
+            for name in ["pointerleave", "focusout"] {
+                let surface_node = surface.clone();
+                let trigger_node = trigger.clone();
+                let close = move |_: Event| {
+                    close_when_outside(trigger_node.clone(), surface_node.clone(), interactive)
+                };
+                fallback.listen(trigger.as_ref(), name, close.clone());
+                if interactive {
+                    fallback.listen(surface.as_ref(), name, close);
+                }
+            }
+            {
+                let surface = surface.clone();
+                fallback.listen(trigger.as_ref(), "click", move |_| hide(&surface));
+            }
+            fallback.listen(document.as_ref(), "keydown", move |event| {
+                if event
+                    .dyn_ref::<KeyboardEvent>()
+                    .is_some_and(|e| e.key() == "Escape")
+                {
+                    hide(&surface);
+                }
+            });
+            Some(fallback)
+        }
+    }
+
+    impl Drop for Listeners {
+        fn drop(&mut self) {
+            for listener in self.listeners.drain(..) {
+                let _ = listener.target.remove_event_listener_with_callback(
+                    listener.name,
+                    listener.callback.as_ref().unchecked_ref(),
+                );
+            }
+            hide(&self.surface);
+        }
     }
 }
 
@@ -250,7 +421,7 @@ mod tests {
     #[test]
     fn surface_uses_native_hint_popover_contract() {
         let props = props();
-        let VNode::VTag(tag) = tooltip_view(&props) else {
+        let VNode::VTag(tag) = tooltip_view(&props, NodeRef::default()) else {
             panic!("tooltip surface should be an HTML element");
         };
         let attributes: HashMap<_, _> = tag.attributes.iter().collect();

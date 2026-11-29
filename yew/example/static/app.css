@@ -2889,6 +2889,84 @@ textarea {
     gap: 12px;
 }
 
+.records-demo {
+    inline-size: 100%;
+    min-inline-size: 0;
+}
+
+.records-demo-header,
+.records-demo-title,
+.records-demo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.records-demo-header {
+    justify-content: space-between;
+    gap: .75rem;
+    margin-block-end: .875rem;
+}
+
+.records-demo-title {
+    align-items: baseline;
+    gap: .25rem .75rem;
+}
+
+.records-demo-title h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.25;
+}
+
+.records-demo-title span {
+    color: var(--color-on-surface-variant);
+    font-size: .875rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.records-demo-actions {
+    gap: .25rem;
+    margin-inline-start: auto;
+}
+
+.records-demo-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: .75rem 1rem;
+    margin-block-start: .875rem;
+}
+
+.records-demo-fields label {
+    display: grid;
+    gap: .25rem;
+    min-inline-size: 0;
+    font-size: .875rem;
+}
+
+.records-demo-fields label:first-child {
+    grid-column: 1 / -1;
+}
+
+.records-demo-details {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: .5rem 1.25rem;
+    margin-block-start: .875rem;
+}
+
+.records-demo-details dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.records-demo-delete-list {
+    max-block-size: min(14rem, 36vh);
+    overflow-y: auto;
+    padding-inline-start: 1.25rem;
+    list-style-type: disc;
+}
+
 .component-detail-table-help {
     margin: 0;
     color: var(--dm-paper-muted);

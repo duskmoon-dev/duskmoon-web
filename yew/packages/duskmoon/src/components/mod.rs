@@ -277,3 +277,6 @@ pub use diff::Diff;
 
 mod variants;
 pub use variants::Color;
+
+pub mod data_grid;
+pub use data_grid::*;

@@ -37,6 +37,18 @@ pub fn component_detail(props: &ComponentDetailProps) -> Html {
 
 fn render_component_detail(page: ComponentPage) -> Html {
     let spec = page.spec;
+    let demo_first = spec.slug == "data-grid";
+    let demo = html! {
+        <section id="demo" class="detail-section detail-demo-section">
+            <div class="detail-section-head">
+                <span class="section-kicker">{ "Feature demo" }</span>
+                <h2>{ "Component behavior" }</h2>
+            </div>
+            <div class="demo-stage">
+                { (page.feature_demo)(spec) }
+            </div>
+        </section>
+    };
 
     html! {
         <div class="app example-page component-detail-page">
@@ -54,6 +66,7 @@ fn render_component_detail(page: ComponentPage) -> Html {
             </section>
 
             <main class="app-main component-detail-main">
+                if demo_first { {demo.clone()} }
                 <section id="docs" class="detail-section">
                     <div class="detail-section-head">
                         <span class="section-kicker">{ "Docs" }</span>
@@ -88,15 +101,7 @@ fn render_component_detail(page: ComponentPage) -> Html {
                     </div>
                 </section>
 
-                <section id="demo" class="detail-section detail-demo-section">
-                    <div class="detail-section-head">
-                        <span class="section-kicker">{ "Feature demo" }</span>
-                        <h2>{ "Component behavior" }</h2>
-                    </div>
-                    <div class="demo-stage">
-                        { (page.feature_demo)(spec) }
-                    </div>
-                </section>
+                if !demo_first { {demo} }
 
                 if page.color_variant.is_some() {
                     <section id="colors" class="detail-section detail-colors-section">

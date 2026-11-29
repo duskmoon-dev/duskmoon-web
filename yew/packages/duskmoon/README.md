@@ -452,3 +452,80 @@ These wrappers compose Core's documented slots: for example, `.stats` contains `
 Common exports include `Accordion`, `Alert`, `Appbar`, `Autocomplete`, `Avatar`, `Badge`, `BottomNavigation`, `Breadcrumbs`, `Button`, `Card`, `Checkbox`, `Chip`, `CodeBlock`, `CodeEditor`, `DatePicker`, `Dialog`, `DmMarkdown`, `Drawer`, `FileUpload`, `Form`, `Grid`, `IconButton`, `Input`, `Link`, `List`, `MarkdownBody`, `Menu`, `Modal`, `Pagination`, `Progress`, `Radio`, `Select`, `Switch`, `Table`, `Tabs`, `Textarea`, `ThemeController`, `Toast`, `Tooltip`, `TreeSelect`, and `Typography`.
 
 See the [demo](https://duskmoon-dev.github.io/yew-duskmoon-ui/) for the full catalog and component examples.
+
+## DataGrid
+
+`Table` is the native semantic table for applications that render their own rows.
+`DataGrid` derives its display from projected records with stable IDs. The CSS
+uses the same Duskmoon Core table tokens for both.
+
+```rust
+use std::rc::Rc;
+use serde_json::json;
+use yew::prelude::*;
+use yew_duskmoon::{DataGrid, GridColumn, GridRow, GridSortSpec, GridValueType};
+
+#[function_component(Records)]
+fn records() -> Html {
+    let mut name = GridColumn::new("name", "Name", GridValueType::Text);
+    name.searchable = true;
+    name.sort = Some(GridSortSpec::default());
+    html! {
+        <DataGrid grid_id="records" columns={Rc::new(vec![name])}
+            rows={Rc::new(vec![GridRow {
+                id: "item-12".to_owned(),
+                values: [("name".to_owned(), json!("Item 12"))].into(),
+            }])}
+            virtual_height={Some(320)}/>
+    }
+}
+```
+
+- Set `default_query` or `default_view` for initial values and explicit resets.
+  Pass `query`, `view`, or `selection` to manage a state slice externally.
+  The corresponding callbacks propose changes. Use `on_view` to store a
+  `GridViewSnapshot` scoped to `grid_id`, then restore it with `saved_view`.
+- Quick search supports submit, immediate, and debounced modes. Advanced search
+  collects the keyword and typed column conditions in one draft. Search applies
+  them together. Query details lists applied conditions and sort priorities.
+- Grid settings controls density, font size, multi-column sorting, column
+  visibility, widths, order and pinning. Standalone query and settings controls
+  are available under `yew_duskmoon::components::data_grid`.
+- Supply `row_actions` with `GridRowAction` values to render icon buttons in the
+  pinned Actions column. Give each action a label and description, then handle
+  `(row_id, action_name)` with `on_row_action`. For toolbar actions use
+  `on_selection` to target selected IDs across pages.
+- `render_cell` receives the row ID and column ID and returns native Yew
+  `Html`. Keep state that should survive virtual unmounting keyed by these IDs.
+  Rust keeps all `GridRow` values for display. The engine receives row IDs and
+  fields enabled for client-side search, filtering or sorting. A server page
+  sends row IDs across the bridge. Scope global selection
+  to known IDs or use the built-in current-page selection control.
+- Set `server={true}` and handle `on_request` with your backend. Return a
+  `GridPage` in `result`, carrying the request token, a nondecreasing revision
+  number, and either `row_count` or `has_next_page`. The same revision is
+  idempotent. `GridPage::new` is a starting point for adding counts, errors,
+  loading state or server facets. The backend owns filtering, sorting and page
+  boundaries. Apply field/operator allowlists and a stable final ID sort.
+- Set a `virtual_height` to enable the fixed-height window and `pagination={false}`
+  to virtualize the complete local result. Virtual cells constrain content to
+  one row. A focused row stays mounted as an extra item, and removing it or its
+  column moves focus to the scroll region.
+- Set `locate_row={Some(id)}` to scroll once to a stable row ID in the current
+  virtual page. The target is resolved against the current filtered and sorted
+  rows. A missing or off-page ID leaves the current position and query intact.
+  Use `None` to clear a queued target or to repeat a previous ID on a later update.
+
+The crate ships `js/data-grid.js` as a self-contained wasm-bindgen JS module.
+Trunk serves it as part of the normal snippets output. The asset needs Core CSS
+and a browser supporting `ResizeObserver`. The browser adapter is compiled only
+for wasm32. Build the bundle from the shared TypeScript sources with the engine
+built and `bun scripts/js/yew-data-grid.mjs` from the repository root. Add
+`--check` to compare the outputs with the checked-in assets.
+
+The [Data Grid example](../../example/src/routes/components/detail/pages/data_grid.rs)
+includes cross-page editing and deletion with a delayed server.
+The Table example in the repository demo includes a local grid, a 10,000-row
+virtualized grid, and a delayed server with retries and an unknown row count.
+See `validation/data-grid-yew/` for a browser check that consumes the actual
+Cargo archive as an installed dependency.

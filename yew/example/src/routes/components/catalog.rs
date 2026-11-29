@@ -216,6 +216,16 @@ pub const COMPONENTS: &[ComponentSpec] = &[
         api_kind: ApiKind::Standard,
     },
     ComponentSpec {
+        slug: "data-grid",
+        name: "Data Grid",
+        category: "Data Display",
+        description: "Search, filter, sort and manage records across server pages.",
+        docs: "Use Data Grid for typed columns, server paging, stable selection and row actions.",
+        component_name: "DataGrid",
+        class_name: "data-grid",
+        api_kind: ApiKind::Standard,
+    },
+    ComponentSpec {
         slug: "autocomplete",
         name: "Autocomplete",
         category: "Data Entry",

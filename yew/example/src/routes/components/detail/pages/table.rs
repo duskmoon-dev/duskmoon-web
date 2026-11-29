@@ -1,3 +1,5 @@
+use super::data_grid_demo;
+
 use crate::routes::components::catalog::ComponentSpec;
 use crate::routes::components::detail::page::{ApiRow, ComponentPage};
 use yew::prelude::*;
@@ -138,6 +140,7 @@ fn demo(_: &ComponentSpec) -> Html {
                     { data_row("Record F-612", "External", "Blocked", Color::Error, "f612") }
                 </tbody>
             </Table>
+            <data_grid_demo::DataGridDemo/>
         </div>
     }
 }
