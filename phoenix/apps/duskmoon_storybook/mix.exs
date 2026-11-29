@@ -56,7 +56,7 @@ defmodule DuskmoonStorybook.MixProject do
       {:gettext, "~> 1.0"},
       {:duskmoon_phoenix, in_umbrella: true},
       {:jason, "~> 1.4"},
-      {:gaoxy_http, "~> 0.15.1"}
+      {:gaoxy_http, "~> 0.16.7"}
     ]
   end
 

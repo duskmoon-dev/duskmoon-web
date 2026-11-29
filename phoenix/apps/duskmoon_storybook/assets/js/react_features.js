@@ -16,6 +16,5 @@ export const loadVisualization = () =>
     (module) => module.DuskmoonReactVisualization,
   );
 
-// TODO(upstream): duskmoon-dev/duskmoon-bundler#48 — retain the lazy React chunk boundary.
 export const loadDataGrid = () =>
   import("./data_grid_demo.js").then((module) => module.DuskmoonOrderGrid);

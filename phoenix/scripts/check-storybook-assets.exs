@@ -30,17 +30,10 @@ defmodule StorybookAssetCheck do
       "Elements in native startup"
     )
 
-    if Enum.any?(react_startup, &String.contains?(&1, @react)) do
-      # Web 2.5.0 ships the optional React features in a single bundle (duskmoon-bundler#48).
-      require!(
-        System.get_env("RELEASE_VERSION") == "2.5.0" and
-          map_size(react.entries) == 1 and
-          match?(%{"imports" => [], "dynamicImports" => []}, react.entries["react_features.js"]),
-        "React in feature loader startup"
-      )
-
-      IO.warn("Web 2.5.0 uses the single-bundle Storybook React features fallback")
-    end
+    require!(
+      !Enum.any?(react_startup, &String.contains?(&1, @react)),
+      "React in feature loader startup"
+    )
 
     IO.puts("Storybook native, Elements, and React artifact boundaries verified")
   end
