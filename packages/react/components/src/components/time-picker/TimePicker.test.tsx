@@ -234,4 +234,19 @@ describe("TimePicker", () => {
     expect(changes).toHaveBeenCalledWith("12:30:05", "12:30:05");
     expect(ignored).not.toHaveBeenCalled();
   });
+
+  test("forwards range input handlers to the endpoint receiving the event", () => {
+    const targets: string[] = [];
+    render(
+      <TimePicker.RangePicker
+        inputProps={{
+          id: "clock",
+          onPaste: (event) => targets.push(event.currentTarget.id),
+        }}
+      />,
+    );
+    fireEvent.paste(screen.getByPlaceholderText("Start time"));
+    fireEvent.paste(screen.getByPlaceholderText("End time"));
+    expect(targets).toEqual(["clock", "clock-end"]);
+  });
 });

@@ -1,8 +1,10 @@
 import {
   mountDateTimePicker,
+  normalizeDateTimePickerValue,
   type DateTimePickerController,
   type DateTimePickerInputOptions,
   type DateTimePickerOptions,
+  type DateTimeSelection,
 } from "@duskmoon-dev/core/date-time-picker";
 import {
   forwardRef,
@@ -51,6 +53,9 @@ export function legacyPickerInputOptions(
     form: input?.form,
     required: input?.required,
     readOnly: input?.readOnly,
+    pattern: input?.pattern,
+    minLength: input?.minLength,
+    maxLength: input?.maxLength,
     label: input?.["aria-label"],
     ariaLabelledBy: input?.["aria-labelledby"],
     ariaDescribedBy: input?.["aria-describedby"],
@@ -59,54 +64,40 @@ export function legacyPickerInputOptions(
   };
 }
 
-const nativeInputAttributes = {
-  title: "title",
-  inputMode: "inputmode",
-  list: "list",
-  maxLength: "maxlength",
-  minLength: "minlength",
-  pattern: "pattern",
-  spellCheck: "spellcheck",
-  tabIndex: "tabindex",
-  "aria-details": "aria-details",
-  "aria-errormessage": "aria-errormessage",
-} as const;
-
-function syncNativeInputAttributes(
-  host: HTMLElement,
-  inputs: readonly (LegacyInputProps | undefined)[],
-  managed: WeakMap<HTMLElement, string[]>,
-) {
-  for (const [index, input] of inputs.entries()) {
-    const field = host.querySelector<HTMLInputElement>(
-      `[data-input="${index}"]`,
-    );
-    if (!field) continue;
-
-    const attributes = new Map<string, string>();
-    for (const [key, value] of Object.entries(input ?? {})) {
-      const name =
-        nativeInputAttributes[key as keyof typeof nativeInputAttributes] ??
-        (key.startsWith("data-") && key !== "data-input" ? key : undefined);
-      if (
-        name &&
-        (typeof value === "string" ||
-          typeof value === "number" ||
-          typeof value === "boolean")
-      )
-        attributes.set(name, String(value));
-    }
-    for (const name of managed.get(field) ?? [])
-      if (!attributes.has(name)) field.removeAttribute(name);
-    for (const [name, value] of attributes) field.setAttribute(name, value);
-    managed.set(field, [...attributes.keys()]);
-  }
-}
+const managedInputProps = new Set([
+  "value",
+  "defaultValue",
+  "type",
+  "className",
+  "data-input",
+  "id",
+  "name",
+  "form",
+  "autoComplete",
+  "placeholder",
+  "required",
+  "readOnly",
+  "disabled",
+  "pattern",
+  "minLength",
+  "maxLength",
+  "min",
+  "max",
+  "aria-label",
+  "aria-labelledby",
+  "aria-describedby",
+  "aria-invalid",
+  "aria-required",
+  "onChange",
+  "onFocus",
+  "onBlur",
+]);
 
 interface PickerHostProps extends DateTimePickerBaseProps {
   options: DateTimePickerOptions;
   legacyInputs?: readonly (LegacyInputProps | undefined)[];
   rangeSeparator?: ReactNode;
+  presetLabels?: readonly ReactNode[];
   onInputBlur?: (event: FocusEvent<HTMLInputElement>) => void;
   onInputFocus?: (event: FocusEvent<HTMLInputElement>) => void;
 }
@@ -117,6 +108,7 @@ export const PickerHost = forwardRef<HTMLDivElement, PickerHostProps>(
       options,
       legacyInputs,
       rangeSeparator,
+      presetLabels,
       onInputBlur,
       onInputFocus,
       className,
@@ -139,7 +131,12 @@ export const PickerHost = forwardRef<HTMLDivElement, PickerHostProps>(
   ) {
     const hostRef = useRef<HTMLDivElement>(null);
     const controller = useRef<DateTimePickerController | null>(null);
-    const managedInputAttributes = useRef(new WeakMap<HTMLElement, string[]>());
+    const hydratedValue = useRef<DateTimeSelection | undefined>(undefined);
+    const [inputContainers, setInputContainers] = useState<
+      readonly [HTMLElement, HTMLElement] | null
+    >(null);
+    const enhanced = inputContainers !== null;
+    const [presetTargets, setPresetTargets] = useState<HTMLElement[]>([]);
     const [separatorTarget, setSeparatorTarget] = useState<HTMLElement | null>(
       null,
     );
@@ -150,6 +147,49 @@ export const PickerHost = forwardRef<HTMLDivElement, PickerHostProps>(
     useLayoutEffect(() => {
       const host = hostRef.current;
       if (!host) return;
+      if (!enhanced) {
+        if (options.value === undefined) {
+          const inputs = Array.from(
+            host.querySelectorAll<HTMLInputElement>("[data-input]"),
+          );
+          if (inputs.some((input) => input.value !== input.defaultValue)) {
+            const values = inputs.map((input) =>
+              normalizeDateTimePickerValue(input.value, {
+                ...options,
+                precision,
+              }),
+            );
+            if (inputs.every((input, index) => !input.value || values[index]))
+              hydratedValue.current = options.range
+                ? [values[0] ?? "", values[1] ?? ""]
+                : values[0];
+          }
+        }
+        const containers = [
+          host.ownerDocument.createElement("span"),
+          host.ownerDocument.createElement("span"),
+        ] as const;
+        for (const container of containers)
+          container.style.display = "contents";
+        setInputContainers(containers);
+        return;
+      }
+
+      function syncPresetTargets() {
+        const targets = presetLabels
+          ? Array.from(
+              host!.querySelectorAll<HTMLElement>(
+                ".dm-datetime-presets > button",
+              ),
+            )
+          : [];
+        setPresetTargets((previous) =>
+          targets.length === previous.length &&
+          targets.every((target, index) => target === previous[index])
+            ? previous
+            : targets,
+        );
+      }
 
       const nextOptions: DateTimePickerOptions = {
         ...options,
@@ -165,7 +205,10 @@ export const PickerHost = forwardRef<HTMLDivElement, PickerHostProps>(
         disabledTime,
         open,
         defaultOpen,
-        onOpenChange,
+        onOpenChange(next) {
+          syncPresetTargets();
+          onOpenChange?.(next);
+        },
       };
       if (rangeSeparator !== undefined) {
         nextOptions.separator =
@@ -173,13 +216,22 @@ export const PickerHost = forwardRef<HTMLDivElement, PickerHostProps>(
       }
 
       if (controller.current) controller.current.update(nextOptions);
-      else controller.current = mountDateTimePicker(host, nextOptions);
-      if (legacyInputs)
-        syncNativeInputAttributes(
+      else {
+        controller.current = mountDateTimePicker(
           host,
-          legacyInputs,
-          managedInputAttributes.current,
+          nextOptions,
+          inputContainers,
         );
+        if (hydratedValue.current !== undefined) {
+          controller.current.update({
+            ...nextOptions,
+            value: hydratedValue.current,
+          });
+          controller.current.update(nextOptions);
+          hydratedValue.current = undefined;
+        }
+      }
+      syncPresetTargets();
       if (customSeparator) {
         const target = host.querySelector<HTMLElement>(
           ".dm-datetime-separator",
@@ -196,25 +248,65 @@ export const PickerHost = forwardRef<HTMLDivElement, PickerHostProps>(
       [],
     );
 
-    function inputFocusHandler(
-      listener: PickerHostProps["onInputFocus"],
-      event: FocusEvent<HTMLDivElement>,
-    ) {
-      const target = event.target;
-      if (
-        !(target instanceof HTMLInputElement) ||
-        !target.hasAttribute("data-input")
-      )
-        return;
+    const initialValue =
+      options.value !== undefined ? options.value : options.defaultValue;
+    const initialFields =
+      typeof initialValue === "string" ? [initialValue] : initialValue;
+    const normalizedInitialFields = initialFields?.map((value) =>
+      normalizeDateTimePickerValue(value, { ...options, precision }),
+    );
+    const initialValues =
+      options.range && !options.mode && !normalizedInitialFields?.every(Boolean)
+        ? null
+        : normalizedInitialFields;
+    const initialInputs = options.range
+      ? [options.startInput, options.endInput]
+      : [options.input];
 
-      const currentTarget = event.currentTarget;
-      const inputEvent = event as FocusEvent<HTMLInputElement, Element>;
-      inputEvent.currentTarget = target;
-      try {
-        listener?.(inputEvent);
-      } finally {
-        event.currentTarget = currentTarget;
-      }
+    function renderInput(index: number) {
+      const input = initialInputs[index];
+      const legacy = legacyInputs?.[index];
+      const callerProps = Object.fromEntries(
+        Object.entries(legacy ?? {}).filter(
+          ([name]) => !managedInputProps.has(name),
+        ),
+      );
+      return (
+        <input
+          key={index}
+          {...callerProps}
+          {...(!enhanced
+            ? {
+                id: input?.id,
+                name: input?.name,
+                form: input?.form,
+                autoComplete: input?.autoComplete ?? "off",
+                placeholder: input?.placeholder,
+                required: input?.required,
+                readOnly: input?.readOnly,
+                pattern: input?.pattern,
+                minLength: input?.minLength,
+                maxLength: input?.maxLength,
+                disabled,
+                "aria-label": input?.label ?? label,
+                "aria-labelledby": input?.ariaLabelledBy,
+                "aria-describedby": input?.ariaDescribedBy,
+                "aria-invalid": input?.ariaInvalid,
+              }
+            : {})}
+          type="text"
+          data-input={index}
+          className="datetime-picker-input"
+          defaultValue={enhanced ? undefined : (initialValues?.[index] ?? "")}
+          onFocus={onInputFocus}
+          onBlur={onInputBlur}
+          onInput={(event) => {
+            legacy?.onInput?.(event);
+            event.stopPropagation();
+          }}
+          onChange={(event) => event.stopPropagation()}
+        />
+      );
     }
 
     return (
@@ -225,20 +317,21 @@ export const PickerHost = forwardRef<HTMLDivElement, PickerHostProps>(
           className={
             className ? `dm-datetime-picker ${className}` : "dm-datetime-picker"
           }
-          onFocus={
-            onInputFocus
-              ? (event) => inputFocusHandler(onInputFocus, event)
-              : props.onFocus
-          }
-          onBlur={
-            onInputBlur
-              ? (event) => inputFocusHandler(onInputBlur, event)
-              : props.onBlur
-          }
-        />
+        >
+          {inputContainers
+            ? inputContainers.map((container, index) =>
+                createPortal(renderInput(index), container),
+              )
+            : initialInputs.map((_, index) => renderInput(index))}
+        </div>
         {customSeparator &&
           separatorTarget &&
           createPortal(rangeSeparator, separatorTarget)}
+        {presetTargets.map((target, index) =>
+          presetLabels?.[index] != null
+            ? createPortal(presetLabels[index], target)
+            : null,
+        )}
       </>
     );
   },

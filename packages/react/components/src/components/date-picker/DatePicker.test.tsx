@@ -17,8 +17,8 @@ describe("DatePicker", () => {
     });
     const clear = screen.getByRole("button", { name: "Clear selection" });
     const icon = trigger.querySelector("svg")!;
-    expect(input.parentElement?.contains(trigger)).toBe(true);
-    expect(input.parentElement?.contains(clear)).toBe(true);
+    expect(input.closest(".dm-datetime-fields")?.contains(trigger)).toBe(true);
+    expect(input.closest(".dm-datetime-fields")?.contains(clear)).toBe(true);
     expect(icon.getAttribute("aria-hidden")).toBe("true");
     expect(icon.querySelector('[data-icon="calendar"] rect')).toBeTruthy();
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
@@ -162,6 +162,129 @@ describe("DatePicker", () => {
     expect(onChange).toHaveBeenCalledWith("2026-05-25", "2026-05-25");
   });
 
+  test("keeps rich preset labels on the same confirmation path and preserves uncontrolled selections", () => {
+    const onChange = mock();
+    const picker = (label: React.ReactNode) => (
+      <DatePicker
+        defaultValue="2026-05-25"
+        defaultOpen
+        presets={[{ label, value: "2026-05-27" }]}
+        onChange={onChange}
+      />
+    );
+    const { rerender } = render(picker("Release"));
+    const input = screen.getByPlaceholderText<HTMLInputElement>("Select date");
+    fireEvent.input(input, { target: { value: "2026-05-26" } });
+    fireEvent.click(applyButton());
+    expect(onChange).toHaveBeenLastCalledWith("2026-05-26", "2026-05-26");
+
+    rerender(picker(<span>Release</span>));
+    expect(screen.getByPlaceholderText("Select date")).toBe(input);
+    expect(input.value).toBe("2026-05-26");
+    fireEvent.click(input);
+    rerender(
+      picker(
+        <span>
+          <strong>Release</strong>
+        </span>,
+      ),
+    );
+    const preset = screen.getByRole("button", { name: "Release" });
+    expect(preset.querySelector("span")?.textContent).toBe("Release");
+    fireEvent.click(preset);
+    expect(input.value).toBe("2026-05-27");
+    expect(onChange).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(input.value).toBe("2026-05-26");
+
+    fireEvent.click(input);
+    fireEvent.click(screen.getByRole("button", { name: "Release" }));
+    fireEvent.click(applyButton());
+    expect(onChange).toHaveBeenLastCalledWith("2026-05-27", "2026-05-27");
+    rerender(picker("Release"));
+    expect(input.value).toBe("2026-05-27");
+  });
+
+  test("forwards caller input events with the input as currentTarget and keeps Enter confirmation", () => {
+    const events: string[] = [];
+    const inputEvent =
+      (name: string) => (event: React.SyntheticEvent<HTMLInputElement>) => {
+        expect(event.currentTarget.id).toBe("appointment");
+        expect(event.nativeEvent).toBeTruthy();
+        events.push(name);
+      };
+    const onChange = mock();
+    const { rerender } = render(
+      <DatePicker
+        inputProps={{
+          id: "appointment",
+          onKeyDown: inputEvent("keydown"),
+          onPaste: inputEvent("paste"),
+          onMouseEnter: inputEvent("mouseenter"),
+          onInput: inputEvent("input"),
+          onScroll: inputEvent("scroll"),
+          onInvalidCapture: inputEvent("invalid capture"),
+          onInvalid: inputEvent("invalid"),
+        }}
+        onChange={onChange}
+      />,
+    );
+    const input = screen.getByPlaceholderText<HTMLInputElement>("Select date");
+    fireEvent.paste(input);
+    fireEvent.mouseEnter(input);
+    fireEvent.scroll(input);
+    fireEvent.invalid(input);
+    fireEvent.input(input, { target: { value: "2026-05-26" } });
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(events).toEqual([
+      "paste",
+      "mouseenter",
+      "scroll",
+      "invalid capture",
+      "invalid",
+      "input",
+      "keydown",
+    ]);
+    expect(onChange).toHaveBeenCalledWith("2026-05-26", "2026-05-26");
+    rerender(<DatePicker inputProps={{ id: "appointment" }} />);
+    fireEvent.paste(input);
+    expect(events).toHaveLength(7);
+  });
+
+  test("honors capture and bubble propagation while keeping Core input handling", () => {
+    const events: string[] = [];
+    render(
+      <DatePicker
+        onPasteCapture={() => events.push("host capture")}
+        onPaste={() => events.push("host bubble")}
+        inputProps={{
+          onPasteCapture: () => events.push("input capture"),
+          onPaste: (event) => {
+            events.push("input bubble");
+            event.stopPropagation();
+          },
+          onInput: (event) => {
+            events.push("input");
+            event.stopPropagation();
+          },
+        }}
+      />,
+    );
+    const input = screen.getByPlaceholderText("Select date");
+    fireEvent.paste(input);
+    expect(events).toEqual(["host capture", "input capture", "input bubble"]);
+    fireEvent.input(input, { target: { value: "2026-05-26" } });
+    expect(applyButton().disabled).toBe(false);
+    fireEvent.click(applyButton());
+    expect((input as HTMLInputElement).value).toBe("2026-05-26");
+    expect(events).toEqual([
+      "host capture",
+      "input capture",
+      "input bubble",
+      "input",
+    ]);
+  });
+
   test("checks typed dates against bounds and disabledDate", () => {
     const onChange = mock();
     render(
@@ -259,10 +382,11 @@ describe("DatePicker", () => {
     expect(end.getAttribute("aria-describedby")?.split(" ")).toContain(
       "date-range-help",
     );
-    expect(within(start.parentElement!).getByText("through")).toBeTruthy();
-    expect(end.parentElement).toBe(start.parentElement);
+    const fields = start.closest<HTMLElement>(".dm-datetime-fields")!;
+    expect(within(fields).getByText("through")).toBeTruthy();
+    expect(end.closest(".dm-datetime-fields")).toBe(fields);
     rerender(picker("until"));
-    expect(within(start.parentElement!).getByText("until")).toBeTruthy();
+    expect(within(fields).getByText("until")).toBeTruthy();
     expect(submitted()).toEqual(["2026-05-01", ""]);
     fireEvent.input(end, { target: { value: "2026-04-30" } });
     expect(applyButton().disabled).toBe(true);

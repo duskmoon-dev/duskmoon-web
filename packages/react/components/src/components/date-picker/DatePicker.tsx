@@ -381,12 +381,7 @@ const SpecializedRangePicker = forwardRef<HTMLDivElement, RangePickerProps>(
 const DatePickerRoot = forwardRef<HTMLDivElement, DatePickerProps>(
   function DatePicker(props, ref) {
     const { picker = "date", presets } = props;
-    if (
-      picker !== "date" ||
-      presets?.some(
-        ({ label }) => typeof label !== "string" && typeof label !== "number",
-      )
-    ) {
+    if (picker !== "date") {
       return <SpecializedDatePicker {...props} ref={ref} />;
     }
 
@@ -416,6 +411,9 @@ const DatePickerRoot = forwardRef<HTMLDivElement, DatePickerProps>(
         min={inputProps?.min?.toString()}
         max={inputProps?.max?.toString()}
         legacyInputs={[inputProps]}
+        presetLabels={presets?.map(({ label }) =>
+          typeof label === "string" || typeof label === "number" ? null : label,
+        )}
         onInputBlur={onBlur}
         onInputFocus={onFocus}
         options={{
@@ -425,7 +423,10 @@ const DatePickerRoot = forwardRef<HTMLDivElement, DatePickerProps>(
           input: legacyPickerInputOptions(inputProps, placeholder),
           showNow,
           presets: presets?.map(({ label, value }) => ({
-            label: String(label),
+            label:
+              typeof label === "string" || typeof label === "number"
+                ? String(label)
+                : "",
             value,
           })),
           onChange(next, text) {
