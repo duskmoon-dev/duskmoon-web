@@ -128,10 +128,11 @@ jobs:
           cargo test --locked --workspace --all-features
           cargo check --locked --workspace --all-features --target wasm32-unknown-unknown
           node --test packages/code-engine/tests/*.test.mjs
-      - name: Build Core CSS for the Trunk demo
+      - name: Build Core CSS and verify the bundled Rust data grid engine
         run: |
           bun install --frozen-lockfile
-          bun scripts/js/workspace.mjs build @duskmoon-dev/core
+          bun scripts/js/workspace.mjs build @duskmoon-dev/core @duskmoon-dev/data-grid-core
+          bun scripts/js/yew-data-grid.mjs --check
           cargo install --locked trunk --version 0.21.14
       - name: Build the Trunk demo under a deployment subpath
         working-directory: yew/example

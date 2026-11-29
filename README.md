@@ -134,6 +134,7 @@ dependencies. The Custom Element adapter and Phoenix component use this npm
 engine. Yew uses the separate Rust/Tree-sitter implementation on crates.io.
 Run the TypeScript editor demo with `bun run --filter @duskmoon-dev/code-engine-playground dev`.
 
+- [Data grid entry points, table tokens and migration](docs/data-grid.md)
 - [Workspace layout and JS checks](docs/js-workspace.md)
 - [Skills for released packages](skills/README.md)
 - [Repository development skills](.agents/skills/README.md)
