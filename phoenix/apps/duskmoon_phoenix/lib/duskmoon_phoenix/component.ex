@@ -78,12 +78,14 @@ defmodule DuskmoonPhoenix.Component do
       import DuskmoonPhoenix.Component.DataDisplay.Flash
       import DuskmoonPhoenix.Component.DataDisplay.List
       import DuskmoonPhoenix.Component.DataDisplay.Markdown
+      import DuskmoonPhoenix.Component.DataEntry.GridFilters
       import DuskmoonPhoenix.Component.DataEntry.FilterGroup
       import DuskmoonPhoenix.Component.DataEntry.MarkdownInput
       import DuskmoonPhoenix.Component.DataDisplay.Pagination
       import DuskmoonPhoenix.Component.DataDisplay.Popover
       import DuskmoonPhoenix.Component.DataDisplay.Progress
       import DuskmoonPhoenix.Component.DataDisplay.Skeleton
+      import DuskmoonPhoenix.Component.DataDisplay.DataGrid
       import DuskmoonPhoenix.Component.DataDisplay.Table
       import DuskmoonPhoenix.Component.DataDisplay.Timeline
       import DuskmoonPhoenix.Component.DataDisplay.Tooltip

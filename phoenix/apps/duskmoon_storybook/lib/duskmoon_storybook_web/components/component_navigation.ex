@@ -25,6 +25,7 @@ defmodule DuskmoonStorybookWeb.ComponentNavigation do
        {"chat", "Chat", "chat-outline"},
        {"react-chat", "React Chat", "message-processing-outline"},
        {"chip", "Chip", "label"},
+       {"data-grid", "Data Grid", "table"},
        {"datetime", "Datetime", "calendar-clock"},
        {"flash", "Flash", "flash"},
        {"markdown", "Markdown", "language-markdown-outline"},

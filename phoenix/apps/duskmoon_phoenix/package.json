@@ -14,6 +14,10 @@
     "./svg/bsi/*.svg": "./priv/bsi/svg/*.svg",
     "./react-form": "./assets/js/react_form/index.js",
     "./react-chat": "./assets/js/react_chat/index.js",
+    "./react-data-grid": {
+      "types": "./assets/js/react_data_grid/index.d.ts",
+      "default": "./assets/js/react_data_grid/index.js"
+    },
     "./react-visualization": "./assets/js/react_visualization/index.js",
     "./elements": "./assets/js/elements.js",
     "./lazy-hook": "./assets/js/lazy_hook.js",
@@ -64,7 +68,8 @@
     "tailwindcss": "4.3.5",
     "lexical": "0.53.0",
     "@lexical/history": "0.53.0",
-    "@lexical/plain-text": "0.53.0"
+    "@lexical/plain-text": "0.53.0",
+    "@duskmoon-dev/data-grid-core": "2.3.0"
   },
   "peerDependencies": {
     "tailwindcss": "^4.3.2",
@@ -75,7 +80,8 @@
     "@duskmoon-dev/visualization": "2.4.0",
     "@duskmoon-dev/css-art": "2.4.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "@duskmoon-dev/data-grid-core": "2.3.0"
   },
   "peerDependenciesMeta": {
     "lexical": {
@@ -88,6 +94,9 @@
       "optional": true
     },
     "@duskmoon-dev/components": {
+      "optional": true
+    },
+    "@duskmoon-dev/data-grid-core": {
       "optional": true
     },
     "@duskmoon-dev/visualization": {

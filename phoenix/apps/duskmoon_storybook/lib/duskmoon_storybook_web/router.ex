@@ -32,6 +32,7 @@ defmodule DuskmoonStorybookWeb.Router do
   scope "/components", DuskmoonStorybookWeb.Components do
     pipe_through :browser
 
+    live "/data-display/data-grid", DataGridLive
     live "/data-display/react-chat", ReactChatLive
     live "/data-entry/react-form", ReactFormLive
     live "/data-entry/date-time-schema-form", DateTimeSchemaFormLive

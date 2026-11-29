@@ -25,6 +25,10 @@ const hooks = {
     () => loadReactFeature("loadChat"),
     { synchronize: true },
   ),
+  DuskmoonDataGrid: lazyHook(
+    () => loadReactFeature("loadDataGrid"),
+    { events: ["data_grid.update"] },
+  ),
   DuskmoonReactVisualization: lazyHook(
     () => loadReactFeature("loadVisualization"),
     { events: ["visualization.update"], synchronize: true },

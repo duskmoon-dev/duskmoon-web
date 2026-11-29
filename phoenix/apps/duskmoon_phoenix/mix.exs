@@ -28,6 +28,7 @@ defmodule DuskmoonPhoenix.Mixfile do
           "guides/split-pane.md",
           "guides/react-forms.md",
           "guides/react-chat.md",
+          "guides/data-grid.md",
           "guides/migrating-to-duskmoon-web.md",
           "guides/migrating-to-v9.md",
           "guides/upstream-design-alignment.md",
@@ -70,11 +71,13 @@ defmodule DuskmoonPhoenix.Mixfile do
             DuskmoonPhoenix.Component.DataDisplay.Skeleton,
             DuskmoonPhoenix.Component.DataDisplay.Stat,
             DuskmoonPhoenix.Component.DataDisplay.Table,
+            DuskmoonPhoenix.Component.DataDisplay.DataGrid,
             DuskmoonPhoenix.Component.DataDisplay.Timeline,
             DuskmoonPhoenix.Component.DataDisplay.Tooltip
           ],
           "Data Entry": [
             DuskmoonPhoenix.Component.DataEntry.FilterGroup,
+            DuskmoonPhoenix.Component.DataEntry.GridFilters,
             DuskmoonPhoenix.Component.DataEntry.Autocomplete,
             DuskmoonPhoenix.Component.DataEntry.Cascader,
             DuskmoonPhoenix.Component.DataEntry.Checkbox,
