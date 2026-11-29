@@ -1,0 +1,53 @@
+<.dm_breadcrumb class="px-4">
+  <:crumb to={~p"/components"}>Data Entry</:crumb>
+  <:crumb>Date Range Picker</:crumb>
+</.dm_breadcrumb>
+
+<.dm_card class="w-full h-full overflow-auto" body_class="p-4">
+  <:title class="flex flex-wrap justify-center items-center gap-3">
+    <span class="text-4xl text-primary">Date Range Picker</span>
+    <span class="text-sm opacity-60">dm_date_range_picker</span>
+  </:title>
+
+  <.dm_markdown_body source={"""
+  ## Overview
+
+  Both dates share one input group. Apply commits two `YYYY-MM-DD` values. Configure whole-day
+  shortcuts with `days` and an optional `days_ago` offset in the browser's local calendar.
+
+  ## Usage
+
+  ```heex
+  <.dm_date_range_picker
+    id="activity-range"
+    start_field={@form[:from]}
+    end_field={@form[:to]}
+    presets={[%{label: "7 days", value: %{days: 7}}]}
+  />
+  ```
+  """} />
+
+  <% presets =
+    Enum.map([100, 30, 15, 7, 3], &%{label: "#{&1} days", value: %{days: &1}}) ++
+      [
+        %{label: "Yesterday", value: %{days: 1, days_ago: 1}},
+        %{label: "Today", value: %{days: 1}}
+      ] %>
+
+  <h3 class="text-xl font-semibold mt-8 mb-4">Range with quick selections</h3>
+  <form id="component-date-range-picker-form" class="flex flex-col gap-3 max-w-xl">
+    <.dm_date_range_picker
+      id="component-date-range-picker"
+      label="Activity dates"
+      start_name="activity[from]"
+      end_name="activity[to]"
+      start_value={~D[2026-11-23]}
+      end_value={~D[2026-11-29]}
+      presets={presets}
+      required
+    />
+    <div>
+      <button type="reset" class="btn btn-sm btn-outline">Reset</button>
+    </div>
+  </form>
+</.dm_card>

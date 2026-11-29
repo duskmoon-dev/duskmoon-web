@@ -34,6 +34,7 @@ defmodule DuskmoonStorybookWeb.Router do
 
     live "/data-display/react-chat", ReactChatLive
     live "/data-entry/react-form", ReactFormLive
+    live "/data-entry/date-time-schema-form", DateTimeSchemaFormLive
 
     # Action
     live "/action/button", PageLive
@@ -68,6 +69,10 @@ defmodule DuskmoonStorybookWeb.Router do
     live "/data-entry/autocomplete", PageLive
     live "/data-entry/checkbox", PageLive
     live "/data-entry/compact-input", PageLive
+    live "/data-entry/date-picker", PageLive
+    live "/data-entry/date-range-picker", PageLive
+    live "/data-entry/datetime-picker", PageLive
+    live "/data-entry/datetime-range-picker", PageLive
     live "/data-entry/file-upload", PageLive
     live "/data-entry/form", PageLive
     live "/data-entry/input", PageLive
@@ -80,6 +85,8 @@ defmodule DuskmoonStorybookWeb.Router do
     live "/data-entry/switch", PageLive
     live "/data-entry/textarea", PageLive
     live "/data-entry/time-input", PageLive
+    live "/data-entry/time-picker", PageLive
+    live "/data-entry/time-range-picker", PageLive
     live "/data-entry/pin-input", PageLive
     live "/data-entry/multi-select", PageLive
     live "/data-entry/tree-select", PageLive

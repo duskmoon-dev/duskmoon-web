@@ -1,0 +1,40 @@
+<.dm_breadcrumb class="px-4">
+  <:crumb to={~p"/components"}>Data Entry</:crumb>
+  <:crumb>Time Picker</:crumb>
+</.dm_breadcrumb>
+
+<.dm_card class="w-full h-full overflow-auto" body_class="p-4">
+  <:title class="flex flex-wrap justify-center items-center gap-3">
+    <span class="text-4xl text-primary">Time Picker</span>
+    <span class="text-sm opacity-60">dm_time_picker</span>
+  </:title>
+
+  <.dm_markdown_body source={"""
+  ## Overview
+
+  Select a time in the clock panel or type it using the display format. The form value uses
+  `HH:mm:ss` in both 12-hour and 24-hour displays.
+
+  ## Usage
+
+  ```heex
+  <.dm_time_picker field={@form[:opens_at]} label="Opening time" use_12_hours />
+  ```
+  """} />
+
+  <h3 class="text-xl font-semibold mt-8 mb-4">Opening time</h3>
+  <form id="component-time-picker-form" class="flex flex-col gap-3 max-w-xl">
+    <.dm_time_picker
+      id="component-time-picker"
+      label="Opening time"
+      name="office[opens_at]"
+      value={~T[13:30:00]}
+      precision="minute"
+      use_12_hours
+      required
+    />
+    <div>
+      <button type="reset" class="btn btn-sm btn-outline">Reset</button>
+    </div>
+  </form>
+</.dm_card>

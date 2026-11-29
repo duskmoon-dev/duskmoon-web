@@ -44,3 +44,63 @@ need React. Use `duskmoon_phoenix/elements` and the relevant Elements package
 on routes that use retained custom elements. See
 [the migration guide](guides/migrating-to-duskmoon-web.md) for the exact imports and
 event contracts.
+
+## Date-time pickers
+
+Use the native hooks above to enable the calendar and time columns. Single
+pickers bind one form field, and range pickers bind independent start and end
+fields inside one control. A LiveView form receives its normal `phx-change`
+after Apply or Clear.
+
+| Single component | Range component | Form value format |
+| --- | --- | --- |
+| `dm_date_picker` | `dm_date_range_picker` | `2026-11-29` |
+| `dm_time_picker` | `dm_time_range_picker` | `09:30:00` |
+| `dm_datetime_picker` | `dm_datetime_range_picker` | `2026-11-29T09:30:00` |
+
+```heex
+<.dm_datetime_picker field={@form[:starts_at]} label="Starts at" />
+<.dm_date_picker field={@form[:departure]} label="Departure" />
+<.dm_time_picker field={@form[:opens_at]} label="Opening time" use_12_hours />
+
+<.dm_datetime_range_picker
+  id="activity-range"
+  start_field={@form[:from]}
+  end_field={@form[:to]}
+  label="Activity range"
+  presets={[
+    %{label: "7 days", value: %{days: 7}},
+    %{label: "Yesterday", value: %{days: 1, days_ago: 1}},
+    %{label: "Today", value: %{days: 1}}
+  ]}
+/>
+```
+
+Date and date-time range shortcuts include today by default and use the browser's
+local calendar. Use `value: [start, end]` to configure a fixed range. Set
+`use_12_hours` and `format` on a time picker to customize its display.
+
+### JSON Schema Form
+
+Pass these field definitions in the `properties` of a schema used with
+`dm_react_form`. Apply emits a local date-time string or a complete two-value
+array. Use the widget annotations for local times. JSON Schema's standard
+`format: "date-time"` validates RFC 3339 timestamps with a time-zone offset.
+
+```elixir
+%{
+  "date" => %{"type" => "string", "x-widget" => "date-picker"},
+  "time" => %{"type" => "string", "x-widget" => "time-picker"},
+  "starts_at" => %{"type" => "string", "x-widget" => "date-time-picker"},
+  "activity" => %{
+    "type" => "array",
+    "items" => %{"type" => "string"},
+    "minItems" => 2,
+    "maxItems" => 2,
+    "x-widget" => "date-time-range-picker",
+    "x-widget-options" => %{
+      "presets" => [%{"label" => "7 days", "value" => %{"days" => 7}}]
+    }
+  }
+}
+```

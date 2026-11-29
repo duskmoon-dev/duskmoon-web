@@ -1,0 +1,44 @@
+<.dm_breadcrumb class="px-4">
+  <:crumb to={~p"/components"}>Data Entry</:crumb>
+  <:crumb>Time Range Picker</:crumb>
+</.dm_breadcrumb>
+
+<.dm_card class="w-full h-full overflow-auto" body_class="p-4">
+  <:title class="flex flex-wrap justify-center items-center gap-3">
+    <span class="text-4xl text-primary">Time Range Picker</span>
+    <span class="text-sm opacity-60">dm_time_range_picker</span>
+  </:title>
+
+  <.dm_markdown_body source={"""
+  ## Overview
+
+  Set start and end times inside one control. Apply commits both named values in `HH:mm:ss` format.
+
+  ## Usage
+
+  ```heex
+  <.dm_time_range_picker
+    id="office-hours"
+    start_field={@form[:opens_at]}
+    end_field={@form[:closes_at]}
+    label="Office hours"
+  />
+  ```
+  """} />
+
+  <h3 class="text-xl font-semibold mt-8 mb-4">Office hours</h3>
+  <form id="component-time-range-picker-form" class="flex flex-col gap-3 max-w-xl">
+    <.dm_time_range_picker
+      id="component-time-range-picker"
+      label="Office hours"
+      start_name="office[opens_at]"
+      end_name="office[closes_at]"
+      start_value={~T[09:30:00]}
+      end_value={~T[18:00:00]}
+      required
+    />
+    <div>
+      <button type="reset" class="btn btn-sm btn-outline">Reset</button>
+    </div>
+  </form>
+</.dm_card>

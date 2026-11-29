@@ -45,9 +45,14 @@ defmodule DuskmoonStorybookWeb.ComponentNavigation do
        {"autocomplete", "Autocomplete", "text-search"},
        {"checkbox", "Checkbox", "checkbox-marked"},
        {"compact-input", "Compact Input", "form-textbox"},
+       {"date-picker", "Date Picker", "calendar"},
+       {"date-range-picker", "Date Range Picker", "calendar-range"},
+       {"datetime-picker", "Date and Time Picker", "calendar-clock"},
+       {"datetime-range-picker", "Date and Time Range Picker", "calendar-range"},
        {"file-upload", "File Upload", "file-upload"},
        {"form", "Form", "format-list-checks"},
        {"react-form", "React Form", "form-textbox-password"},
+       {"date-time-schema-form", "Date and Time Schema Form", "form-textbox"},
        {"input", "Input", "form-textbox"},
        {"markdown-input", "Markdown Input", "language-markdown-outline"},
        {"code-engine", "Code Engine", "code-braces"},
@@ -63,7 +68,9 @@ defmodule DuskmoonStorybookWeb.ComponentNavigation do
        {"slider", "Slider", "tune-vertical"},
        {"switch", "Switch", "toggle-switch"},
        {"textarea", "Textarea", "text-box"},
-       {"time-input", "Time Input", "clock-outline"}
+       {"time-input", "Time Input", "clock-outline"},
+       {"time-picker", "Time Picker", "clock-outline"},
+       {"time-range-picker", "Time Range Picker", "clock-outline"}
      ]},
     {"feedback", "Feedback",
      [

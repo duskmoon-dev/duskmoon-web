@@ -37,6 +37,11 @@ defmodule DuskmoonStorybookWeb.ComponentsNavigationLiveTest do
     assert has_element?(view, ".card-actions a[href='/components/data-display/react-chat']")
     assert has_element?(view, ".card-actions a[href='/components/data-entry/react-form']")
 
+    for slug <-
+          ~w(date-picker date-range-picker datetime-picker datetime-range-picker time-picker time-range-picker date-time-schema-form) do
+      assert has_element?(view, ".card-actions a[href='/components/data-entry/#{slug}']")
+    end
+
     assert has_element?(
              view,
              "#components-sidebar-navigation[data-active-nav=components-index]"
@@ -50,7 +55,19 @@ defmodule DuskmoonStorybookWeb.ComponentsNavigationLiveTest do
           {"/components/action/button", "action-button", "Button"},
           {"/components/data-display/markdown-body", "data-display-markdown-body",
            "Markdown Body"},
-          {"/components/data-entry/form", "data-entry-form", "Complete Form Example"}
+          {"/components/data-entry/form", "data-entry-form", "Complete Form Example"},
+          {"/components/data-entry/date-picker", "data-entry-date-picker",
+           "component-date-picker"},
+          {"/components/data-entry/date-range-picker", "data-entry-date-range-picker",
+           "component-date-range-picker"},
+          {"/components/data-entry/datetime-picker", "data-entry-datetime-picker",
+           "component-datetime-picker"},
+          {"/components/data-entry/datetime-range-picker", "data-entry-datetime-range-picker",
+           "component-datetime-range-picker"},
+          {"/components/data-entry/time-picker", "data-entry-time-picker",
+           "component-time-picker"},
+          {"/components/data-entry/time-range-picker", "data-entry-time-range-picker",
+           "component-time-range-picker"}
         ] do
       {:ok, view, html} = live(conn, path)
       [sidebar_id] = html |> LazyHTML.from_document() |> sticky_sidebar_ids()
@@ -86,6 +103,8 @@ defmodule DuskmoonStorybookWeb.ComponentsNavigationLiveTest do
          DuskmoonStorybookWeb.Components.ReactChatLive, "#react-chat-demo"},
         {"data-entry-react-form", "/components/data-entry/react-form",
          DuskmoonStorybookWeb.Components.ReactFormLive, "#react-profile"},
+        {"data-entry-date-time-schema-form", "/components/data-entry/date-time-schema-form",
+         DuskmoonStorybookWeb.Components.DateTimeSchemaFormLive, "#date-time-schema-form"},
         {"data-entry-form", "/components/data-entry/form",
          DuskmoonStorybookWeb.Components.PageLive, "input[name=demo-name]"}
       ],
