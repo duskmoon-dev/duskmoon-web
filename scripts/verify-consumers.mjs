@@ -140,7 +140,8 @@ code-engine = { path = "${engine}" }
 
 function verifyReact() {
   const dir = install("react-consumer", [
-    "@duskmoon-dev/core", "@duskmoon-dev/css-art", "@duskmoon-dev/components", "@duskmoon-dev/art-components",
+    "@duskmoon-dev/core", "@duskmoon-dev/css-art", "@duskmoon-dev/data-grid-core",
+    "@duskmoon-dev/components", "@duskmoon-dev/art-components",
   ], Object.fromEntries(["react", "react-dom", "typescript", "@types/react", "@types/react-dom"].map(
     (pkg) => [pkg, rootPackage.devDependencies[pkg]],
   )));
@@ -428,6 +429,7 @@ try {
       "scripts/js/check-composer-package.ts",
       "--artifact", join(artifactDir, npm.get("@duskmoon-dev/components").file),
       "--core", join(artifactDir, npm.get("@duskmoon-dev/core").file),
+      "--data-grid-core", join(artifactDir, npm.get("@duskmoon-dev/data-grid-core").file),
       "--phoenix", join(artifactDir, npm.get("duskmoon_phoenix").file),
     ], root);
   }

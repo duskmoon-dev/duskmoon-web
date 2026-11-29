@@ -18,9 +18,10 @@ const option = (name: string) => {
 const artifact = option("--artifact");
 const phoenix = option("--phoenix");
 const core = option("--core");
+const dataGridCore = option("--data-grid-core");
 if (!artifact?.endsWith(".tgz") || !phoenix?.endsWith(".tgz") || !core?.endsWith(".tgz"))
   throw new Error(
-    "Usage: bun scripts/js/check-composer-package.ts --artifact /abs/components.tgz --core /abs/core.tgz --phoenix /abs/duskmoon_phoenix.tgz [--temp /existing/temp-parent] [--keep]",
+    "Usage: bun scripts/js/check-composer-package.ts --artifact /abs/components.tgz --core /abs/core.tgz --phoenix /abs/duskmoon_phoenix.tgz [--data-grid-core /abs/data-grid-core.tgz] [--temp /existing/temp-parent] [--keep]",
   );
 const repo = resolve(import.meta.dir, "../..");
 const tempParent = await realpath(option("--temp") ?? tmpdir());
@@ -44,6 +45,7 @@ try {
   const source = await realpath(artifact);
   const coreArchive = await realpath(core);
   const phoenixArchive = await realpath(phoenix);
+  const gridArchive = dataGridCore && await realpath(dataGridCore);
   const template = join(repo, "packages/react/test/fixtures/composer-consumer");
   for (const mode of ["plain", "rich"]) {
     const directory = join(work, mode);
@@ -55,6 +57,7 @@ try {
       "@duskmoon-dev/core": `file:${coreArchive}`,
       duskmoon_phoenix: `file:${phoenixArchive}`,
     });
+    if (gridArchive) manifest.dependencies["@duskmoon-dev/data-grid-core"] = `file:${gridArchive}`;
     if (mode === "rich")
       Object.assign(manifest.dependencies, {
         lexical: "0.53.0",

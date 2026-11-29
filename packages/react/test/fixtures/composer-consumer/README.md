@@ -4,9 +4,10 @@ Run from the Web repository root with the staged npm archives for one Web releas
 
 ```sh
 bun scripts/js/check-composer-package.ts \
-  --artifact /absolute/stage/duskmoon-dev-components-11.0.0.tgz \
-  --core /absolute/stage/duskmoon-dev-core-11.0.0.tgz \
-  --phoenix /absolute/stage/duskmoon_phoenix-11.0.0.tgz
+  --artifact /absolute/stage/duskmoon-dev-components-2.5.0.tgz \
+  --core /absolute/stage/duskmoon-dev-core-2.5.0.tgz \
+  --data-grid-core /absolute/stage/duskmoon-dev-data-grid-core-2.5.0.tgz \
+  --phoenix /absolute/stage/duskmoon_phoenix-2.5.0.tgz
 ```
 
 The checker installs the real tarballs into two temporary applications outside
