@@ -205,6 +205,7 @@
       "dependencies": {
         "@duskmoon-dev/code-engine": "workspace:*",
         "@duskmoon-dev/core": "workspace:*",
+        "@duskmoon-dev/data-grid-core": "workspace:*",
         "@duskmoon-dev/el-art-atom": "workspace:*",
         "@duskmoon-dev/el-art-cat-stargazer": "workspace:*",
         "@duskmoon-dev/el-art-circular-gallery": "workspace:*",
@@ -223,6 +224,7 @@
         "@duskmoon-dev/el-date-time-picker": "workspace:*",
         "@duskmoon-dev/el-input": "workspace:*",
         "@duskmoon-dev/el-markdown": "workspace:*",
+        "@duskmoon-dev/el-pro-data-grid": "workspace:*",
       },
       "devDependencies": {
         "vite": "8.2.1",
@@ -259,6 +261,7 @@
         "@duskmoon-dev/art-components": "workspace:*",
         "@duskmoon-dev/components": "workspace:*",
         "@duskmoon-dev/core": "workspace:*",
+        "@duskmoon-dev/data-grid-core": "2.3.0",
         "@duskmoon-dev/visualization": "workspace:*",
         "@types/react": "19.2.18",
         "@types/react-dom": "19.2.4",
@@ -294,6 +297,7 @@
         "axe-core": "4.14.0",
         "dayjs": "1.11.23",
         "lightningcss": "1.33.0",
+        "postcss": "8.5.29",
         "tailwindcss": "4.3.3",
         "typescript": "7.0.2",
         "vitest": "5.0.3",
@@ -340,8 +344,8 @@
       "name": "@duskmoon-dev/el-art-atom",
       "version": "2.4.0",
       "dependencies": {
-        "@duskmoon-dev/css-art": "2.0.0-rc.4",
-        "@duskmoon-dev/el-base": "2.0.0-rc.4",
+        "@duskmoon-dev/css-art": "2.3.0",
+        "@duskmoon-dev/el-base": "2.3.0",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -351,8 +355,8 @@
       "name": "@duskmoon-dev/el-art-cat-stargazer",
       "version": "2.4.0",
       "dependencies": {
-        "@duskmoon-dev/css-art": "2.0.0-rc.4",
-        "@duskmoon-dev/el-base": "2.0.0-rc.4",
+        "@duskmoon-dev/css-art": "2.3.0",
+        "@duskmoon-dev/el-base": "2.3.0",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -362,8 +366,8 @@
       "name": "@duskmoon-dev/el-art-circular-gallery",
       "version": "2.4.0",
       "dependencies": {
-        "@duskmoon-dev/css-art": "2.0.0-rc.4",
-        "@duskmoon-dev/el-base": "2.0.0-rc.4",
+        "@duskmoon-dev/css-art": "2.3.0",
+        "@duskmoon-dev/el-base": "2.3.0",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -373,8 +377,8 @@
       "name": "@duskmoon-dev/el-art-color-spin",
       "version": "2.4.0",
       "dependencies": {
-        "@duskmoon-dev/css-art": "2.0.0-rc.4",
-        "@duskmoon-dev/el-base": "2.0.0-rc.4",
+        "@duskmoon-dev/css-art": "2.3.0",
+        "@duskmoon-dev/el-base": "2.3.0",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -395,8 +399,8 @@
       "name": "@duskmoon-dev/el-art-eclipse",
       "version": "2.4.0",
       "dependencies": {
-        "@duskmoon-dev/css-art": "2.0.0-rc.4",
-        "@duskmoon-dev/el-base": "2.0.0-rc.4",
+        "@duskmoon-dev/css-art": "2.3.0",
+        "@duskmoon-dev/el-base": "2.3.0",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -428,8 +432,8 @@
       "name": "@duskmoon-dev/el-art-moon",
       "version": "2.4.0",
       "dependencies": {
-        "@duskmoon-dev/css-art": "2.0.0-rc.4",
-        "@duskmoon-dev/el-base": "2.0.0-rc.4",
+        "@duskmoon-dev/css-art": "2.3.0",
+        "@duskmoon-dev/el-base": "2.3.0",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -439,8 +443,8 @@
       "name": "@duskmoon-dev/el-art-mountain",
       "version": "2.4.0",
       "dependencies": {
-        "@duskmoon-dev/css-art": "2.0.0-rc.4",
-        "@duskmoon-dev/el-base": "2.0.0-rc.4",
+        "@duskmoon-dev/css-art": "2.3.0",
+        "@duskmoon-dev/el-base": "2.3.0",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -450,8 +454,8 @@
       "name": "@duskmoon-dev/el-art-plasma-ball",
       "version": "2.4.0",
       "dependencies": {
-        "@duskmoon-dev/css-art": "2.0.0-rc.4",
-        "@duskmoon-dev/el-base": "2.0.0-rc.4",
+        "@duskmoon-dev/css-art": "2.3.0",
+        "@duskmoon-dev/el-base": "2.3.0",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -461,8 +465,8 @@
       "name": "@duskmoon-dev/el-art-snow",
       "version": "2.4.0",
       "dependencies": {
-        "@duskmoon-dev/css-art": "2.0.0-rc.4",
-        "@duskmoon-dev/el-base": "2.0.0-rc.4",
+        "@duskmoon-dev/css-art": "2.3.0",
+        "@duskmoon-dev/el-base": "2.3.0",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -483,8 +487,8 @@
       "name": "@duskmoon-dev/el-art-sun",
       "version": "2.4.0",
       "dependencies": {
-        "@duskmoon-dev/css-art": "2.0.0-rc.4",
-        "@duskmoon-dev/el-base": "2.0.0-rc.4",
+        "@duskmoon-dev/css-art": "2.3.0",
+        "@duskmoon-dev/el-base": "2.3.0",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -494,8 +498,8 @@
       "name": "@duskmoon-dev/el-art-synthwave-starfield",
       "version": "2.4.0",
       "dependencies": {
-        "@duskmoon-dev/css-art": "2.0.0-rc.4",
-        "@duskmoon-dev/el-base": "2.0.0-rc.4",
+        "@duskmoon-dev/css-art": "2.3.0",
+        "@duskmoon-dev/el-base": "2.3.0",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -592,8 +596,8 @@
       "name": "@duskmoon-dev/el-button",
       "version": "2.4.0",
       "dependencies": {
-        "@duskmoon-dev/core": "2.0.0-rc.4",
-        "@duskmoon-dev/el-base": "2.0.0-rc.4",
+        "@duskmoon-dev/core": "2.3.0",
+        "@duskmoon-dev/el-base": "2.3.0",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -603,8 +607,8 @@
       "name": "@duskmoon-dev/el-card",
       "version": "2.4.0",
       "dependencies": {
-        "@duskmoon-dev/core": "2.0.0-rc.4",
-        "@duskmoon-dev/el-base": "2.0.0-rc.4",
+        "@duskmoon-dev/core": "2.3.0",
+        "@duskmoon-dev/el-base": "2.3.0",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -647,11 +651,11 @@
       "name": "@duskmoon-dev/el-chat",
       "version": "2.4.0",
       "dependencies": {
-        "@duskmoon-dev/core": "2.0.0-rc.4",
-        "@duskmoon-dev/el-base": "2.0.0-rc.4",
-        "@duskmoon-dev/el-markdown": "2.0.0-rc.4",
-        "@duskmoon-dev/el-markdown-input": "2.0.0-rc.4",
-        "@duskmoon-dev/el-tooltip": "2.0.0-rc.4",
+        "@duskmoon-dev/core": "2.3.0",
+        "@duskmoon-dev/el-base": "2.3.0",
+        "@duskmoon-dev/el-markdown": "2.3.0",
+        "@duskmoon-dev/el-markdown-input": "2.3.0",
+        "@duskmoon-dev/el-tooltip": "2.3.0",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -694,8 +698,8 @@
       "name": "@duskmoon-dev/el-code-engine",
       "version": "2.4.0",
       "dependencies": {
-        "@duskmoon-dev/code-engine": "2.0.0-rc.4",
-        "@duskmoon-dev/el-base": "2.0.0-rc.4",
+        "@duskmoon-dev/code-engine": "2.3.0",
+        "@duskmoon-dev/el-base": "2.3.0",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -915,8 +919,8 @@
       "name": "@duskmoon-dev/el-input",
       "version": "2.4.0",
       "dependencies": {
-        "@duskmoon-dev/core": "2.0.0-rc.4",
-        "@duskmoon-dev/el-base": "2.0.0-rc.4",
+        "@duskmoon-dev/core": "2.3.0",
+        "@duskmoon-dev/el-base": "2.3.0",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -970,8 +974,8 @@
       "name": "@duskmoon-dev/el-markdown",
       "version": "2.4.0",
       "dependencies": {
-        "@duskmoon-dev/core": "2.0.0-rc.4",
-        "@duskmoon-dev/el-base": "2.0.0-rc.4",
+        "@duskmoon-dev/core": "2.3.0",
+        "@duskmoon-dev/el-base": "2.3.0",
         "dompurify": "^3.4.16",
         "highlight.js": "11.12.0",
         "marked": "18.1.0",
@@ -991,8 +995,8 @@
       "name": "@duskmoon-dev/el-markdown-input",
       "version": "2.4.0",
       "dependencies": {
-        "@duskmoon-dev/core": "2.0.0-rc.4",
-        "@duskmoon-dev/el-base": "2.0.0-rc.4",
+        "@duskmoon-dev/core": "2.3.0",
+        "@duskmoon-dev/el-base": "2.3.0",
         "hast-util-sanitize": "5.0.2",
         "katex": "0.18.2",
         "rehype-prism-plus": "2.0.2",
@@ -1115,7 +1119,8 @@
       "name": "@duskmoon-dev/el-pro-data-grid",
       "version": "2.4.0",
       "dependencies": {
-        "@duskmoon-dev/el-base": "2.0.0-rc.4",
+        "@duskmoon-dev/data-grid-core": "2.3.0",
+        "@duskmoon-dev/el-base": "2.3.0",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1323,8 +1328,8 @@
       "name": "@duskmoon-dev/el-tooltip",
       "version": "2.4.0",
       "dependencies": {
-        "@duskmoon-dev/core": "2.0.0-rc.4",
-        "@duskmoon-dev/el-base": "2.0.0-rc.4",
+        "@duskmoon-dev/core": "2.3.0",
+        "@duskmoon-dev/el-base": "2.3.0",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1439,6 +1444,14 @@
         "typescript": "5.9.3",
       },
     },
+    "packages/engines/data-grid-core": {
+      "name": "@duskmoon-dev/data-grid-core",
+      "version": "2.3.0",
+      "dependencies": {
+        "@tanstack/table-core": "8.21.3",
+        "@tanstack/virtual-core": "3.19.13",
+      },
+    },
     "packages/engines/visualization-core": {
       "name": "@duskmoon-dev/visualization-core",
       "version": "2.4.0",
@@ -1463,6 +1476,9 @@
       "name": "@duskmoon-dev/components",
       "version": "2.4.0",
       "dependencies": {
+        "@duskmoon-dev/data-grid-core": "2.3.0",
+        "@tanstack/react-table": "8.21.3",
+        "@tanstack/react-virtual": "3.14.28",
         "ajv": "^8.20.0",
         "ajv-formats": "^3.0.1",
         "clsx": "^2.1.1",
@@ -1517,6 +1533,7 @@
         "@duskmoon-dev/components": "2.4.0",
         "@duskmoon-dev/css-art": "2.4.0",
         "@duskmoon-dev/visualization": "2.4.0",
+        "@duskmoon-dev/data-grid-core": "2.3.0",
         "@lexical/history": "0.53.0",
         "@lexical/plain-text": "0.53.0",
         "@mdi/svg": "7.4.47",
@@ -1531,6 +1548,7 @@
         "@duskmoon-dev/components": "2.4.0",
         "@duskmoon-dev/css-art": "2.4.0",
         "@duskmoon-dev/visualization": "2.4.0",
+        "@duskmoon-dev/data-grid-core": "2.3.0",
         "@lexical/history": "0.53.0",
         "@lexical/plain-text": "0.53.0",
         "lexical": "0.53.0",
@@ -1541,6 +1559,7 @@
       "optionalPeers": [
         "@duskmoon-dev/components",
         "@duskmoon-dev/css-art",
+        "@duskmoon-dev/data-grid-core",
         "@duskmoon-dev/visualization",
         "@lexical/history",
         "@lexical/plain-text",
@@ -1766,6 +1785,8 @@
     "@duskmoon-dev/css-art": ["@duskmoon-dev/css-art@workspace:packages/css/css-art"],
 
     "@duskmoon-dev/css-docs": ["@duskmoon-dev/css-docs@workspace:apps/css-docs"],
+
+    "@duskmoon-dev/data-grid-core": ["@duskmoon-dev/data-grid-core@workspace:packages/engines/data-grid-core"],
 
     "@duskmoon-dev/el-accordion": ["@duskmoon-dev/el-accordion@workspace:packages/elements/components/accordion"],
 
@@ -2334,6 +2355,14 @@
     "@tailwindcss/postcss": ["@tailwindcss/postcss@4.3.3", "", { "dependencies": { "@alloc/quick-lru": "^5.2.0", "@tailwindcss/node": "4.3.3", "@tailwindcss/oxide": "4.3.3", "postcss": "^8.5.16", "tailwindcss": "4.3.3" } }, "sha512-JTSZZGQi1AyKirbLN3azmjVzef92tcX7h+iSqPdaeStyFpGpDlKvvpxeOE8njhbUanbRwr3z8DyzhICWnMtQeg=="],
 
     "@tailwindcss/vite": ["@tailwindcss/vite@4.3.3", "", { "dependencies": { "@tailwindcss/node": "4.3.3", "@tailwindcss/oxide": "4.3.3", "tailwindcss": "4.3.3" }, "peerDependencies": { "vite": "^5.2.0 || ^6 || ^7 || ^8" } }, "sha512-yYU8cogLeSh/ms2jh8Fj7jaba/EWa7Ja6GoUqYZaraEuCI5YS6ms6ObZgjjedm+jm6XZjdNRWBpPP6Z86oOxcw=="],
+
+    "@tanstack/react-table": ["@tanstack/react-table@8.21.3", "", { "dependencies": { "@tanstack/table-core": "8.21.3" }, "peerDependencies": { "react": ">=16.8", "react-dom": ">=16.8" } }, "sha512-5nNMTSETP4ykGegmVkhjcS8tTLW6Vl4axfEGQN3v0zdHYbK4UfoqfPChclTrJ4EoK9QynqAu9oUf8VEmrpZ5Ww=="],
+
+    "@tanstack/react-virtual": ["@tanstack/react-virtual@3.14.28", "", { "dependencies": { "@tanstack/virtual-core": "3.19.13" }, "peerDependencies": { "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0", "react-dom": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0" } }, "sha512-zoM4eddIVUsOsunOe26ur+h6YJQbvdzU10a2tKzIovThu5P4SvEyQ+cRx0mbeKfgnR0Mz7KR/NwrZ3GzVnUF/g=="],
+
+    "@tanstack/table-core": ["@tanstack/table-core@8.21.3", "", {}, "sha512-ldZXEhOBb8Is7xLs01fR3YEc3DERiz5silj8tnGkFZytt1abEvl/GhUmCE0PMLaMPTa3Jk4HbKmRlHmu+gCftg=="],
+
+    "@tanstack/virtual-core": ["@tanstack/virtual-core@3.19.13", "", {}, "sha512-CyCvMm7m5JuvPW6eMPZkZBZk6diySrlUQNNRpQPiEnh2vakyghx82Hw3wW2THFUsl6xJ6uM4lSUaiA2T0oYW8w=="],
 
     "@testing-library/dom": ["@testing-library/dom@10.4.2", "", { "dependencies": { "@babel/code-frame": "^7.10.4", "@babel/runtime": "^7.12.5", "@types/aria-query": "^5.0.1", "aria-query": "5.3.0", "dom-accessibility-api": "^0.5.9", "lz-string": "^1.5.0", "picocolors": "1.1.1", "pretty-format": "^27.0.2" } }, "sha512-yzr2S9HyAIdhz2/6qHgbs665Q7PKVcDF05vsOlHPxG1mo36gKVesdYVeDLnXgfjJ03CrKRk08knc6+E/9m8v2Q=="],
 

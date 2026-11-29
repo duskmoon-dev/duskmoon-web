@@ -1,0 +1,40 @@
+{
+  "name": "@duskmoon-dev/data-grid-core",
+  "version": "2.3.0",
+  "description": "Framework-independent Duskmoon data grid state and row models",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "import": "./dist/browser.js"
+    },
+    "./bridge": {
+      "types": "./dist/bridge.d.ts",
+      "import": "./dist/bridge.js"
+    }
+  },
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "bun test src"
+  },
+  "dependencies": {
+    "@tanstack/table-core": "8.21.3",
+    "@tanstack/virtual-core": "3.19.13"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/duskmoon-dev/duskmoon-web.git",
+    "directory": "packages/engines/data-grid-core"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

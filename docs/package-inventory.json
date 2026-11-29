@@ -3483,6 +3483,36 @@
       }
     },
     {
+      "name": "@duskmoon-dev/data-grid-core",
+      "family": "engines",
+      "registry": "npm",
+      "sourceRepository": "duskmoon-web",
+      "sourcePath": "packages/engines/data-grid-core",
+      "path": "packages/engines/data-grid-core",
+      "sourceRuntimeDependencies": {
+        "dependencies": {
+          "@tanstack/table-core": "8.21.3",
+          "@tanstack/virtual-core": "3.19.13"
+        }
+      },
+      "sourceAssets": [
+        "dist",
+        "README.md"
+      ],
+      "sourceChecks": [
+        "build",
+        "test"
+      ],
+      "sourceDocs": [
+        "packages/engines/data-grid-core/README.md"
+      ],
+      "sourceLicense": "MIT",
+      "published": {
+        "status": 404,
+        "checkedOn": "2026-11-29"
+      }
+    },
+    {
       "name": "@duskmoon-dev/visualization-core",
       "family": "engines",
       "registry": "npm",

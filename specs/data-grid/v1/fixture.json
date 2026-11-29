@@ -1,0 +1,39 @@
+{
+  "columns": [
+    {"id":"name","field":"text","label":"Name","valueType":"text","searchable":true,"filter":{},"sort":{}},
+    {"id":"amount","field":"amount","label":"Amount","valueType":"number","filter":{},"sort":{"compare":"number","serverField":"approved_amount"}},
+    {"id":"enabled","field":"enabled","label":"Enabled","valueType":"boolean","filter":{}},
+    {"id":"date","field":"date","label":"Date","valueType":"date","filter":{},"sort":{"directions":["desc"]}},
+    {"id":"updated","field":"updated","label":"Updated","valueType":"timestamp","filter":{},"sort":{}},
+    {"id":"kind","field":"kind","label":"Kind","valueType":"enum","filter":{"options":[{"value":"alpha","label":"Alpha"},{"value":"beta","label":"Beta"},{"value":"gamma","label":"Gamma"},{"value":null,"label":"Unspecified"}]}},
+    {"id":"notes","field":"notes","label":"Notes","valueType":"text","filter":{}}
+  ],
+  "rows": [
+    {"id":"s1","text":"Ａlpha 中文","amount":10,"enabled":false,"date":"2026-11-01","updated":"2026-11-01T08:00:00+08:00","kind":"beta","notes":null},
+    {"id":"s2","text":"alpha","amount":2,"enabled":false,"date":"2026-11-02","updated":"2026-11-01T01:00:00Z","kind":"beta","notes":""},
+    {"id":"s3","text":"中文","amount":2,"enabled":true,"date":"2026-11-02","updated":"2026-11-01T00:00:00Z","kind":"alpha"},
+    {"id":"s4","text":"Café","amount":0,"enabled":false,"date":"2026-11-03","updated":"2026-11-01T02:00:00Z","kind":"gamma","notes":"alpha"},
+    {"id":"s5","text":"Café","amount":null,"enabled":false,"date":"2026-11-04","kind":null,"notes":"中文"},
+    {"id":"s6","text":"omega","enabled":true,"date":"2026-11-05","kind":"alpha"}
+  ],
+  "initial": {"query":{"pageSize":3}},
+  "steps": [
+    {"rows":["s1","s2","s3"],"rowCount":6,"pageIndex":0,"pageCount":2,"query":{"keyword":"","filters":[],"sorting":[],"pageIndex":0,"pageSize":3}},
+    {"action":{"type":"page","pageIndex":1},"rows":["s4","s5","s6"],"rowCount":6,"pageIndex":1,"pageCount":2,"query":{"keyword":"","filters":[],"sorting":[],"pageIndex":1,"pageSize":3}},
+    {"action":{"type":"keyword","keyword":" ALPHA "},"rows":["s1","s2"],"rowCount":2,"pageIndex":0,"pageCount":1,"query":{"keyword":"ALPHA","filters":[],"sorting":[],"pageIndex":0,"pageSize":3}},
+    {"action":{"type":"visibility","columnId":"name","hidden":true},"rows":["s1","s2"],"rowCount":2,"pageIndex":0,"pageCount":1,"query":{"keyword":"ALPHA","filters":[],"sorting":[],"pageIndex":0,"pageSize":3}},
+    {"action":{"type":"clearFilters"},"rows":["s1","s2","s3"],"rowCount":6,"pageIndex":0,"pageCount":2,"query":{"keyword":"","filters":[],"sorting":[],"pageIndex":0,"pageSize":3}},
+    {"action":{"type":"sort","columnId":"amount"},"rows":["s4","s2","s3"],"rowCount":6,"pageIndex":0,"pageCount":2,"query":{"keyword":"","filters":[],"sorting":[{"columnId":"amount","direction":"asc"}],"pageIndex":0,"pageSize":3}},
+    {"action":{"type":"sort","columnId":"updated","multi":true},"rows":["s4","s3","s2"],"rowCount":6,"pageIndex":0,"pageCount":2,"query":{"keyword":"","filters":[],"sorting":[{"columnId":"amount","direction":"asc"},{"columnId":"updated","direction":"asc"}],"pageIndex":0,"pageSize":3}},
+    {"action":{"type":"filter","rule":{"columnId":"enabled","operator":"eq","value":false}},"rows":["s4","s2","s1"],"rowCount":4,"pageIndex":0,"pageCount":2,"query":{"keyword":"","filters":[{"columnId":"enabled","operator":"eq","value":false}],"sorting":[{"columnId":"amount","direction":"asc"},{"columnId":"updated","direction":"asc"}],"pageIndex":0,"pageSize":3}},
+    {"action":{"type":"filter","rule":{"columnId":"amount","operator":"range","value":[0,2]}},"rows":["s4","s2"],"rowCount":2,"pageIndex":0,"pageCount":1,"query":{"keyword":"","filters":[{"columnId":"enabled","operator":"eq","value":false},{"columnId":"amount","operator":"range","value":[0,2]}],"sorting":[{"columnId":"amount","direction":"asc"},{"columnId":"updated","direction":"asc"}],"pageIndex":0,"pageSize":3}},
+    {"action":{"type":"filter","rule":{"columnId":"kind","operator":"in","value":["beta","gamma"]}},"rows":["s4","s2"],"rowCount":2,"pageIndex":0,"pageCount":1,"query":{"keyword":"","filters":[{"columnId":"enabled","operator":"eq","value":false},{"columnId":"amount","operator":"range","value":[0,2]},{"columnId":"kind","operator":"in","value":["beta","gamma"]}],"sorting":[{"columnId":"amount","direction":"asc"},{"columnId":"updated","direction":"asc"}],"pageIndex":0,"pageSize":3}},
+    {"action":{"type":"filter","rule":{"columnId":"date","operator":"range","value":["2026-11-02","2026-11-02"]}},"rows":["s2"],"rowCount":1,"pageIndex":0,"pageCount":1,"query":{"keyword":"","filters":[{"columnId":"enabled","operator":"eq","value":false},{"columnId":"amount","operator":"range","value":[0,2]},{"columnId":"kind","operator":"in","value":["beta","gamma"]},{"columnId":"date","operator":"range","value":["2026-11-02","2026-11-02"]}],"sorting":[{"columnId":"amount","direction":"asc"},{"columnId":"updated","direction":"asc"}],"pageIndex":0,"pageSize":3}},
+    {"action":{"type":"reset","scope":"query"},"rows":["s1","s2","s3"],"rowCount":6,"pageIndex":0,"pageCount":2,"query":{"keyword":"","filters":[],"sorting":[],"pageIndex":0,"pageSize":3}},
+    {"action":{"type":"filter","rule":{"columnId":"notes","operator":"isNull"}},"rows":["s1","s3","s6"],"rowCount":3,"pageIndex":0,"pageCount":1,"query":{"keyword":"","filters":[{"columnId":"notes","operator":"isNull"}],"sorting":[],"pageIndex":0,"pageSize":3}},
+    {"action":{"type":"reset","scope":"query"},"rows":["s1","s2","s3"],"rowCount":6,"pageIndex":0,"pageCount":2,"query":{"keyword":"","filters":[],"sorting":[],"pageIndex":0,"pageSize":3}},
+    {"action":{"type":"filter","rule":{"columnId":"notes","operator":"eq","value":""}},"rows":["s2"],"rowCount":1,"pageIndex":0,"pageCount":1,"query":{"keyword":"","filters":[{"columnId":"notes","operator":"eq","value":""}],"sorting":[],"pageIndex":0,"pageSize":3}},
+    {"action":{"type":"reset","scope":"query"},"rows":["s1","s2","s3"],"rowCount":6,"pageIndex":0,"pageCount":2,"query":{"keyword":"","filters":[],"sorting":[],"pageIndex":0,"pageSize":3}},
+    {"action":{"type":"keyword","keyword":"CAFÉ"},"rows":["s4","s5"],"rowCount":2,"pageIndex":0,"pageCount":1,"query":{"keyword":"CAFÉ","filters":[],"sorting":[],"pageIndex":0,"pageSize":3}}
+  ]
+}

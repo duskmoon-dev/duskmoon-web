@@ -56,13 +56,14 @@ function affected(paths) {
       }
     }
   }
+  if (paths?.some((path) => path.startsWith("specs/data-grid/"))) changed.add("@duskmoon-dev/data-grid-core");
   addDependents(changed);
   const js = [...changed].filter((name) => publicPackages.has(name) || workspace.get(name).dir.startsWith("apps/"));
   return {
     js,
     phoenix: shared || (paths ?? []).some(dependsOnPhoenix) ||
       js.some((name) => publicPackages.has(name)),
-    yew: shared || changed.has("@duskmoon-dev/core") ||
+    yew: shared || changed.has("@duskmoon-dev/core") || changed.has("@duskmoon-dev/data-grid-core") ||
       (paths ?? []).some((path) => path.startsWith("yew/")),
   };
 }
