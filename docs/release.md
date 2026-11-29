@@ -20,6 +20,8 @@ The unified Web release series starts at `2.0.0` with `2.0.0-rc.0` as its first 
 - The interactive demos use icon actions and support editing or deleting
   selected records across pages. Yew also displays rich action hints in
   browsers without native interest invokers.
+- Storybook downloads the React features together when a page first uses one.
+  Native and Elements pages keep their separate entry. [Bundler #48](https://github.com/duskmoon-dev/duskmoon-bundler/issues/48)
 - The remaining public packages align at 2.5.0.
 
 ## 2.4.1
