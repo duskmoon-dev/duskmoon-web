@@ -94,6 +94,32 @@ try {
   await page.getByRole('link', { name: /Date and Time Pickers/ }).click();
   assert.equal(page.url(), url.href);
 
+  const upgrade = await page.evaluate(async () => {
+    const Picker = await customElements.whenDefined('el-dm-date-time-picker');
+    const form = document.createElement('form');
+    document.body.append(form);
+    const picker = document.createElement('test-lazy-date-time-picker');
+    form.append(picker);
+    picker.disabled = picker.required = picker.range = true;
+    customElements.define('test-lazy-date-time-picker', class extends Picker {});
+    const reflected = ['disabled', 'required', 'range'].every((name) => picker.hasAttribute(name));
+    const disabled = picker.querySelector('[data-input="0"]').disabled;
+    picker.disabled = false;
+    const required = !form.checkValidity();
+    picker.required = picker.range = false;
+    const optional = form.checkValidity();
+    const single = picker.querySelector('[data-input="1"]').hidden;
+    form.remove();
+    return { reflected, disabled, required, optional, single };
+  });
+  assert.deepEqual(upgrade, {
+    reflected: true,
+    disabled: true,
+    required: true,
+    optional: true,
+    single: true,
+  });
+
   const single = page.locator('#single-picker');
   await assertInputOutline(single, 1);
   const singleInput = single.getByRole('textbox', { name: 'Starts at' });

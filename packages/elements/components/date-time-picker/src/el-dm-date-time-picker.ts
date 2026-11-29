@@ -93,6 +93,14 @@ export class ElDmDateTimePicker extends HTMLElementBase {
   }
 
   connectedCallback() {
+    for (const property of ['disabled', 'required', 'range'] as const) {
+      if (Object.hasOwn(this, property)) {
+        const value = this[property];
+        Reflect.deleteProperty(this, property);
+        this[property] = value;
+      }
+    }
+
     if (Object.hasOwn(this, 'mode')) {
       const mode = this.mode;
       Reflect.deleteProperty(this, 'mode');

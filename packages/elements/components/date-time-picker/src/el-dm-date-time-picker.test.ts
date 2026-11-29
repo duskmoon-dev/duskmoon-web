@@ -195,4 +195,36 @@ describe('ElDmDateTimePicker', () => {
     expect(picker.hasAttribute('mode')).toBe(false);
     expect(picker.value).toBeNull();
   });
+
+  test('replays own boolean properties through their setters on connection', () => {
+    const picker = document.createElement('el-dm-date-time-picker');
+    // Model pre-registration properties because Happy DOM replaces unknown nodes on upgrade.
+    for (const property of ['disabled', 'required', 'range'] as const) {
+      Object.defineProperty(picker, property, {
+        configurable: true,
+        writable: true,
+        value: true,
+      });
+    }
+    picker.setAttribute('start', start);
+    picker.setAttribute('end', end);
+    document.body.append(picker);
+
+    expect(picker.value).toEqual([start, end]);
+    for (const property of ['disabled', 'required', 'range'] as const) {
+      expect(Object.hasOwn(picker, property)).toBe(false);
+      expect(picker.hasAttribute(property)).toBe(true);
+    }
+    const input = picker.querySelector<HTMLInputElement>('[data-input="0"]')!;
+    expect(input.disabled).toBe(true);
+    expect(input.getAttribute('aria-required')).toBe('true');
+
+    picker.disabled = false;
+    picker.required = false;
+    expect(input.disabled).toBe(false);
+    expect(input.hasAttribute('aria-required')).toBe(false);
+    picker.range = false;
+    expect(picker.hasAttribute('range')).toBe(false);
+    expect(picker.querySelector<HTMLInputElement>('[data-input="1"]')!.hidden).toBe(true);
+  });
 });
