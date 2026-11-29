@@ -168,7 +168,7 @@ describe("generated schema controls", () => {
     expect(form.submit()).toEqual({ field: 1.5 });
   });
 
-  test.each(["date-picker", "dm-date-picker"])(
+  test.each(["date-picker"])(
     "%s returns ISO calendar strings and clears",
     (widget) => {
       const form = show({ type: "string", "x-widget": widget });

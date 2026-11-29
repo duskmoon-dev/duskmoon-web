@@ -949,17 +949,6 @@
       "status": "implemented"
     },
     {
-      "id": "dm-date-picker",
-      "kind": "dm-workflow-component",
-      "source": "duskmoon",
-      "exportName": "DmDatePicker",
-      "directory": "dm-date-picker",
-      "rootExport": "./components/dm-date-picker",
-      "packageSubpath": "./dm-date-picker",
-      "buildEntrypoint": "src/components/dm-date-picker/index.ts",
-      "status": "implemented"
-    },
-    {
       "id": "dm-pro-table",
       "kind": "dm-workflow-component",
       "source": "duskmoon",
@@ -1197,17 +1186,6 @@
       "exportName": "setDmPrimaryColor",
       "directory": null,
       "rootExport": "setDmPrimaryColor",
-      "packageSubpath": null,
-      "buildEntrypoint": null,
-      "status": "implemented"
-    },
-    {
-      "id": "set-dm-date-picker-locale",
-      "kind": "infrastructure-export",
-      "source": "duskmoon",
-      "exportName": "setDmDatePickerLocale",
-      "directory": null,
-      "rootExport": "setDmDatePickerLocale",
       "packageSubpath": null,
       "buildEntrypoint": null,
       "status": "implemented"

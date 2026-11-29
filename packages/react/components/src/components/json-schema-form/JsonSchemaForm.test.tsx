@@ -170,4 +170,15 @@ describe("published JSON Schema form contract", () => {
       'unsupported keyword "oneOf"',
     );
   });
+
+  test("rejects the removed date picker widget name", () => {
+    expect(() =>
+      compileForm({
+        type: "object",
+        properties: {
+          date: { type: "string", "x-widget": "dm-date-picker" },
+        },
+      }),
+    ).toThrow('unsupported x-widget "dm-date-picker"');
+  });
 });

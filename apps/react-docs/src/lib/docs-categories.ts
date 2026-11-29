@@ -113,7 +113,6 @@ const targetCategories: Record<string, DocCategoryId> = {
   "tree-select": "data-entry",
   upload: "data-entry",
   transfer: "data-entry",
-  "dm-date-picker": "data-entry",
   "dm-query": "data-entry",
   "dm-search": "data-entry",
 
@@ -171,7 +170,6 @@ const targetCategories: Record<string, DocCategoryId> = {
   "on-dm-theme-update": "theming",
   "set-dm-prefix-cls": "theming",
   "set-dm-primary-color": "theming",
-  "set-dm-date-picker-locale": "theming",
 
   version: "utilities",
   "unstable-set-render": "utilities",

@@ -51,7 +51,7 @@ describe("documentation sections", () => {
         path: `/utilities/form/${id}/`,
       })),
     ]);
-    expect(UTILITY_TOOLS).toHaveLength(28);
+    expect(UTILITY_TOOLS).toHaveLength(27);
     for (const { id } of JSON_FORM_PRESETS) {
       expect(UTILITY_TOOLS.find((tool) => tool.id === id)?.path).toBe(
         `/utilities/form/${id}/`,

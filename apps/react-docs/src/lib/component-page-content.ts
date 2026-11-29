@@ -108,7 +108,6 @@ const formIds = new Set([
   "time-picker",
   "tree-select",
   "upload",
-  "dm-date-picker",
   "dm-query",
   "dm-search",
 ]);
@@ -396,8 +395,6 @@ const purposeById: Record<string, string> = {
     "shows supporting content with optional actions and a close control.",
   "dm-breadcrumb":
     "shows page location with compact trails and optional stored navigation history.",
-  "dm-date-picker":
-    "selects dates or ranges through day, week, month, quarter, and year picker variants.",
   "dm-drawer":
     "opens a side panel with configurable footer and submit controls.",
   "dm-infinite-scroll":
@@ -477,8 +474,6 @@ const purposeById: Record<string, string> = {
   segmented: "switches between a small number of sibling modes.",
   select: "chooses one or more values from a bounded option set.",
   swap: "switches between two decorative indicators using one native checkbox.",
-  "set-dm-date-picker-locale":
-    "sets the shared date picker locale to English or Chinese.",
   "set-dm-prefix-cls":
     "sets the DuskMoon CSS class prefix and notifies theme listeners.",
   "set-dm-primary-color":

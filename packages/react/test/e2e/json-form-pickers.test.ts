@@ -6,7 +6,6 @@ const hydratedDemo =
 
 for (const [preset, field, initial, selected] of [
   ["date-picker", "Due date", "2026-10-12", "2026-10-15"],
-  ["dm-date-picker", "Start date", "2026-10-20", "2026-10-15"],
 ] as const) {
   test(`${preset} calendar selects, clears, closes, and resets in the generated form`, async ({
     page,
@@ -129,7 +128,6 @@ for (const preset of ["date-picker", "time-picker"] as const) {
 
 for (const [preset, field, initial] of [
   ["date-picker", "Due date", "2026-10-12"],
-  ["dm-date-picker", "Start date", "2026-10-20"],
 ] as const) {
   test(`${preset} year browsing preserves the value and uses edge navigation icons on phones`, async ({
     page,

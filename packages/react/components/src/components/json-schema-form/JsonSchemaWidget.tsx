@@ -3,7 +3,6 @@ import { Button } from "../button";
 import { Cascader } from "../cascader";
 import { ColorPicker } from "../color-picker";
 import { DatePicker } from "../date-picker";
-import { DmDatePicker } from "../dm-date-picker";
 import { Input } from "../input";
 import { InputNumber } from "../input-number";
 import { Mentions } from "../mentions";
@@ -39,7 +38,6 @@ export const specializedWidgets = new Set([
   "input-number",
   "color-picker",
   "date-picker",
-  "dm-date-picker",
   "mentions",
   "otp-input",
   "rate",
@@ -142,10 +140,8 @@ export function JsonSchemaWidget({
       );
       break;
     case "date-picker":
-    case "dm-date-picker": {
-      const Picker = widget === "date-picker" ? DatePicker : DmDatePicker;
       control = (
-        <Picker
+        <DatePicker
           value={typeof value === "string" ? value : ""}
           inputProps={common}
           allowClear
@@ -154,7 +150,6 @@ export function JsonSchemaWidget({
         />
       );
       break;
-    }
     case "time-picker":
       control = (
         <TimePicker
@@ -390,7 +385,6 @@ export function JsonSchemaWidget({
     value !== undefined &&
     [
       "date-picker",
-      "dm-date-picker",
       "time-picker",
       "rate",
       "slider",

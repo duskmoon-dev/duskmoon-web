@@ -189,7 +189,6 @@ describe("schema widget contracts", () => {
   test.each([
     ["color-picker", "#abc", "#00ff00"],
     ["date-picker", "2026-02-30", "2026-02-28"],
-    ["dm-date-picker", "06/10/2026", "2026-10-06"],
     ["time-picker", "25:30:00", "09:30:00"],
     ["otp-input", "12345", "001234"],
   ])(

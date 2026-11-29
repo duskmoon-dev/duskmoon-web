@@ -9,7 +9,6 @@ export const widgetNames = [
   "checkbox-group",
   "color-picker",
   "date-picker",
-  "dm-date-picker",
   "mentions",
   "otp-input",
   "rate",
@@ -358,8 +357,7 @@ export function widgetValueError(
       if (typeof value !== "string" || !/^#[0-9a-f]{6}$/i.test(value))
         return "must be a six-digit hex color";
       break;
-    case "date-picker":
-    case "dm-date-picker": {
+    case "date-picker": {
       if (
         typeof value !== "string" ||
         !/^\d{4}-\d{2}-\d{2}$/.test(value) ||

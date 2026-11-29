@@ -434,28 +434,6 @@ export const JSON_FORM_PRESETS = [
     },
   },
   {
-    id: "dm-date-picker",
-    title: "DmDatePicker",
-    description: "Use the date picker with the Dm presentation.",
-    detail:
-      "DmDatePicker submits the same real YYYY-MM-DD string contract as DatePicker and uses the Dm component presentation. Clearing a required date produces a validation error. Change the date and reset to restore 2026-10-20.",
-    schema: {
-      type: "object",
-      title: "DmDatePicker example",
-      additionalProperties: false,
-      properties: {
-        startDate: {
-          type: "string",
-          title: "Start date",
-          "x-widget": "dm-date-picker",
-          default: "2026-10-20",
-          format: "date",
-        },
-      },
-      required: ["startDate"],
-    },
-  },
-  {
     id: "mentions",
     title: "Mentions",
     description: "Suggest names while editing a complete text string.",

@@ -2,11 +2,9 @@ export * from "./theme";
 export * from "./utils";
 export * from "./infrastructure";
 import {
-  getDmDatePickerLocale,
   getDmTheme,
   getUnstableRender,
   onDmThemeUpdate,
-  setDmDatePickerLocale,
   setDmPrefixCls,
   setDmPrimaryColor,
   theme,
@@ -19,11 +17,9 @@ type DuskMoonReactGlobals = {
   __duskmoon_react_version?: typeof version;
   __duskmoon_react_theme?: typeof theme;
   __duskmoon_react_helpers?: {
-    getDmDatePickerLocale: typeof getDmDatePickerLocale;
     getDmTheme: typeof getDmTheme;
     getUnstableRender: typeof getUnstableRender;
     onDmThemeUpdate: typeof onDmThemeUpdate;
-    setDmDatePickerLocale: typeof setDmDatePickerLocale;
     setDmPrefixCls: typeof setDmPrefixCls;
     setDmPrimaryColor: typeof setDmPrimaryColor;
     unstableSetRender: typeof unstableSetRender;
@@ -36,11 +32,9 @@ if (typeof window !== "undefined") {
   duskmoonWindow.__duskmoon_react_version = version;
   duskmoonWindow.__duskmoon_react_theme = theme;
   duskmoonWindow.__duskmoon_react_helpers = {
-    getDmDatePickerLocale,
     getDmTheme,
     getUnstableRender,
     onDmThemeUpdate,
-    setDmDatePickerLocale,
     setDmPrefixCls,
     setDmPrimaryColor,
     unstableSetRender,
@@ -49,11 +43,9 @@ if (typeof window !== "undefined") {
 }
 
 export {
-  getDmDatePickerLocale,
   getDmTheme,
   getUnstableRender,
   onDmThemeUpdate,
-  setDmDatePickerLocale,
   setDmPrefixCls,
   setDmPrimaryColor,
   theme,
@@ -94,7 +86,6 @@ export * from "./components/dm-drawer";
 export * from "./components/dm-layout";
 export * from "./components/dm-menu";
 export * from "./components/dm-message";
-export * from "./components/dm-date-picker";
 export * from "./components/dm-infinite-scroll";
 export * from "./components/dm-page-header";
 export * from "./components/dm-pagination";

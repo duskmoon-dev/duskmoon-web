@@ -159,10 +159,6 @@
       "types": "./dist/components/dm-message/index.d.ts",
       "import": "./dist/components/dm-message/index.js"
     },
-    "./dm-date-picker": {
-      "types": "./dist/components/dm-date-picker/index.d.ts",
-      "import": "./dist/components/dm-date-picker/index.js"
-    },
     "./dm-infinite-scroll": {
       "types": "./dist/components/dm-infinite-scroll/index.d.ts",
       "import": "./dist/components/dm-infinite-scroll/index.js"

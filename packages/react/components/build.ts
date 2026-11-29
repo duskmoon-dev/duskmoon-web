@@ -103,7 +103,6 @@ async function runBuild() {
       "src/components/dm-layout/index.ts",
       "src/components/dm-menu/index.ts",
       "src/components/dm-message/index.ts",
-      "src/components/dm-date-picker/index.ts",
       "src/components/dm-infinite-scroll/index.ts",
       "src/components/dm-page-header/index.ts",
       "src/components/dm-pagination/index.ts",
