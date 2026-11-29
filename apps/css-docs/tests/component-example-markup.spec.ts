@@ -84,6 +84,30 @@ test.describe('Component example markup', () => {
     });
   }
 
+  test('data grid settings open and restore focus in the static preview', async ({ page }) => {
+    await page.goto('/duskmoonui/docs/en/components/data-grid/');
+    const grid = page.getByRole('region', { name: 'Orders', exact: true });
+    const settings = grid.getByRole('button', { name: 'Grid settings' });
+    const dialog = grid.getByRole('dialog', { name: 'Grid settings' });
+    await expect(grid.getByRole('row')).toHaveCount(6);
+    await expect(grid.locator('input:not([name]):not([id]), select:not([name]):not([id])')).toHaveCount(0);
+    await grid.getByRole('button', { name: 'Advanced search' }).click();
+    const advanced = grid.getByRole('dialog', { name: 'Advanced search' });
+    await expect(advanced.getByLabel('Minimum amount')).toBeVisible();
+    await advanced.getByRole('button', { name: 'Cancel' }).click();
+    await grid.getByRole('button', { name: 'Query details' }).click();
+    await expect(grid.getByRole('dialog', { name: 'Query details' })).toContainText('Amount descending');
+    await page.keyboard.press('Escape');
+    await settings.click();
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole('heading', { name: 'Columns' })).toBeVisible();
+    await dialog.getByRole('button', { name: 'Done' }).click();
+    await expect(dialog).toBeHidden();
+    await expect(settings).toBeFocused();
+    await page.getByRole('tab', { name: 'Code' }).click();
+    await expect(page.getByRole('tabpanel', { name: 'Code' })).toContainText('data-grid-selection-cell');
+  });
+
   test('bottom sheet example images load successfully', async ({ page }) => {
     const failedImages: string[] = [];
 

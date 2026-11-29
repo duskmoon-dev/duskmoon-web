@@ -31,6 +31,12 @@ html {
   outline-offset: 2px;
 }
 
+/* Keep keyboard focus inside fixed-height, clipped grid cells. */
+.data-grid-viewport :focus-visible {
+  outline: 2px solid var(--dm-table-focus, var(--color-primary, Highlight));
+  outline-offset: -2px;
+}
+
 /* Disabled state utility */
 [disabled],
 .disabled {

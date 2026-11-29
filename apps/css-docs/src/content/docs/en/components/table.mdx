@@ -25,6 +25,8 @@ for label-plus-indicator cells.
 
 Tables display information in a grid-like format of rows and columns. @duskmoon-dev/core provides a complete set of Material Design 3 table variants with support for different layouts, interactions, and data presentations.
 
+See [Data Grid](/duskmoonui/docs/en/components/data-grid/) for a static example that combines table styles with search, grid settings, and pagination.
+
 ## Basic Usage
 
 <ComponentShowcase title="Basic Table" code={`<table class="table">
@@ -215,9 +217,9 @@ Combine striped and hover effects:
 
 ### Compact Table
 
-Reduce padding for space-efficient layouts:
+Compact spacing leaves the font size independent. This inventory uses 13px-equivalent body text and a separate header weight.
 
-<ComponentShowcase title="Compact Table" code={`<table class="table table-compact">
+<ComponentShowcase title="Compact Table" code={`<table class="table table-compact table-font-13" style="--dm-table-header-weight: 700">
   <thead>
     <tr>
       <th>Code</th>
@@ -827,6 +829,7 @@ function getAlignClass(align) {
 | `.table-hover` | Add hover effect to rows |
 | `.table-compact` | Reduce cell padding |
 | `.table-comfortable` | Increase cell padding |
+| `.table-font-12`, `.table-font-13`, `.table-font-14` | Set body text to 0.75rem, 0.8125rem or 0.875rem independently of density |
 | `.table-selectable` | Make rows selectable with cursor |
 | `.table-sticky` | Sticky table header |
 | `.table-surface` | Use surface background color |

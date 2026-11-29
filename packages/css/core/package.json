@@ -659,6 +659,7 @@
     "axe-core": "4.14.0",
     "dayjs": "1.11.23",
     "lightningcss": "1.33.0",
+    "postcss": "8.5.29",
     "tailwindcss": "4.3.3",
     "typescript": "7.0.2",
     "vitest": "5.0.3"

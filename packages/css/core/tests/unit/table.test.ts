@@ -6,6 +6,7 @@
 import { describe, it, expect, beforeAll } from 'bun:test';
 import { readFile } from 'fs/promises';
 import { resolve } from 'path';
+import { tableStyleSource } from '../../scripts/table-styles';
 
 describe('Table Component', () => {
   let css: string;
@@ -15,6 +16,11 @@ describe('Table Component', () => {
       resolve(__dirname, '../../src/components/table.css'),
       'utf-8',
     );
+  });
+
+  it('derives the compatibility style object from the published CSS rules', async () => {
+    const source = await readFile(resolve(__dirname, '../../src/components/table.ts'), 'utf8');
+    expect(source).toBe(tableStyleSource(css));
   });
 
   describe('Base Table Class', () => {
@@ -35,7 +41,7 @@ describe('Table Component', () => {
     });
 
     it('should set font-size to 0.875rem', () => {
-      expect(css).toMatch(/\.table\s*\{[^}]*font-size:\s*0\.875rem/s);
+      expect(css).toMatch(/\.table\s*\{[^}]*font-size:\s*var\(--dm-table-font-size, 0\.875rem\)/s);
     });
 
     it('should use on-surface text color', () => {
@@ -61,11 +67,11 @@ describe('Table Component', () => {
     });
 
     it('should set header cell padding', () => {
-      expect(css).toMatch(/\.table th[\s\S]*?padding:\s*0\.75rem 1rem/);
+      expect(css).toMatch(/\.table th[\s\S]*?padding:\s*var\(--dm-table-cell-padding-block, 0\.75rem\) var\(--dm-table-cell-padding-inline, 1rem\)/);
     });
 
     it('should set header font-weight to 600', () => {
-      expect(css).toMatch(/\.table th[\s\S]*?font-weight:\s*600/);
+      expect(css).toMatch(/\.table th[\s\S]*?font-weight:\s*var\(--dm-table-header-weight, 600\)/);
     });
 
     it('should align header text left', () => {
@@ -95,12 +101,12 @@ describe('Table Component', () => {
     });
 
     it('should set cell padding', () => {
-      expect(css).toMatch(/\.table td[\s\S]*?padding:\s*0\.75rem 1rem/);
+      expect(css).toMatch(/\.table td[\s\S]*?padding:\s*var\(--dm-table-cell-padding-block, 0\.75rem\) var\(--dm-table-cell-padding-inline, 1rem\)/);
     });
 
     it('should use outline-variant for cell borders', () => {
       expect(css).toMatch(
-        /\.table td[\s\S]*?border-bottom:\s*1px solid var\(--color-outline-variant\)/,
+        /\.table td[\s\S]*?border-bottom:\s*1px solid var\(--dm-table-border, var\(--color-outline-variant\)\)/,
       );
     });
 
@@ -209,7 +215,7 @@ describe('Table Component', () => {
 
     it('should use surface-container for hover background', () => {
       expect(css).toMatch(
-        /table-hover tbody tr:hover[\s\S]*?background-color:\s*var\(--color-surface-container\)/,
+        /table-hover tbody tr:hover[\s\S]*?background-color:\s*var\(--dm-table-hover, var\(--color-surface-container\)\)/,
       );
     });
   });
@@ -245,7 +251,7 @@ describe('Table Component', () => {
 
     it('should have smaller padding for compact', () => {
       expect(css).toMatch(
-        /\.table-compact th[\s\S]*?padding:\s*0\.5rem 0\.75rem/,
+        /\.table-compact,[^}]*--dm-table-cell-padding-block: 0\.25rem;[^}]*--dm-table-cell-padding-inline: 0\.5rem/,
       );
     });
 
@@ -255,7 +261,7 @@ describe('Table Component', () => {
 
     it('should have larger padding for comfortable', () => {
       expect(css).toMatch(
-        /\.table-comfortable th[\s\S]*?padding:\s*1rem 1\.25rem/,
+        /\.table-comfortable,[^}]*--dm-table-cell-padding-block: 1rem;[^}]*--dm-table-cell-padding-inline: 1\.25rem/,
       );
     });
   });
@@ -307,7 +313,7 @@ describe('Table Component', () => {
 
     it('should use primary-container for selected row', () => {
       expect(css).toMatch(
-        /table-row-selected[\s\S]*?background-color:\s*var\(--color-primary-container\)/,
+        /table-row-selected[\s\S]*?background-color:\s*var\(--dm-table-selected, var\(--color-primary-container\)\)/,
       );
     });
 
@@ -398,7 +404,7 @@ describe('Table Component', () => {
 
     it('should use box-shadow for focus ring', () => {
       expect(css).toMatch(
-        /\.table tr:focus-visible[\s\S]*?box-shadow:\s*0 0 0 3px color-mix\(in oklch, currentColor/,
+        /\.table tr:focus-visible[\s\S]*?box-shadow:\s*0 0 0 3px var\(--dm-table-focus, color-mix\(in oklch, currentColor/,
       );
     });
   });

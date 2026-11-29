@@ -1,0 +1,236 @@
+---
+title: Data Grid
+description: Compose a static data grid with native HTML and Duskmoon Core CSS.
+category: components
+order: 16
+published: true
+tags: ['data-grid', 'table', 'pagination', 'components']
+---
+
+import ComponentShowcase from '../../../../components/showcase/ComponentShowcase.astro';
+
+export const icon = (path, size = 16) =>
+  `<svg aria-hidden="true" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="${path}" /></svg>`;
+
+export const icons = {
+  search: icon('M21 21l-4.3-4.3M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z'),
+  filters: icon('M3 6h9m5 0h4M3 12h2m5 0h11M3 18h10m5 0h3M14 3v6M7 9v6m8 0v6'),
+  info: icon('M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v6m0-10v1'),
+  settings: icon('M9.5 3.5h5l.6 2.6 1.5.9 2.6-.8 2.5 4.3-2 1.8v1.5l2 1.8-2.5 4.3-2.6-.8-1.5.9-.6 2.5h-5l-.6-2.5-1.5-.9-2.6.8-2.5-4.3 2-1.8v-1.5l-2-1.8 2.5-4.3 2.6.8 1.5-.9zM15 13a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z'),
+  open: icon('M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM15 12a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z', 14),
+  edit: icon('m16 4 4 4M4 20l4-1 12-12a2.8 2.8 0 0 0-4-4L4 15l-1 5Z', 14),
+  delete: icon('M4 7h16m-14 0 1 14h10l1-14M9 7V4h6v3m-5 4v6m4-6v6', 14),
+  previous: icon('m15 19-7-7 7-7'),
+  next: icon('m9 5 7 7-7 7'),
+  down: icon('m6 9 6 6 6-6', 12),
+  size: icon('m12 3 9 5-9 5-9-5 9-5Zm9 9-9 5-9-5m18 4-9 5-9-5', 14),
+  jump: icon('M3 12h13m-5-5 5 5-5 5m8-13v16', 14),
+};
+
+export const orders = [
+  { id: 1048, customer: 'Kim Park', amount: '160.00', paid: true },
+  { id: 1050, customer: 'Sam Patel', amount: '112.00', paid: true },
+  { id: 1047, customer: 'Béla Nagy', amount: '94.00', paid: false, selected: true },
+  { id: 1046, customer: 'Ana Reyes', amount: '72.00', paid: true },
+  { id: 1049, customer: 'Lin Chen', amount: '37.00', paid: false },
+];
+
+export const rowActions = [
+  ['Open', icons.open],
+  ['Edit', icons.edit],
+  ['Delete', icons.delete],
+];
+
+export const columns = [
+  { label: 'Order', width: 88, pin: 'Unpinned' },
+  { label: 'Customer', width: 176, pin: 'Unpinned' },
+  { label: 'Amount', width: 112, pin: 'Unpinned' },
+  { label: 'Payment', width: 112, pin: 'Unpinned' },
+];
+
+## Preview
+
+Open **Advanced search**, **Query details**, or **Grid settings** to inspect the overlays. The table shows a selected order, a pinned Actions column, and the active page. Your application supplies data changes for search, selection, actions, paging, and settings.
+
+<ComponentShowcase title="Orders" code={`<section class="data-grid table-compact table-font-13" data-grid-id="core-orders" data-pinned-actions aria-label="Orders">
+  <div class="data-grid-toolbar">
+    <div class="data-grid-toolbar-query">
+      <div class="popover-wrapper data-grid-search-box" style="anchor-name: --core-orders-search">
+        <div class="data-grid-search">
+          <span class="input-affix-wrapper">
+            <span class="input-prefix">${icons.search}</span>
+            <input class="input" type="search" name="keyword" placeholder="Search" aria-label="Search orders" disabled />
+          </span>
+        </div>
+        <button class="btn btn-sm btn-square data-grid-advanced-search-trigger" type="button" aria-label="Advanced search" aria-haspopup="dialog" popovertarget="core-orders-advanced">${icons.filters}</button>
+        <section id="core-orders-advanced" class="popover popover-bottom data-grid-advanced-search-popover" style="position-anchor: --core-orders-search" popover="auto" role="dialog" aria-label="Advanced search">
+          <div class="data-grid-advanced-search">
+            <strong class="popover-title">Advanced search</strong>
+            <div class="data-grid-advanced-search-fields">
+              <label class="data-grid-advanced-search-keyword"><span>Keywords</span><input class="input input-sm" type="search" name="advanced-keyword" disabled /></label>
+              <label class="data-grid-advanced-search-keyword"><span>Customer</span><input class="input input-sm" name="customer" disabled /></label>
+              <div class="data-grid-advanced-search-field">
+                <span class="data-grid-advanced-search-label">Amount</span>
+                <div class="data-grid-advanced-search-field-controls"><div class="data-grid-advanced-search-condition">
+                  <label class="data-grid-filter-value"><input class="input input-sm" type="number" name="min-amount" aria-label="Minimum amount" placeholder="Minimum" disabled /></label>
+                  <label class="data-grid-filter-value"><input class="input input-sm" type="number" name="max-amount" aria-label="Maximum amount" placeholder="Maximum" disabled /></label>
+                </div></div>
+              </div>
+            </div>
+            <div class="data-grid-advanced-search-actions">
+              <button class="btn btn-sm btn-text" type="button" popovertarget="core-orders-advanced" popovertargetaction="hide">Cancel</button>
+              <button class="btn btn-sm btn-primary" type="button" disabled>Search</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <button class="btn btn-sm btn-square btn-outlined" type="button" aria-label="Query details" aria-haspopup="dialog" popovertarget="core-orders-details" style="anchor-name: --core-orders-info">${icons.info}</button>
+      <section id="core-orders-details" class="popover popover-bottom data-grid-query-popover" style="position-anchor: --core-orders-info" popover="auto" role="dialog" aria-label="Query details">
+        <div class="data-grid-query-details"><strong>Query details</strong><span class="data-grid-query-label">Sorting</span><ol class="data-grid-query-sort"><li>Amount descending</li></ol></div>
+      </section>
+    </div>
+    <div class="data-grid-toolbar-settings">
+      <button class="btn btn-sm btn-square btn-outlined" type="button" aria-label="Grid settings" aria-haspopup="dialog" title="Grid settings" commandfor="core-orders-settings" command="show-modal">
+        ${icons.settings}
+      </button>
+    </div>
+  </div>
+
+  <div class="data-grid-viewport" role="region" aria-label="Orders table viewport" tabindex="0">
+    <table class="table table-fixed" aria-label="Orders" style="min-inline-size: 33rem">
+      <colgroup>
+        <col style="width: 2.5rem" />
+        <col style="width: 5.5rem" />
+        <col />
+        <col style="width: 6rem" />
+        <col style="width: 6.5rem" />
+        <col style="width: 6rem" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="data-grid-selection-cell" scope="col">
+            <input class="checkbox checkbox-sm" type="checkbox" name="select-page" aria-label="Select all orders on this page" disabled />
+          </th>
+          <th scope="col">Order</th>
+          <th scope="col">Customer</th>
+          <th class="table-numeric" scope="col" aria-sort="descending">Amount <span class="table-sort-icon" aria-hidden="true">↓</span></th>
+          <th scope="col">Payment</th>
+          <th class="data-grid-actions-cell" scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${orders.map(({ id, customer, amount, paid, selected }) => `<tr data-row-id="${id}"${selected ? ' class="table-row-selected"' : ''}>
+          <td class="data-grid-selection-cell">
+            <input class="checkbox checkbox-sm" type="checkbox" name="selected-order" value="${id}" aria-label="Select order ${id}"${selected ? ' checked' : ''} disabled />
+          </td>
+          <td>#${id}</td>
+          <td>${customer}</td>
+          <td class="table-numeric">$${amount}</td>
+          <td><span class="badge badge-sm badge-soft ${paid ? 'badge-success' : 'badge-neutral'}">${paid ? 'Paid' : 'Unpaid'}</span></td>
+          <td class="data-grid-actions-cell">
+            <div class="data-grid-row-actions">
+              ${rowActions.map(([label, glyph]) => `<button class="btn btn-sm btn-square btn-ghost" type="button" aria-label="${label} order ${id}" disabled>${glyph}</button>`).join('\n              ')}
+            </div>
+          </td>
+        </tr>`).join('\n        ')}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="data-grid-pagination">
+    <nav class="pagination pagination-sm pagination-outlined" aria-label="Order pages">
+      <button class="pagination-prev" type="button" aria-label="Previous page" disabled>${icons.previous}</button>
+      <span class="pagination-item">1</span>
+      <span class="pagination-item" aria-current="page">2</span>
+      <span class="pagination-item">3</span>
+      <span class="pagination-item">4</span>
+      <button class="pagination-next" type="button" aria-label="Next page" disabled>${icons.next}</button>
+      <label class="pagination-size-changer">
+        ${icons.size}
+        <select name="page-size" aria-label="Rows per page" disabled><option>5</option></select>
+        ${icons.down}
+      </label>
+      <label class="pagination-jumper">
+        ${icons.jump}
+        <input name="page" aria-label="Jump to page" type="number" min="1" max="4" disabled />
+      </label>
+    </nav>
+  </div>
+
+  <dialog class="modal modal-scrollable data-grid-settings-dialog" id="core-orders-settings" aria-labelledby="core-orders-settings-title">
+    <div class="modal-box data-grid-settings-box">
+      <header class="modal-header">
+        <h3 class="modal-title" id="core-orders-settings-title">Grid settings</h3>
+      </header>
+      <div class="modal-body">
+        <section class="data-grid-settings-section" aria-labelledby="core-orders-display-title">
+          <h3 id="core-orders-display-title">Display</h3>
+          <div class="data-grid-settings-display">
+            <label class="data-grid-field">
+              <span>Density</span>
+              <select class="select select-sm select-outlined" name="density" disabled><option>Compact</option></select>
+            </label>
+            <label class="data-grid-field">
+              <span>Font size</span>
+              <select class="select select-sm select-outlined" name="font-size" disabled><option>13 px</option></select>
+            </label>
+            <label class="checkbox-label data-grid-multi-sort">
+              <input class="checkbox checkbox-sm" name="multi-sort" type="checkbox" disabled />
+              <span>Multi-column sorting</span>
+            </label>
+          </div>
+        </section>
+        <section class="data-grid-settings-section data-grid-settings-columns" aria-labelledby="core-orders-columns-title">
+          <h3 id="core-orders-columns-title">Columns</h3>
+          <div class="data-grid-columns">
+            <input class="input input-sm" type="search" name="find-columns" aria-label="Find columns" placeholder="Find columns" disabled />
+            <div class="data-grid-column-setting-headings" aria-hidden="true">
+              <span>Column</span>
+              <span>Width (px)</span>
+              <span>Pin</span>
+              <span>Order</span>
+            </div>
+            ${columns.map(({ label, width, pin }) => `<div class="data-grid-column-setting">
+              <div class="data-grid-column-setting-name">
+                <label class="checkbox-label data-grid-column-setting-visibility">
+                  <input class="checkbox checkbox-sm" name="visible-${label}" type="checkbox" checked disabled />
+                  <span>${label}</span>
+                </label>
+              </div>
+              <label class="data-grid-column-setting-width">
+                <span>Width (px)</span>
+                <input class="input input-sm" type="number" name="width-${label}" aria-label="Width of ${label}" value="${width}" min="40" readonly />
+              </label>
+              <label class="data-grid-column-setting-pin">
+                <span>Pin</span>
+                <select class="select select-sm select-outlined" name="pin-${label}" aria-label="Pin ${label}" disabled><option>${pin}</option></select>
+              </label>
+              <div class="data-grid-column-setting-move" role="group" aria-label="Move ${label}">
+                <button class="btn btn-sm btn-square btn-ghost" type="button" aria-label="Move ${label} earlier" disabled>↑</button>
+                <button class="btn btn-sm btn-square btn-ghost" type="button" aria-label="Move ${label} later" disabled>↓</button>
+              </div>
+            </div>`).join('\n            ')}
+          </div>
+        </section>
+      </div>
+      <footer class="modal-footer">
+        <div class="data-grid-settings-actions">
+          <button class="btn btn-sm btn-outlined" type="button" disabled>Reset view</button>
+          <button class="btn btn-sm btn-primary" type="button" commandfor="core-orders-settings" command="close" autofocus>Done</button>
+        </div>
+      </footer>
+    </div>
+  </dialog>
+</section>`} />
+
+## Use the styles
+
+Import the Core stylesheet, then copy the HTML from the **Code** tab.
+
+```css
+@import "@duskmoon-dev/core/standalone.css";
+```
+
+Nest a native table in `.data-grid-viewport` so wide data scrolls inside the grid. Apply `table-compact` or `table-comfortable` for density and a `table-font-*` class for text size. Use `table-row-selected` on selected rows, `data-pinned-actions` on the grid, and `data-grid-actions-cell` on the Actions header and cells. Label the viewport and give it a keyboard tab stop.
+
+See [Table](/duskmoonui/docs/en/components/table/), [Pagination](/duskmoonui/docs/en/components/pagination/), and [Modal](/duskmoonui/docs/en/components/modal/) for their individual styles.
