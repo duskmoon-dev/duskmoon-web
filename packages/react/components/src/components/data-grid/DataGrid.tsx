@@ -27,6 +27,10 @@ import React, {
   type ReactNode,
 } from "react";
 import { cn } from "../../utils";
+import {
+  paginationInfoClass,
+  paginationInfoTextClass,
+} from "../../classes/pagination";
 import { Button } from "../button";
 import { Pagination } from "../pagination";
 import type { DataGridProps } from "./DataGrid.types";
@@ -135,6 +139,7 @@ export function DataGrid<T>({
   selectable = false,
   pagination = true,
   pageSizes,
+  showTotal,
   virtual,
   search,
   toolbar,
@@ -293,6 +298,7 @@ export function DataGrid<T>({
     instanceId?: string;
     query: QueryState;
     rowCount?: number;
+    pageLength: number;
     hasNextPage: boolean;
     bodyHeight: string;
   }>(undefined);
@@ -311,6 +317,13 @@ export function DataGrid<T>({
   const displayedRowCount = retainedPage
     ? retainedPage.rowCount
     : page.rowCount;
+  const pageOffset = pagerQuery.pageIndex * pagerQuery.pageSize;
+  const rangeEnd = Math.min(
+    pageOffset + (retainedPage?.pageLength ?? pageRows.length),
+    displayedRowCount ?? Infinity,
+  );
+  const range: [number, number] =
+    rangeEnd > pageOffset ? [pageOffset + 1, rangeEnd] : [0, 0];
   const proposedQuery = pendingState?.query ?? query;
   const changingPage =
     retainedPage &&
@@ -330,6 +343,7 @@ export function DataGrid<T>({
           instanceId,
           query,
           rowCount: page.rowCount,
+          pageLength: pageRows.length,
           hasNextPage: page.hasNextPage,
           bodyHeight: getComputedStyle(element).height,
         };
@@ -352,6 +366,7 @@ export function DataGrid<T>({
     errorMessage,
     query,
     page.rowCount,
+    pageRows.length,
     page.hasNextPage,
   ]);
 
@@ -903,6 +918,15 @@ export function DataGrid<T>({
       </div>
       {pagination && (
         <div className="data-grid-pagination">
+          {showTotal && (
+            <div className={paginationInfoClass} aria-live="polite">
+              <span className={paginationInfoTextClass}>
+                {typeof showTotal === "function"
+                  ? showTotal(displayedRowCount, range)
+                  : `${range[0]}–${range[1]}/${displayedRowCount ?? "?"}`}
+              </span>
+            </div>
+          )}
           <Pagination
             size="sm"
             aria-label="Data grid pagination"

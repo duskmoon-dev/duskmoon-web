@@ -13,6 +13,10 @@ import { choice, escapeGridText, type ElDmGridFilterChips } from './grid-filter.
 const operatorLabels: Record<FilterOperator, string> = {
   contains: 'Contains',
   eq: 'Equals',
+  gt: 'Greater than',
+  gte: 'At least',
+  lt: 'Less than',
+  lte: 'At most',
   range: 'Between',
   in: 'One of',
   isNull: 'Is empty',
@@ -168,7 +172,9 @@ function readRule(row: HTMLElement, column: ColumnSpec): FilterRule | undefined 
     if (row.dataset.emptyRule) return { columnId, operator, value: '' };
     if (row.dataset.nullRule && input.tagName !== 'SELECT')
       return { columnId, operator, value: null };
+    return;
   }
+  if (raw) return { columnId, operator, value: column.valueType === 'number' ? Number(raw) : raw };
 }
 
 export class GridQueryControls {

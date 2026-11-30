@@ -431,11 +431,17 @@ When a remote owner acknowledges edits asynchronously, keep the accepted slices 
 
 Type in the search bar for a quick keyword search. The sliders button opens **Advanced search**. Fill in several fields and select **Search** to apply the keyword and all conditions together. **Cancel** or Escape discards the draft. The **Query details** button beside the search bar shows the applied conditions and sort order on hover or click.
 
+- Set `filter.operators: ["gt", "gte", "lt", "lte"]` on a number column to offer explicit comparisons. Include `eq` or `range` in the list when the column should also offer those conditions.
+- Set `filter: { operators: ["eq"], presentation: "radio" }` on boolean and enum columns. Booleans offer True and False. Enums use `filter.options` or server facets. An empty selection adds no rule. **Clear** removes the criterion when you submit the draft.
+- Set `filter: { operators: ["gte", "lt", "range", "isNull"], presentation: "date-time-picker" }` on a timestamp column. The picker displays time in UTC. New bounds use `Z`, and existing bounds retain their offsets. An unchanged bound keeps its fractional seconds. Use **Apply** in the picker, then **Search** to submit. Choose **Is empty** for missing timestamps.
+
 For a custom list, pass the current keyword and a submit callback to `Search`. `FilterBar` accepts column definitions and emits typed rules through `onAdd`. Give `FilterChips` the current keyword and filter rules with removal callbacks. `ColumnSettings` consumes the current view and emits column actions. The `useDataGridModel` hook derives rows, ordered visible columns, and page information for a custom renderer.
 
 Set a column's `pin` to `"left"` or `"right"` to keep it visible during horizontal scrolling. Users can change the pinned side in **Columns**. Supplying `onRowAction` adds a right-pinned **Actions** column with an **Open** icon button. For additional actions, pass `rowActions` entries with a stable `name`, a short `label`, a `description`, and an optional React `icon`. Use an icon for each distinct action. Hover or keyboard focus shows its name and description. Clicking a button calls `onRowAction(row, rowId, name)`.
 
 In server mode an application can pass guarded `rows`, `rowCount` or `hasNextPage`, and loading and error state directly. To let the grid guard results, pass the application's expected `request` and the corresponding `result` envelope. Use a fresh instance ID for each mount and increment request IDs and result revisions. The backend should independently validate allowed fields and operators and include a stable ID as the final sort key. The current page selection operates on the loaded page and keeps selections from other pages by ID.
+
+Pass `showTotal` for a range such as `1–20/398`, or pass a formatter `(total, [start, end]) => ReactNode`. The range is one-based, with `[0, 0]` for an empty page. The total reflects the filtered client result or the confirmed server `rowCount`. An unknown total is `undefined` in the formatter and displays as `?` by default.
 
 Use a `DataGridHandle` ref to read or restore a versioned view snapshot, reset state, or scroll to a visible row ID. The application chooses where to store a snapshot. Set `pagination={false}` for an unpaginated result, which is useful when virtualizing the entire local dataset. To customize typography, use `defaultView.fontSize` or the Core table font variables. The fixed-row mode truncates body content to one row and measures the CSS-derived row height.
 

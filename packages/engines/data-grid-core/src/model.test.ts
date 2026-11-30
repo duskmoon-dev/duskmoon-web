@@ -76,6 +76,40 @@ test("validates unsupported rules, non-numeric ranges, calendar dates, and zonel
   }
 })
 
+test("compares configured numeric and timestamp boundaries without matching missing values", () => {
+  const operators = ["gt", "gte", "lt", "lte"] as const
+  const specs: Column<{ id: string; amount?: unknown; updated?: string }>[] = [
+    { id: "amount", field: "amount", label: "Amount", valueType: "number", filter: { operators } },
+    { id: "updated", field: "updated", label: "Updated", valueType: "timestamp", filter: { operators } },
+  ]
+  const rows = [
+    { id: "below", amount: -0.5, updated: "2026-11-29T12:00:00.499Z" },
+    { id: "at", amount: 0, updated: "2026-11-29T14:00:00.500+02:00" },
+    { id: "above", amount: 0.5, updated: "2026-11-29T07:00:00.501-05:00" },
+    { id: "missing" },
+    { id: "invalid", amount: "0", updated: "2026-11-29T12:00:00" },
+  ]
+  const state = createGridDefaults(specs)
+  const input = { columns: specs, rows, state, getRowId: (row: (typeof rows)[number]) => row.id }
+  const model = createGridModel(input)
+  const expected = { gt: ["above"], gte: ["at", "above"], lt: ["below"], lte: ["below", "at"] }
+  for (const operator of operators) {
+    for (const [columnId, value] of [["amount", 0], ["updated", "2026-11-29T12:00:00.500Z"]] as const) {
+      const query = { ...state.query, filters: [{ columnId, operator, value }] }
+      model.update({ ...input, state: { ...state, query } })
+      expect(model.snapshot().rows.map((row) => row.id)).toEqual(expected[operator])
+    }
+  }
+  for (const value of ["0", null, Infinity]) {
+    expect(() => validateQuery({
+      ...state.query, filters: [{ columnId: "amount", operator: "lt", value }],
+    } as GridState["query"], specs)).toThrow(TypeError)
+  }
+  expect(() => validateQuery({
+    ...state.query, filters: [{ columnId: "amount", operator: "gt", value: 0 }],
+  }, columns)).toThrow(TypeError)
+})
+
 test("applies ordered default sorting, supported directions, and whitelist mapping", () => {
   const specs = [
     { ...columns[1], sort: { ...columns[1].sort, defaultDirection: "asc", priority: 2 } },

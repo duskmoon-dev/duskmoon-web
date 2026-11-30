@@ -4,7 +4,7 @@ Import `DuskmoonPhoenix.Component.DataDisplay.DataGrid` and register DuskmoonDat
 
 ```heex
 <.dm_data_grid id="orders" columns={@columns} rows={@rows} mode="server"
-  row_id="order_id" query={@query} row_count={@count}
+  row_id="order_id" query={@query} row_count={@count} show_total
   virtual={%{height: 360, overscan: 5}} density="compact" font_size={13} />
 ```
 
@@ -33,6 +33,12 @@ const hooks = {
 The grid uses its default icon when the key is omitted or unregistered.
 
 The quick search updates as you type. In **Advanced search**, edit the keywords and listed column conditions, then choose **Search** to apply them together in one query. **Cancel** discards the draft.
+
+For a timestamp column, set `filter: %{operators: ~w(gte lt range isNull), presentation: "date-time-picker"}`. The picker displays UTC and submits zoned ISO 8601 strings. **Is empty** submits an `isNull` rule without a value. For numeric comparisons, list the allowed operators from `gt`, `gte`, `lt` and `lte`. The LiveView query event carries each operator with its numeric or timestamp value.
+
+For boolean or enum equality, set `filter: %{operators: ["eq"], presentation: "radio"}`. Populate `options` for enums. Clearing a selection removes that criterion from the next submitted query.
+
+Set `show_total` to display a range such as `1–20/398` based on the current page and filtered `row_count`. An unknown total displays as `?`. For standalone `dm_pagination` and `dm_pagination_thin`, use `show_size_changer` with `page_size_options={[10, 25, 50]}` to keep those sizes available after a page-size change.
 
 Open **Grid settings** using the gear in the toolbar to change density, font size, and multi-column sorting. In the same dialog you can show, hide, reorder, resize, or pin columns. Changes apply as you make them. Choose **Done** to return to the table.
 

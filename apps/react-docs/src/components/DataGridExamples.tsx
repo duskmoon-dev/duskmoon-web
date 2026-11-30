@@ -20,6 +20,7 @@ import {
   createGridModel,
   createRequestGate,
   mapServerSorting,
+  type ColumnSpec,
 } from "@duskmoon-dev/data-grid-core";
 import fixture from "../../../../specs/data-grid/v1/fixture.json";
 import {
@@ -301,6 +302,21 @@ function RecordEditor(props: RecordEditorProps) {
   );
 }
 
+const fixtureFilters: Record<string, ColumnSpec["filter"]> = {
+  amount: {
+    operators: ["eq", "range", "gt", "gte", "lt", "lte", "isNull", "isNotNull"],
+  },
+  enabled: { operators: ["eq"], presentation: "radio" },
+  kind: {
+    options: selectOptions(["alpha", "beta", "gamma"]),
+    presentation: "radio",
+  },
+  updated: {
+    operators: ["eq", "range", "gte", "lt", "isNull", "isNotNull"],
+    presentation: "date-time-picker",
+  },
+};
+
 export function LocalDataGrid() {
   const rows = fixture.rows;
   const columns = useMemo(
@@ -308,10 +324,7 @@ export function LocalDataGrid() {
       (fixture.columns as DataGridColumn<(typeof rows)[number]>[]).map(
         (column) => ({
           ...column,
-          filter:
-            column.id === "kind"
-              ? { options: selectOptions(["alpha", "beta", "gamma"]) }
-              : column.filter,
+          filter: fixtureFilters[column.id] ?? column.filter,
         }),
       ),
     [],
@@ -323,6 +336,7 @@ export function LocalDataGrid() {
       rows={rows}
       getRowId={getRowId}
       selectable
+      showTotal
       defaultQuery={fixture.initial.query}
     />
   );
@@ -677,6 +691,7 @@ export function ServerDataGrid() {
       result={result}
       loading={!request}
       selectable
+      showTotal
       onRetry={() => {
         setFailNext(false);
         refresh();

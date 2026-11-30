@@ -1,6 +1,6 @@
 import type { ColumnSpec, FilterOperator, FilterRule, Scalar, ValueType } from "./types.js"
 
-const operators: Record<ValueType, readonly FilterOperator[]> = {
+const defaultOperators: Record<ValueType, readonly FilterOperator[]> = {
   text: ["contains", "eq", "isNull", "isNotNull"],
   number: ["eq", "range", "isNull", "isNotNull"],
   boolean: ["eq", "isNull", "isNotNull"],
@@ -9,8 +9,10 @@ const operators: Record<ValueType, readonly FilterOperator[]> = {
   enum: ["eq", "in", "isNull", "isNotNull"],
 }
 
+const comparisonOperators: readonly FilterOperator[] = ["gt", "gte", "lt", "lte"]
+
 export function filterOperators(column: ColumnSpec): readonly FilterOperator[] {
-  return column.filter?.operators ?? (column.filter ? operators[column.valueType] : [])
+  return column.filter?.operators ?? (column.filter ? defaultOperators[column.valueType] : [])
 }
 
 export function normalizeText(text: string): string {
@@ -81,6 +83,11 @@ export function validateFilterRule(value: unknown, column: ColumnSpec): asserts 
         return typeof rule.value === "string"
       case "eq":
         return rule.value === null || comparableValue(rule.value, type) !== undefined
+      case "gt":
+      case "gte":
+      case "lt":
+      case "lte":
+        return (type === "number" || type === "timestamp") && comparableValue(rule.value, type) !== undefined
       case "in":
         return Array.isArray(rule.value) && rule.value.length > 0 && rule.value.every(isScalar)
       case "range": {
@@ -113,6 +120,19 @@ export function matchesFilter(value: unknown, rule: FilterRule, type: ValueType)
       return String(comparable).includes(normalizeText(rule.value))
     case "eq":
       return comparable === comparableValue(rule.value, type)
+    case "gt":
+    case "gte":
+    case "lt":
+    case "lte": {
+      const bound = comparableValue(rule.value, type)
+      if (typeof comparable !== "number" || typeof bound !== "number") return false
+      switch (rule.operator) {
+        case "gt": return comparable > bound
+        case "gte": return comparable >= bound
+        case "lt": return comparable < bound
+        case "lte": return comparable <= bound
+      }
+    }
     case "range": {
       const [min, max] = rule.value
       return (min === null || compareValues(value, min, type) >= 0) &&
@@ -122,8 +142,10 @@ export function matchesFilter(value: unknown, rule: FilterRule, type: ValueType)
 }
 
 export function validateFilterOperators(column: ColumnSpec): void {
+  const comparable = column.valueType === "number" || column.valueType === "timestamp"
   for (const operator of filterOperators(column)) {
-    if (!operators[column.valueType]?.includes(operator)) {
+    if (!defaultOperators[column.valueType]?.includes(operator) &&
+      !(comparable && comparisonOperators.includes(operator))) {
       throw new TypeError(`Unsupported ${operator} filter for ${column.valueType} column ${column.id}`)
     }
   }

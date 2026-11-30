@@ -5,6 +5,26 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.PaginationTest do
   import Phoenix.LiveViewTest
   import DuskmoonPhoenix.Component.DataDisplay.Pagination
 
+  test "both pagers keep a configured nonstandard page size available after a switch" do
+    for pager <- [&dm_pagination/1, &dm_pagination_thin/1], current <- [25, 10] do
+      html =
+        render_component(pager, %{
+          show_size_changer: true,
+          page_size: current,
+          page_size_options: [25, 10, 50, 25, 0],
+          total: 100
+        })
+
+      select = html |> LazyHTML.from_document() |> LazyHTML.query("select[name=page_size]")
+
+      assert ["10", "25", "50"] =
+               select |> LazyHTML.query("option") |> LazyHTML.attribute("value")
+
+      assert [selected] = select |> LazyHTML.query("option[selected]") |> LazyHTML.attribute("value")
+      assert selected == Integer.to_string(current)
+    end
+  end
+
   describe "dm_pagination component" do
     test "renders pagination with basic attributes" do
       result =

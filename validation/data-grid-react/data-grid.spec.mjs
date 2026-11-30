@@ -9,6 +9,130 @@ function grid(page, id) {
   return page.locator(`[data-grid-id="${id}"]`);
 }
 
+test("keyboard radio filters can be canceled and cleared, and update the result range", async ({
+  page,
+}) => {
+  await page.goto(route);
+  const local = grid(page, "local");
+  const trigger = local.getByRole("button", { name: "Advanced search" });
+  const search = local.getByRole("dialog", {
+    name: "Advanced search",
+    exact: true,
+  });
+  const apply = search.getByRole("button", { name: "Search", exact: true });
+  const radios = (label) =>
+    search.getByRole("radiogroup", { name: `${label} value` });
+  const total = local.locator(".pagination-info");
+
+  await expect(total).toHaveText("1–3/6");
+  await trigger.click();
+  await expect(search.getByRole("radio", { checked: true })).toHaveCount(0);
+  await radios("Enabled").getByRole("radio", { name: "True" }).focus();
+  await page.keyboard.press("ArrowRight");
+  await radios("Kind").getByRole("radio", { name: "Beta" }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(
+    radios("Enabled").getByRole("radio", { name: "False" }),
+  ).toBeChecked();
+  await expect(
+    radios("Kind").getByRole("radio", { name: "Gamma" }),
+  ).toBeChecked();
+  await apply.click();
+  await expect(local.locator(dataRows)).toHaveCount(1);
+  await expect(local.locator(dataRows)).toHaveAttribute("data-row-id", "s4");
+  await expect(total).toHaveText("1–1/1");
+
+  await trigger.click();
+  const clear = (label) =>
+    search.getByRole("button", { name: `Clear ${label} value` });
+  await clear("Kind").press("Enter");
+  await search.getByRole("button", { name: "Cancel", exact: true }).click();
+  await trigger.click();
+  await expect(
+    radios("Kind").getByRole("radio", { name: "Gamma" }),
+  ).toBeChecked();
+  await clear("Kind").press("Enter");
+  await clear("Enabled").press("Enter");
+  await apply.click();
+  await expect(total).toHaveText("1–3/6");
+  await local.getByRole("button", { name: "Next page" }).click();
+  await expect(total).toHaveText("4–6/6");
+
+  await trigger.click();
+  await search
+    .getByRole("combobox", { name: "Amount condition" })
+    .selectOption("gt");
+  await search.getByRole("spinbutton", { name: "Amount value" }).fill("2");
+  await apply.click();
+  await expect(local.locator(dataRows)).toHaveAttribute("data-row-id", "s1");
+  await expect(total).toHaveText("1–1/1");
+});
+
+test("timestamp pickers stay inside Advanced search and apply zoned bounds", async ({
+  page,
+}) => {
+  await page.goto(route);
+  const local = grid(page, "local");
+  const trigger = local.getByRole("button", { name: "Advanced search" });
+  const search = local.getByRole("dialog", {
+    name: "Advanced search",
+    exact: true,
+  });
+  const picker = search.getByRole("dialog", {
+    name: "Choose utc",
+    exact: true,
+  });
+  const from = search.getByRole("textbox", { name: "Updated from (UTC)" });
+  const to = search.getByRole("textbox", { name: "Updated to (UTC)" });
+  const operator = search.getByRole("combobox", { name: "Updated condition" });
+  const apply = search.getByRole("button", { name: "Search", exact: true });
+  const rowIds = () =>
+    local
+      .locator(dataRows)
+      .evaluateAll((rows) => rows.map((row) => row.dataset.rowId));
+
+  await trigger.click();
+  await from.fill("2026-11-01 00:00:00");
+  await expect(picker).toBeVisible();
+  await to.fill("2026-11-01 01:00:00");
+  await to.press("Enter");
+  await expect(picker).toBeHidden();
+  await expect(search).toBeVisible();
+  await apply.click();
+  await expect.poll(rowIds).toEqual(["s1", "s2", "s3"]);
+
+  const mobile = { width: 390, height: 740 };
+  await page.setViewportSize(mobile);
+  await trigger.click();
+  await from.scrollIntoViewIfNeeded();
+  await from.press("ArrowDown");
+  await expect(picker).toBeVisible();
+  const bounds = await picker.boundingBox();
+  expect(bounds.x).toBeGreaterThanOrEqual(0);
+  expect(bounds.y).toBeGreaterThanOrEqual(0);
+  expect(bounds.x + bounds.width).toBeLessThanOrEqual(mobile.width + 1);
+  expect(bounds.y + bounds.height).toBeLessThanOrEqual(mobile.height + 1);
+  await page.keyboard.press("Escape");
+  await expect(picker).toBeHidden();
+  await expect(search).toBeVisible();
+  await expect(from).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(search).toBeHidden();
+  await expect(trigger).toBeFocused();
+
+  await trigger.click();
+  await operator.selectOption("gte");
+  const single = search.getByRole("textbox", { name: "Updated value (UTC)" });
+  await single.fill("2026-11-01 01:00:00");
+  await picker.getByRole("button", { name: "Apply", exact: true }).click();
+  await apply.click();
+  await expect.poll(rowIds).toEqual(["s2", "s4"]);
+  await trigger.click();
+  await operator.selectOption("isNull");
+  await apply.click();
+  await expect.poll(rowIds).toEqual(["s5", "s6"]);
+});
+
 function gridSettings(scope) {
   const dialog = scope.getByRole("dialog", {
     name: "Grid settings",

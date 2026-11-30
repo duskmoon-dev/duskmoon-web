@@ -522,8 +522,10 @@ async function verifyAdvancedSearch(page, events) {
   });
   await quickSearch.fill("Lin");
   await expect(count).toHaveText("50 orders");
+  await expect(grid.getByText("1–20/50", { exact: true })).toBeVisible();
   await grid.getByRole("button", { name: "Next page", exact: true }).click();
   await verifyKnownPage(grid, 2, 3);
+  await expect(grid.getByText("21–40/50", { exact: true })).toBeVisible();
 
   const before = events.length;
   await grid
@@ -547,9 +549,9 @@ async function verifyAdvancedSearch(page, events) {
   await advanced.getByRole("textbox", { name: "Customer value" }).fill("Béla");
   await advanced.getByRole("spinbutton", { name: "Amount from" }).fill("0");
   await advanced.getByRole("spinbutton", { name: "Amount to" }).fill("0");
-  await advanced
-    .getByRole("combobox", { name: "Payment value" })
-    .selectOption({ label: "Unpaid" });
+  await advanced.getByRole("radio", { name: "Paid", exact: true }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(advanced.getByRole("radio", { name: "Unpaid" })).toBeChecked();
 
   const requests = () =>
     events
@@ -564,6 +566,7 @@ async function verifyAdvancedSearch(page, events) {
   await apply.click();
   await expect(advanced).toBeHidden();
   await expect(count).toHaveText("1 order");
+  await expect(grid.getByText("1–1/1", { exact: true })).toBeVisible();
   await verifyKnownPage(grid, 1, 1);
   await expect(grid.locator('tbody [data-row-id="113"]')).toBeVisible();
   assert.deepEqual(
@@ -583,6 +586,22 @@ async function verifyAdvancedSearch(page, events) {
     ],
   );
 
+  await grid
+    .getByRole("button", { name: "Advanced search", exact: true })
+    .click();
+  await advanced
+    .getByRole("combobox", { name: "Amount condition" })
+    .selectOption("lt");
+  await advanced.getByRole("spinbutton", { name: "Amount value" }).fill("1");
+  await apply.click();
+  await expect(count).toHaveText("1 order");
+  await expect(grid.locator('tbody [data-row-id="113"]')).toBeVisible();
+  assert.deepEqual(requests().at(-1)?.value.value.filters, [
+    { columnId: "customer", operator: "contains", value: "Béla" },
+    { columnId: "amount", operator: "lt", value: 1 },
+    { columnId: "paid", operator: "eq", value: false },
+  ]);
+
   await page.setViewportSize({ width: 390, height: 740 });
   await grid
     .getByRole("button", { name: "Advanced search", exact: true })
@@ -594,7 +613,7 @@ async function verifyAdvancedSearch(page, events) {
       mobilePanel.x + mobilePanel.width <= 390,
   );
   await advanced.getByRole("button", { name: "Cancel", exact: true }).click();
-  assert.equal(requests().length, 1);
+  assert.equal(requests().length, 2);
 }
 
 async function verifyColumnSettings(page, events) {

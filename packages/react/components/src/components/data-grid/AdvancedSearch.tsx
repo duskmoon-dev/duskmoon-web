@@ -59,6 +59,11 @@ function draftValue(column: ColumnSpec, rule: FilterRule): FilterValueDraft {
   switch (rule.operator) {
     case "contains":
       return { ...emptyFilterValue, first: rule.value };
+    case "gt":
+    case "gte":
+    case "lt":
+    case "lte":
+      return { ...emptyFilterValue, first: String(rule.value) };
     case "eq":
       return {
         ...emptyFilterValue,
@@ -169,6 +174,13 @@ function hasDirectValue(
   applied?: FilterRule,
 ) {
   if (operator === "range" || operator === "in") return true;
+  if (
+    operator === "gt" ||
+    operator === "gte" ||
+    operator === "lt" ||
+    operator === "lte"
+  )
+    return true;
   if (operator !== "eq") return false;
   const type = controlType(column);
   if (type === "boolean" || type === "enum") return true;
@@ -345,7 +357,17 @@ function AdvancedSearchForm({
                               applied,
                             )}
                             draft={value}
-                            onChange={(value) => {
+                            onChange={(value, clear) => {
+                              if (clear) {
+                                updateCondition(key, {
+                                  value,
+                                  operator: undefined,
+                                  applied: undefined,
+                                  edited: true,
+                                  implicit: false,
+                                });
+                                return;
+                              }
                               const automatic =
                                 directValue || !operator || implicit;
                               const hasValue =
@@ -432,9 +454,13 @@ export function AdvancedSearch({
 
   useLayoutEffect(() => {
     if (!open || !form.current) return;
-    const first = form.current.querySelector<HTMLElement>(
-      ".data-grid-advanced-search-keyword input, .data-grid-filter-value input, .data-grid-filter-value select",
-    );
+    const first =
+      form.current.querySelector<HTMLElement>(
+        ".data-grid-advanced-search-keyword input, .data-grid-filter-value input:checked",
+      ) ??
+      form.current.querySelector<HTMLElement>(
+        ".data-grid-filter-value input:not([type=hidden]), .data-grid-filter-value select",
+      );
     (first ?? form.current).focus({ preventScroll: true });
   }, [open]);
 
@@ -475,8 +501,8 @@ export function AdvancedSearch({
         if (!open) cancel(false);
       }}
       destroyTooltipOnHide
-      onKeyDownCapture={(event) => {
-        if (!open || event.key !== "Escape") return;
+      onKeyDown={(event) => {
+        if (!open || event.key !== "Escape" || event.defaultPrevented) return;
         event.preventDefault();
         event.stopPropagation();
         cancel();

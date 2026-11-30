@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import {
   filterOperators,
   type ColumnSpec,
@@ -11,6 +11,11 @@ import {
 import { getSelectClasses } from "../../classes/select";
 import { Button } from "../button";
 import { Input } from "../input";
+import { Radio } from "../radio";
+import {
+  pickerTimestamp,
+  TimestampFilterFields,
+} from "./TimestampFilterFields";
 
 const selectClass = getSelectClasses({
   size: "sm",
@@ -20,6 +25,10 @@ const selectClass = getSelectClasses({
 export const operatorLabel: Record<FilterOperator, string> = {
   contains: "Contains",
   eq: "Equals",
+  gt: "Greater than",
+  gte: "At least",
+  lt: "Less than",
+  lte: "At most",
   in: "Is one of",
   range: "In range",
   isNull: "Is empty",
@@ -86,6 +95,16 @@ export function readFilterRule(
       if (type === "number" && first === "") return;
       return { columnId, operator, value: parseValue(first, type) };
     }
+    case "gt":
+    case "gte":
+    case "lt":
+    case "lte":
+      if (!first) return;
+      return {
+        columnId,
+        operator,
+        value: column.valueType === "number" ? Number(first) : first,
+      };
     case "in": {
       const value = choices
         .filter((option) => selected.includes(JSON.stringify(option.value)))
@@ -109,7 +128,7 @@ interface FilterValueFieldsProps {
   operator: FilterOperator;
   choices: readonly FilterOption[];
   draft: FilterValueDraft;
-  onChange: (draft: FilterValueDraft) => void;
+  onChange: (draft: FilterValueDraft, clear?: boolean) => void;
   label?: string;
 }
 
@@ -121,10 +140,71 @@ export function FilterValueFields({
   onChange,
   label = column.label,
 }: FilterValueFieldsProps) {
+  const name = useId();
   const { first, last, selected } = draft;
   const type = controlType(column);
   const discrete = type === "enum" || type === "boolean";
   const emptyCheck = operator === "isNull" || operator === "isNotNull";
+  if (
+    discrete &&
+    operator === "eq" &&
+    column.filter?.presentation === "radio"
+  ) {
+    return (
+      <div className="data-grid-filter-value data-grid-radio-filter">
+        <div role="radiogroup" aria-label={`${label} value`}>
+          {(type === "boolean" ? booleanOptions : choices).map((option) => {
+            const value = JSON.stringify(option.value);
+            return (
+              <Radio
+                key={value}
+                name={name}
+                size="sm"
+                value={value}
+                checked={first === value}
+                onChange={() => onChange({ ...draft, first: value })}
+              >
+                {option.label}
+                {option.count === undefined ? "" : ` (${option.count})`}
+              </Radio>
+            );
+          })}
+        </div>
+        <Button
+          type="button"
+          size="xs"
+          appearance="text"
+          aria-label={`Clear ${label} value`}
+          aria-disabled={!first}
+          onClick={() => {
+            if (first) onChange(emptyFilterValue, true);
+          }}
+        >
+          Clear
+        </Button>
+      </div>
+    );
+  }
+  if (
+    column.valueType === "timestamp" &&
+    type === "timestamp" &&
+    column.filter?.presentation === "date-time-picker" &&
+    !emptyCheck &&
+    (!first || pickerTimestamp(first)) &&
+    (!last || pickerTimestamp(last))
+  ) {
+    return (
+      <TimestampFilterFields
+        label={label}
+        range={operator === "range"}
+        first={first}
+        last={last}
+        onChange={(first, last) =>
+          onChange({ ...draft, first, last }, !first && !last)
+        }
+      />
+    );
+  }
   return (
     <>
       {!emptyCheck && (

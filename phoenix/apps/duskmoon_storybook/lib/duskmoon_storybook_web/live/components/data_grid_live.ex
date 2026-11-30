@@ -6,6 +6,7 @@ defmodule DuskmoonStorybookWeb.Components.DataGridLive do
   @grid "order-book"
   @max_js_integer 9_007_199_254_740_991
   @server_sort_fields %{"customer" => "customer_name", "amount" => "order_total"}
+  @amount_comparisons ~w(gt gte lt lte)
   @query %{"keyword" => "", "filters" => [], "sorting" => [], "pageIndex" => 0, "pageSize" => 20}
   @row_actions [
     %{name: "open", label: "Open", description: "View details for this row."},
@@ -42,7 +43,7 @@ defmodule DuskmoonStorybookWeb.Components.DataGridLive do
       align: "right",
       renderer: "order-amount",
       sort: %{serverField: "order_total"},
-      filter: %{operators: ["range"]}
+      filter: %{operators: ["range" | @amount_comparisons]}
     },
     %{
       id: "paid",
@@ -55,6 +56,7 @@ defmodule DuskmoonStorybookWeb.Components.DataGridLive do
       filter: %{
         control: "enum",
         operators: ["eq"],
+        presentation: "radio",
         options: [%{value: true, label: "Paid"}, %{value: false, label: "Unpaid"}]
       }
     }
@@ -160,6 +162,7 @@ defmodule DuskmoonStorybookWeb.Components.DataGridLive do
           query={@query}
           selection={@selection}
           row_count={@row_count}
+          show_total
           row_actions={@row_actions}
           virtual={%{height: "clamp(21rem, 62dvh, 48rem)", overscan: 3}}
           font_size={13}
@@ -779,6 +782,10 @@ defmodule DuskmoonStorybookWeb.Components.DataGridLive do
       not (is_nil(lo) and is_nil(hi)) and (is_nil(lo) or is_nil(hi) or lo <= hi)
   end
 
+  defp valid_filter?(%{"columnId" => "amount", "operator" => op, "value" => value})
+       when op in @amount_comparisons,
+       do: is_number(value)
+
   defp valid_filter?(_), do: false
 
   defp page(
@@ -823,16 +830,33 @@ defmodule DuskmoonStorybookWeb.Components.DataGridLive do
     do: is_nil(row[id])
 
   defp match_rule?(row, %{"columnId" => "customer", "operator" => "contains", "value" => v})
-       when is_binary(v), do: String.contains?(fold(row["customer"]), fold(v))
+       when is_binary(v),
+       do: String.contains?(fold(row["customer"]), fold(v))
 
   defp match_rule?(row, %{"columnId" => "customer", "operator" => "eq", "value" => v})
-       when is_binary(v), do: fold(row["customer"]) == fold(v)
+       when is_binary(v),
+       do: fold(row["customer"]) == fold(v)
 
   defp match_rule?(row, %{"columnId" => "paid", "operator" => "eq", "value" => v})
-       when is_boolean(v), do: row["paid"] == v
+       when is_boolean(v),
+       do: row["paid"] == v
 
   defp match_rule?(row, %{"columnId" => "amount", "operator" => "range", "value" => [a, b]})
        when (is_number(a) or is_nil(a)) and (is_number(b) or is_nil(b)) and
               not (is_nil(a) and is_nil(b)),
        do: (is_nil(a) or row["amount"] >= a) and (is_nil(b) or row["amount"] <= b)
+
+  defp match_rule?(%{"amount" => amount}, %{
+         "columnId" => "amount",
+         "operator" => op,
+         "value" => value
+       })
+       when op in @amount_comparisons do
+    case op do
+      "gt" -> amount > value
+      "gte" -> amount >= value
+      "lt" -> amount < value
+      "lte" -> amount <= value
+    end
+  end
 end

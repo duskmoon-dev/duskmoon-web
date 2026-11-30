@@ -14,6 +14,10 @@ import { gridControlStyles } from './styles/grid-controls.css.js';
 const operatorLabels: Record<FilterOperator, string> = {
   contains: 'Contains',
   eq: 'Equals',
+  gt: 'Greater than',
+  gte: 'At least',
+  lt: 'Less than',
+  lte: 'At most',
   in: 'Is one of',
   range: 'Is in range',
   isNull: 'Is empty',
@@ -167,6 +171,21 @@ export class ElDmGridFilter extends BaseElement {
         if (type === 'enum' && !value?.value) return;
         rule = { columnId, operator, value: scalar(value!.value) };
         break;
+      case 'gt':
+      case 'gte':
+      case 'lt':
+      case 'lte': {
+        if (!value?.value) return;
+        rule = {
+          columnId,
+          operator,
+          value:
+            column.valueType === 'number'
+              ? Number(value.value)
+              : new Date(value.value).toISOString(),
+        };
+        break;
+      }
       case 'in': {
         const selected = Array.from((value as HTMLSelectElement).selectedOptions, (option) =>
           JSON.parse(option.value),

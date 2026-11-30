@@ -22,6 +22,8 @@ export interface ColumnSpec {
   filter?: {
     operators?: readonly FilterOperator[]
     control?: "text" | "number" | "enum" | "boolean" | "date" | "timestamp"
+    /** React filter presentation for discrete equality or timestamp inputs. */
+    presentation?: "radio" | "date-time-picker"
     options?: readonly FilterOption[]
     source?: "static" | "server"
   }
@@ -53,6 +55,7 @@ export type Column<T> = ColumnSpec & {
 export type FilterRule =
   | { columnId: string; operator: "contains"; value: string }
   | { columnId: string; operator: "eq"; value: Scalar }
+  | { columnId: string; operator: "gt" | "gte" | "lt" | "lte"; value: number | string }
   | { columnId: string; operator: "in"; value: readonly Scalar[] }
   | { columnId: string; operator: "range"; value: readonly [string | number | null, string | number | null] }
   | { columnId: string; operator: "isNull" | "isNotNull" }

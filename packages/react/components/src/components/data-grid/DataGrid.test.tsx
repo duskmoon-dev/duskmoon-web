@@ -55,6 +55,115 @@ function useQueryAction(name: string) {
   fireEvent.keyDown(panel, { key: "Escape" });
 }
 
+test("showTotal follows client filters, keywords, page size, and page", () => {
+  render(
+    <DataGrid
+      {...base}
+      defaultQuery={{ pageSize: 3 }}
+      pageSizes={[1, 3]}
+      showTotal={(total, [start, end]) => `${start} to ${end} of ${total}`}
+      search={{ mode: "submit" }}
+    />,
+  );
+  const nextPage = () =>
+    fireEvent.click(screen.getByRole("button", { name: "Next page" }));
+  expect(screen.getByText("1 to 3 of 6")).toBeTruthy();
+  nextPage();
+  expect(screen.getByText("4 to 6 of 6")).toBeTruthy();
+  fireEvent.change(screen.getByRole("searchbox", { name: "Search" }), {
+    target: { value: "alpha" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Search", exact: true }));
+  expect(screen.getByText("1 to 2 of 2")).toBeTruthy();
+  fireEvent.change(screen.getByRole("combobox", { name: "Page size" }), {
+    target: { value: "1" },
+  });
+  nextPage();
+  expect(screen.getByText("2 to 2 of 2")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "Advanced search" }));
+  const advanced = within(
+    screen.getByRole("dialog", { name: "Advanced search" }),
+  );
+  fireEvent.change(advanced.getByRole("spinbutton", { name: "Amount to" }), {
+    target: { value: "0" },
+  });
+  fireEvent.click(
+    advanced.getByRole("button", { name: "Search", exact: true }),
+  );
+  expect(screen.getByText("0 to 0 of 0")).toBeTruthy();
+});
+
+test("showTotal distinguishes an unknown server total and retains the confirmed range while loading", () => {
+  const { query } = createGridDefaults(columns, {
+    query: { pageIndex: 1, pageSize: 3 },
+  });
+  const props = {
+    ...base,
+    mode: "server" as const,
+    hasNextPage: true,
+    query,
+    showTotal: true,
+  };
+  const { rerender } = render(<DataGrid {...props} rows={rows.slice(3, 5)} />);
+  expect(screen.getByText("4–5/?")).toBeTruthy();
+  rerender(<DataGrid {...props} loading rows={[]} />);
+  expect(screen.getByText("4–5/?")).toBeTruthy();
+  rerender(
+    <DataGrid
+      {...props}
+      rows={rows.slice(3, 5)}
+      hasNextPage={false}
+      rowCount={5}
+    />,
+  );
+  expect(screen.getByText("4–5/5")).toBeTruthy();
+});
+
+test("Advanced search emits numeric comparison operators and values in server queries", () => {
+  const gridColumns = columns.map((column) =>
+    column.id === "amount"
+      ? {
+          ...column,
+          filter: { operators: ["gt", "gte", "lt", "lte"] as const },
+        }
+      : column,
+  );
+  const proposals: QueryState[] = [];
+  render(
+    <DataGrid
+      {...base}
+      columns={gridColumns}
+      mode="server"
+      rowCount={6}
+      defaultQuery={{ pageIndex: 1, pageSize: 3 }}
+      onQueryChange={(query) => proposals.push(query)}
+    />,
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Advanced search" }));
+  const advanced = within(
+    screen.getByRole("dialog", { name: "Advanced search" }),
+  );
+  fireEvent.change(
+    advanced.getByRole("combobox", { name: "Amount condition" }),
+    { target: { value: "gt" } },
+  );
+  fireEvent.change(advanced.getByRole("spinbutton", { name: "Amount value" }), {
+    target: { value: "2.5" },
+  });
+  fireEvent.click(
+    advanced.getByRole("button", { name: "Search", exact: true }),
+  );
+  expect(proposals).toEqual([
+    {
+      keyword: "",
+      sorting: [],
+      pageIndex: 0,
+      pageSize: 3,
+      filters: [{ columnId: "amount", operator: "gt", value: 2.5 }],
+    },
+  ]);
+});
+
 test("fixture queries sort numbers and typed filters, and reset pagination atomically", () => {
   const changes: QueryState[] = [];
   const first = createGridDefaults(columns, fixture.initial).query;

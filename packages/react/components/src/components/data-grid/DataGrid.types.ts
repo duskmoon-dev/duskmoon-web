@@ -80,6 +80,10 @@ export interface DataGridProps<T> extends Omit<
   selectable?: boolean;
   pagination?: boolean;
   pageSizes?: readonly number[];
+  /** Show the current result range, or render it with a custom formatter. Unknown totals are undefined. */
+  showTotal?:
+    | boolean
+    | ((total: number | undefined, range: [number, number]) => ReactNode);
   virtual?: boolean | DataGridVirtualOptions;
   search?: false | Pick<DataGridSearchProps, "mode" | "delay" | "label">;
   toolbar?: ReactNode;

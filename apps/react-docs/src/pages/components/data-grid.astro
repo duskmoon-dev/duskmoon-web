@@ -27,6 +27,7 @@ const pageLinks = [
       <section id="local-data">
         <h2>Local data</h2>
         <p>Type Alpha or 中文 to search, or press Enter to search immediately. Use Advanced search to combine filters, such as a Name match and an Amount range starting at zero. Hold Shift while sorting to add a sort rule. Selection persists across pages.</p>
+        <p>Try Enabled and Kind for radio filters and Updated for UTC date and time filters. Select Apply in the picker, then Search to run the grid query.</p>
         <LocalDataGrid client:load />
       </section>
       <section id="saved-view">
@@ -34,7 +35,7 @@ const pageLinks = [
       </section>
       <section id="server-data">
         <h2>Server data</h2>
-        <p>This source alternates slow and fast responses. Type to search or press Enter to submit two different searches in succession. Switch to known totals or simulate an error, then retry.</p>
+        <p>This source alternates slow and fast responses. Type to search or press Enter to submit two different searches in succession. The pager uses <code>?</code> for an unknown total. Switch to known totals or simulate an error, then retry.</p>
         <ServerDataGrid client:load />
       </section>
       <section id="virtualized-data">

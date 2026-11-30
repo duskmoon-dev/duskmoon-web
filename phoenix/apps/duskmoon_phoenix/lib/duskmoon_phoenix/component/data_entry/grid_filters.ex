@@ -14,6 +14,7 @@ defmodule DuskmoonPhoenix.Component.DataEntry.GridFilters do
     "date" => ["eq", "range"],
     "timestamp" => ["eq", "range"]
   }
+  @comparisons ~w(gt gte lt lte)
   @calendar_date ~r/\A[0-9]{4}-[0-9]{2}-[0-9]{2}\z/
   @zoned_timestamp ~r/\A[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\.[0-9]{1,3})?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])\z/
 
@@ -173,8 +174,9 @@ defmodule DuskmoonPhoenix.Component.DataEntry.GridFilters do
 
   defp operators(%{"filter" => %{} = filter, "valueType" => type}) do
     with {:ok, typed} <- Map.fetch(@operators, type),
-         allowed = typed ++ ["isNull", "isNotNull"],
-         configured when is_list(configured) <- Map.get(filter, "operators", allowed) do
+         defaults = typed ++ ["isNull", "isNotNull"],
+         configured when is_list(configured) <- Map.get(filter, "operators", defaults) do
+      allowed = if type in ["number", "timestamp"], do: defaults ++ @comparisons, else: defaults
       Enum.filter(configured, &(&1 in allowed))
     else
       _ -> []
@@ -215,7 +217,9 @@ defmodule DuskmoonPhoenix.Component.DataEntry.GridFilters do
          do: {:ok, [lo, hi]}
   end
 
-  defp filter_value(op, col, %{"value" => v}) when op in ["contains", "eq"], do: parse(col, v)
+  defp filter_value(op, col, %{"value" => v}) when op in ["contains", "eq"] or op in @comparisons,
+    do: parse(col, v)
+
   defp filter_value(_, _, _), do: :error
   defp endpoint(_, ""), do: {:ok, nil}
   defp endpoint(col, v), do: parse(col, v)

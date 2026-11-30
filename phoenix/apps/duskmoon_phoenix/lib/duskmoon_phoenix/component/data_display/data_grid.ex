@@ -21,6 +21,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.DataGrid do
   attr(:font_size, :integer, default: 14, values: [12, 13, 14])
   attr(:row_count, :integer, default: nil)
   attr(:has_next_page, :boolean, default: nil)
+  attr(:show_total, :boolean, default: false, doc: "Show the current pagination range and total")
   attr(:schema_version, :integer, default: 1)
   attr(:virtual, :any, default: false)
   attr(:selectable, :boolean, default: true)
@@ -55,6 +56,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.DataGrid do
         savedView: assigns.saved_view,
         rowCount: assigns.row_count,
         hasNextPage: assigns.has_next_page,
+        showTotal: assigns.show_total,
         selectable: assigns.selectable,
         rowActions: assigns.row_actions,
         virtual: assigns.virtual,

@@ -460,6 +460,16 @@
   }
   .data-grid-advanced-search-condition > .select { flex: 0 1 6.75rem; }
   .data-grid-advanced-search-condition > .data-grid-filter-value { flex: 1 1 4.25rem; }
+  .data-grid-filter-value.data-grid-radio-filter,
+  .data-grid-radio-filter [role="radiogroup"] {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+  }
+  .data-grid-advanced-search-condition > .data-grid-timestamp-filter {
+    flex: 1 1 15rem;
+  }
   .data-grid-advanced-search-condition .data-grid-filter-value > span { display: none; }
   .data-grid-advanced-search-condition:has(.data-grid-filter-value + .data-grid-filter-value) .data-grid-filter-value:has(input[type="date"]) > span {
     display: block;

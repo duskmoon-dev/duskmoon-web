@@ -10,6 +10,16 @@ The unified Web release series starts at `2.0.0` with `2.0.0-rc.0` as its first 
 2. Run `bun install` to update the root lock and `node scripts/release.mjs check`. The checker rejects an omitted public workspace or any same-group dependency that resolves to another version.
 3. Record breaking changes, fixes and additions by package. The rest of the packages are version-alignment-only releases.
 
+## 2.5.2
+
+- `@duskmoon-dev/data-grid-core` adds opt-in strict and inclusive comparisons for
+  number and timestamp filters. [#3](https://github.com/duskmoon-dev/duskmoon-web/issues/3)
+- `@duskmoon-dev/components` and the Phoenix DataGrid hook support UTC date and
+  time pickers and radio equality filters in Advanced search. [#4](https://github.com/duskmoon-dev/duskmoon-web/issues/4) · [#6](https://github.com/duskmoon-dev/duskmoon-web/issues/6)
+- React and Phoenix grids can show the current result range and filtered total.
+  The full and thin Phoenix pagers accept stable page size choices. [#5](https://github.com/duskmoon-dev/duskmoon-web/issues/5)
+- The remaining public packages align at 2.5.2.
+
 ## 2.5.1
 
 - Phoenix Storybook uses Bundler 10.1.16 to load its five React features on demand.

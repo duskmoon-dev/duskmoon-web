@@ -10,6 +10,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.DataGridTest do
         id: "orders",
         columns: [],
         rows: [%{id: 1}],
+        show_total: true,
         density: "compact",
         font_size: 13
       )
@@ -20,6 +21,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.DataGridTest do
     assert %{
              "rows" => [%{"id" => 1}],
              "rowActions" => true,
+             "showTotal" => true,
              "defaultView" => %{"density" => "compact", "fontSize" => 13}
            } = JSON.decode!(snapshot)
 
@@ -168,6 +170,32 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.DataGridTest do
 
     assert {:ok, %{"keyword" => "", "filters" => [], "pageIndex" => 0}} =
              apply_input(next, %{"action" => "clear"}, cols)
+  end
+
+  test "standalone filters only accept configured comparisons and retain timestamp offsets" do
+    query = %{"pageIndex" => 2, "filters" => []}
+
+    columns = [
+      %{"id" => "amount", "valueType" => "number", "filter" => %{"operators" => ["gt"]}},
+      %{"id" => "updated", "valueType" => "timestamp", "filter" => %{"operators" => ["lte"]}}
+    ]
+
+    amount = %{"action" => "filter", "columnId" => "amount", "operator" => "gt", "value" => "2.5"}
+
+    assert {:ok, %{"pageIndex" => 0, "filters" => [%{"operator" => "gt", "value" => 2.5}]}} =
+             apply_input(query, amount, columns)
+
+    assert {:error, :invalid_filter} =
+             apply_input(query, %{amount | "operator" => "gte"}, columns)
+
+    timestamp = "2026-11-29T12:00:00.500+05:30"
+    updated = %{"action" => "filter", "columnId" => "updated", "operator" => "lte", "value" => timestamp}
+
+    assert {:ok, %{"filters" => [%{"operator" => "lte", "value" => ^timestamp}]}} =
+             apply_input(query, updated, columns)
+
+    assert {:error, :invalid_filter} =
+             apply_input(query, %{updated | "value" => "2026-11-29T12:00:00"}, columns)
   end
 
   test "filter chips can render separately or inside the filters by default" do

@@ -169,6 +169,126 @@ test("clearing direct range and enum inputs removes applied single-operator cond
   expect(submissions).toEqual([[textEquality]]);
 });
 
+test("radio equality starts unfiltered, keeps applied choices on Cancel, and clears a criterion", () => {
+  const radioColumns = columns
+    .filter(({ id }) => id === "paid" || id === "kind")
+    .map((column) => ({
+      ...column,
+      filter: { ...column.filter, operators: ["eq"], presentation: "radio" },
+    })) satisfies ColumnSpec[];
+  const submissions: FilterRule[][] = [];
+  const onSearch = (rules: FilterRule[]) => submissions.push(rules);
+  const props = { ...base, columns: radioColumns, onSearch };
+  const { rerender } = render(<AdvancedSearch {...props} />);
+  fireEvent.click(trigger());
+  expect(editor().getAllByRole("radio")).toHaveLength(3);
+  expect(editor().queryByRole("radio", { checked: true })).toBeNull();
+  submit();
+  expect(submissions).toEqual([[]]);
+
+  fireEvent.click(trigger());
+  fireEvent.click(editor().getByRole("radio", { name: "False" }));
+  fireEvent.click(editor().getByRole("radio", { name: "Beta (4)" }));
+  submit();
+  expect(submissions[1]).toEqual([
+    { columnId: "paid", operator: "eq", value: false },
+    { columnId: "kind", operator: "eq", value: "beta" },
+  ]);
+  rerender(<AdvancedSearch {...props} filters={submissions[1]} />);
+  fireEvent.click(trigger());
+  fireEvent.click(editor().getByRole("button", { name: "Clear Paid value" }));
+  fireEvent.click(editor().getByRole("button", { name: "Cancel" }));
+  expect(submissions).toHaveLength(2);
+  fireEvent.click(trigger());
+  expect(
+    editor().getByRole("radio", { name: "False", checked: true }),
+  ).toBeTruthy();
+  fireEvent.click(editor().getByRole("button", { name: "Clear Paid value" }));
+  submit();
+  expect(submissions[2]).toEqual([
+    { columnId: "kind", operator: "eq", value: "beta" },
+  ]);
+});
+
+test("timestamp pickers preserve zone offsets, untouched bounds, and null conditions", () => {
+  const columns: ColumnSpec[] = [
+    {
+      id: "updated",
+      field: "updated",
+      label: "Updated",
+      valueType: "timestamp",
+      filter: {
+        operators: ["range", "gt", "isNull"],
+        presentation: "date-time-picker",
+      },
+    },
+  ];
+  const filters: FilterRule[] = [
+    {
+      columnId: "updated",
+      operator: "range",
+      value: ["2026-11-29T20:00:00+08:00", "2026-11-29T08:00:00.500-05:00"],
+    },
+  ];
+  const submissions: FilterRule[][] = [];
+  render(
+    <AdvancedSearch
+      {...base}
+      columns={columns}
+      filters={filters}
+      onSearch={(rules) => submissions.push(rules)}
+    />,
+  );
+  const from = () =>
+    editor().getByRole<HTMLInputElement>("textbox", {
+      name: "Updated from (UTC)",
+    });
+  const condition = () =>
+    editor().getByRole("combobox", { name: "Updated condition" });
+  const open = () => fireEvent.click(trigger());
+  const typeTimestamp = (input: HTMLElement, value: string) =>
+    fireEvent.input(input, { target: { value } });
+
+  open();
+  expect(from().value).toBe("2026-11-29 12:00:00");
+  expect(
+    editor().getByRole<HTMLInputElement>("textbox", {
+      name: "Updated to (UTC)",
+    }).value,
+  ).toBe("2026-11-29 13:00:00");
+  typeTimestamp(from(), "2026-11-29 12:30:00");
+  fireEvent.click(editor().getByRole("button", { name: "Apply", exact: true }));
+  expect(submissions).toEqual([]);
+  submit();
+  expect(submissions[0]).toEqual([
+    {
+      columnId: "updated",
+      operator: "range",
+      value: ["2026-11-29T20:30:00+08:00", "2026-11-29T08:00:00.500-05:00"],
+    },
+  ]);
+
+  open();
+  fireEvent.change(condition(), { target: { value: "gt" } });
+  const single = editor().getByRole("textbox", { name: "Updated value (UTC)" });
+  typeTimestamp(single, "2026-11-29 13:00:00");
+  fireEvent.click(editor().getByRole("button", { name: "Apply", exact: true }));
+  submit();
+  expect(submissions[1]).toEqual([
+    {
+      columnId: "updated",
+      operator: "gt",
+      value: "2026-11-29T13:00:00Z",
+    },
+  ]);
+
+  open();
+  fireEvent.change(condition(), { target: { value: "isNull" } });
+  expect(editor().queryByRole("textbox")).toBeNull();
+  submit();
+  expect(submissions[2]).toEqual([{ columnId: "updated", operator: "isNull" }]);
+});
+
 test("reopens compound conditions, preserves missing facet values, and validates all edits before submission", () => {
   const applied: FilterRule[] = [
     { columnId: "amount", operator: "range", value: [null, 5] },

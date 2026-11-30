@@ -33,6 +33,11 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Pagination do
   attr(:show_page_jumper, :boolean, default: false, doc: "Show the page number input")
   attr(:show_size_changer, :boolean, default: false, doc: "Show the items-per-page selector")
 
+  attr(:page_size_options, :list,
+    default: [10, 20, 50, 100],
+    doc: "Selectable page sizes as positive integers; the current size is always included"
+  )
+
   attr(:page_size_event, :string,
     default: "update_page_size",
     doc: "LiveView event receiving the selected page_size"
@@ -274,6 +279,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Pagination do
           <.pagination_size_changer
             id={@id && "#{@id}-size"}
             page_size={@page_size}
+            page_size_options={@page_size_options}
             event={@page_size_event}
             target={@rest[:"phx-target"]}
             label={@page_size_label}
@@ -314,6 +320,11 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Pagination do
   attr(:loading, :boolean, default: false, doc: "show loading state")
   attr(:show_page_jumper, :boolean, default: false, doc: "show page number input")
   attr(:show_size_changer, :boolean, default: false, doc: "Show the items-per-page selector")
+
+  attr(:page_size_options, :list,
+    default: [10, 20, 50, 100],
+    doc: "Selectable page sizes as positive integers; the current size is always included"
+  )
 
   attr(:page_size_event, :string,
     default: "update_page_size",
@@ -431,6 +442,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Pagination do
         :if={@show_size_changer}
         id={@id && "#{@id}-size"}
         page_size={@page_size}
+        page_size_options={@page_size_options}
         event={@page_size_event}
         target={@rest[:"phx-target"]}
         label={@page_size_label}
@@ -452,12 +464,13 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Pagination do
   end
 
   defp pagination_size_changer(assigns) do
-    assigns =
-      assign(
-        assigns,
-        :options,
-        Enum.sort(Enum.uniq([10, 20, 50, 100, max(assigns.page_size, 1)]))
-      )
+    options =
+      [max(assigns.page_size, 1) | assigns.page_size_options]
+      |> Enum.filter(&(is_integer(&1) and &1 > 0))
+      |> Enum.uniq()
+      |> Enum.sort()
+
+    assigns = assign(assigns, :options, options)
 
     ~H"""
     <form id={@id} class="pagination-size-changer" phx-change={!@disabled && @event} phx-target={@target}>
