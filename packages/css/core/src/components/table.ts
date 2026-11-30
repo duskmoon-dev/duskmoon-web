@@ -429,6 +429,15 @@ export const tableStyles = {
   ".data-grid-advanced-search-condition > .data-grid-filter-value": {
     "flex": "1 1 4.25rem"
   },
+  ".data-grid-filter-value.data-grid-radio-filter, .data-grid-radio-filter [role=\"radiogroup\"]": {
+    "display": "flex",
+    "alignItems": "center",
+    "flexWrap": "wrap",
+    "gap": "0.25rem 0.75rem"
+  },
+  ".data-grid-advanced-search-condition > .data-grid-timestamp-filter": {
+    "flex": "1 1 15rem"
+  },
   ".data-grid-advanced-search-condition .data-grid-filter-value > span": {
     "display": "none"
   },

@@ -1,6 +1,6 @@
 # Data grid
 
-Import `DuskmoonPhoenix.Component.DataDisplay.DataGrid` and register DuskmoonDataGrid from `duskmoon_phoenix/react-data-grid` in the LiveSocket hooks for pages that use the grid. The browser entry requires `@duskmoon-dev/components`, `@duskmoon-dev/data-grid-core`, React and React DOM. Load Core table CSS. Native Table, the standalone HEEx search/filter forms and Pagination can run independently.
+Import `DuskmoonPhoenix.Component.DataDisplay.DataGrid` and register DuskmoonDataGrid from `duskmoon_phoenix/react-data-grid` in the LiveSocket hooks for pages that use the grid. The browser entry requires `@duskmoon-dev/components`, `@duskmoon-dev/data-grid-core`, React and React DOM. Load `@duskmoon-dev/components/styles.css` for the grid and its filter controls. Native Table, the standalone HEEx search/filter forms and Pagination can run independently.
 
 ```heex
 <.dm_data_grid id="orders" columns={@columns} rows={@rows} mode="server"
