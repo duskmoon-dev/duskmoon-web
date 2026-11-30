@@ -90,6 +90,14 @@ test("timestamp pickers stay inside Advanced search and apply zoned bounds", asy
     local
       .locator(dataRows)
       .evaluateAll((rows) => rows.map((row) => row.dataset.rowId));
+  const expectBoundsToFit = async () => {
+    for (const field of [from, to]) {
+      await expect(field).not.toHaveValue("");
+      expect(
+        await field.evaluate((input) => input.scrollWidth - input.clientWidth),
+      ).toBeLessThanOrEqual(1);
+    }
+  };
 
   await trigger.click();
   await from.fill("2026-11-01 00:00:00");
@@ -98,12 +106,14 @@ test("timestamp pickers stay inside Advanced search and apply zoned bounds", asy
   await to.press("Enter");
   await expect(picker).toBeHidden();
   await expect(search).toBeVisible();
+  await expectBoundsToFit();
   await apply.click();
   await expect.poll(rowIds).toEqual(["s1", "s2", "s3"]);
 
   const mobile = { width: 390, height: 740 };
   await page.setViewportSize(mobile);
   await trigger.click();
+  await expectBoundsToFit();
   await from.scrollIntoViewIfNeeded();
   await from.press("ArrowDown");
   await expect(picker).toBeVisible();

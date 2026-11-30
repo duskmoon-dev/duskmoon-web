@@ -435,8 +435,25 @@ export const tableStyles = {
     "flexWrap": "wrap",
     "gap": "0.25rem 0.75rem"
   },
+  ".data-grid-advanced-search-field-controls:has(.data-grid-timestamp-filter)": {
+    "flexBasis": "20rem"
+  },
   ".data-grid-advanced-search-condition > .data-grid-timestamp-filter": {
-    "flex": "1 1 15rem"
+    "flex": "1 1 16rem"
+  },
+  ".data-grid-timestamp-filter .dm-datetime-picker[data-range] .dm-datetime-fields": {
+    "gridTemplateColumns": "minmax(0, 1fr) auto"
+  },
+  ".data-grid-timestamp-filter .dm-datetime-picker[data-range] [data-input=\"1\"]": {
+    "gridColumn": "1",
+    "gridRow": "2"
+  },
+  ".data-grid-timestamp-filter .dm-datetime-picker[data-range] .dm-datetime-actions": {
+    "gridColumn": "2",
+    "gridRow": "1 / span 2"
+  },
+  ".data-grid-timestamp-filter .dm-datetime-separator": {
+    "display": "none"
   },
   ".data-grid-advanced-search-condition .data-grid-filter-value > span": {
     "display": "none"
