@@ -53,6 +53,7 @@ pub fn component_page(slug: &str) -> Option<ComponentPage> {
         "rating" => rating::page(spec),
         "segment-control" => segment_control::page(spec),
         "select" => select::page(spec),
+        "settings" => settings::page(spec),
         "skeleton" => skeleton::page(spec),
         "slider" => slider::page(spec),
         "snackbar" => snackbar::page(spec),
@@ -171,6 +172,7 @@ mod range;
 mod rating;
 mod segment_control;
 mod select;
+mod settings;
 mod sidebar_layout;
 mod sign_page;
 mod skeleton;

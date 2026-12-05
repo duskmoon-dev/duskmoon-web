@@ -176,6 +176,16 @@ pub const COMPONENTS: &[ComponentSpec] = &[
         api_kind: ApiKind::Standard,
     },
     ComponentSpec {
+        slug: "settings",
+        name: "Settings",
+        category: "Data Display",
+        description: "Grouped settings sections, links, switches, and control rows.",
+        docs: "Use SettingsList, SettingsSection, SettingsTile, SettingsLinkTile, and SettingsSwitchTile to group application preferences on one surface with inset separators.",
+        component_name: "SettingsList",
+        class_name: "settings-list",
+        api_kind: ApiKind::Standard,
+    },
+    ComponentSpec {
         slug: "markdown-body",
         name: "Markdown Body",
         category: "Data Display",

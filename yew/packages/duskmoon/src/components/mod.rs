@@ -152,6 +152,13 @@ pub use segment_control::SegmentControl;
 pub mod select;
 pub use select::Select;
 
+pub mod settings;
+pub use settings::{
+    SettingsHeadingLevel, SettingsLinkTile, SettingsLinkTileProps, SettingsList, SettingsListProps,
+    SettingsSection, SettingsSectionProps, SettingsSwitchTile, SettingsSwitchTileProps,
+    SettingsTile, SettingsTileProps,
+};
+
 pub mod skeleton;
 pub use skeleton::Skeleton;
 
