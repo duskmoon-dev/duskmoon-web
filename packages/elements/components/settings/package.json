@@ -1,6 +1,6 @@
 {
   "name": "@duskmoon-dev/el-settings",
-  "version": "2.5.2",
+  "version": "2.5.3",
   "description": "DuskMoon grouped settings list, section, and tile custom elements",
   "type": "module",
   "main": "./dist/cjs/index.cjs",
@@ -38,8 +38,8 @@
     "lint:fix": "eslint src --fix"
   },
   "dependencies": {
-    "@duskmoon-dev/el-base": "2.5.2",
-    "@duskmoon-dev/core": "2.5.2"
+    "@duskmoon-dev/el-base": "2.5.3",
+    "@duskmoon-dev/core": "2.5.3"
   },
   "devDependencies": {
     "typescript": "6.0.3"
