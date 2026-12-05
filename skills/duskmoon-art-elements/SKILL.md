@@ -5,7 +5,11 @@ description: Embed Duskmoon CSS Art as custom elements, choose leaf or aggregate
 
 # Duskmoon Art Elements
 
-Install the art leaf at the app's published Web version and import its registration entry in the browser bundle.
+Install only the art packages your page uses and import their registration entries in the browser bundle.
+
+```sh
+npm install --save-exact @duskmoon-dev/el-art-atom@2.5.1 @duskmoon-dev/el-art-moon@2.5.1
+```
 
 ```js
 import "@duskmoon-dev/el-art-atom/register";

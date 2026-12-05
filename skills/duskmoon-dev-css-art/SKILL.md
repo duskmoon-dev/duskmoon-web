@@ -5,7 +5,7 @@ description: Render Duskmoon CSS Art with stylesheets and HTML markup, including
 
 # Duskmoon CSS Art
 
-Install `@duskmoon-dev/css-art` at the app's published Duskmoon Web version. Use the package root for the complete stylesheet or a public leaf export for an individual art piece.
+Install `@duskmoon-dev/css-art@2.5.1`. Use the package root for the complete stylesheet or a public leaf export for an individual art piece.
 
 ```css
 @import "@duskmoon-dev/css-art";

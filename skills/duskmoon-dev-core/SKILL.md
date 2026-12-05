@@ -1,6 +1,6 @@
 ---
 name: duskmoon-dev-core
-description: Set up and use the Duskmoon Core CSS package in Tailwind v4 or plain HTML, including themes, component CSS imports, native interaction markup, and optional effects.
+description: Set up Duskmoon Core CSS in Tailwind v4 or plain HTML, including themes, component styles, static Data Grid, native overlays, and date/time pickers.
 ---
 
 # Duskmoon Core CSS
@@ -42,4 +42,10 @@ Set `data-theme` on the document root. The built-in Core themes are `sunshine`, 
 
 Use matching native controls for form and overlay styles. For a popover, pair `popovertarget` with a unique `id` on the popover. Actual open, checked, selected, and disabled states should agree with the ARIA and visible state. For controlled composites, use the component's documented markup and implement keyboard navigation and focus with the state owner.
 
-See the [released Core documentation](https://github.com/duskmoon-dev/duskmoon-web/tree/v2.0.0-rc.2/packages/css/core) for exports and the [Web docs](https://duskmoon-dev.github.io/duskmoon-web/) for live examples.
+## Compose a data grid or date/time picker
+
+Use the Core `table` and `pagination` styles to build a static grid. The browser handles the native overlays. Your application applies the query, updates rows and pagination, and handles selection, row actions, and display settings. Keep the paging controls and the scrollable table in separate elements so row updates can leave the controls in place. [Static Data Grid markup](references/data-grid.md)
+
+Use `@duskmoon-dev/core/components/date-time-picker.css` with the optional `mountDateTimePicker` JavaScript export for date, time, and local date/time fields, including ranges. [Picker setup and form example](references/components.md#date-and-time-pickers)
+
+See the [Core package at v2.5.1](https://github.com/duskmoon-dev/duskmoon-web/tree/v2.5.1/packages/css/core) for exports and the [Core docs](https://duskmoon-dev.github.io/duskmoon-web/core/) for live examples.

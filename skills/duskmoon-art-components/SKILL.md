@@ -5,7 +5,7 @@ description: Render Duskmoon CSS Art in React or Next.js using typed Art compone
 
 # Duskmoon React Art
 
-Install `@duskmoon-dev/art-components` and `@duskmoon-dev/css-art` at the same published Web version with React and React DOM 19. Load `@duskmoon-dev/art-components/styles.css` once in the app entry or Next.js layout. That entry imports the CSS Art stylesheet.
+In an app with React and React DOM 19, install `@duskmoon-dev/art-components@2.5.1` and its peer `@duskmoon-dev/css-art@2.5.1`. Load `@duskmoon-dev/art-components/styles.css` once in the app entry or Next.js layout. That entry imports the CSS Art stylesheet.
 
 ```tsx
 import { ArtAtom, ArtMoon, ArtSun } from "@duskmoon-dev/art-components";
@@ -33,4 +33,4 @@ export function PlasmaSwitch() {
 }
 ```
 
-Use `className`, `style`, and documented art custom properties for app-specific presentation. See the [released React Art documentation](https://github.com/duskmoon-dev/duskmoon-web/tree/v2.0.0-rc.2/packages/react/art-components) for typed examples.
+Use `className`, `style`, and documented art custom properties for app-specific presentation. [React Art API and examples](https://github.com/duskmoon-dev/duskmoon-web/tree/v2.5.1/packages/react/art-components)

@@ -1,7 +1,6 @@
 # Core components and optional effects
 
-Every name in backticks is an actual individual export. Import its CSS as `@duskmoon-dev/core/components/{name}.css`, or its stylesheet module as `@duskmoon-dev/core/components/{name}`.
-Use `@duskmoon-dev/core/components` to load the aggregate component stylesheet.
+Import a component's CSS as `@duskmoon-dev/core/components/{name}.css`. The corresponding extensionless exports supply stylesheet modules where listed in the package metadata. Use `@duskmoon-dev/core/components` to load the aggregate component stylesheet.
 
 ### Actions
 
@@ -19,6 +18,7 @@ Use `@duskmoon-dev/core/components` to load the aggregate component stylesheet.
 - `cascader` — `.cascader`, `.cascader-trigger`, `.cascader-dropdown`, `.cascader-panels`, `.cascader-panel`, `.cascader-option`, use a native Popover surface.
 - `checkbox` — `.checkbox`, sizes, semantic variants, and native `:indeterminate` styling.
 - `datepicker` — `.datepicker`, `.datepicker-input`, `.datepicker-trigger`, `.datepicker-dropdown`, `.datepicker-calendar`, `.datepicker-day`, native inputs are preferred when sufficient.
+- `date-time-picker` — `.dm-datetime-picker` and its controls, calendar, and popover. Use the optional Core controller to mount date, time, and local date/time pickers. [Picker setup](#date-and-time-pickers)
 - `file-input` — `.file-input`, size, semantic, and `.file-input-ghost` variants.
 - `file-upload` — `.file-upload`, `.file-upload-dropzone`, `.file-upload-input`, `.file-upload-list`, `.file-upload-item`, the application owns drag/drop and uploads.
 - `filter-group` — `.filter-group` composed with `.chip`, semantic modifiers such as `.filter-group-primary`.
@@ -60,7 +60,7 @@ Use `@duskmoon-dev/core/components` to load the aggregate component stylesheet.
 - `radial-progress` — `.radial-progress`, set `--radial-progress-value`, with size and semantic modifiers.
 - `skeleton` — `.skeleton`, text, circle, rect, rounded, avatar, button, image, card, group, size, and static variants.
 - `stat` — `.stats`, `.stat`, `.stat-title`, `.stat-value`, `.stat-desc`, `.stat-figure`, `.stat-actions`, responsive and semantic variants.
-- `table` — `.table`, surface, zebra/striped, hover, border, density, sticky-header, sortable, selectable, pinned-column, and responsive variants.
+- `table` — `.table`, surface, zebra/striped, hover, border, density, sticky-header, sortable, selectable, pinned-column, and responsive variants. This stylesheet also supplies the `.data-grid-*` layout. [Static Data Grid markup](data-grid.md)
 - `timeline` — `.timeline`, `.timeline-item`, `.timeline-marker`, `.timeline-content`, semantic and layout variants.
 
 ### Feedback and Overlays
@@ -86,7 +86,7 @@ Use `@duskmoon-dev/core/components` to load the aggregate component stylesheet.
 - `navbar` — `.navbar`, `.navbar-start`, `.navbar-center`, `.navbar-end`, `.navbar-brand`, `.navbar-item`, semantic, responsive, sticky, bordered, and size variants.
 - `navigation` — compatibility aggregate for dropdown, navbar, menu, breadcrumbs, tabs, pagination, link, and megamenu, it adds no classes.
 - `nested-menu` — `.nested-menu`, `.nested-menu-title`, native nested `details`, sizes, bordered, and compact variants.
-- `pagination` — `.pagination`, `.pagination-item`, `.pagination-prev`, `.pagination-next`, `.pagination-ellipsis`, `.pagination-info`, style and semantic variants.
+- `pagination` — `.pagination`, `.pagination-item`, `.pagination-prev`, `.pagination-next`, `.pagination-ellipsis`, `.pagination-info`, and style and semantic variants. Use `.pagination-size-changer > select` and `.pagination-jumper > input` inside the same pager for compact controls.
 - `stepper` — `.stepper`, `.stepper-step`, `.stepper-step-button`, `.stepper-step-icon`, `.stepper-step-content`, active, completed, error, disabled, vertical, and semantic states.
 - `tabs` — `.tabs`, `.tab`, `.tab-active`, pill, tonal, boxed, lifted, vertical, scrolling, alignment, size, and semantic variants.
 
@@ -104,6 +104,33 @@ Use `@duskmoon-dev/core/components` to load the aggregate component stylesheet.
 - `sidebar-layout` — `.sidebar-layout`, `.sidebar-layout-sidebar`, `.sidebar-layout-content`, start/end, compact, and hidden variants.
 - `sign-page` — `.sign-page`, `.sign-page-frame`, `.sign-page-aside`, `.sign-page-main`, `.sign-page-content`.
 - `stack` — `.stack`, top/bottom/start/end offsets.
+
+## Date and time pickers
+
+With the full Core stylesheet, mount the controller inside a form. In a selective build, import `button.css`, `datepicker.css`, and `date-time-picker.css` from the Core component exports along with the base and theme.
+
+```html
+<form method="get">
+  <div id="appointment-picker"></div>
+  <button class="btn btn-primary" type="submit">Find appointments</button>
+</form>
+```
+
+```ts
+import { mountDateTimePicker } from "@duskmoon-dev/core/date-time-picker";
+
+const host = document.querySelector<HTMLElement>("#appointment-picker");
+if (host) {
+  mountDateTimePicker(host, {
+    label: "Appointment",
+    precision: "minute",
+    defaultValue: "2026-12-03T09:30:00",
+    input: { name: "appointment_at", required: true },
+  });
+}
+```
+
+Use `mode: "date"` or `mode: "time"` to show one set of controls. Set `range: true` and provide `startInput` and `endInput` for named range endpoints. The picker submits confirmed values as `YYYY-MM-DD`, `HH:mm:ss`, or local `YYYY-MM-DDTHH:mm:ss` according to the mode. Apply commits a draft and Cancel restores the confirmed value. Use the returned controller's `destroy()` when the host is removed.
 
 ## Utilities
 

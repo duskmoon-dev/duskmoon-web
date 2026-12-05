@@ -60,7 +60,7 @@ use independent start and end fields.
 | `@duskmoon-dev/el-otp-input` | `el-dm-otp-input` | `ElDmOtpInput` |
 | `@duskmoon-dev/el-pagination` | `el-dm-pagination` | `ElDmPagination` |
 | `@duskmoon-dev/el-popover` | `el-dm-popover` | `ElDmPopover` |
-| `@duskmoon-dev/el-pro-data-grid` | `el-dm-grid-column-group`, `el-dm-grid-column`, `el-dm-pro-data-grid` | `ElDmGridColumnGroup`, `ElDmGridColumn`, `ElDmProDataGrid` |
+| `@duskmoon-dev/el-pro-data-grid` | `el-dm-pro-data-grid`, `el-dm-grid-column-group`, `el-dm-grid-column`, `el-dm-grid-search`, `el-dm-grid-filter`, `el-dm-grid-filter-chips`, `el-dm-grid-column-settings` | `ElDmProDataGrid`, `ElDmGridColumnGroup`, `ElDmGridColumn`, `ElDmGridSearch`, `ElDmGridFilter`, `ElDmGridFilterChips`, `ElDmGridColumnSettings` |
 | `@duskmoon-dev/el-progress` | `el-dm-progress` | `ElDmProgress` |
 | `@duskmoon-dev/el-radial-progress` | `el-dm-radial-progress` | `ElDmRadialProgress` |
 | `@duskmoon-dev/el-range` | `el-dm-range` | `ElDmRange` |

@@ -1,25 +1,25 @@
 ---
 name: duskmoon-phoenix
-description: Build or migrate Phoenix LiveView applications using duskmoon_phoenix, including native HEEx components, CSS and hooks, and optional React Form, React Chat, and Elements integrations.
+description: Build or migrate Phoenix LiveView applications using duskmoon_phoenix, including native HEEx forms, pickers, tables and hooks, and optional React Data Grid, Form, Chat, charts, and Elements integrations.
 ---
 
 # Duskmoon Phoenix
 
-Use `duskmoon_phoenix` for both Hex and npm, `:duskmoon_phoenix` for OTP configuration, and `DuskmoonPhoenix.*` for Elixir modules. Pin the same published Web version on both registries and for any Duskmoon packages the app imports. The [migration guide](https://github.com/duskmoon-dev/duskmoon-web/blob/v2.0.0-rc.2/phoenix/apps/duskmoon_phoenix/guides/migrating-to-duskmoon-web.md) maps the previous package, namespace, hook, asset, and configuration names.
+Use `duskmoon_phoenix` for both Hex and npm, `:duskmoon_phoenix` for OTP configuration, and `DuskmoonPhoenix.*` for Elixir modules. Pin the same published Web version on both registries and for any Duskmoon packages the app imports. The migration guide maps the previous package, namespace, hook, asset, and configuration names. [Migration guide](https://github.com/duskmoon-dev/duskmoon-web/blob/v2.5.1/phoenix/apps/duskmoon_phoenix/guides/migrating-to-duskmoon-web.md)
 
 ## Native setup
 
-Pin both the Hex dependency in `mix.exs` and its npm counterpart to the chosen Web version.
+Use Elixir 1.18 or later, Phoenix 1.8 and LiveView 1.2 with the Web 2.5.1 release. Pin both the Hex dependency in `mix.exs` and its npm counterpart.
 
 ```elixir
-{:duskmoon_phoenix, "2.0.0-rc.2"}
+{:duskmoon_phoenix, "2.5.1"}
 ```
 
 ```sh
-bun add duskmoon_phoenix@2.0.0-rc.2
+bun add duskmoon_phoenix@2.5.1
 ```
 
-Add `@import "duskmoon_phoenix/css";` to the app's stylesheet. Add `use DuskmoonPhoenix.Component` to the application view helpers. Register native hooks from `duskmoon_phoenix/hooks` in the existing LiveSocket. Include the relevant hook when using native menus, tabs, the theme switcher, or the split pane. Keep stable DOM IDs for hook mounts.
+Add `@import "duskmoon_phoenix/css";` to the app's stylesheet. Add `use DuskmoonPhoenix.Component` to the application view helpers. Register native hooks from `duskmoon_phoenix/hooks` in the existing LiveSocket. Include the relevant hook when using native menus, tabs, pickers, the theme switcher, or the split pane. Keep stable DOM IDs for hook mounts.
 
 ```heex
 <.dm_form for={@form} phx-change="validate" phx-submit="save">
@@ -32,6 +32,6 @@ Native HEEx and Core CSS are the default. Use native form ownership and submitte
 
 ## Choose feature assets
 
-- Read [components and native hooks](references/components.md) for form, navigation, layout, and icon examples.
-- Read [optional integrations](references/integrations.md) for React Form, React Chat, retained Elements, and CSS Art. Add a feature's entry point, CSS, and peers only on routes that use it.
-- For a Tailwind v4 source build, use the same-version Core plugin and themes. Include application HEEx and the dependency's sources in the Tailwind scan. See the [package setup guide](https://github.com/duskmoon-dev/duskmoon-web/blob/v2.0.0-rc.2/phoenix/apps/duskmoon_phoenix/guides/getting-started.md) for the Bundler profile and feature-specific paths.
+- Use native HEEx for forms, pickers, tables, search controls, and pagination. [Components and native hooks](references/components.md)
+- Load a feature's entry point, CSS, and peer packages where it is used. [React, Elements, and CSS Art integrations](references/integrations.md)
+- For a Tailwind v4 source build, use the same-version Core plugin and themes. Include application HEEx and the dependency's sources in the Tailwind scan. [Package setup and Bundler profiles](https://github.com/duskmoon-dev/duskmoon-web/blob/v2.5.1/phoenix/apps/duskmoon_phoenix/guides/getting-started.md)
