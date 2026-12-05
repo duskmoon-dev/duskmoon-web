@@ -34,6 +34,12 @@ const pageData = {
     tag: 'el-dm-radial-progress',
   },
   '/range.html': { title: 'Range', name: 'Range', tag: 'el-dm-range' },
+  '/settings.html': {
+    title: 'Settings',
+    name: 'Settings',
+    tag: 'el-dm-settings-list',
+    description: 'Group application preferences, navigation links, switches, and custom controls.',
+  },
   '/sidebar-layout.html': {
     title: 'Sidebar Layout',
     name: 'Sidebar Layout',
@@ -266,6 +272,7 @@ export default defineConfig({
         megamenu: resolve(import.meta.dirname, 'megamenu.html'),
         'radial-progress': resolve(import.meta.dirname, 'radial-progress.html'),
         range: resolve(import.meta.dirname, 'range.html'),
+        settings: resolve(import.meta.dirname, 'settings.html'),
         'sidebar-layout': resolve(import.meta.dirname, 'sidebar-layout.html'),
         'sign-page': resolve(import.meta.dirname, 'sign-page.html'),
         stack: resolve(import.meta.dirname, 'stack.html'),

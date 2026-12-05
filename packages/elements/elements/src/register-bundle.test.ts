@@ -14,6 +14,7 @@ describe('@duskmoon-dev/elements/register bundle', () => {
 
     expect(output).toContain('el-dm-datetime');
     expect(output).toContain('el-dm-date-time-picker');
+    expect(output).toContain('el-dm-settings-list');
     expect(output).not.toContain('node_modules/.bun/d3-selection');
     expect(output).not.toContain('function dispatchEvent(node');
   });

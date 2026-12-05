@@ -2612,6 +2612,38 @@
       }
     },
     {
+      "name": "@duskmoon-dev/el-settings",
+      "family": "elements",
+      "registry": "npm",
+      "sourceRepository": "duskmoon-web",
+      "sourcePath": "packages/elements/components/settings",
+      "path": "packages/elements/components/settings",
+      "sourceRuntimeDependencies": {
+        "dependencies": {
+          "@duskmoon-dev/el-base": "2.5.2",
+          "@duskmoon-dev/core": "2.5.2"
+        }
+      },
+      "sourceAssets": [
+        "dist",
+        "README.md"
+      ],
+      "sourceChecks": [
+        "build",
+        "test",
+        "typecheck"
+      ],
+      "sourceDocs": [
+        "packages/elements/components/settings/README.md",
+        "apps/elements-docs/src/content/docs/components/settings.mdx"
+      ],
+      "sourceLicense": "MIT",
+      "published": {
+        "status": 404,
+        "checkedOn": "2026-12-03"
+      }
+    },
+    {
       "name": "@duskmoon-dev/el-sidebar-layout",
       "family": "elements",
       "registry": "npm",

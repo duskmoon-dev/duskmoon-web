@@ -178,6 +178,14 @@ import {
 } from '@duskmoon-dev/el-radial-progress';
 import { ElDmRange, register as registerRange } from '@duskmoon-dev/el-range';
 import {
+  ElDmSettingsList,
+  ElDmSettingsSection,
+  ElDmSettingsTile,
+  ElDmSettingsLinkTile,
+  ElDmSettingsSwitchTile,
+  register as registerSettings,
+} from '@duskmoon-dev/el-settings';
+import {
   ElDmSidebarLayout,
   register as registerSidebarLayout,
 } from '@duskmoon-dev/el-sidebar-layout';
@@ -391,6 +399,14 @@ export { ElDmMask, registerMask };
 export { ElDmMegamenu, registerMegamenu };
 export { ElDmRadialProgress, registerRadialProgress };
 export { ElDmRange, registerRange };
+export {
+  ElDmSettingsList,
+  ElDmSettingsSection,
+  ElDmSettingsTile,
+  ElDmSettingsLinkTile,
+  ElDmSettingsSwitchTile,
+  registerSettings,
+};
 export { ElDmSidebarLayout, registerSidebarLayout };
 export { ElDmSignPage, registerSignPage };
 export { ElDmStack, registerStack };
@@ -493,6 +509,7 @@ export function registerAll(): void {
   registerMegamenu();
   registerRadialProgress();
   registerRange();
+  registerSettings();
   registerSidebarLayout();
   registerSignPage();
   registerStack();

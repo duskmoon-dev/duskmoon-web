@@ -92,6 +92,7 @@
     "@duskmoon-dev/el-megamenu": "workspace:*",
     "@duskmoon-dev/el-radial-progress": "workspace:*",
     "@duskmoon-dev/el-range": "workspace:*",
+    "@duskmoon-dev/el-settings": "workspace:*",
     "@duskmoon-dev/el-sidebar-layout": "workspace:*",
     "@duskmoon-dev/el-sign-page": "workspace:*",
     "@duskmoon-dev/el-stack": "workspace:*",

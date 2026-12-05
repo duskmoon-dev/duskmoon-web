@@ -1,0 +1,9 @@
+@import '@duskmoon-dev/core/base.css';
+@import '@duskmoon-dev/core/themes/sunshine';
+@import '@duskmoon-dev/core/components/button.css';
+@import '@duskmoon-dev/core/components/input.css';
+@import '@duskmoon-dev/core/components/textarea.css';
+
+.settings-notes-field {
+  inline-size: 100%;
+}

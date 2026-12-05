@@ -199,6 +199,9 @@
       "path": "../components/range"
     },
     {
+      "path": "../components/settings"
+    },
+    {
       "path": "../components/sidebar-layout"
     },
     {

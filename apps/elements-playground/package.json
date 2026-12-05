@@ -18,6 +18,7 @@
     "@duskmoon-dev/el-date-time-picker": "workspace:*",
     "@duskmoon-dev/el-input": "workspace:*",
     "@duskmoon-dev/el-markdown": "workspace:*",
+    "@duskmoon-dev/el-settings": "workspace:*",
     "@duskmoon-dev/el-art-moon": "workspace:*",
     "@duskmoon-dev/el-art-sun": "workspace:*",
     "@duskmoon-dev/el-art-atom": "workspace:*",

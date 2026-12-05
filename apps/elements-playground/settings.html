@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    {{> head}}
+    <link rel="stylesheet" href="./settings.css" />
+  </head>
+  <body data-theme="sunshine">
+    {{> nav}} {{> page-header}}
+
+    <section>
+      <h2>Grouped settings</h2>
+      <form id="settings-form" style="max-inline-size: 42rem">
+        <el-dm-settings-list>
+          <el-dm-settings-section
+            title="General"
+            heading-level="3"
+            description="Device preferences can apply to more than one workspace."
+          >
+            <el-dm-settings-link-tile
+              title="Language"
+              value="English"
+              href="#display-language"
+            ></el-dm-settings-link-tile>
+            <el-dm-settings-tile
+              id="display-language"
+              title="Display language"
+              description="Inherited from your device."
+            >
+              <span slot="trailing">English</span>
+            </el-dm-settings-tile>
+            <el-dm-settings-switch-tile
+              id="email-updates"
+              title="Email updates"
+              description="Receive a weekly summary."
+              name="email_updates"
+              value="yes"
+              checked
+            ></el-dm-settings-switch-tile>
+          </el-dm-settings-section>
+
+          <el-dm-settings-section title="Editor" heading-level="3">
+            <el-dm-settings-tile title="Profile name">
+              <input
+                slot="trailing"
+                class="input input-sm"
+                name="profile"
+                value="Default"
+                aria-label="Profile name"
+              />
+            </el-dm-settings-tile>
+            <el-dm-settings-tile title="Profile notes" stacked>
+              <textarea
+                slot="trailing"
+                class="textarea settings-notes-field"
+                name="notes"
+                rows="2"
+                aria-label="Profile notes"
+              ></textarea>
+            </el-dm-settings-tile>
+          </el-dm-settings-section>
+        </el-dm-settings-list>
+
+        <div style="margin-block-start: 1rem; display: flex; align-items: center; gap: 0.75rem">
+          <button type="submit" class="btn btn-primary btn-sm">Preview FormData</button>
+          <output id="settings-form-output" aria-live="polite"></output>
+        </div>
+      </form>
+    </section>
+
+    {{> footer}}
+
+    <script type="module">
+      import '@duskmoon-dev/el-settings/register';
+
+      const form = document.querySelector('#settings-form');
+      const output = document.querySelector('#settings-form-output');
+      form?.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (output) {
+          output.textContent = JSON.stringify(Object.fromEntries(new FormData(form).entries()));
+        }
+      });
+    </script>
+  </body>
+</html>

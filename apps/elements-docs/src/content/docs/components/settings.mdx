@@ -1,0 +1,144 @@
+---
+title: Settings
+description: Group application preferences, editable controls, navigation rows, and read-only information
+order: 42
+section: data-display
+component: "@duskmoon-dev/el-settings"
+---
+
+import ComponentDemo from '../../../components/ComponentDemo.astro';
+
+# Settings
+
+Group related settings on one surface using semantic sections, inset row separators, link tiles, switch tiles, and custom control tiles.
+
+## Installation
+
+Install `@duskmoon-dev/el-settings` together with `@duskmoon-dev/core` for the theme tokens (`--color-*`) that style the grouped surface and switch controls:
+
+```bash
+npm install @duskmoon-dev/el-settings @duskmoon-dev/core
+```
+
+## Usage
+
+Import a Core theme (for example `@duskmoon-dev/core/themes/sunshine` or `@duskmoon-dev/core/themes/moonlight`) and activate it with `data-theme="sunshine"` on `<html>` or an enclosing element:
+
+```javascript
+import '@duskmoon-dev/core/themes/sunshine';
+import '@duskmoon-dev/el-settings/register';
+```
+
+```html
+<div data-theme="sunshine">
+  <el-dm-settings-list>
+    <el-dm-settings-section
+      title="General"
+      description="Device preferences can apply to more than one workspace."
+    >
+      <el-dm-settings-link-tile
+        title="Language"
+        value="English"
+        href="#language"
+      ></el-dm-settings-link-tile>
+      <el-dm-settings-switch-tile
+        title="Email updates"
+        description="Receive a weekly summary."
+        name="email_updates"
+        checked
+      ></el-dm-settings-switch-tile>
+      <el-dm-settings-tile title="Release channel">
+        <span slot="trailing">Stable</span>
+      </el-dm-settings-tile>
+    </el-dm-settings-section>
+  </el-dm-settings-list>
+</div>
+```
+
+## Live Demo
+
+<ComponentDemo title="Application settings">
+  <el-dm-settings-list style="max-width: 42rem; width: 100%;">
+    <el-dm-settings-section
+      title="General"
+      heading-level="3"
+      description="Device preferences can apply to more than one workspace."
+    >
+      <el-dm-settings-link-tile
+        title="Language"
+        value="English"
+        href="#settings-language"
+      ></el-dm-settings-link-tile>
+      <el-dm-settings-tile
+        id="settings-language"
+        title="Display language"
+        description="Inherited from your device."
+      >
+        <span slot="trailing">English</span>
+      </el-dm-settings-tile>
+      <el-dm-settings-switch-tile
+        title="Email updates"
+        description="Receive a weekly summary."
+        checked
+      ></el-dm-settings-switch-tile>
+    </el-dm-settings-section>
+
+    <el-dm-settings-section title="Editor" heading-level="3">
+      <el-dm-settings-tile title="Profile name">
+        <input slot="trailing" class="input input-sm" value="Default" aria-label="Profile name" />
+      </el-dm-settings-tile>
+      <el-dm-settings-tile
+        title="Profile notes"
+        description="Shown in workspace diagnostics."
+        stacked
+      >
+        <textarea
+          slot="trailing"
+          class="textarea w-full"
+          rows="2"
+          aria-label="Profile notes"
+        ></textarea>
+      </el-dm-settings-tile>
+    </el-dm-settings-section>
+  </el-dm-settings-list>
+</ComponentDemo>
+
+## Elements & Attributes
+
+### `el-dm-settings-section`
+
+| Attribute | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | `''` | Visible heading for the settings group |
+| `description` | `string` | `''` | Supporting text displayed below the group |
+| `heading-level` | `2 \| 3 \| 4 \| 5 \| 6` | `2` | Semantic heading tag level |
+
+### `el-dm-settings-tile`
+
+| Attribute | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | `''` | Visible name of the setting |
+| `description` | `string` | `''` | Supporting help text |
+| `stacked` | `boolean` | `false` | Place wider trailing controls on their own line |
+
+### `el-dm-settings-link-tile`
+
+| Attribute | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | `''` | Visible name of the setting |
+| `description` | `string` | `''` | Supporting help text |
+| `href` | `string` | `'#'` | Link destination URL |
+| `target` | `string` | `''` | Anchor target attribute |
+| `rel` | `string` | `''` | Anchor rel attribute |
+| `value` | `string` | `''` | Current value shown before the chevron |
+
+### `el-dm-settings-switch-tile`
+
+| Attribute | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | `''` | Visible name of the setting |
+| `description` | `string` | `''` | Supporting help text |
+| `checked` | `boolean` | `false` | Current switch state |
+| `disabled` | `boolean` | `false` | Disable interaction |
+| `name` | `string` | `''` | Optional input name |
+| `value` | `string` | `'on'` | Optional input value |
