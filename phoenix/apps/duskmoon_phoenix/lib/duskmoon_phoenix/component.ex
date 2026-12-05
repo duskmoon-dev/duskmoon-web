@@ -77,6 +77,7 @@ defmodule DuskmoonPhoenix.Component do
       import DuskmoonPhoenix.Component.DataDisplay.Datetime
       import DuskmoonPhoenix.Component.DataDisplay.Flash
       import DuskmoonPhoenix.Component.DataDisplay.List
+      import DuskmoonPhoenix.Component.DataDisplay.Settings
       import DuskmoonPhoenix.Component.DataDisplay.Markdown
       import DuskmoonPhoenix.Component.DataEntry.GridFilters
       import DuskmoonPhoenix.Component.DataEntry.FilterGroup

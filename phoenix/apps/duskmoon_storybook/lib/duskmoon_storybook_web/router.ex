@@ -64,6 +64,7 @@ defmodule DuskmoonStorybookWeb.Router do
     live "/data-display/tooltip", PageLive
     live "/data-display/popover", PageLive
     live "/data-display/list", PageLive
+    live "/data-display/settings", PageLive
     live "/data-display/collapse", PageLive
 
     # Data Entry

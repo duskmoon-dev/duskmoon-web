@@ -77,6 +77,10 @@ defmodule DuskmoonStorybookWeb.Components.DataDisplayController do
     render(conn, :list, active_menu: "data-display-list")
   end
 
+  def settings(conn, _params) do
+    render(conn, :settings, active_menu: "data-display-settings")
+  end
+
   def collapse(conn, _params) do
     render(conn, :collapse, active_menu: "data-display-collapse")
   end

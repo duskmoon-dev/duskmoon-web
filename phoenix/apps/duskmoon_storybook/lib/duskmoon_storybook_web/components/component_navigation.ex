@@ -39,6 +39,7 @@ defmodule DuskmoonStorybookWeb.ComponentNavigation do
        {"tooltip", "Tooltip", "tooltip-text"},
        {"popover", "Popover", "tooltip-text-outline"},
        {"list", "List", "format-list-bulleted"},
+       {"settings", "Settings", "cog-outline"},
        {"collapse", "Collapse", "arrow-collapse-vertical"}
      ]},
     {"data-entry", "Data Entry",

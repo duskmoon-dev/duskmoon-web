@@ -28,6 +28,7 @@ defmodule DuskmoonStorybookWeb.PageController do
     {"Data Display", "Tooltip", "/components/data-display/tooltip", "dm_tooltip"},
     {"Data Display", "Popover", "/components/data-display/popover", "dm_popover"},
     {"Data Display", "List", "/components/data-display/list", "dm_list"},
+    {"Data Display", "Settings", "/components/data-display/settings", "dm_settings_list"},
     {"Data Display", "Collapse", "/components/data-display/collapse", "dm_collapse"},
     {"Data Entry", "Autocomplete", "/components/data-entry/autocomplete", "dm_autocomplete"},
     {"Data Entry", "Checkbox", "/components/data-entry/checkbox", "dm_checkbox"},

@@ -28,7 +28,7 @@ tests referenced by category live in
 | `dm_dropdown`, `dm_popover`, `dm_tooltip` | Native disclosure and transient content, expanded state and interest invokers | Core popover, `DuskmoonPopover`, dropdown and popover tests |
 | `dm_fab` | Floating speed-dial actions | Core popover, action tests |
 | `dm_swap`, `dm_toggle_group` | Checkbox-driven visual swap and toggle interactions | Core swap and toggle classes, action tests |
-| `dm_avatar`, `dm_badge`, `dm_list`, `dm_stat`, `dm_timeline`, `dm_table` | Image/placeholder, status treatment, semantic lists, metrics, chronology, rows and slots | Core, data-display tests |
+| `dm_avatar`, `dm_badge`, `dm_list`, `dm_settings_list`, `dm_settings_section`, `dm_settings_tile`, `dm_settings_link_tile`, `dm_settings_switch_tile`, `dm_stat`, `dm_timeline`, `dm_table` | Image/placeholder, status treatment, semantic lists and grouped settings surfaces, metrics, chronology, rows and slots | Core, data-display tests |
 | `dm_card`, `dm_async_card` | Composable card and async loading/error/result content | Core, card tests |
 | `dm_carousel`, `dm_diff` | Browser scroll snap, focus and interactive range-based comparison | Core, primitive and browser tests |
 | `dm_collapse`, `dm_collapse_group` | Disclosure and grouped collapse state | Core, data-display tests |
