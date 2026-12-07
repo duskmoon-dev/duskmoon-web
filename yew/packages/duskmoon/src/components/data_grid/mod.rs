@@ -4,6 +4,9 @@ mod advanced;
 mod browser;
 mod controls;
 mod pagination;
+mod status;
+mod toolbar;
+pub use toolbar::GridToolbarAction;
 mod types;
 use crate::{components::tooltip::tooltip_trigger_style, Tooltip, TooltipContent};
 use advanced::{GridAdvancedSearch, GridQueryDetails};
@@ -26,6 +29,26 @@ pub struct DataGridProps {
     pub columns: Rc<Vec<GridColumn>>,
     pub rows: Rc<Vec<GridRow>>,
     #[prop_or_default]
+    pub class: Classes,
+    #[prop_or_default]
+    pub aria_label: Option<AttrValue>,
+    #[prop_or_default]
+    pub toolbar_title: Option<Html>,
+    #[prop_or_default]
+    pub toolbar_actions: Vec<GridToolbarAction>,
+    #[prop_or_default]
+    pub loading: bool,
+    #[prop_or_default]
+    pub error: Option<String>,
+    #[prop_or_default]
+    pub empty_message: Option<AttrValue>,
+    #[prop_or_default]
+    pub empty_content: Html,
+    #[prop_or_default]
+    pub error_content: Html,
+    #[prop_or_default]
+    pub on_refresh: Option<Callback<()>>,
+    #[prop_or_default]
     pub default_query: Option<GridQuery>,
     #[prop_or_default]
     pub default_view: Option<GridView>,
@@ -41,6 +64,10 @@ pub struct DataGridProps {
     pub schema_version: usize,
     #[prop_or(true)]
     pub pagination: bool,
+    #[prop_or_else(|| vec![10, 20, 50, 100])]
+    pub page_sizes: Vec<usize>,
+    #[prop_or_else(|| AttrValue::from("Refresh rows"))]
+    pub refresh_label: AttrValue,
     #[prop_or_default]
     pub server: bool,
     #[prop_or_default]
@@ -213,9 +240,7 @@ impl DataGrid {
         self.accepted = None;
         self.loading = true;
         self.error = None;
-        self.facets.clear();
-        self.records(Rc::default());
-        self.patch(json!({"rows":[],"hasNextPage":false,"rowCount":null}));
+
         p.on_request.emit((q, request));
     }
     fn act(&mut self, action: Value) {
@@ -513,6 +538,10 @@ impl Component for DataGrid {
         let props = ctx.props();
         let model = self.model.as_ref();
         let state = model.and_then(|m| m.state.as_ref());
+        let loading = self.loading || props.loading;
+        let error = props.error.as_deref().or(self.error.as_deref());
+        let initial = loading && self.records.is_empty() && self.settled_page.is_none();
+        let refreshing = loading && !initial;
         let view = state.map(|s| &s.view);
         let density = match view.map(|v| v.density) {
             Some(GridDensity::Compact) => "table-compact",
@@ -521,7 +550,10 @@ impl Component for DataGrid {
         };
         let size = view.map_or(14., |v| v.font_size);
         let send = ctx.link().callback(GridMessage::Act);
-        let controls = state.map(|state| self.controls(ctx, state, &send));
+        let controls = props
+            .toolbar_title
+            .clone()
+            .or_else(|| state.map(|state| self.controls(ctx, state, &send)));
         let default_actions = [GridRowAction {
             name: "open".into(),
             label: "Open".into(),
@@ -553,6 +585,8 @@ impl Component for DataGrid {
                 &send,
                 cell_box.as_deref(),
                 row_actions,
+                initial,
+                error.is_some(),
             ))
         });
         let page = model
@@ -566,23 +600,33 @@ impl Component for DataGrid {
                     page.row_count.map(|count| count.div_ceil(page_size))
                 });
                 let has_next = retained.map_or(model.has_next_page, |page| page.has_next);
-                html! { <GridPager {page_index} {page_size} {page_count} {has_next}
-                loading={self.loading || self.error.is_some()} dispatch={send.clone()}/> }
+                let total = retained.map_or(model.row_count, |page| page.row_count);
+                let refresh = props.on_refresh.clone().or_else(|| props.server.then(|| ctx.link().callback(|_| GridMessage::Retry)));
+                html! { <GridPager {page_index} {page_size} {page_count} {has_next} {total} {initial}
+                    loaded={model.loaded_row_count} selected={self.selected.len()} refreshing={refreshing}
+                    disabled={error.is_some()} on_refresh={refresh} sizes={props.page_sizes.clone()} refresh_label={props.refresh_label.clone()} dispatch={send.clone()}/> }
             });
-        let empty = model
-            .filter(|model| !self.loading && self.error.is_none() && model.loaded_row_count == 0)
-            .and(state)
-            .map(|state| {
-                html! {
-                    <p role="status">
-                        {if state.query.keyword.is_empty() && state.query.filters.is_empty() {
-                            "No data"
-                        } else {
-                            "No matching rows"
-                        }}
-                    </p>
+        let panel = if let Some(message) = error {
+            let content = if props.error_content == Html::default() && props.server {
+                html! {<button type="button" class="btn btn-sm btn-outlined" onclick={ctx.link().callback(|_| GridMessage::Retry)}>{"Retry"}</button>}
+            } else {
+                props.error_content.clone()
+            };
+            status::status_panel(true, message, content)
+        } else if !loading && model.is_some_and(|model| model.loaded_row_count == 0) {
+            let message = props.empty_message.as_deref().unwrap_or_else(|| {
+                if state.is_some_and(|state| {
+                    !state.query.keyword.is_empty() || !state.query.filters.is_empty()
+                }) {
+                    "No matching rows"
+                } else {
+                    "No data"
                 }
             });
+            status::status_panel(false, message, props.empty_content.clone())
+        } else {
+            Html::default()
+        };
         let viewport_style = props
             .virtual_height
             .map(|height| format!("height:{height}px;overflow-anchor:none"))
@@ -592,39 +636,28 @@ impl Component for DataGrid {
                     .flatten()
                     .map(|height| format!("min-height:{height}px"))
             });
-        let error_style = if props.server && self.settled_page.is_some() {
-            "overflow-wrap:anywhere;position:absolute;inset-inline:0;inset-block-start:2.5rem;z-index:2;background:var(--color-surface);padding:0.5rem"
-        } else {
-            "overflow-wrap:anywhere"
-        };
-        // Stable slots keep the bridge bound to the same viewport and probe DOM nodes.
+        // The bridge keeps the viewport and measurement probe for the component lifetime.
         html! {
-            <section class={classes!("data-grid", density)} data-grid-id={props.grid_id.clone()}
+            <section class={classes!("data-grid", density, props.class.clone())} data-grid-id={props.grid_id.clone()}
+                aria-label={props.aria_label.clone()} data-refreshing={refreshing.then_some("")}
                 data-pinned-actions={(!row_actions.is_empty()).then_some("")}
                 style={format!("position:relative;--dm-table-font-size:{}rem", size / 16.)}>
-                <div class="data-grid-toolbar">{controls}</div>
-                <span aria-hidden="true" ref={self.probe.clone()}
+                <div key="toolbar" class="data-grid-toolbar">{controls}</div>
+                <span key="probe" aria-hidden="true" ref={self.probe.clone()}
                     style={format!("position:absolute;visibility:hidden;pointer-events:none;height:{row_size}")}/>
-                <div class="data-grid-body">
-                    <div>
-                        {self.loading.then(|| html! {<p class="data-grid-loading-status" role="status">{"Loading rows…"}</p>})}
-                        {self.error.as_ref().map(|error| html! {
-                            <p role="alert" style={error_style}>
-                                {error}
-                                {props.server.then(|| html! {
-                                    <button type="button" onclick={ctx.link().callback(|_| GridMessage::Retry)}>{"Retry"}</button>
-                                })}
-                            </p>
-                        })}
-                    </div>
-                    <div ref={self.viewport.clone()} class="data-grid-viewport"
-                        aria-label="Data rows" role="region" tabindex="0" aria-busy={self.loading.to_string()}
-                        style={viewport_style}>
-                        {body}
-                        <div>{empty}</div>
-                    </div>
+                <key="loading-indicator">
+                if refreshing {
+                    <div class="progress progress-indeterminate data-grid-refresh-progress" role="progressbar" aria-label="Refreshing rows"><div class="progress-bar"/></div>
+                }
+                if initial { <span class="sr-only" role="status">{"Loading rows…"}</span> }
+                </>
+                <div key="viewport" ref={self.viewport.clone()} class="data-grid-viewport"
+                    aria-label="Data rows" role="region" tabindex="0" aria-busy={loading.to_string()}
+                    style={viewport_style}>
+                    {body}
                 </div>
-                <div>{page}</div>
+                <key="status-panel">{panel}</>
+                <key="pager">{page}</>
             </section>
         }
     }
@@ -645,14 +678,20 @@ impl DataGrid {
         html! {
             <>
                 <div class="data-grid-toolbar-query">
-                    <GridAdvancedSearch id={query_id.clone()} columns={props.columns.clone()} query={query.clone()}
+                    <GridQueryDetails id={query_id.clone()} columns={props.columns.clone()} query={query.clone()}
                         dispatch={send.clone()} facets={self.facets.clone()} mode={props.search_mode}/>
-                    <GridQueryDetails id={query_id} columns={props.columns.clone()} query={query.clone()}
+                    <GridAdvancedSearch id={query_id} columns={props.columns.clone()} query={query.clone()}
                         dispatch={send.clone()} facets={self.facets.clone()} mode={props.search_mode}/>
                 </div>
+                <div class="data-grid-toolbar-settings">
+                if !props.toolbar_actions.is_empty() {
+                    <toolbar::ToolbarActions id={self.instance.clone()} actions={props.toolbar_actions.clone()} disabled={self.loading || props.loading}/>
+                    <span class="data-grid-toolbar-separator" aria-hidden="true"/>
+                }
                 <GridSettings id={settings_id} {settings} multi_sort={self.multi_sort}
                     on_multi_sort={ctx.link().callback(GridMessage::MultiSort)}
                     on_reset={ctx.link().callback(|_| GridMessage::ResetView)}/>
+                </div>
             </>
         }
     }
@@ -667,17 +706,15 @@ impl DataGrid {
         send: &Callback<Value>,
         cell_box: Option<&str>,
         row_actions: &[GridRowAction],
+        initial: bool,
+        error: bool,
     ) -> Html {
-        let action_width = if row_actions.is_empty() {
-            0.
-        } else {
-            32. * row_actions.len() as f64 + 16.
-        };
+        let tracks = StructuralWidths::new(state.view.density, row_actions.len());
         let stretched = expand_columns(
             columns,
             &props.columns,
             model.viewport_width,
-            48. + action_width,
+            tracks.selection + tracks.actions,
         );
         let columns = stretched.as_deref().unwrap_or(columns);
         let column_count = columns.len() + 1 + usize::from(!row_actions.is_empty());
@@ -710,7 +747,7 @@ impl DataGrid {
                 send,
                 cell_box,
                 row_actions,
-                action_width,
+                tracks,
             ));
         }
         if let Some(total) = model.total_size {
@@ -718,7 +755,9 @@ impl DataGrid {
                 rows.push(spacer(total - bottom));
             }
         }
-        let width = columns.iter().map(|column| column.width).sum::<f64>() + 48. + action_width;
+        let width = columns.iter().map(|column| column.width).sum::<f64>()
+            + tracks.selection
+            + tracks.actions;
         let row_count = self
             .settled_page
             .as_ref()
@@ -729,27 +768,31 @@ impl DataGrid {
             json!({"type":"selectPage","selected":checkbox.checked()})
         });
         html! {
-            <table class={classes!("table", "table-fixed", props.virtual_height.map(|_| "table-sticky"))}
+            <table aria-label={props.aria_label.clone()} aria-busy={(props.loading || self.loading).then_some("true")} class={classes!("table", "table-fixed", props.virtual_height.map(|_| "table-sticky"))}
                 style={format!("width:{width}px;border-collapse:separate;border-spacing:0")}
                 aria-rowcount={row_count.map_or_else(|| "-1".into(), |count| (count + 1).to_string())}>
                 <thead>
                     <tr>
-                        <th scope="col" class="data-grid-selection-cell" style={selection_cell_style(true)}>
+                        <th scope="col" class="data-grid-selection-cell table-pin-left" data-pin-edge={(!columns.iter().any(|col| col.pin == Some(GridPin::Left))).then_some("")} style={tracks.selection_style()}>
                             <input ref={self.select_page.clone()} class="checkbox checkbox-sm" type="checkbox" aria-label="Select current page"
-                                disabled={model.loaded_row_count == 0} checked={model.page_all_selected} onchange={select_page}/>
+                                disabled={props.loading || self.loading || error || model.loaded_row_count == 0} checked={model.page_all_selected} onchange={select_page}/>
                         </th>
                         {for columns.iter().filter_map(|column| {
                             let spec = props.columns.iter().find(|spec| spec.id == column.id)?;
-                            Some(header(column, spec, &state.query, send, self.multi_sort, action_width))
+                            Some(header(column, spec, &state.query, send, self.multi_sort, tracks, pin_edge(columns, column)))
                         })}
                         {(!row_actions.is_empty()).then(|| html! {
-                            <th scope="col" class="data-grid-actions-cell" style={format!("width:{action_width}px;z-index:10")}>
+                            <th scope="col" class="data-grid-actions-cell table-pin-right" data-pin-edge={(!columns.iter().any(|col| col.pin == Some(GridPin::Right))).then_some("")} style={format!("width:{}px;z-index:10", tracks.actions)}>
                                 {"Actions"}
                             </th>
                         })}
                     </tr>
                 </thead>
-                <tbody>{for rows}</tbody>
+                <tbody>
+                    if !error && initial {
+                        {status::skeleton_rows(state.query.page_size, column_count, !row_actions.is_empty())}
+                    } else if !error { {for rows} }
+                </tbody>
             </table>
         }
     }
@@ -764,7 +807,7 @@ impl DataGrid {
         send: &Callback<Value>,
         cell_box: Option<&str>,
         row_actions: &[GridRowAction],
-        action_width: f64,
+        tracks: StructuralWidths,
     ) -> Html {
         let Some(&index) = self.by_id.get(&row.id) else {
             return Html::default();
@@ -779,15 +822,15 @@ impl DataGrid {
             .then_some("border-bottom-width:1px;border-bottom-style:solid");
         let selection_style = format!(
             "{};{}",
-            selection_cell_style(false),
+            tracks.selection_style(),
             border.unwrap_or_default()
         );
         html! {
             <tr key={row.id.clone()} data-row-id={row.id.clone()}
                 aria-rowindex={(row_offset + row.index + 2).to_string()} class={checked.then_some("table-row-selected")}>
-                <td class="data-grid-selection-cell" style={selection_style}>
+                <td class="data-grid-selection-cell table-pin-left" data-pin-edge={(!columns.iter().any(|col| col.pin == Some(GridPin::Left))).then_some("")} style={selection_style}>
                     <input class="checkbox checkbox-sm" aria-label={format!("Select {}", row.id)} type="checkbox"
-                        {checked} onchange={change_selection}/>
+                        disabled={self.loading || props.loading} {checked} onchange={change_selection}/>
                 </td>
                 {for columns.iter().filter_map(|column| {
                     let spec = props.columns.iter().find(|spec| spec.id == column.id)?;
@@ -801,22 +844,22 @@ impl DataGrid {
                         };
                         html! { {text} }
                     };
-                    let mut style = cell_style(column, spec.align, false, action_width);
+                    let mut style = cell_style(column, spec.align, tracks);
                     if let Some(border) = border {
                         style.push_str(&format!(";{border}"));
                     }
                     let constraint = cell_box.or_else(|| (spec.wrap == Some(false))
                         .then_some("overflow:hidden;white-space:nowrap;text-overflow:ellipsis"));
                     Some(html! {
-                        <td key={column.id.clone()} data-column-id={column.id.clone()} style={style}>
+                        <td key={column.id.clone()} data-column-id={column.id.clone()} class={pin_class(column.pin)} data-pin-edge={pin_edge(columns, column).then_some("")} style={style}>
                             <div style={constraint.map(str::to_owned)}>{cell}</div>
                         </td>
                     })
                 })}
                 {(!row_actions.is_empty()).then(|| html! {
-                    <td class="data-grid-actions-cell" style={format!("width:{action_width}px;{}", border.unwrap_or_default())}>
+                    <td class="data-grid-actions-cell table-pin-right" data-pin-edge={(!columns.iter().any(|col| col.pin == Some(GridPin::Right))).then_some("")} style={format!("width:{}px;{}", tracks.actions, border.unwrap_or_default())}>
                         <div class="data-grid-row-actions" style={cell_box.map(str::to_owned)}>
-                            {for row_actions.iter().enumerate().map(|(index, action)| self.row_action(row, action, index, send))}
+                            {for row_actions.iter().enumerate().map(|(index, action)| self.row_action(row, action, index, send, props.loading || self.loading))}
                         </div>
                     </td>
                 })}
@@ -830,6 +873,7 @@ impl DataGrid {
         action: &GridRowAction,
         index: usize,
         send: &Callback<Value>,
+        disabled: bool,
     ) -> Html {
         let ordinal = self.instance.rsplit('-').next().unwrap_or_default();
         let tooltip = format!("grid-row-action-{ordinal}-{}-{index}", row.index);
@@ -848,7 +892,7 @@ impl DataGrid {
         };
         html! {
             <>
-                <button type="button" class="btn btn-text btn-square btn-xs"
+                <button type="button" class={classes!("btn", "btn-text", "btn-square", "btn-xs", (action.icon == GridRowActionIcon::Delete).then_some("btn-error"))} {disabled}
                     aria-label={action.label.clone()} aria-keyshortcuts="Enter Space"
                     aria-describedby={action.description.is_some().then(|| description_id.clone())}
                     interestfor={tooltip.clone()} style={tooltip_trigger_style(&tooltip)} {onclick}>
@@ -911,7 +955,8 @@ fn header(
     query: &GridQuery,
     send: &Callback<Value>,
     multi_sort: bool,
-    action_width: f64,
+    tracks: StructuralWidths,
+    edge: bool,
 ) -> Html {
     let id = column.id.clone();
     let sort = send.reform(
@@ -943,14 +988,18 @@ fn header(
         } else {
             "↓"
         };
-        format!(" {symbol} {}", index + 1)
+        if query.sorting.len() > 1 {
+            format!(" {symbol} {}", index + 1)
+        } else {
+            symbol.into()
+        }
     });
     let sortable = spec
         .sort
         .as_ref()
         .is_some_and(|sort| sort.directions.as_ref().is_none_or(|d| !d.is_empty()));
     html! {
-        <th scope="col" style={cell_style(column, spec.align, true, action_width)} aria-sort={aria_sort}>
+        <th scope="col" class={pin_class(column.pin)} data-column-id={column.id.clone()} data-pin-edge={edge.then_some("")} style={cell_style(column, spec.align, tracks)} aria-sort={aria_sort}>
             {if sortable {
                 html! {
                     <button class="table-sort" type="button"
@@ -965,22 +1014,60 @@ fn header(
     }
 }
 
-fn selection_cell_style(header: bool) -> String {
-    let base = "width:48px;box-sizing:border-box;position:sticky;left:0";
-    let surface = if header {
-        "var(--color-surface-container, Canvas)"
-    } else {
-        "var(--color-surface, Canvas)"
+fn pin_class(pin: Option<GridPin>) -> Option<&'static str> {
+    pin.map(|side| {
+        if side == GridPin::Left {
+            "table-pin-left"
+        } else {
+            "table-pin-right"
+        }
+    })
+}
+
+fn pin_edge(columns: &[VisibleColumn], column: &VisibleColumn) -> bool {
+    let edge = match column.pin {
+        Some(GridPin::Left) => columns.iter().rfind(|c| c.pin == column.pin),
+        Some(GridPin::Right) => columns.iter().find(|c| c.pin == column.pin),
+        None => None,
     };
-    let order = if header { 11 } else { 2 };
-    format!("{base};background:{surface};z-index:{order}")
+    edge.is_some_and(|c| c.id == column.id)
+}
+
+#[derive(Clone, Copy)]
+struct StructuralWidths {
+    selection: f64,
+    actions: f64,
+}
+
+impl StructuralWidths {
+    fn new(density: GridDensity, action_count: usize) -> Self {
+        let compact = density == GridDensity::Compact;
+        let count = action_count as f64;
+        let actions = if action_count == 0 {
+            0.
+        } else if compact {
+            (24. + 24. * count).max(64.)
+        } else {
+            16. + 32. * count
+        };
+        Self {
+            selection: if compact { 40. } else { 48. },
+            actions,
+        }
+    }
+
+    fn selection_style(self) -> String {
+        format!(
+            "width:{}px;box-sizing:border-box;--dm-table-pin-offset:0px",
+            self.selection
+        )
+    }
 }
 
 fn cell_style(
     column: &VisibleColumn,
     align: Option<GridAlign>,
-    header: bool,
-    action_width: f64,
+    tracks: StructuralWidths,
 ) -> String {
     let mut style = format!("width:{}px;box-sizing:border-box", column.width);
     if let Some(align) = align {
@@ -992,20 +1079,13 @@ fn cell_style(
         style.push_str(&format!(";text-align:{value}"));
     }
     if let Some(pin) = column.pin {
-        let (side, offset) = if pin == GridPin::Left {
-            ("left", column.offset + 48.)
-        } else {
-            ("right", column.offset + action_width)
-        };
-        let surface = if header {
-            "var(--color-surface-container, Canvas)"
-        } else {
-            "var(--color-surface, Canvas)"
-        };
-        let order = if header { 11 } else { 2 };
-        style.push_str(&format!(
-            ";position:sticky;{side}:{offset}px;background:{surface};z-index:{order}"
-        ));
+        let offset = column.offset
+            + if pin == GridPin::Left {
+                tracks.selection
+            } else {
+                tracks.actions
+            };
+        style.push_str(&format!(";--dm-table-pin-offset:{offset}px"));
     }
     style
 }
@@ -1013,6 +1093,30 @@ fn cell_style(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn density_sets_structural_tracks_and_pinned_offsets_together() {
+        for (density, count, selection, actions) in [
+            (GridDensity::Compact, 0, 40., 0.),
+            (GridDensity::Compact, 1, 40., 64.),
+            (GridDensity::Compact, 3, 40., 96.),
+            (GridDensity::Default, 1, 48., 48.),
+            (GridDensity::Comfortable, 3, 48., 112.),
+        ] {
+            let tracks = StructuralWidths::new(density, count);
+            assert_eq!((tracks.selection, tracks.actions), (selection, actions));
+            for (side, outer) in [(GridPin::Left, selection), (GridPin::Right, actions)] {
+                let column = VisibleColumn {
+                    id: "pinned".into(),
+                    width: 100.,
+                    pin: Some(side),
+                    offset: 20.,
+                };
+                assert!(cell_style(&column, None, tracks)
+                    .ends_with(&format!("--dm-table-pin-offset:{}px", outer + 20.)));
+            }
+        }
+    }
 
     #[test]
     fn projects_query_values_and_preserves_native_values() {

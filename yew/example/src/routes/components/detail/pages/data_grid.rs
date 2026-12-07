@@ -1,3 +1,5 @@
+mod orders;
+
 use std::{cell::RefCell, collections::HashSet, rc::Rc};
 
 use serde_json::{json, Value};
@@ -31,6 +33,24 @@ const API: &[ApiRow] = &[
             "Provide local records or return a server page with the request token and known total.",
     },
     ApiRow {
+        prop: "loading / on_refresh",
+        ty: "bool / Option<Callback<()>>",
+        default: "false / None",
+        docs: "Show skeleton rows on the first load or keep cached rows and paging available during refresh.",
+    },
+    ApiRow {
+        prop: "empty_message / empty_content / error / error_content",
+        ty: "Option<AttrValue> / Html / Option<String> / Html",
+        default: "None / empty",
+        docs: "Set the centered status message and add links, buttons, or error details.",
+    },
+    ApiRow {
+        prop: "toolbar_title / toolbar_actions",
+        ty: "Option<Html> / Vec<GridToolbarAction>",
+        default: "None / empty",
+        docs: "Use a simple title, or keep query and settings controls and add responsive icon actions.",
+    },
+    ApiRow {
         prop: "selection / on_selection",
         ty: "Option<GridSelection> / Callback<GridSelection>",
         default: "None / empty",
@@ -46,7 +66,16 @@ const API: &[ApiRow] = &[
 ];
 
 pub fn page(spec: &'static ComponentSpec) -> ComponentPage {
-    ComponentPage::without_color_variants(spec, usage, API, |_| html! { <RecordsDemo /> })
+    ComponentPage::without_color_variants(spec, usage, API, |_| {
+        html! {
+            <div class="order-grid-examples">
+                {for orders::Example::ALL.into_iter().map(|example| html! {
+                    <section class="order-grid-example"><h3>{example.title()}</h3><orders::OrderGrid {example}/></section>
+                })}
+                <section class="order-grid-example"><h3>{"Server-side records"}</h3><RecordsDemo/></section>
+            </div>
+        }
+    })
 }
 
 fn usage(_: &ComponentSpec) -> String {

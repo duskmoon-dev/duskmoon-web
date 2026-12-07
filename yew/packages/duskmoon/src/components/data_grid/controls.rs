@@ -733,8 +733,8 @@ pub(super) fn grid_settings(props: &GridSettingsProps) -> Html {
         .reform(|event: Event| event.target_unchecked_into::<HtmlInputElement>().checked());
     let title = format!("{}-title", props.id);
     html! {
-        <div class="data-grid-toolbar-settings">
-            <button ref={trigger} type="button" class="btn btn-outline btn-square btn-sm data-grid-settings-trigger"
+        <>
+            <button ref={trigger} type="button" class="btn btn-ghost btn-square btn-sm data-grid-settings-trigger"
                 aria-label="Grid settings" aria-haspopup="dialog" aria-expanded={open.to_string()}
                 aria-controls={props.id.clone()} title="Grid settings" {onclick}>
                 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -792,6 +792,6 @@ pub(super) fn grid_settings(props: &GridSettingsProps) -> Html {
                     </footer>
                 </div>
             </dialog>
-        </div>
+        </>
     }
 }

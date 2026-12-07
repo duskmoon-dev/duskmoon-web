@@ -1,4 +1,5 @@
 // Trunk receives a self-contained build of these same npm engine imports.
+import { attachGridLayout } from "./grid-layout.js";
 import { createGridBridge } from "@duskmoon-dev/data-grid-core/bridge";
 import { createGridDefaults, normalizeView, queryKey, readViewSnapshot } from "@duskmoon-dev/data-grid-core";
 
@@ -18,6 +19,7 @@ export function mountGrid(viewport, probe, initial, notify, emit) {
   let requestedRow;
   const doc = viewport.ownerDocument;
   const host = doc.defaultView;
+  const removeLayout = attachGridLayout(viewport);
   const defaults = createGridDefaults(config.columns, config.defaults);
   const controlledView = config.state?.view;
   const restored = !controlledView && config.savedView
@@ -167,6 +169,7 @@ export function mountGrid(viewport, probe, initial, notify, emit) {
       viewport.removeEventListener("focusin", scheduleMeasure);
       viewport.removeEventListener("focusout", scheduleMeasure);
       observer.disconnect();
+      removeLayout();
       grid.destroy();
     },
   };

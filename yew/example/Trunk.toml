@@ -23,3 +23,8 @@ command_arguments = ["run", "scripts/normalize-preloads.mjs"]
 [serve]
 addresses = ["0.0.0.0"]
 port = 3240
+
+[[hooks]]
+stage = "post_build"
+command = "bun"
+command_arguments = ["scripts/build-order-samples.ts"]
