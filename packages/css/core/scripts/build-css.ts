@@ -130,6 +130,7 @@ const componentFiles = [
   'code-block',
   'collapse',
   'console-page',
+  'data-grid',
   'date-picker',
   'date-time-picker',
   'datepicker',

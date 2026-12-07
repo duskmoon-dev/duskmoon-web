@@ -395,6 +395,48 @@ describe('Table Component', () => {
         /\.table-pin-right\s*\{[^}]*position:\s*sticky/s,
       );
     });
+
+    it('supports cumulative physical offsets for left and right pinned groups', () => {
+      expect(css).toMatch(/\.table-pin-left\s*\{[^}]*left:\s*var\(--dm-table-pin-offset, 0px\)/s);
+      expect(css).toMatch(/\.table-pin-right\s*\{[^}]*right:\s*var\(--dm-table-pin-offset, 0px\)/s);
+      expect(css).toMatch(/\.data-grid\[data-pinned-actions\] \.data-grid-actions-cell\s*\{[^}]*right:\s*var\(--dm-table-pin-offset, 0px\)/s);
+    });
+
+    it('keeps boundary shadows gated by scrolling without replacing sort arrows', () => {
+      expect(css).toContain('.data-grid-viewport[data-overflow-left] .table-pin-left[data-pin-edge]::before');
+      expect(css).toContain('.data-grid-viewport[data-overflow-right] .table-pin-right[data-pin-edge]::before');
+      expect(css).toContain('container: data-grid-pin-edge / scroll-state');
+      expect(css).toContain('@container data-grid-pin-edge scroll-state(stuck: left)');
+      expect(css).toContain('@container data-grid-pin-edge scroll-state(stuck: right)');
+      expect(css).toContain('.table-sort-asc::after');
+      expect(css).not.toContain('.table-pin-left[data-pin-edge]::after');
+    });
+
+    it('scopes native shadow activation at least as specifically as the default hidden shadow', () => {
+      expect(css).toMatch(/@container data-grid-pin-edge scroll-state\(stuck: left\)\s*\{\s*\.data-grid \.table-pin-left\[data-pin-edge\]::before\s*\{\s*opacity: 1/);
+      expect(css).toMatch(/@container data-grid-pin-edge scroll-state\(stuck: right\)\s*\{\s*\.data-grid \.table-pin-right\[data-pin-edge\]::before\s*\{\s*opacity: 1/);
+    });
+
+    it('paints shared header and row states on cells only in grids with pinned edges', () => {
+      expect(css).toContain('.data-grid .table:where(:has([data-pin-edge])) thead th');
+      expect(css).toContain('.data-grid .table:where(:has([data-pin-edge])) tbody tr:is(.table-row-selected, .selected) > td');
+      expect(css).toContain('.data-grid .table:where(:has([data-pin-edge])):where(.table-zebra, .table-striped) tbody tr:where(:nth-child(even)) > td');
+    });
+  });
+
+  describe('Scrollable Data Grid', () => {
+    it('uses the same configurable row size for body cells and the bounded viewport', () => {
+      expect(css).toContain('--dm-data-grid-visible-rows: 20');
+      expect(css).toContain('--dm-data-grid-header-size: var(--dm-data-grid-row-size)');
+      expect(css).toContain('var(--dm-data-grid-visible-rows) * var(--dm-data-grid-row-size) + var(--dm-data-grid-scrollbar-size, 0px)');
+      expect(css).toMatch(/\.data-grid-scrollable \.table > tbody > tr > td\s*\{[^}]*block-size:\s*var\(--dm-data-grid-row-size\)/s);
+    });
+
+    it('sticks the native table head in every grid and keeps the bounded grid pager visible', () => {
+      expect(css).toMatch(/\.data-grid \.table > thead\s*\{[^}]*position:\s*sticky;[^}]*top:\s*var\(--dm-data-grid-header-offset, 0px\)/s);
+      expect(css).toMatch(/\.data-grid-scrollable > \.data-grid-pagination\s*\{[^}]*position:\s*sticky/s);
+      expect(css).toMatch(/\.data-grid-scrollable > \.data-grid-viewport\s*\{[^}]*overscroll-behavior:\s*contain/s);
+    });
   });
 
   describe('Focus State', () => {

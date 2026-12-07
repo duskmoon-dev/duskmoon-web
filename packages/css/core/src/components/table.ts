@@ -131,13 +131,99 @@ export const tableStyles = {
     "overflow": "auto"
   },
   ".data-grid-viewport": {
+    "--dm-scrollbar-thumb": "light-dark(var(--color-base-300), var(--color-on-surface-variant))",
+    "--dm-scrollbar-thumb-hover": "light-dark(var(--color-outline), var(--color-on-surface))",
     "position": "relative",
     "maxWidth": "100%",
-    "overflow": "auto"
+    "overflow": "auto",
+    "scrollbarColor": "var(--dm-scrollbar-thumb) var(--color-base-200)"
+  },
+  ".data-grid-scrollable": {
+    "--dm-data-grid-visible-rows": "20",
+    "--dm-data-grid-row-size": "max(var(--dm-table-row-min-size, 0px), calc(max(var(--dm-table-control-size, 0px), 1lh) + 2 * var(--dm-table-cell-padding-block, 0.75rem) + 1px))",
+    "--dm-data-grid-header-size": "var(--dm-data-grid-row-size)",
+    "display": "flex",
+    "flexDirection": "column",
+    "overflow": "clip",
+    "lineHeight": "var(--dm-table-line-height, 1.4)"
+  },
+  ".data-grid-scrollable > .data-grid-viewport": {
+    "flex": "none",
+    "blockSize": "calc(var(--dm-data-grid-header-size) + var(--dm-data-grid-visible-rows) * var(--dm-data-grid-row-size) + var(--dm-data-grid-scrollbar-size, 0px))",
+    "overscrollBehavior": "contain"
+  },
+  ".data-grid-scrollable > .data-grid-pagination": {
+    "position": "sticky",
+    "insetBlockEnd": "var(--dm-data-grid-sticky-bottom, 0px)",
+    "zIndex": "12",
+    "flex": "none",
+    "backgroundColor": "var(--color-surface)"
+  },
+  ".data-grid .table > thead": {
+    "position": "sticky",
+    "top": "var(--dm-data-grid-header-offset, 0px)",
+    "zIndex": "10",
+    "backgroundColor": "var(--color-surface-container)"
+  },
+  ".data-grid-scrollable .table > thead > tr > th": {
+    "boxSizing": "border-box",
+    "blockSize": "var(--dm-data-grid-header-size)",
+    "whiteSpace": "nowrap",
+    "backgroundColor": "var(--color-surface-container)"
+  },
+  ".data-grid-scrollable .table > tbody > tr > td": {
+    "boxSizing": "border-box",
+    "blockSize": "var(--dm-data-grid-row-size)",
+    "whiteSpace": "nowrap"
+  },
+  ".data-grid-scrollable .table td :is(.badge, .btn, .checkbox)": {
+    "verticalAlign": "middle"
   },
   ".data-grid-body": {
     "position": "relative",
     "minInlineSize": "0"
+  },
+  ".data-grid > .data-grid-refresh-progress": {
+    "zIndex": "3",
+    "height": "3px",
+    "marginBlockStart": "-3px",
+    "borderRadius": "0",
+    "pointerEvents": "none"
+  },
+  ".data-grid:not([data-refreshing]) > .data-grid-refresh-progress": {
+    "display": "none"
+  },
+  "@media (prefers-reduced-motion: no-preference)": {
+    ".data-grid[data-refreshing] [data-grid-refresh] > svg": {
+      "animation": "btn-spin 1s linear infinite"
+    }
+  },
+  "@media (prefers-reduced-motion: reduce)": {
+    ".data-grid-refresh-progress .progress-bar": {
+      "animation": "none"
+    }
+  },
+  ".data-grid-state": {
+    "display": "grid",
+    "minBlockSize": "12rem",
+    "boxSizing": "border-box",
+    "alignContent": "center",
+    "justifyItems": "center",
+    "gap": "0.75rem",
+    "padding": "1.5rem",
+    "textAlign": "center",
+    "overflowWrap": "anywhere"
+  },
+  ".data-grid-state > svg": {
+    "inlineSize": "4rem",
+    "blockSize": "4rem",
+    "color": "var(--color-on-surface-variant)"
+  },
+  ".data-grid-state-error > svg": {
+    "color": "var(--color-error)"
+  },
+  ".data-grid-state > p": {
+    "margin": "0"
   },
   ".data-grid-loading-status": {
     "position": "absolute",
@@ -167,19 +253,22 @@ export const tableStyles = {
     "maxInlineSize": "100%"
   },
   ".data-grid-toolbar-query": {
-    "flex": "1 1 15rem"
+    "flex": "1 1 15rem",
+    "flexWrap": "nowrap"
   },
   ".data-grid-toolbar-query > .data-grid-search, .data-grid-toolbar-query > .popover-wrapper.data-grid-search-box, .data-grid-toolbar-query > .popover-wrapper:has(> .data-grid-search-box:not(.data-grid-search-box-standalone))": {
     "flex": "1 1 14rem",
     "minInlineSize": "0",
-    "maxInlineSize": "40rem"
+    "maxInlineSize": "20rem"
   },
   ".data-grid-search-box": {
+    "boxSizing": "border-box",
     "display": "flex",
     "alignItems": "center",
     "gap": "0.25rem",
+    "blockSize": "2rem",
     "minInlineSize": "0",
-    "padding": "0.125rem 0.375rem",
+    "padding": "0 0.375rem",
     "border": "1px solid transparent",
     "borderRadius": "var(--radius-full)",
     "color": "var(--color-on-surface)",
@@ -188,20 +277,30 @@ export const tableStyles = {
   ".data-grid-search-box:not(.data-grid-search-box-standalone)": {
     "inlineSize": "100%"
   },
-  ".data-grid-search-box:focus-within": {
-    "borderColor": "var(--color-primary)"
+  ".data-grid-search-box:has(.data-grid-search .input:focus-visible)": {
+    "borderColor": "var(--color-primary)",
+    "boxShadow": "inset 0 0 0 1px var(--color-primary)"
   },
   ".data-grid-search-box .data-grid-search": {
     "flex": "1",
+    "blockSize": "100%",
+    "margin": "0",
     "overflow": "clip"
   },
+  ".data-grid-search-box .input-affix-wrapper": {
+    "blockSize": "100%"
+  },
   ".data-grid-search-box .input-affix-wrapper .input": {
+    "boxSizing": "border-box",
+    "blockSize": "100%",
+    "paddingBlock": "0",
     "border": "0",
     "outline": "0",
     "boxShadow": "none",
     "background": "transparent"
   },
   ".data-grid-search-box .data-grid-advanced-search-trigger": {
+    "--btn-size": "1.75rem",
     "border": "0",
     "borderRadius": "var(--radius-full)",
     "color": "var(--color-on-surface-variant)",
@@ -211,9 +310,131 @@ export const tableStyles = {
     "color": "var(--color-on-surface)",
     "background": "var(--color-surface-container-highest)"
   },
+  ".data-grid-search-box .data-grid-advanced-search-trigger:focus-visible, .data-grid-pagination .pagination :is(button, a, input, select):focus-visible": {
+    "outline": "2px solid var(--dm-table-focus, var(--color-primary, Highlight))",
+    "outlineOffset": "-2px",
+    "boxShadow": "none"
+  },
+  ".data-grid-pagination .pagination [aria-current=\"page\"]:focus-visible": {
+    "outlineColor": "var(--color-primary-content)"
+  },
   ".data-grid-toolbar-settings": {
     "flex": "none",
     "marginInlineStart": "auto"
+  },
+  ".data-grid[data-grid-id]:has(> .data-grid-toolbar .data-grid-toolbar-actions)": {
+    "container": "data-grid-toolbar-layout / inline-size"
+  },
+  ".data-grid[data-grid-id] > .data-grid-toolbar:has(.data-grid-toolbar-actions)": {
+    "flexWrap": "nowrap",
+    "columnGap": "0.5rem"
+  },
+  ".data-grid-toolbar:has(.data-grid-toolbar-actions) .data-grid-toolbar-query": {
+    "flexBasis": "0"
+  },
+  ".data-grid-toolbar-settings:has(.data-grid-toolbar-actions)": {
+    "display": "flex",
+    "alignItems": "center",
+    "gap": "0.5rem",
+    "paddingInlineEnd": "0.25rem"
+  },
+  ".data-grid-toolbar-actions": {
+    "display": "inline-flex",
+    "alignItems": "center",
+    "gap": "0.125rem",
+    "minInlineSize": "0",
+    "maxInlineSize": "100%"
+  },
+  ".data-grid-toolbar .data-grid-toolbar-actions .btn": {
+    "minBlockSize": "1.5rem"
+  },
+  ".data-grid-toolbar .data-grid-actions-overflow-trigger.btn": {
+    "--btn-size": "1rem",
+    "blockSize": "1.5rem",
+    "padding": "0"
+  },
+  ".data-grid-actions-overflow-trigger > svg": {
+    "inlineSize": "0.75rem",
+    "blockSize": "0.75rem"
+  },
+  ".data-grid .data-grid-toolbar-actions .btn[hidden], .data-grid .data-grid-actions-overflow-menu .data-grid-actions-menu-item[hidden]": {
+    "display": "none"
+  },
+  ".data-grid-actions-overflow-menu[popover]": {
+    "minWidth": "12rem",
+    "maxWidth": "min(20rem, calc(100vw - 1rem))",
+    "padding": "0.25rem"
+  },
+  ".data-grid .data-grid-actions-overflow-menu .data-grid-actions-menu-item": {
+    "display": "flex",
+    "alignItems": "center",
+    "gap": "0.5rem",
+    "inlineSize": "100%",
+    "minBlockSize": "2rem",
+    "padding": "0.375rem 0.5rem",
+    "border": "0",
+    "borderRadius": "var(--radius-xs)",
+    "color": "var(--color-on-surface)",
+    "background": "transparent",
+    "textAlign": "start",
+    "cursor": "pointer"
+  },
+  ".data-grid .data-grid-actions-menu-item:is(:hover, :focus-visible)": {
+    "background": "var(--color-surface-container)"
+  },
+  ".data-grid-actions-menu-item:focus-visible": {
+    "outline": "2px solid var(--color-primary)",
+    "outlineOffset": "-2px"
+  },
+  ".data-grid .data-grid-actions-overflow-menu .data-grid-actions-menu-item-danger": {
+    "color": "var(--color-on-error-container)"
+  },
+  ".data-grid-actions-menu-label": {
+    "display": "block",
+    "fontSize": "0.8125rem",
+    "fontWeight": "500"
+  },
+  ".data-grid-actions-menu-description": {
+    "display": "block",
+    "fontSize": "0.75rem",
+    "color": "var(--color-on-surface-variant)"
+  },
+  ".data-grid-toolbar-separator": {
+    "inlineSize": "1px",
+    "blockSize": "1rem",
+    "background": "var(--color-outline-variant)"
+  },
+  ".data-grid-toolbar-settings .data-grid-settings-trigger.btn": {
+    "--btn-size": "1rem",
+    "position": "relative",
+    "minBlockSize": "1rem",
+    "padding": "0",
+    "border": "0"
+  },
+  ".data-grid-settings-trigger > svg": {
+    "inlineSize": "0.75rem",
+    "blockSize": "0.75rem"
+  },
+  ".data-grid-settings-trigger::after": {
+    "content": "''",
+    "position": "absolute",
+    "inset": "-0.25rem"
+  },
+  ".data-grid-settings-trigger:focus-visible": {
+    "outline": "2px solid var(--color-primary)",
+    "outlineOffset": "0.25rem",
+    "boxShadow": "none"
+  },
+  "@container data-grid-toolbar-layout (max-width: 20rem)": {
+    ".data-grid[data-grid-id] > .data-grid-toolbar:has(.data-grid-toolbar-actions)": {
+      "flexWrap": "wrap"
+    },
+    ".data-grid-toolbar:has(.data-grid-toolbar-actions) .data-grid-toolbar-query": {
+      "flexBasis": "100%"
+    },
+    ".data-grid-toolbar-settings:has(.data-grid-toolbar-actions)": {
+      "order": "-1"
+    }
   },
   "dialog.modal.data-grid-settings-dialog": {
     "width": "min(42rem, calc(100% - 1.5rem))",
@@ -477,6 +698,12 @@ export const tableStyles = {
     "outline": "none",
     "boxShadow": "inset 0 -1px var(--color-primary)"
   },
+  "@media (forced-colors: active)": {
+    ".data-grid-search-box:has(.data-grid-search .input:focus-visible), .data-grid-advanced-search :is(.select, .input):focus-visible": {
+      "outline": "2px solid Highlight",
+      "outlineOffset": "-2px"
+    }
+  },
   ".data-grid-advanced-search-actions": {
     "display": "flex",
     "flex": "none",
@@ -584,7 +811,7 @@ export const tableStyles = {
   },
   ".data-grid[data-pinned-actions] .data-grid-actions-cell": {
     "position": "sticky",
-    "right": "0",
+    "right": "var(--dm-table-pin-offset, 0px)",
     "zIndex": "1",
     "backgroundColor": "var(--color-surface)",
     "borderInlineStart": "1px solid var(--color-outline-variant)"
@@ -607,16 +834,97 @@ export const tableStyles = {
     "minBlockSize": "0",
     "padding": "0"
   },
-  ".data-grid-row-actions .tooltip-rich-title, .data-grid-row-actions .tooltip-rich-description": {
-    "display": "block"
+  ".data-grid button[interestfor]": {
+    "WebkitTouchCallout": "none"
+  },
+  ".data-grid button:is([interestfor], [data-grid-overflow-item])[aria-disabled=\"true\"]": {
+    "opacity": "0.5",
+    "cursor": "not-allowed"
+  },
+  ".data-grid .tooltip-rich-title": {
+    "display": "block",
+    "fontSize": "0.8125rem"
+  },
+  ".data-grid .tooltip-rich-description": {
+    "display": "block",
+    "fontSize": "0.75rem"
   },
   ".data-grid-pagination": {
-    "padding": "0.75rem clamp(0.75rem, 1.5vw, 1.25rem)",
+    "--dm-data-grid-pagination-row-content-size": "max(var(--dm-table-control-size, 1lh), 1lh)",
+    "--dm-data-grid-pagination-control-base-size": "max(1.5rem, var(--dm-data-grid-pagination-row-content-size))",
+    "--dm-data-grid-pagination-control-size": "calc(var(--dm-data-grid-pagination-control-base-size) * 0.8)",
+    "--dm-data-grid-pagination-row-size": "max(var(--dm-table-row-min-size, 0px), calc(var(--dm-data-grid-pagination-row-content-size) + 2 * var(--dm-table-cell-padding-block, 0.75rem) + 1px))",
+    "boxSizing": "border-box",
+    "minBlockSize": "var(--dm-data-grid-pagination-row-size)",
+    "flexWrap": "nowrap",
+    "justifyContent": "flex-end",
+    "paddingInline": "clamp(0.75rem, 1.5vw, 1.25rem)",
+    "gap": "0.4rem",
+    "fontSize": "var(--dm-table-font-size, 0.875rem)",
+    "lineHeight": "var(--dm-table-line-height, 1.4)",
     "borderBlockStart": "1px solid var(--color-outline-variant)"
   },
-  ".data-grid-pagination .pagination": {
+  ".data-grid-pagination-summary": {
+    "flex": "none",
     "maxInlineSize": "100%",
-    "justifyContent": "flex-start"
+    "margin": "0",
+    "marginInlineEnd": "auto",
+    "fontSize": "0.52rem",
+    "lineHeight": "1.4",
+    "fontVariantNumeric": "tabular-nums",
+    "color": "var(--color-on-surface-variant)",
+    "whiteSpace": "nowrap"
+  },
+  ".data-grid-pagination .pagination": {
+    "fontSize": "64%",
+    "gap": "0.2rem",
+    "inlineSize": "max-content",
+    "minInlineSize": "0",
+    "maxInlineSize": "100%",
+    "flexWrap": "nowrap",
+    "justifyContent": "flex-start",
+    "overflowX": "auto",
+    "overscrollBehaviorInline": "contain"
+  },
+  ".data-grid-pagination .pagination > *": {
+    "flexShrink": "0"
+  },
+  ".data-grid-pagination .pagination [data-grid-page][hidden]": {
+    "display": "none"
+  },
+  ".data-grid-pagination .pagination :is(.pagination-item, .pagination-prev, .pagination-next, .pagination-ellipsis)": {
+    "boxSizing": "border-box",
+    "minInlineSize": "var(--dm-data-grid-pagination-control-size)",
+    "blockSize": "var(--dm-data-grid-pagination-control-size)",
+    "padding": "0 0.2rem",
+    "font": "inherit"
+  },
+  ".data-grid-pagination .pagination :is(.pagination-size-changer > select, .pagination-jumper > input)": {
+    "blockSize": "var(--dm-data-grid-pagination-control-size)",
+    "font": "inherit"
+  },
+  ".data-grid-pagination .pagination .pagination-size-changer > select": {
+    "paddingInline": "1.4rem 1.2rem"
+  },
+  ".data-grid-pagination .pagination .pagination-jumper > input": {
+    "inlineSize": "3.4rem",
+    "paddingInline": "1.4rem 0.4rem"
+  },
+  ".data-grid-pagination .pagination :is(.pagination-prev, .pagination-next) > svg": {
+    "inlineSize": "0.8rem",
+    "blockSize": "0.8rem"
+  },
+  ".data-grid-pagination .pagination :is(.pagination-item, .pagination-size-changer, .pagination-jumper) > svg": {
+    "inlineSize": "0.7rem",
+    "blockSize": "0.7rem"
+  },
+  ".data-grid-pagination .pagination .pagination-size-changer > svg:last-child": {
+    "inlineSize": "0.6rem",
+    "blockSize": "0.6rem",
+    "insetInlineEnd": "0.4rem"
+  },
+  ".data-grid-pagination .pagination :is(.pagination-size-changer > svg:first-child, .pagination-jumper > svg)": {
+    "insetInlineStart": "0.4rem"
   },
   ".data-grid-pagination span.pagination-item": {
     "cursor": "default"
@@ -772,15 +1080,70 @@ export const tableStyles = {
   },
   ".table-pin-left": {
     "position": "sticky",
-    "left": "0",
+    "left": "var(--dm-table-pin-offset, 0px)",
     "backgroundColor": "inherit",
     "zIndex": "1"
   },
   ".table-pin-right": {
     "position": "sticky",
-    "right": "0",
+    "right": "var(--dm-table-pin-offset, 0px)",
     "backgroundColor": "inherit",
     "zIndex": "1"
+  },
+  ".data-grid .table :is(.table-pin-left, .table-pin-right)": {
+    "zIndex": "2",
+    "backgroundColor": "var(--color-surface)"
+  },
+  ".data-grid .table thead :is(.table-pin-left, .table-pin-right)": {
+    "zIndex": "11",
+    "backgroundColor": "var(--color-surface-container)"
+  },
+  ".data-grid .table:where(:has([data-pin-edge])) thead th": {
+    "backgroundColor": "var(--color-surface-container)"
+  },
+  ".data-grid .table:where(.table-zebra, .table-striped) tbody tr:where(:nth-child(even)) :is(.table-pin-left, .table-pin-right), .data-grid .table:where(:has([data-pin-edge])):where(.table-zebra, .table-striped) tbody tr:where(:nth-child(even)) > td": {
+    "backgroundColor": "var(--color-surface-container-low)"
+  },
+  ".data-grid .table-hover tbody tr:hover :is(.table-pin-left, .table-pin-right), .data-grid .table-hover:where(:has([data-pin-edge])) tbody tr:hover > td": {
+    "backgroundColor": "var(--dm-table-hover, var(--color-surface-container))"
+  },
+  ".data-grid .table tbody tr:is(.table-row-selected, .selected) :is(.table-pin-left, .table-pin-right), .data-grid[data-grid-id] .data-grid-viewport tr:is(.table-row-selected, .selected):hover :is(.table-pin-left, .table-pin-right), .data-grid .table:where(:has([data-pin-edge])) tbody tr:is(.table-row-selected, .selected) > td, .data-grid[data-grid-id] .data-grid-viewport .table:where(:has([data-pin-edge])) tr:is(.table-row-selected, .selected):hover > td": {
+    "backgroundColor": "var(--dm-table-selected, var(--color-primary-container))"
+  },
+  ".data-grid :is(.table-pin-left, .table-pin-right)[data-pin-edge]::before": {
+    "content": "''",
+    "position": "absolute",
+    "color": "light-dark(var(--color-shadow), var(--color-on-surface))",
+    "insetBlock": "0",
+    "inlineSize": "8px",
+    "pointerEvents": "none",
+    "opacity": "0"
+  },
+  ".data-grid .table-pin-left[data-pin-edge]::before": {
+    "left": "100%",
+    "background": "linear-gradient(to right, color-mix(in oklch, currentColor 18%, transparent), transparent)"
+  },
+  ".data-grid .table-pin-right[data-pin-edge]::before": {
+    "right": "100%",
+    "background": "linear-gradient(to left, color-mix(in oklch, currentColor 18%, transparent), transparent)"
+  },
+  ".data-grid .data-grid-viewport[data-overflow-left] .table-pin-left[data-pin-edge]::before, .data-grid .data-grid-viewport[data-overflow-right] .table-pin-right[data-pin-edge]::before": {
+    "opacity": "1"
+  },
+  "@supports (container-type: scroll-state)": {
+    ".data-grid :is(.table-pin-left, .table-pin-right)[data-pin-edge]": {
+      "container": "data-grid-pin-edge / scroll-state"
+    },
+    "@container data-grid-pin-edge scroll-state(stuck: left)": {
+      ".data-grid .table-pin-left[data-pin-edge]::before": {
+        "opacity": "1"
+      }
+    },
+    "@container data-grid-pin-edge scroll-state(stuck: right)": {
+      ".data-grid .table-pin-right[data-pin-edge]::before": {
+        "opacity": "1"
+      }
+    }
   },
   ".table tr:focus-visible, .table-row:focus-visible": {
     "outline": "none",

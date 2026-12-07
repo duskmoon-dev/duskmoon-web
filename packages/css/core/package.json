@@ -70,6 +70,16 @@
       "import": "./dist/date-time-picker.js",
       "default": "./dist/date-time-picker.js"
     },
+    "./data-grid/hints": {
+      "types": "./dist/types/data-grid/hints.d.ts",
+      "import": "./dist/data-grid/hints.js",
+      "default": "./dist/data-grid/hints.js"
+    },
+    "./data-grid/sticky-header": {
+      "types": "./dist/types/data-grid/sticky-header.d.ts",
+      "import": "./dist/data-grid/sticky-header.js",
+      "default": "./dist/data-grid/sticky-header.js"
+    },
     "./components/stat": {
       "types": "./dist/esm/components/stat.d.ts",
       "style": "./dist/components/stat.css",
@@ -544,6 +554,12 @@
       "import": "./dist/esm/components/switch.js",
       "default": "./dist/esm/components/switch.js"
     },
+    "./components/data-grid": {
+      "types": "./dist/esm/components/data-grid.d.ts",
+      "style": "./dist/components/data-grid.css",
+      "import": "./dist/esm/components/data-grid.js",
+      "default": "./dist/esm/components/data-grid.js"
+    },
     "./components/table": {
       "types": "./dist/esm/components/table.d.ts",
       "style": "./dist/components/table.css",
@@ -606,9 +622,10 @@
   ],
   "scripts": {
     "dev": "bun run build --watch",
-    "build": "bun run clean && bun run build:css && bun run build:date-time-picker && bun run build:types",
+    "build": "bun run clean && bun run build:css && bun run build:date-time-picker && bun run build:data-grid && bun run build:types",
     "build:css": "bun run scripts/build-css.ts",
     "build:date-time-picker": "bun run scripts/build-date-time-picker.ts",
+    "build:data-grid": "bun build src/data-grid/hints.ts src/data-grid/sticky-header.ts --target=browser --outdir=dist/data-grid",
     "build:types": "tsc --emitDeclarationOnly --outDir dist/types",
     "clean": "rm -rf dist",
     "typecheck": "tsc --noEmit",

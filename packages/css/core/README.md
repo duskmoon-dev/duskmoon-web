@@ -116,7 +116,7 @@ Theme switching is instant and uses pure CSS custom properties.
 | Navigation | `.navbar`, `.megamenu`, `.menu`, `.link`, `.breadcrumbs`, `.tabs`, `.pagination`, `.dropdown` | Navigation patterns |
 | Modal | `dialog.modal`, `.modal-box`, `.modal-action` | Native HTML dialog overlays |
 
-### Data Display (5)
+### Data Display (6)
 
 | Component | Classes | Description |
 |-----------|---------|-------------|
@@ -125,6 +125,7 @@ Theme switching is instant and uses pure CSS custom properties.
 | Chip | `.chip`, `.chip-primary`, `.chip-outlined`, `.chip-closeable` | Interactive tags |
 | List | `.list`, `.list-item`, `.list-bordered`, `.list-hoverable` | Vertical item lists |
 | Table | `.table`, `.table-zebra`, `.table-hover`, `.table-bordered` | Data tables |
+| Data Grid | `.data-grid`, `.data-grid-viewport` | Native `<thead>` sticks during grid scrolling. Use `attachDataGridStickyHeader` from `@duskmoon-dev/core/data-grid/sticky-header` for page scrolling and fixed site headers. Import `attachDataGridHints` from `@duskmoon-dev/core/data-grid/hints` for icon-button descriptions on hover, keyboard focus, or touch and hold. |
 
 ### Data Entry (6)
 

@@ -3,9 +3,10 @@ import { mkdtempSync, readFileSync, existsSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import postcss from 'postcss';
 
 const core = join(import.meta.dir, '../..');
-const components = ['accordion','avatar','badge','card','carousel','chat','collapse','countdown','diff','kbd','list','stat','indicator','table','timeline'];
+const components = ['accordion','avatar','badge','card','carousel','chat','collapse','countdown','data-grid','diff','kbd','list','stat','indicator','table','timeline'];
 const effects = ['aura','hover-3d','hover-gallery','text-rotate'];
 let staging: string;
 let packed: string;
@@ -19,7 +20,7 @@ describe('Packed Data Display public API', () => {
   });
   afterAll(() => rmSync(staging, {recursive:true,force:true}));
 
-  it('includes all 19 individual CSS/ESM/declaration exports and resolves SSR safely', () => {
+  it('includes individual CSS/ESM/declaration exports and resolves SSR safely', () => {
     const pkg = JSON.parse(readFileSync(join(packed,'package.json'),'utf8'));
     expect(pkg.exports['./components/status']).toBeUndefined();
     expect(existsSync(join(packed,'dist/components/status.css'))).toBe(false);
@@ -34,6 +35,35 @@ describe('Packed Data Display public API', () => {
     expect(existsSync(join(packed,pkg.exports['./effects'].style))).toBe(true);
     expect(pkg.exports['./components/*.css']).toBe('./dist/components/*.css');
     expect(pkg.exports['./effects/*.css']).toBe('./dist/effects/*.css');
+  });
+  it('composes the Data Grid showcase from canonical controls, overlays and table rules', async () => {
+    const path = join(packed, 'dist/components/data-grid.css');
+    const css = readFileSync(path, 'utf8');
+    for (const name of ['button', 'badge', 'input', 'checkbox', 'select', 'popover', 'modal', 'tooltip', 'skeleton', 'progress', 'table', 'pagination']) {
+      const canonical = readFileSync(join(packed, `dist/components/${name}.css`), 'utf8').trim();
+      for (const node of postcss.parse(canonical).nodes) {
+        expect(css).toContain(node.toString());
+      }
+    }
+    const module = await import(join(packed, 'dist/esm/components/data-grid.js'));
+    expect(module.css).toBe(css);
+    for (const asset of ['dist/index.css', 'dist/components/index.css', 'dist/standalone/duskmoonui.css']) {
+      const aggregate = readFileSync(join(packed, asset), 'utf8');
+      expect(aggregate.match(/^\s*\.data-grid\s*\{/gm)).toHaveLength(1);
+    }
+  });
+  it('resolves the Data Grid browser helpers from the packed package without a browser', () => {
+    const consumer = `
+      import { attachDataGridHints } from '@duskmoon-dev/core/data-grid/hints';
+      import { attachDataGridStickyHeader } from '@duskmoon-dev/core/data-grid/sticky-header';
+      if (typeof attachDataGridStickyHeader !== 'function') throw new Error('Missing Data Grid sticky header helper');
+      if (typeof attachDataGridHints !== 'function') throw new Error('Missing Data Grid hint handler');
+    `;
+    execFileSync('node', ['--input-type=module', '-e', consumer], { cwd: packed });
+    const pkg = JSON.parse(readFileSync(join(packed, 'package.json'), 'utf8'));
+    for (const entry of ['./data-grid/hints', './data-grid/sticky-header']) {
+      expect(existsSync(join(packed, pkg.exports[entry].types))).toBe(true);
+    }
   });
   it('includes default components once and excludes effects from every default', () => {
     for (const asset of ['dist/index.css','dist/components/index.css','dist/standalone/duskmoonui.css','dist/standalone/duskmoonui.mjs','dist/standalone/duskmoonui.js']) {
