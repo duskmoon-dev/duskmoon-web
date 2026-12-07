@@ -1,0 +1,24 @@
+---
+title: Date Range Picker
+description: Choose a start and end date from one calendar.
+category: components
+published: true
+tags: ['date-range-picker', 'forms']
+---
+
+import PickerExample from '../../../../components/showcase/PickerExample.astro';
+
+<PickerExample title="DatePicker.RangePicker" options={{
+  mode: 'date',
+  range: true,
+  label: 'Travel dates',
+  startInput: { id: 'departure', label: 'Departure date', placeholder: 'Departure date' },
+  endInput: { id: 'return', label: 'Return date', placeholder: 'Return date' },
+  separator: '-',
+  defaultValue: ['2026-11-29', '2026-12-02'],
+  allowClear: true,
+}} />
+
+Select **Start** or **End** to edit that date. **Apply** confirms both `YYYY-MM-DD` values together once the end is on or after the start.
+
+[Date Picker](/duskmoonui/docs/en/components/date-picker/)

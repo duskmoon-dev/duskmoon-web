@@ -1,0 +1,21 @@
+---
+title: Date and Time Picker
+description: Choose a date and local time in one field.
+category: components
+published: true
+tags: ['date-time-picker', 'forms']
+---
+
+import PickerExample from '../../../../components/showcase/PickerExample.astro';
+
+<PickerExample title="DateTimePicker" options={{
+  label: 'Starts at',
+  input: { id: 'starts-at' },
+  precision: 'minute',
+  defaultValue: '2026-11-29T09:30:00',
+  allowClear: true,
+}} />
+
+Choose a day, then set the hour and minute. **Apply** confirms a local `YYYY-MM-DDTHH:mm:ss` value. With minute precision, the seconds are `00`.
+
+[Date and Time Range Picker](/duskmoonui/docs/en/components/date-time-range-picker/)

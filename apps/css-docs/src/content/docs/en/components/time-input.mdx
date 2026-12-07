@@ -1,18 +1,16 @@
 ---
-title: Time Input
-description: Material Design 3 time selection component with segmented input and picker
+title: Segmented Time Input
+description: Separate fields for hours, minutes and seconds.
 category: components
 order: 48
 published: true
-tags: ['time-input', 'components', 'material-design', 'time', 'picker', 'forms']
+tags: ['time-input', 'components', 'material-design', 'time', 'forms']
 ---
 import ComponentShowcase from '../../../../components/showcase/ComponentShowcase.astro';
 
-# Time Input
-
 Time Input provides an intuitive way to select time values with separate hour, minute, and optional second fields, along with AM/PM selection.
 
-For a single field with a clock panel and time ranges, see [Time Picker](/duskmoonui/docs/en/components/time-picker/).
+For a clock panel, see [Time Picker](/duskmoonui/docs/en/components/time-picker/) and [Time Range Picker](/duskmoonui/docs/en/components/time-range-picker/).
 
 ## Basic Usage
 
@@ -80,44 +78,6 @@ For a single field with a clock panel and time ranges, see [Time Picker](/duskmo
   <input type="text" name="minutes" aria-label="Minutes" class="time-input-segment" placeholder="MM" maxlength="2" />
 </div>`} />
 
-## With Time Picker Dropdown
-
-<ComponentShowcase title="Time Input with Picker" code={`<div class="time-input-wrapper">
-  <div class="time-input time-input-with-picker">
-    <input type="text" name="hours" aria-label="Hours" class="time-input-segment" placeholder="HH" maxlength="2" value="14" />
-    <span class="time-input-separator">:</span>
-    <input type="text" name="minutes" aria-label="Minutes" class="time-input-segment" placeholder="MM" maxlength="2" value="30" />
-    <button class="time-input-picker-trigger" aria-label="Open time picker">
-      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-      </svg>
-    </button>
-  </div>
-
-  <!-- Time Picker Dropdown (shown when open) -->
-  <div class="time-input-picker time-input-picker-open">
-    <div class="time-input-picker-column">
-      <div class="time-input-picker-label">Hour</div>
-      <div class="time-input-picker-options">
-        <button class="time-input-picker-option">12</button>
-        <button class="time-input-picker-option">13</button>
-        <button class="time-input-picker-option time-input-picker-option-selected">14</button>
-        <button class="time-input-picker-option">15</button>
-        <button class="time-input-picker-option">16</button>
-      </div>
-    </div>
-    <div class="time-input-picker-column">
-      <div class="time-input-picker-label">Minute</div>
-      <div class="time-input-picker-options">
-        <button class="time-input-picker-option">00</button>
-        <button class="time-input-picker-option">15</button>
-        <button class="time-input-picker-option time-input-picker-option-selected">30</button>
-        <button class="time-input-picker-option">45</button>
-      </div>
-    </div>
-  </div>
-</div>`} />
-
 ## States
 
 ### Focused
@@ -156,22 +116,6 @@ For a single field with a clock panel and time ranges, see [Time Picker](/duskmo
   <input type="text" name="minutes" aria-label="Minutes" class="time-input-segment" value="30" maxlength="2" readonly />
 </div>`} />
 
-## Time Range
-
-<ComponentShowcase title="Time Range Selection" code={`<div class="time-input-range">
-  <div class="time-input">
-    <input type="text" name="hours" aria-label="Hours" class="time-input-segment" placeholder="HH" maxlength="2" value="09" />
-    <span class="time-input-separator">:</span>
-    <input type="text" name="minutes" aria-label="Minutes" class="time-input-segment" placeholder="MM" maxlength="2" value="00" />
-  </div>
-  <span class="time-input-range-separator">to</span>
-  <div class="time-input">
-    <input type="text" name="hours" aria-label="Hours" class="time-input-segment" placeholder="HH" maxlength="2" value="17" />
-    <span class="time-input-separator">:</span>
-    <input type="text" name="minutes" aria-label="Minutes" class="time-input-segment" placeholder="MM" maxlength="2" value="00" />
-  </div>
-</div>`} />
-
 ## With Label and Helper
 
 <ComponentShowcase title="Complete Time Input Form" code={`<div class="form-group">
@@ -206,23 +150,11 @@ For a single field with a clock panel and time ranges, see [Time Picker](/duskmo
 | `.time-input-filled` | Filled variant |
 | `.time-input-sm` | Small size |
 | `.time-input-lg` | Large size |
-| `.time-input-wrapper` | Wrapper for picker dropdown |
-| `.time-input-with-picker` | Input with picker trigger |
-| `.time-input-picker-trigger` | Picker open button |
-| `.time-input-picker` | Picker dropdown container |
-| `.time-input-picker-open` | Open picker state |
-| `.time-input-picker-column` | Picker column |
-| `.time-input-picker-label` | Column label |
-| `.time-input-picker-options` | Options container |
-| `.time-input-picker-option` | Individual time option |
-| `.time-input-picker-option-selected` | Selected option |
 | `.time-input-focused` | Focused state |
 | `.time-input-segment-focused` | Focused segment |
 | `.time-input-error` | Error state |
 | `.time-input-disabled` | Disabled state |
 | `.time-input-readonly` | Read-only state |
-| `.time-input-range` | Time range container |
-| `.time-input-range-separator` | Range separator text |
 
 ## Color Variants
 
@@ -296,6 +228,6 @@ For a single field with a clock panel and time ranges, see [Time Picker](/duskmo
 
 ## Related Components
 
-- [Datepicker](/duskmoonui/docs/en/components/datepicker/) - Date selection
+- [Date Picker](/duskmoonui/docs/en/components/date-picker/) - Date selection
 - [Input](/duskmoonui/docs/en/components/input/) - Text inputs
 - [Form Group](/duskmoonui/docs/en/components/form-group/) - Form layouts

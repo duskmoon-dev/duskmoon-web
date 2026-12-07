@@ -1,0 +1,44 @@
+---
+import type { DateTimePickerOptions } from '@duskmoon-dev/core/date-time-picker';
+import ComponentShowcase from './ComponentShowcase.astro';
+
+interface Props {
+  title: string;
+  options: DateTimePickerOptions;
+}
+
+const { title, options } = Astro.props;
+const code = `<div id="picker"></div>
+
+<script type="module">
+  import "@duskmoon-dev/core/standalone.css";
+  import { mountDateTimePicker } from "@duskmoon-dev/core/date-time-picker";
+
+  mountDateTimePicker(document.getElementById("picker"), ${JSON.stringify(options, null, 2).replaceAll('\n', '\n  ')});
+</script>`;
+---
+
+<ComponentShowcase {title} {code}>
+  <div slot="preview" class="w-full min-w-0" data-picker-example={JSON.stringify(options)}>
+    <div data-picker-host></div>
+    <p class="mt-3">Confirmed {options.range ? 'range' : 'value'} <output></output></p>
+  </div>
+</ComponentShowcase>
+
+<script>
+  import { mountDateTimePicker, type DateTimeSelection } from '@duskmoon-dev/core/date-time-picker';
+
+  for (const example of document.querySelectorAll<HTMLElement>('[data-picker-example]')) {
+    const host = example.querySelector<HTMLElement>('[data-picker-host]')!;
+    const output = example.querySelector('output')!;
+    const showValue = (value: DateTimeSelection) => {
+      output.value = typeof value === 'string' ? value : value?.join(' – ') ?? 'None';
+    };
+    const picker = mountDateTimePicker(host, {
+      ...JSON.parse(example.dataset.pickerExample!),
+      onChange: showValue,
+    });
+    showValue(picker.value);
+    document.addEventListener('astro:before-swap', () => picker.destroy(), { once: true });
+  }
+</script>

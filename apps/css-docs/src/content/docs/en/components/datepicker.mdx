@@ -1,21 +1,15 @@
 ---
-title: Calendar and Datepicker
-description: Native date input and existing inline/popup calendar styling with explicit behavior boundaries
+title: Calendar and Native Date Input
+description: Style an inline calendar or a native date input.
 category: components
 order: 21
 published: true
-tags: ['calendar', 'datepicker', 'form', 'components']
+tags: ['calendar', 'form', 'components']
 ---
 
 import ComponentShowcase from '../../../../components/showcase/ComponentShowcase.astro';
 
-# Calendar and Datepicker
-
-Calendar is an inline date surface. Datepicker composes an input, trigger and popup.
-Both reuse `datepicker.css`; there is no duplicate Calendar stylesheet or mandatory
-date runtime. Native date input is the simplest functional path.
-
-For the shared picker field, year panel, and date ranges, see [Date Picker](/duskmoonui/docs/en/components/date-picker/).
+For an editable calendar field, see [Date Picker](/duskmoonui/docs/en/components/date-picker/) and [Date Range Picker](/duskmoonui/docs/en/components/date-range-picker/).
 
 ## Imports
 
@@ -77,43 +71,6 @@ presentation. They do not claim keyboard navigation or date selection.
 The nested weekday/day grids span the full calendar width. `.datepicker-inline`
 keeps the surface visible without open classes. In a working adapter, use actual buttons,
 native disabled state and truthful selected state, not interactive roles on decorative spans.
-
-## Datepicker Composition
-
-A custom Datepicker uses `.datepicker`, `.datepicker-input-container`,
-`.datepicker-input`, `.datepicker-trigger`, `.datepicker-dropdown` and the
-same Calendar classes. A trigger may use native `popovertarget` with a unique
-`demo-`-prefixed ID and a popup with `popover="auto"`. Native Popover handles
-visibility and light-dismiss, **not** date semantics, calendar focus or positioning.
-
-A non-popover popup uses application-owned `.datepicker-open`,
-`.datepicker-dropdown-open` or legacy `.show` state. Closing must also remove hidden
-controls from keyboard access, restore appropriate focus and synchronize ARIA.
-Do not copy a decorative popup with inert day buttons as a functioning picker.
-
-| Responsibility | Owner |
-| --- | --- |
-| Colors, grid, today/selected/range/disabled presentation | Core CSS |
-| Month length, leap years, parsing, min/max, locale and week start | Application/adapter date engine |
-| Selected value and submitted ISO date, clear and reset synchronization | Application/adapter |
-| Arrow/Home/End/Page key navigation, roving focus and announcements | Application/adapter |
-| Trigger state, focus entering/leaving popup, escape/light-dismiss integration | Application/adapter with native Popover |
-| Popup anchor coordinates, overflow/collision and scroll repositioning | Application/adapter |
-
-## Retained Classes And States
-
-`.datepicker-day`, `datepicker-day-today/selected/other-month/disabled`,
-`datepicker-day-in-range/range-start/range-end` present adapter state.
-Colors: `.datepicker-primary/secondary/tertiary/info/success/warning/error`;
-sizes: `datepicker-sm/lg`; `datepicker-ghost` and explicit `datepicker-error` remain.
-Use actual `disabled` on an interactive day; a visual disabled class alone cannot
-disable keyboard/click behavior. Native inputs follow the
-[Validator contract](/duskmoonui/docs/en/components/validator/).
-
-Existing month/year pickers, footer/presets, dual calendars, datetime and date/time
-range presentation APIs remain in `datepicker.css`. They require appropriate adapter
-behavior and are not completed engines. Full third-party adapters and advanced range
-selection are deliberately follow-up work, with no mandatory dependency in Core.
 
 [Form composition](/duskmoonui/docs/en/components/form-group/) ·
 [Input](/duskmoonui/docs/en/components/input/)

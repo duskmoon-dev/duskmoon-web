@@ -52,35 +52,60 @@ test.describe('Component example markup', () => {
     });
   }
 
-  for (const mode of ['date', 'time']) {
-    test(`${mode} picker renders the static panel and range error on phones`, async ({ page }) => {
+  const pickerCases = [
+    { slug: 'date-picker', mode: 'date', values: ['2026-12-08'] },
+    { slug: 'date-range-picker', mode: 'date', values: ['2026-12-08', '2026-12-10'] },
+    { slug: 'date-time-picker', mode: 'datetime', values: ['2026-12-08T09:45:00'] },
+    { slug: 'date-time-range-picker', mode: 'datetime', values: ['2026-12-08T09:45:00', '2026-12-09T17:15:00'] },
+    { slug: 'time-picker', mode: 'time', values: ['10:15:00'] },
+    { slug: 'time-range-picker', mode: 'time', values: ['10:15:00', '18:30:00'] },
+  ];
+
+  for (const { slug, mode, values } of pickerCases) {
+    test(`${slug} edits and confirms a selection from the Data Entry catalog`, async ({ page }) => {
       await page.setViewportSize({ width: 360, height: 844 });
-      await page.goto(`/duskmoonui/docs/en/components/${mode}-picker/`);
-
-      const panel = page.locator('.dm-datetime-body');
-      await expect(panel).toBeVisible();
-      await expect(panel.locator('.datetime-picker-calendar')).toHaveCount(mode === 'date' ? 1 : 0);
-      await expect(panel.locator('.datetime-picker-time-panel')).toHaveCount(mode === 'time' ? 1 : 0);
-
-      const controls = await page.locator('.dm-datetime-picker :is(input, select)').evaluateAll(
-        (elements: (HTMLInputElement | HTMLSelectElement)[]) => elements.map((element) => ({
-          id: element.id,
-          labelled: Boolean(element.getAttribute('aria-label') || element.labels?.length),
-        })),
-      );
-      expect(controls).toHaveLength(mode === 'date' ? 3 : 6);
-      expect(controls.every(({ id, labelled }) => id && labelled)).toBe(true);
-      expect(new Set(controls.map(({ id }) => id)).size).toBe(controls.length);
-
-      const fields = page.locator('.dm-datetime-picker[data-range] .dm-datetime-fields');
+      await page.goto('/duskmoonui/components/');
+      const category = page.locator('section').filter({ has: page.getByRole('heading', { name: /Data Entry/ }) });
+      await category.locator(`a[href$="/${slug}/"]`).click();
+      const example = page.locator('[data-picker-example]');
+      const fields = example.locator('.dm-datetime-fields');
+      const inputs = fields.getByRole('textbox');
+      await expect(inputs).toHaveCount(values.length);
       await expect(fields).toHaveCSS('border-top-width', '1px');
-      await expect(fields).toHaveAttribute('data-invalid', '');
       const outline = (await fields.boundingBox())!;
-      for (const control of await fields.locator('input, .dm-datetime-actions').all()) {
+      for (const control of await fields.locator('input:visible, .dm-datetime-actions').all()) {
         const bounds = (await control.boundingBox())!;
         expect(bounds.x).toBeGreaterThanOrEqual(outline.x);
         expect(bounds.x + bounds.width).toBeLessThanOrEqual(outline.x + outline.width);
       }
+
+      await example.getByRole('button', { name: /^Open / }).click();
+      const panel = example.getByRole('dialog');
+      await expect(panel).toBeVisible();
+      await expect(panel.locator('.datetime-picker-calendar')).toBeVisible({ visible: mode !== 'time' });
+      await expect(panel.locator('.datetime-picker-time-panel')).toBeVisible({ visible: mode !== 'date' });
+      await expect(panel.getByRole('button', { name: 'End', exact: true })).toHaveCount(values.length - 1);
+      const output = example.locator('output');
+      const initial = await output.innerText();
+      const firstValue = await inputs.first().inputValue();
+      await inputs.first().fill(values.at(-1)!.replace('T', ' '));
+      if (values.length === 2) {
+        await inputs.last().fill(values[0].replace('T', ' '));
+        await expect(panel.getByRole('button', { name: 'Apply' })).toBeDisabled();
+        await expect(fields).toHaveAttribute('data-invalid', '');
+      }
+      await panel.getByRole('button', { name: 'Cancel' }).click();
+      await expect(inputs.first()).toHaveValue(firstValue);
+      await expect(output).toHaveText(initial);
+      for (const [index, value] of values.entries()) {
+        await expect(inputs.nth(index)).toHaveAccessibleName(/.+/);
+        await inputs.nth(index).fill(value.replace('T', ' '));
+      }
+      await expect(output).toHaveText(initial);
+      await panel.getByRole('button', { name: 'Apply' }).click();
+      await expect(output).toHaveText(values.join(' – '));
+      await example.getByRole('button', { name: 'Clear selection' }).click();
+      await expect(output).toHaveText('None');
     });
   }
 

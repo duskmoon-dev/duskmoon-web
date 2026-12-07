@@ -1,26 +1,22 @@
 ---
 title: Time Picker
-description: Core CSS for a clock field, time columns, and time range
+description: Choose a time using hour, minute and second columns.
 category: components
-order: 49
 published: true
-tags: ['time-picker', 'clock', 'range', 'forms']
+tags: ['time-picker', 'forms']
 ---
 
-import PickerStyleExamples from '../../../../components/showcase/PickerStyleExamples.astro';
+import PickerExample from '../../../../components/showcase/PickerExample.astro';
 
-# Time Picker
+<PickerExample title="TimePicker" options={{
+  mode: 'time',
+  label: 'Opening time',
+  input: { id: 'opening', placeholder: 'Select time' },
+  defaultValue: '09:30:00',
+  showNow: true,
+  allowClear: true,
+}} />
 
-Use `data-mode="time"` on `.dm-datetime-picker` for a clock field. The panel displays hour, minute, and second columns. Add `data-range` for two fields with one border.
+Type a time or use the clock columns. **Now** fills in the current time. **Apply** confirms the `HH:mm:ss` value.
 
-```css
-@import "@duskmoon-dev/core/base.css";
-@import "@duskmoon-dev/core/themes/sunshine";
-@import "@duskmoon-dev/core/components/time-picker.css";
-```
-
-The component stylesheet includes the shared picker and button rules. The full Core stylesheet already includes these rules. The examples show static field, panel, and validation layouts. The picker controller handles time formatting, validation, and Apply, with `HH:mm:ss` values.
-
-<PickerStyleExamples mode="time" />
-
-[Date Picker](/duskmoonui/docs/en/components/date-picker/) · [Segmented Time Input](/duskmoonui/docs/en/components/time-input/)
+[Time Range Picker](/duskmoonui/docs/en/components/time-range-picker/)

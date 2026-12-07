@@ -1,0 +1,24 @@
+---
+title: Time Range Picker
+description: Choose an opening and closing time with one clock panel.
+category: components
+published: true
+tags: ['time-range-picker', 'forms']
+---
+
+import PickerExample from '../../../../components/showcase/PickerExample.astro';
+
+<PickerExample title="TimePicker.RangePicker" options={{
+  mode: 'time',
+  range: true,
+  label: 'Opening hours',
+  startInput: { id: 'opening', label: 'Opening time', placeholder: 'Opening time' },
+  endInput: { id: 'closing', label: 'Closing time', placeholder: 'Closing time' },
+  separator: '-',
+  defaultValue: ['09:30:00', '17:00:00'],
+  allowClear: true,
+}} />
+
+Select **Start** or **End** to edit its clock columns. **Apply** confirms both `HH:mm:ss` values together. The closing time must be on or after the opening time.
+
+[Time Picker](/duskmoonui/docs/en/components/time-picker/)

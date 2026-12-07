@@ -59,7 +59,7 @@ const showcaseId = `showcase-${Math.random().toString(36).substring(2, 9)}`;
     class="showcase-preview"
     hidden={showCode && defaultTab !== 'preview'}
   >
-    <Fragment set:html={code} />
+    <slot name="preview"><Fragment set:html={code} /></slot>
   </div>
 
   {showCode && (

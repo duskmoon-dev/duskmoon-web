@@ -1,0 +1,26 @@
+---
+title: Date and Time Range Picker
+description: Choose two local dates and times, or start with a quick range.
+category: components
+published: true
+tags: ['date-time-range-picker', 'forms']
+---
+
+import PickerExample from '../../../../components/showcase/PickerExample.astro';
+
+<PickerExample title="DateTimeRangePicker" options={{
+  range: true,
+  label: 'Activity range',
+  startInput: { id: 'activity-start', name: 'start' },
+  endInput: { id: 'activity-end', name: 'end' },
+  presets: [
+    ...[100, 30, 15, 7, 3].map(days => ({ label: `${days} days`, value: { days } })),
+    { label: 'Yesterday', value: { days: 1, daysAgo: 1 } },
+    { label: 'Today', value: { days: 1 } },
+  ],
+  allowClear: true,
+}} />
+
+Edit **Start** and **End** with the calendar and clock, or choose a preset such as **Today** to fill both endpoints. **Apply** confirms the two local `YYYY-MM-DDTHH:mm:ss` values. **Cancel** discards the draft.
+
+[Date and Time Picker](/duskmoonui/docs/en/components/date-time-picker/)
