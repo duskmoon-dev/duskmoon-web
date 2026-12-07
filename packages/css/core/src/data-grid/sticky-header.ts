@@ -23,16 +23,29 @@ export function attachDataGridStickyHeader(grid: HTMLElement, siteHeader?: HTMLE
   const onScroll = (event: Event) => {
     if (event.target === doc || (event.target instanceof Element && event.target.contains(grid))) schedule();
   };
-  const resize = new ResizeObserver(schedule);
-  for (const element of [grid, viewport, head, siteHeader]) if (element) resize.observe(element);
+  const measureBodyStart = () => {
+    // A sticky pager can travel within the rows, below the toolbar and column headers.
+    const zoom = grid.currentCSSZoom || 1;
+    const viewportTop = (viewport.getBoundingClientRect().top - grid.getBoundingClientRect().top) / zoom;
+    const bodyStart = viewportTop - grid.clientTop + viewport.clientTop + head.offsetHeight;
+    grid.style.setProperty('--dm-data-grid-body-start', `${bodyStart}px`);
+  };
+  const resize = new ResizeObserver(() => {
+    measureBodyStart();
+    schedule();
+  });
+  const toolbar = grid.querySelector('.data-grid-toolbar');
+  for (const element of [grid, toolbar, viewport, head, siteHeader]) if (element) resize.observe(element);
   doc.addEventListener('scroll', onScroll, { capture: true, passive: true });
   win.addEventListener('resize', schedule);
+  measureBodyStart();
   update();
   return () => {
     doc.removeEventListener('scroll', onScroll, true);
     win.removeEventListener('resize', schedule);
     resize.disconnect();
     win.cancelAnimationFrame(frame);
+    grid.style.removeProperty('--dm-data-grid-body-start');
     head.style.removeProperty('--dm-data-grid-header-offset');
   };
 }

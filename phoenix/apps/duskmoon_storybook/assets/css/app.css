@@ -86,6 +86,24 @@
   }
 }
 
+/* Each table owns its horizontal scrolling. Keep the document as the pager's scrollport. */
+#demo-content:has(.data-grid-demo) {
+  overflow-x: clip;
+  --dm-data-grid-sticky-top: 4rem; /* Height of the sticky Storybook app bar. */
+}
+
+/* Reserve the toolbar and thead in the pager's sticky margin without adding space after the rows. */
+.data-grid-demo .data-grid > :has(+ .data-grid-pagination) {
+  margin-block-end: calc(-1 * var(--dm-data-grid-body-start, 0px));
+}
+.data-grid-demo .data-grid > .data-grid-pagination {
+  margin-block-start: var(--dm-data-grid-body-start, 0px);
+  position: sticky;
+  inset-block-end: var(--dm-data-grid-sticky-bottom, 0px);
+  z-index: 12;
+  background-color: var(--color-surface);
+}
+
 .order-grid-examples {
   max-inline-size: 65rem;
   line-height: 1.6;

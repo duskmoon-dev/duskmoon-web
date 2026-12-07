@@ -111,7 +111,7 @@ defmodule DuskmoonStorybookWeb.Components.DataGridLive do
 
     ~H"""
     <section
-      class="w-full min-w-0 px-3 py-5 sm:px-6 lg:px-8"
+      class="data-grid-demo w-full min-w-0 px-3 py-5 sm:px-6 lg:px-8"
       aria-labelledby="data-grid-heading"
     >
       <h1 id="data-grid-heading" class="mb-6 text-3xl font-bold tracking-tight sm:text-4xl">

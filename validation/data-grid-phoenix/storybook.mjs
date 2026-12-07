@@ -9,6 +9,64 @@ if (!origin)
 
 const ordersPath = "/components/data-display/data-grid";
 
+async function verifyStickyGridEdges(browser) {
+  const page = await browser.newPage({ viewport: { width: 1200, height: 400 } });
+  try {
+    await page.goto(new URL(ordersPath, origin).href);
+    for (const id of ["orders-refreshing", "orders-ledger"]) {
+      const grid = page.locator(`[data-grid-id="${id}"]`);
+      const viewport = grid.locator(".data-grid-viewport");
+      // Stop with just the toolbar visible, then with half of the header visible.
+      for (const fraction of [-0.5, 0.5]) {
+        await viewport.evaluate((element, fraction) => {
+          const head = element.querySelector("thead");
+          window.scrollBy({
+            top: element.getBoundingClientRect().top + fraction * head.offsetHeight - innerHeight,
+            behavior: "instant",
+          });
+        }, fraction);
+        await expect.poll(() =>
+          grid.evaluate((element) => {
+            const header = element.querySelector("thead").getBoundingClientRect();
+            const pager = element.querySelector(".data-grid-pagination").getBoundingClientRect();
+            return pager.top - header.bottom;
+          }),
+        ).toBeGreaterThanOrEqual(-1);
+      }
+      await viewport.evaluate((element) => {
+        const appbar = document.querySelector(".storybook-appbar");
+        window.scrollBy({
+          top:
+            element.getBoundingClientRect().top -
+            appbar.getBoundingClientRect().bottom + 70,
+          behavior: "instant",
+        });
+      });
+      const edges = () =>
+        grid.evaluate((element) => {
+          const header = element.querySelector("thead").getBoundingClientRect();
+          const pager = element.querySelector(".data-grid-pagination").getBoundingClientRect();
+          const appbar = document.querySelector(".storybook-appbar").getBoundingClientRect();
+          return {
+            headerGap: Math.round(header.top - appbar.bottom),
+            pagerGap: Math.round(innerHeight - pager.bottom),
+          };
+        });
+      await expect.poll(edges).toEqual({ headerGap: 0, pagerGap: 0 });
+      if (id === "orders-ledger") {
+        const distance = await viewport.evaluate((element) => {
+          element.scrollTop = 150;
+          return element.scrollTop;
+        });
+        assert(distance > 0);
+        await expect.poll(edges).toEqual({ headerGap: 0, pagerGap: 0 });
+      }
+    }
+  } finally {
+    await page.close();
+  }
+}
+
 async function verifyOrderActions(page, grid) {
   const viewport = grid.getByRole("region", { name: "Table viewport" });
   const order = viewport.getByRole("columnheader", {
@@ -714,6 +772,7 @@ for (const engine of [chromium, firefox]) {
       : {},
   );
   try {
+    await verifyStickyGridEdges(browser);
     await verifySidebarParity(browser);
     console.log(
       engine.name(),
