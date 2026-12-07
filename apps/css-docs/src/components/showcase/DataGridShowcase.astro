@@ -1,0 +1,50 @@
+---
+import ComponentShowcase from './ComponentShowcase.astro';
+import DataGridOrderDialog from './DataGridOrderDialog.astro';
+
+interface Props {
+  title: string;
+  renderCode: (pagination: string) => string;
+  otherPages: { number: number; rows: string }[];
+}
+
+const { title, renderCode, otherPages } = Astro.props;
+const code = renderCode(await Astro.slots.render('default'));
+---
+
+<ComponentShowcase {title} {code} />
+{otherPages.map(page => (
+  <template data-grid-order-page={page.number}>
+    <table><tbody set:html={page.rows} /></table>
+  </template>
+))}
+<DataGridOrderDialog />
+
+<script>
+  import { attachDataGridHints } from '@duskmoon-dev/core/data-grid/hints';
+  import { attachDataGridStickyHeader } from '@duskmoon-dev/core/data-grid/sticky-header';
+  import { initDataGridPinning } from './data-grid-pinning';
+  import { initGridOrders } from './data-grid-orders';
+  import { initOrderRowActions } from './data-grid-order-actions';
+
+  const siteHeader = document.querySelector<HTMLElement>('.docs-header');
+  const detachHeaders = Array.from(document.querySelectorAll<HTMLElement>('.data-grid'), example =>
+    attachDataGridStickyHeader(example, siteHeader));
+  document.addEventListener('astro:before-swap', () => detachHeaders.forEach(detach => detach()), { once: true });
+  import { initDataGridToolbar } from './data-grid-toolbar';
+
+  const gridSelector = '[data-grid-id="core-orders"]';
+  const grid = document.querySelector<HTMLElement>(gridSelector);
+  if (grid) document.addEventListener('astro:before-swap', attachDataGridHints(grid), { once: true });
+  if (grid) initOrderRowActions(grid, initGridOrders(grid, initDataGridPinning(grid)));
+
+  grid?.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('button[aria-disabled="true"]')) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }, true);
+
+  if (grid) initDataGridToolbar(grid);
+
+</script>

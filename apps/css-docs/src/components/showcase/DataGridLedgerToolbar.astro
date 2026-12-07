@@ -1,0 +1,150 @@
+---
+import { actionAnchor, iconButton } from './data-grid-icon-button';
+
+interface Props {
+  icons: Record<string, string>;
+  columns: { name: string; width?: string; pin?: 'left' | 'right' }[];
+}
+const { icons, columns } = Astro.props;
+const gridId = 'order-ledger';
+const button = (options: Parameters<typeof iconButton>[0]) => iconButton(options, gridId);
+const actions = [
+  { key: 'edit', label: 'Edit selected orders', description: 'Select one or more orders to update their details.', glyph: icons.edit, variant: 'btn-ghost', requiresSelection: true, primary: false, danger: false },
+  { key: 'delete', label: 'Delete selected orders', description: 'Select one or more orders to remove them from the ledger.', glyph: icons.delete, variant: 'btn-ghost btn-error', requiresSelection: true, primary: false, danger: true },
+  { key: 'add', label: 'Add order', description: 'Create a new order in the ledger.', glyph: icons.add, variant: 'btn-primary', requiresSelection: false, primary: true, danger: false },
+];
+---
+
+<div class="data-grid-toolbar">
+  <div class="data-grid-toolbar-query">
+    <Fragment set:html={button({ label: 'Query details', description: 'View the active filters and sort order.', glyph: icons.info, classes: 'btn btn-sm btn-square btn-ghost', attributes: 'aria-haspopup="dialog" popovertarget="order-ledger-details"' })} />
+    <section id="order-ledger-details" class="popover popover-bottom data-grid-query-popover" style="position-anchor: --order-ledger-query-details" popover="auto" role="dialog" aria-label="Query details">
+      <div class="data-grid-query-details">
+        <strong>Query details</strong>
+        <ul class="data-grid-query-sort" data-ledger-query-info><li>No filters or sorting applied.</li></ul>
+      </div>
+    </section>
+    <div class="popover-wrapper data-grid-search-box" style="anchor-name: --order-ledger-search">
+      <div class="data-grid-search">
+        <span class="input-affix-wrapper">
+          <span class="input-prefix" set:html={icons.search} />
+          <input class="input" type="search" name="keyword" data-ledger-search placeholder="Search" aria-label="Search orders" />
+        </span>
+      </div>
+      <Fragment set:html={button({ label: 'Advanced search', description: 'Filter orders by keyword, customer, amount, or date placed.', glyph: icons.filters, classes: 'btn btn-sm btn-square data-grid-advanced-search-trigger', attributes: 'aria-haspopup="dialog" popovertarget="order-ledger-advanced"' })} />
+      <section id="order-ledger-advanced" class="popover popover-bottom data-grid-advanced-search-popover" style="position-anchor: --order-ledger-search" popover="auto" role="dialog" aria-label="Advanced search">
+        <form class="data-grid-advanced-search" data-ledger-advanced-form>
+          <strong class="popover-title">Advanced search</strong>
+          <div class="data-grid-advanced-search-fields">
+            <label class="data-grid-advanced-search-keyword"><span>Keywords</span><input class="input input-sm" type="search" name="advanced-keyword" /></label>
+            <label class="data-grid-advanced-search-keyword"><span>Customer</span><input class="input input-sm" name="customer" /></label>
+            <div class="data-grid-advanced-search-field">
+              <span class="data-grid-advanced-search-label">Amount</span>
+              <div class="data-grid-advanced-search-field-controls"><div class="data-grid-advanced-search-condition">
+                <label class="data-grid-filter-value"><input class="input input-sm" type="number" name="min-amount" aria-label="Minimum amount" placeholder="Minimum" min="0" step="0.01" /></label>
+                <label class="data-grid-filter-value"><input class="input input-sm" type="number" name="max-amount" aria-label="Maximum amount" placeholder="Maximum" min="0" step="0.01" /></label>
+              </div></div>
+            </div>
+            <div class="data-grid-advanced-search-field" role="group" aria-labelledby="order-ledger-placed-label">
+              <span id="order-ledger-placed-label" class="data-grid-advanced-search-label">Placed</span>
+              <div class="data-grid-advanced-search-field-controls" data-ledger-placed-picker></div>
+            </div>
+          </div>
+          <div class="data-grid-advanced-search-actions">
+            <button class="btn btn-sm btn-text" type="button" popovertarget="order-ledger-advanced" popovertargetaction="hide">Cancel</button>
+            <button class="btn btn-sm btn-primary" type="submit">Search</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+  <div class="data-grid-toolbar-settings">
+    <div class="data-grid-toolbar-actions" role="group" aria-label="Order actions">
+      <Fragment set:html={button({ label: 'More actions', description: 'Show order actions that do not fit in the toolbar.', glyph: icons.more, classes: 'btn btn-xs btn-square btn-ghost data-grid-actions-overflow-trigger', attributes: 'data-grid-actions-overflow-trigger hidden aria-haspopup="dialog" popovertarget="order-ledger-more-menu"' })} />
+      <div id="order-ledger-more-menu" class="popover popover-top popover-end data-grid-actions-overflow-menu" popover="auto" role="dialog" aria-label="More order actions" data-grid-actions-overflow-menu style="position-anchor: --order-ledger-more-actions">
+        {actions.filter(action => !action.primary).map(action => (
+          <button type="button" class:list={['data-grid-actions-menu-item', action.danger && 'data-grid-actions-menu-item-danger']} data-grid-overflow-item={action.key} data-ledger-action={action.key} data-grid-requires-selection aria-disabled="true" style={`anchor-name: --${actionAnchor(action.label, gridId)}`} hidden>
+            <Fragment set:html={action.glyph} />
+            <span><span class="data-grid-actions-menu-label">{action.label}</span><span class="data-grid-actions-menu-description">{action.description}</span></span>
+          </button>
+        ))}
+      </div>
+      {actions.map(action => <Fragment set:html={button({ ...action, classes: `btn btn-xs btn-square ${action.variant}`, attributes: `data-grid-toolbar-action data-grid-action-key="${action.key}" data-ledger-action="${action.key}"${action.primary ? ' data-grid-action-primary' : ''}${action.requiresSelection ? ' data-grid-requires-selection aria-disabled="true"' : ''}` })} />)}
+    </div>
+    <span class="data-grid-toolbar-separator" aria-hidden="true"></span>
+    <Fragment set:html={button({ label: 'Grid settings', description: 'Adjust row density, text size, and column layout.', glyph: icons.settings, classes: 'btn btn-square btn-ghost data-grid-settings-trigger', attributes: 'aria-haspopup="dialog" commandfor="order-ledger-settings" command="show-modal"' })} />
+  </div>
+</div>
+
+<dialog class="modal modal-scrollable data-grid-settings-dialog" id="order-ledger-settings" aria-labelledby="order-ledger-settings-title">
+  <form class="modal-box data-grid-settings-box" data-ledger-settings-form>
+    <header class="modal-header"><h3 class="modal-title" id="order-ledger-settings-title">Grid settings</h3></header>
+    <div class="modal-body">
+      <section class="data-grid-settings-section" aria-labelledby="order-ledger-display-title">
+        <h3 id="order-ledger-display-title">Display</h3>
+        <div class="data-grid-settings-display">
+          <label class="data-grid-field"><span>Density</span><select class="select select-sm select-outlined" name="density">
+            <option value="compact" selected>Compact</option><option value="default">Default</option><option value="comfortable">Comfortable</option>
+          </select></label>
+          <label class="data-grid-field"><span>Font size</span><select class="select select-sm select-outlined" name="font-size">
+            <option value="12">12 px</option><option value="13" selected>13 px</option><option value="14">14 px</option>
+          </select></label>
+          <label class="checkbox-label data-grid-multi-sort"><input class="checkbox checkbox-sm" name="multi-sort" type="checkbox" /><span>Multi-column sorting</span></label>
+        </div>
+      </section>
+      <section class="data-grid-settings-section data-grid-settings-columns" aria-labelledby="order-ledger-columns-title">
+        <h3 id="order-ledger-columns-title">Columns</h3>
+        <div class="data-grid-columns">
+          <input class="input input-sm" type="search" name="find-columns" data-ledger-find-columns aria-label="Find columns" placeholder="Find columns" />
+          <div class="data-grid-column-setting-headings" aria-hidden="true"><span>Column</span><span>Width (px)</span><span>Pin</span></div>
+          {columns.map(column => (
+            <div class="data-grid-column-setting" data-ledger-column-setting={column.name}>
+              <div class="data-grid-column-setting-name"><label class="checkbox-label data-grid-column-setting-visibility">
+                <input class="checkbox checkbox-sm" name={`visible-${column.name}`} type="checkbox" data-ledger-visible={column.name} checked /><span>{column.name}</span>
+              </label></div>
+              <label class="data-grid-column-setting-width"><span>Width (px)</span><input class="input input-sm" type="number" name={`width-${column.name}`} data-ledger-width={column.name} aria-label={`Width of ${column.name}`} min="40" step="1" /></label>
+              <label class="data-grid-column-setting-pin"><span>Pin</span><select class="select select-sm select-outlined" name={`pin-${column.name}`} data-grid-pin-column={column.name} aria-label={`Pin ${column.name}`}>
+                <option value="none" selected={!column.pin}>Unpinned</option><option value="left" selected={column.pin === 'left'}>Left</option><option value="right" selected={column.pin === 'right'}>Right</option>
+              </select></label>
+            </div>
+          ))}
+          <p data-ledger-no-columns hidden>No columns match this name.</p>
+        </div>
+      </section>
+    </div>
+    <footer class="modal-footer"><div class="data-grid-settings-actions">
+      <button class="btn btn-sm btn-outlined" type="reset" data-ledger-reset-settings>Reset view</button>
+      <button class="btn btn-sm btn-primary" type="button" commandfor="order-ledger-settings" command="close" autofocus>Done</button>
+    </div></footer>
+  </form>
+</dialog>
+
+<script>
+  import { initDataGridToolbar } from './data-grid-toolbar';
+
+  const grid = document.querySelector<HTMLElement>('[data-grid-id="order-ledger"]');
+  if (grid) {
+    initDataGridToolbar(grid);
+    const search = grid.querySelector<HTMLInputElement>('[data-ledger-find-columns]')!;
+    const rows = Array.from(grid.querySelectorAll<HTMLElement>('[data-ledger-column-setting]'));
+    const empty = grid.querySelector<HTMLElement>('[data-ledger-no-columns]')!;
+    const filterColumns = () => {
+      const query = search.value.trim().toLocaleLowerCase();
+      for (const row of rows) row.hidden = !row.dataset.ledgerColumnSetting!.toLocaleLowerCase().includes(query);
+      empty.hidden = rows.some(row => !row.hidden);
+    };
+    search.addEventListener('input', filterColumns);
+    search.form?.addEventListener('reset', () => requestAnimationFrame(filterColumns));
+  }
+</script>
+
+<style>
+  [data-ledger-placed-picker] { flex-basis: 19rem; }
+  [data-ledger-column-setting][hidden], [data-ledger-no-columns][hidden] { display: none; }
+  @container (min-width: 32rem) {
+    #order-ledger-settings :is(.data-grid-column-setting-headings, .data-grid-column-setting) {
+      grid-template-columns: minmax(0, 1fr) 6rem 8rem;
+    }
+    #order-ledger-settings .data-grid-column-setting-headings > :last-child { text-align: start; }
+  }
+</style>

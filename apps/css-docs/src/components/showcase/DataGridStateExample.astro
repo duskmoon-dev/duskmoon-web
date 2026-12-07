@@ -1,0 +1,89 @@
+---
+import DataGridPaginationExample, { type Props as PaginationProps } from './DataGridPaginationExample.astro';
+
+import DataGridExampleRows, { type Order } from './DataGridExampleRows.astro';
+
+type Props =
+  | { state: 'initial'; pageSize: number; icons: PaginationProps['icons'] }
+  | ({ state: 'refreshing'; orders: Order[]; editIcon: string; progress: string } & Pick<PaginationProps, 'page' | 'icons'>)
+  | { state: 'empty' | 'error'; message: string };
+
+const props = Astro.props;
+const { state } = props;
+const busy = state === 'initial' || state === 'refreshing';
+const skeletonWidths = [74, 56, 85, 64, 70];
+const expectedRows = props.state === 'initial'
+  ? props.pageSize
+  : 0;
+const label = { initial: 'Loading orders', refreshing: 'Refreshing orders', empty: 'Empty orders', error: 'Order load error' }[state];
+---
+
+<section class="data-grid table-font-13" data-grid-id={`orders-${state}`} data-refreshing={state === 'refreshing' ? '' : undefined} aria-label={label}>
+  <div class="data-grid-toolbar"><strong>Orders</strong></div>
+  {props.state === 'refreshing' && <Fragment set:html={props.progress} />}
+  <div class="data-grid-viewport" role="region" aria-label="Order columns" tabindex="0">
+    <table class="table" aria-label={label} aria-busy={busy || undefined}>
+      <thead>
+        <tr>
+          <th class="data-grid-selection-cell" scope="col"><input class="checkbox checkbox-sm" type="checkbox" aria-label="Select all orders" disabled /></th>
+          <th scope="col">Order</th>
+          <th scope="col">Customer</th>
+          <th scope="col" class="table-numeric">Amount</th>
+          <th scope="col" class="data-grid-actions-cell">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {Array.from({ length: expectedRows }, (_, index) => (
+          <tr aria-hidden="true">
+            <td><div class="skeleton" style="width: 1rem; height: 1rem; margin-inline: auto"></div></td>
+            <td><div class="skeleton skeleton-sm" style="width: 65%"></div></td>
+            <td><div class="skeleton skeleton-sm" style={`width: ${skeletonWidths[index % skeletonWidths.length]}%`}></div></td>
+            <td><div class="skeleton skeleton-sm" style="width: 55%; margin-inline-start: auto"></div></td>
+            <td><div class="skeleton" style="width: 1.5rem; height: 1rem; margin-inline: auto"></div></td>
+          </tr>
+        ))}
+        {props.state === 'refreshing' && <DataGridExampleRows orders={props.orders} editIcon={props.editIcon} />}
+      </tbody>
+    </table>
+  </div>
+  {(props.state === 'empty' || props.state === 'error') && (
+    <div class:list={['data-grid-state', { 'data-grid-state-error': state === 'error' }]}>
+      <svg aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        {state === 'empty' ? (
+          <>
+            <path d="m9 37 9-18h28l9 18v12a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3Z" fill="currentColor" fill-opacity=".08" />
+            <path d="M9 37h14l3 5h12l3-5h14M25 26h14M23 32h18M32 8v4m-10-2 2 4m18-4-2 4" />
+          </>
+        ) : (
+          <>
+            <path d="M14 10h25l9 9v15m-12 18H17a3 3 0 0 1-3-3Z" fill="currentColor" fill-opacity=".07" />
+            <path d="M38 10v10h10M21 26h16M21 33h12M21 40h7" />
+            <circle cx="46" cy="45" r="12" fill="var(--color-surface)" />
+            <path d="M46 38v8" /><circle cx="46" cy="51" r="1.4" fill="currentColor" stroke="none" />
+          </>
+        )}
+      </svg>
+      <p role="status">{props.message}</p>
+      <slot />
+    </div>
+  )}
+  {state === 'initial' && <span class="sr-only" role="status">Loading orders…</span>}
+  {props.state === 'initial' && <DataGridPaginationExample gridId="orders-initial" page={{ number: 1, size: props.pageSize }} icons={props.icons} />}
+  {props.state === 'refreshing' && (
+    <DataGridPaginationExample gridId="orders-refreshing" refreshDisabled page={props.page} icons={props.icons} selected={props.orders.filter(order => order.selected).length} />
+  )}
+</section>
+
+<script>
+  import { initOrderPagination } from './data-grid-pagination';
+
+  const grid = document.querySelector<HTMLElement>('[data-grid-id="orders-refreshing"]');
+  const cache = document.querySelector<HTMLTemplateElement>('#refreshing-order-rows');
+  if (grid && cache) {
+    const rows = Array.from(cache.content.querySelectorAll('tr'), row => row.cloneNode(true));
+    const body = grid.querySelector('tbody')!;
+    initOrderPagination(grid, () => rows.length, (offset, size) => {
+      body.replaceChildren(...rows.slice(offset, offset + size));
+    });
+  }
+</script>

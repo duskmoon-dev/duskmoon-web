@@ -1,16 +1,19 @@
 ---
 import CodeBlock from './CodeBlock.astro';
+import { format } from 'prettier';
 
 interface Props {
   title: string;
   description?: string;
-  code: string;
+  code?: string;
+  language?: string;
   showCode?: boolean;
   defaultTab?: 'preview' | 'code';
   allowOverflow?: boolean;
 }
 
-const { title, description, code, showCode = true, defaultTab = 'preview', allowOverflow = false } = Astro.props;
+const { title, description, language = 'html', showCode = true, defaultTab = 'preview', allowOverflow = false } = Astro.props;
+const code = Astro.props.code ?? await format(await Astro.slots.render('default'), { parser: 'html', printWidth: 100 });
 
 // Generate unique ID for ARIA linking
 const showcaseId = `showcase-${Math.random().toString(36).substring(2, 9)}`;
@@ -71,7 +74,7 @@ const showcaseId = `showcase-${Math.random().toString(36).substring(2, 9)}`;
       class="showcase-code"
       hidden={defaultTab !== 'code'}
     >
-      <CodeBlock code={code} language="html" />
+      <CodeBlock code={code} language={language} />
     </div>
   )}
 </div>
@@ -79,10 +82,10 @@ const showcaseId = `showcase-${Math.random().toString(36).substring(2, 9)}`;
 <style>
   .component-showcase {
     margin: 2rem 0;
-    border: 1px solid var(--border, #e5e7eb);
+    border: 1px solid var(--color-outline-variant, #e5e7eb);
     border-radius: 0.5rem;
     overflow: hidden;
-    background: var(--surface, #ffffff);
+    background: var(--color-surface-container, #ffffff);
   }
 
   .component-showcase[data-allow-overflow] { overflow: visible; }
@@ -97,8 +100,8 @@ const showcaseId = `showcase-${Math.random().toString(36).substring(2, 9)}`;
 
   .showcase-header {
     padding: 1rem 1.5rem;
-    border-bottom: 1px solid var(--border, #e5e7eb);
-    background: var(--surface-variant, #f9fafb);
+    border-bottom: 1px solid var(--color-outline-variant, #e5e7eb);
+    background: var(--color-surface-variant, #f9fafb);
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -115,12 +118,12 @@ const showcaseId = `showcase-${Math.random().toString(36).substring(2, 9)}`;
     margin: 0;
     font-size: 1.125rem;
     font-weight: 600;
-    color: var(--foreground, #1f2937);
+    color: var(--color-on-surface, #1f2937);
   }
 
   .showcase-description {
     margin: 0.5rem 0 0;
-    color: var(--foreground-muted, #6b7280);
+    color: var(--color-on-surface-variant, #6b7280);
     font-size: 0.9rem;
   }
 
@@ -128,17 +131,17 @@ const showcaseId = `showcase-${Math.random().toString(36).substring(2, 9)}`;
   .showcase-tabs {
     display: flex;
     gap: 0.25rem;
-    background: var(--surface, #ffffff);
+    background: var(--color-surface-container, #ffffff);
     padding: 0.25rem;
     border-radius: 0.5rem;
-    border: 1px solid var(--border, #e5e7eb);
+    border: 1px solid var(--color-outline-variant, #e5e7eb);
   }
 
   .showcase-tab {
     padding: 0.5rem 1rem;
     font-size: 0.875rem;
     font-weight: 500;
-    color: var(--foreground-muted, #6b7280);
+    color: var(--color-on-surface-variant, #6b7280);
     background: transparent;
     border: none;
     border-radius: 0.375rem;
@@ -149,24 +152,24 @@ const showcaseId = `showcase-${Math.random().toString(36).substring(2, 9)}`;
   }
 
   .showcase-tab:hover {
-    color: var(--foreground, #1f2937);
-    background: var(--surface-variant, #f3f4f6);
+    color: var(--color-on-surface, #1f2937);
+    background: var(--color-surface-variant, #f3f4f6);
   }
 
   .showcase-tab:focus-visible {
-    outline: 2px solid var(--primary, #3b82f6);
+    outline: 2px solid var(--color-primary, #3b82f6);
     outline-offset: 2px;
   }
 
   .showcase-tab[aria-selected="true"] {
-    color: var(--primary, #3b82f6);
-    background: var(--primary-container, #dbeafe);
+    color: var(--color-primary, #3b82f6);
+    background: var(--color-primary-container, #dbeafe);
   }
 
   /* Panel styles */
   .showcase-preview {
     padding: 2rem;
-    background: var(--background, #ffffff);
+    background: var(--color-base-100, #ffffff);
     min-height: 200px;
     display: flex;
     align-items: center;
@@ -176,7 +179,14 @@ const showcaseId = `showcase-${Math.random().toString(36).substring(2, 9)}`;
   }
 
   .showcase-code {
-    background: var(--surface, #f9fafb);
+    background: var(--color-surface-container, #f9fafb);
+  }
+
+  .showcase-code :global(.shiki span) {
+    color: var(--shiki-light, inherit);
+  }
+  :global([data-theme="moonlight"]) .showcase-code :global(.shiki span) {
+    color: var(--shiki-dark, inherit);
   }
 
   /* Hidden panel - using hidden attribute */
@@ -191,7 +201,7 @@ const showcaseId = `showcase-${Math.random().toString(36).substring(2, 9)}`;
       display: block !important;
     }
     .component-showcase:not([data-enhanced]) .showcase-preview {
-      border-bottom: 1px solid var(--border, #e5e7eb);
+      border-bottom: 1px solid var(--color-outline-variant, #e5e7eb);
     }
   }
 

@@ -7,12 +7,21 @@ published: true
 tags: ['data-grid', 'table', 'pagination', 'components']
 ---
 
+import DataGridShowcase from '../../../../components/showcase/DataGridShowcase.astro';
 import ComponentShowcase from '../../../../components/showcase/ComponentShowcase.astro';
+import DataGridStateExample from '../../../../components/showcase/DataGridStateExample.astro';
+import DataGridExampleRows from '../../../../components/showcase/DataGridExampleRows.astro';
+import DataGridEmptyOrder from '../../../../components/showcase/DataGridEmptyOrder.astro';
+import DataGridPaginationExample from '../../../../components/showcase/DataGridPaginationExample.astro';
+import { actionAnchor, iconButton } from '../../../../components/showcase/data-grid-icon-button';
+import WideOrdersGrid from '../../../../components/showcase/WideOrdersGrid.astro';
 
 export const icon = (path, size = 16) =>
   `<svg aria-hidden="true" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="${path}" /></svg>`;
 
 export const icons = {
+  add: icon('M12 5v14M5 12h14', 14),
+  more: '<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><circle cx="4" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="20" cy="12" r="2"/></svg>',
   search: icon('M21 21l-4.3-4.3M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z'),
   filters: icon('M3 6h9m5 0h4M3 12h2m5 0h11M3 18h10m5 0h3M14 3v6M7 9v6m8 0v6'),
   info: icon('M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v6m0-10v1'),
@@ -25,36 +34,92 @@ export const icons = {
   down: icon('m6 9 6 6 6-6', 12),
   size: icon('m12 3 9 5-9 5-9-5 9-5Zm9 9-9 5-9-5m18 4-9 5-9-5', 14),
   jump: icon('M3 12h13m-5-5 5 5-5 5m8-13v16', 14),
+  refresh: icon('M20 7v5h-5M4 17v-5h5M6.1 7a7 7 0 0 1 11.5-2l2.4 2M4 17l2.4 2A7 7 0 0 0 17.9 17', 14),
 };
 
-export const orders = [
+export const customers = ['Ava Martin', 'Liam Wilson', 'Sofia Rossi', 'Noah Williams', 'Maya Singh', 'Leo García', 'Mei Wong', 'Amir Hassan', 'Nora Hansen', 'Luca Costa'];
+
+export const allOrders = [
+  ...Array.from({ length: 10 }, (_, index) => ({
+    id: 1001 + index, customer: customers[index], amount: (300 - index * 10).toFixed(2), paid: index % 3 !== 0,
+  })),
   { id: 1048, customer: 'Kim Park', amount: '160.00', paid: true },
+  { id: 1041, customer: 'Maya Singh', amount: '150.00', paid: false },
+  { id: 1042, customer: 'Noah Williams', amount: '130.00', paid: true },
   { id: 1050, customer: 'Sam Patel', amount: '112.00', paid: true },
+  { id: 1043, customer: 'Olivia Brown', amount: '100.00', paid: true },
   { id: 1047, customer: 'Béla Nagy', amount: '94.00', paid: false, selected: true },
+  { id: 1044, customer: 'Leo García', amount: '80.00', paid: false },
   { id: 1046, customer: 'Ana Reyes', amount: '72.00', paid: true },
+  { id: 1045, customer: 'Mei Wong', amount: '50.00', paid: true },
   { id: 1049, customer: 'Lin Chen', amount: '37.00', paid: false },
-];
+  ...Array.from({ length: 30 }, (_, index) => ({
+    id: 1011 + index, customer: customers[index % customers.length], amount: (35 - index * 0.75).toFixed(2), paid: index % 3 !== 0,
+  })),
+].sort((first, second) => Number(second.amount) - Number(first.amount));
+
+export const page = { number: 2, size: 10, total: allOrders.length };
+export const pageCount = Math.ceil(page.total / page.size);
+export const offset = (page.number - 1) * page.size;
+export const orders = allOrders.slice(offset, offset + page.size);
+
+export const refreshProgress = `<div class="progress progress-indeterminate data-grid-refresh-progress" role="progressbar" aria-label="Refreshing orders">
+    <div class="progress-bar"></div>
+  </div>`;
 
 export const rowActions = [
-  ['Open', icons.open],
-  ['Edit', icons.edit],
-  ['Delete', icons.delete],
+  { label: 'Open', glyph: icons.open, description: 'View the customer, amount, and payment status.' },
+  { label: 'Edit', glyph: icons.edit, description: 'Change the details of this order.' },
+  { label: 'Delete', glyph: icons.delete, description: 'Remove this order from the list.', danger: true },
 ];
 
+export const toolbarActions = [
+  { key: 'edit', label: 'Edit selected orders', description: 'Select one or more orders to update their details.', glyph: icons.edit, variant: 'btn-ghost', requiresSelection: true },
+  { key: 'delete', label: 'Delete selected orders', description: 'Select one or more orders to remove them from the list.', glyph: icons.delete, variant: 'btn-ghost btn-error', requiresSelection: true, danger: true },
+  { key: 'add', label: 'Add order', description: 'Create a new order.', glyph: icons.add, variant: 'btn-primary', primary: true },
+];
+
+export const renderOrder = ({ id, customer, amount, paid, selected }) => `<tr data-row-id="${id}" data-order-amount="${amount}" data-order-paid="${paid}"${selected ? ' class="table-row-selected"' : ''}>
+  <td data-grid-column="select" class="data-grid-selection-cell table-pin-left">
+    <input class="checkbox checkbox-sm" type="checkbox" name="selected-order" value="${id}" aria-label="Select order ${id}"${selected ? ' checked' : ''} />
+  </td>
+  <td data-grid-column="Order" class="table-pin-left" data-pin-edge style="--dm-table-pin-offset: 2.5rem">#${id}</td>
+  <td data-grid-column="Customer">${customer}</td>
+  <td data-grid-column="Amount" class="table-numeric">$${amount}</td>
+  <td data-grid-column="Payment"><span class="badge badge-sm badge-soft ${paid ? 'badge-success' : 'badge-neutral'}">${paid ? 'Paid' : 'Unpaid'}</span></td>
+  <td data-grid-column="actions" class="data-grid-actions-cell table-pin-right" data-pin-edge>
+    <div class="data-grid-row-actions">
+      ${rowActions.map(action => iconButton({ ...action, label: `${action.label} order ${id}`, classes: `btn btn-sm btn-square btn-ghost${action.danger ? ' btn-error' : ''}`, attributes: `data-grid-row-action="${action.label.toLowerCase()}"` })).join('\n      ')}
+    </div>
+  </td>
+</tr>`;
+
+export const otherPages = Array.from({ length: pageCount }, (_, index) => index + 1)
+  .filter(number => number !== page.number)
+  .map(number => ({ number, rows: allOrders.slice((number - 1) * page.size, number * page.size).map(renderOrder).join('\n') }));
+
 export const columns = [
-  { label: 'Order', width: 88, pin: 'Unpinned' },
-  { label: 'Customer', width: 176, pin: 'Unpinned' },
-  { label: 'Amount', width: 112, pin: 'Unpinned' },
-  { label: 'Payment', width: 112, pin: 'Unpinned' },
+  { label: 'Order', width: 88, pin: 'left' },
+  { label: 'Customer', width: 216, pin: 'none' },
+  { label: 'Amount', width: 120, pin: 'none' },
+  { label: 'Payment', width: 112, pin: 'none' },
 ];
 
 ## Preview
 
-Open **Advanced search**, **Query details**, or **Grid settings** to inspect the overlays. The table shows a selected order, a pinned Actions column, and the active page. Your application supplies data changes for search, selection, actions, paging, and settings.
+Every Data Grid has sticky column headers. Scroll down through either demo to keep the column names in view below the site navigation.
 
-<ComponentShowcase title="Orders" code={`<section class="data-grid table-compact table-font-13" data-grid-id="core-orders" data-pinned-actions aria-label="Orders">
+Browse the 50 sample orders in pages of 10. Hover over an icon button, focus it with the keyboard, or touch and hold it to see its name and purpose above it. A short tap activates the button. Select individual orders or use the header checkbox to select the page. Selecting an order enables **Edit** and **Delete**. The footer shows the visible range, total orders, and selected count. **Refresh orders** reloads the sample records and keeps the current selection and page.
+
+Scroll the table horizontally to see which columns stay in view. The selection and Order columns start pinned on the left, and Actions stays on the right. Open **Grid settings → Columns** to change where a data column is pinned. A shadow appears along a pinned group's inner edge when it covers scrolling content.
+
+<DataGridShowcase title="Orders" otherPages={otherPages} renderCode={pagination => `<section class="data-grid table-compact table-font-13" data-grid-id="core-orders" data-pinned-actions aria-label="Orders">
   <div class="data-grid-toolbar">
     <div class="data-grid-toolbar-query">
+      ${iconButton({ label: 'Query details', description: 'View the active filters and sort order.', glyph: icons.info, classes: 'btn btn-sm btn-square btn-ghost', attributes: 'aria-haspopup="dialog" popovertarget="core-orders-details"' })}
+      <section id="core-orders-details" class="popover popover-bottom data-grid-query-popover" style="position-anchor: --core-orders-query-details" popover="auto" role="dialog" aria-label="Query details">
+        <div class="data-grid-query-details"><strong>Query details</strong><span class="data-grid-query-label">Sorting</span><ol class="data-grid-query-sort"><li>Amount descending</li></ol></div>
+      </section>
       <div class="popover-wrapper data-grid-search-box" style="anchor-name: --core-orders-search">
         <div class="data-grid-search">
           <span class="input-affix-wrapper">
@@ -62,7 +127,7 @@ Open **Advanced search**, **Query details**, or **Grid settings** to inspect the
             <input class="input" type="search" name="keyword" placeholder="Search" aria-label="Search orders" disabled />
           </span>
         </div>
-        <button class="btn btn-sm btn-square data-grid-advanced-search-trigger" type="button" aria-label="Advanced search" aria-haspopup="dialog" popovertarget="core-orders-advanced">${icons.filters}</button>
+        ${iconButton({ label: 'Advanced search', description: 'Filter orders by keyword, customer, or amount.', glyph: icons.filters, classes: 'btn btn-sm btn-square data-grid-advanced-search-trigger', attributes: 'aria-haspopup="dialog" popovertarget="core-orders-advanced"' })}
         <section id="core-orders-advanced" class="popover popover-bottom data-grid-advanced-search-popover" style="position-anchor: --core-orders-search" popover="auto" role="dialog" aria-label="Advanced search">
           <div class="data-grid-advanced-search">
             <strong class="popover-title">Advanced search</strong>
@@ -84,78 +149,52 @@ Open **Advanced search**, **Query details**, or **Grid settings** to inspect the
           </div>
         </section>
       </div>
-      <button class="btn btn-sm btn-square btn-outlined" type="button" aria-label="Query details" aria-haspopup="dialog" popovertarget="core-orders-details" style="anchor-name: --core-orders-info">${icons.info}</button>
-      <section id="core-orders-details" class="popover popover-bottom data-grid-query-popover" style="position-anchor: --core-orders-info" popover="auto" role="dialog" aria-label="Query details">
-        <div class="data-grid-query-details"><strong>Query details</strong><span class="data-grid-query-label">Sorting</span><ol class="data-grid-query-sort"><li>Amount descending</li></ol></div>
-      </section>
     </div>
     <div class="data-grid-toolbar-settings">
-      <button class="btn btn-sm btn-square btn-outlined" type="button" aria-label="Grid settings" aria-haspopup="dialog" title="Grid settings" commandfor="core-orders-settings" command="show-modal">
-        ${icons.settings}
-      </button>
+      <div class="data-grid-toolbar-actions" role="group" aria-label="Order actions">
+        ${iconButton({ label: 'More actions', description: 'Show order actions that do not fit in the toolbar.', glyph: icons.more, classes: 'btn btn-xs btn-square btn-ghost data-grid-actions-overflow-trigger', attributes: 'data-grid-actions-overflow-trigger hidden aria-haspopup="dialog" popovertarget="core-orders-more-menu"' })}
+        <div id="core-orders-more-menu" class="popover popover-top popover-end data-grid-actions-overflow-menu" popover="auto" role="dialog" aria-label="More order actions" data-grid-actions-overflow-menu style="position-anchor: --core-orders-more-actions">
+          ${toolbarActions.filter(action => !action.primary).map(action => `<button type="button" class="data-grid-actions-menu-item${action.danger ? ' data-grid-actions-menu-item-danger' : ''}" data-grid-overflow-item="${action.key}"${action.requiresSelection ? ' data-grid-requires-selection' : ''} popovertarget="${actionAnchor(action.label)}-hint" style="anchor-name: --${actionAnchor(action.label)}" hidden>
+            ${action.glyph}<span><span class="data-grid-actions-menu-label">${action.label}</span><span class="data-grid-actions-menu-description">${action.description}</span></span>
+          </button>`).join('\n          ')}
+        </div>
+        ${toolbarActions.map(action => iconButton({ ...action, classes: `btn btn-xs btn-square ${action.variant}`, attributes: `data-grid-toolbar-action data-grid-action-key="${action.key}"${action.primary ? ' data-grid-action-primary' : ''}${action.requiresSelection ? ' data-grid-requires-selection' : ''}`, toggleHint: true })).join('\n        ')}
+      </div>
+      <span class="data-grid-toolbar-separator" aria-hidden="true"></span>
+      ${iconButton({ label: 'Grid settings', description: 'Adjust row density, text size, and column layout.', glyph: icons.settings, classes: 'btn btn-square btn-ghost data-grid-settings-trigger', attributes: 'aria-haspopup="dialog" commandfor="core-orders-settings" command="show-modal"' })}
     </div>
   </div>
 
+  ${refreshProgress}
   <div class="data-grid-viewport" role="region" aria-label="Orders table viewport" tabindex="0">
-    <table class="table table-fixed" aria-label="Orders" style="min-inline-size: 33rem">
+    <table class="table table-fixed" aria-label="Orders" style="min-inline-size: 42rem">
       <colgroup>
-        <col style="width: 2.5rem" />
-        <col style="width: 5.5rem" />
-        <col />
-        <col style="width: 6rem" />
-        <col style="width: 6.5rem" />
-        <col style="width: 6rem" />
+        <col data-grid-column="select" style="width: 2.5rem" />
+        <col data-grid-column="Order" style="width: 5.5rem" />
+        <col data-grid-column="Customer" />
+        <col data-grid-column="Amount" style="width: 7.5rem" />
+        <col data-grid-column="Payment" style="width: 7rem" />
+        <col data-grid-column="actions" style="width: 6rem" />
       </colgroup>
       <thead>
         <tr>
-          <th class="data-grid-selection-cell" scope="col">
-            <input class="checkbox checkbox-sm" type="checkbox" name="select-page" aria-label="Select all orders on this page" disabled />
+          <th data-grid-column="select" class="data-grid-selection-cell table-pin-left" scope="col">
+            <input class="checkbox checkbox-sm" type="checkbox" name="select-page" aria-label="Select all orders on this page" />
           </th>
-          <th scope="col">Order</th>
-          <th scope="col">Customer</th>
-          <th class="table-numeric" scope="col" aria-sort="descending">Amount <span class="table-sort-icon" aria-hidden="true">↓</span></th>
-          <th scope="col">Payment</th>
-          <th class="data-grid-actions-cell" scope="col">Actions</th>
+          <th data-grid-column="Order" class="table-pin-left" data-pin-edge style="--dm-table-pin-offset: 2.5rem" scope="col">Order</th>
+          <th data-grid-column="Customer" scope="col">Customer</th>
+          <th data-grid-column="Amount" class="table-numeric" scope="col" aria-sort="descending">Amount <span class="table-sort-icon" aria-hidden="true">↓</span></th>
+          <th data-grid-column="Payment" scope="col">Payment</th>
+          <th data-grid-column="actions" class="data-grid-actions-cell table-pin-right" data-pin-edge scope="col">Actions</th>
         </tr>
       </thead>
       <tbody>
-        ${orders.map(({ id, customer, amount, paid, selected }) => `<tr data-row-id="${id}"${selected ? ' class="table-row-selected"' : ''}>
-          <td class="data-grid-selection-cell">
-            <input class="checkbox checkbox-sm" type="checkbox" name="selected-order" value="${id}" aria-label="Select order ${id}"${selected ? ' checked' : ''} disabled />
-          </td>
-          <td>#${id}</td>
-          <td>${customer}</td>
-          <td class="table-numeric">$${amount}</td>
-          <td><span class="badge badge-sm badge-soft ${paid ? 'badge-success' : 'badge-neutral'}">${paid ? 'Paid' : 'Unpaid'}</span></td>
-          <td class="data-grid-actions-cell">
-            <div class="data-grid-row-actions">
-              ${rowActions.map(([label, glyph]) => `<button class="btn btn-sm btn-square btn-ghost" type="button" aria-label="${label} order ${id}" disabled>${glyph}</button>`).join('\n              ')}
-            </div>
-          </td>
-        </tr>`).join('\n        ')}
+        ${orders.map(renderOrder).join('\n        ')}
       </tbody>
     </table>
   </div>
 
-  <div class="data-grid-pagination">
-    <nav class="pagination pagination-sm pagination-outlined" aria-label="Order pages">
-      <button class="pagination-prev" type="button" aria-label="Previous page" disabled>${icons.previous}</button>
-      <span class="pagination-item">1</span>
-      <span class="pagination-item" aria-current="page">2</span>
-      <span class="pagination-item">3</span>
-      <span class="pagination-item">4</span>
-      <button class="pagination-next" type="button" aria-label="Next page" disabled>${icons.next}</button>
-      <label class="pagination-size-changer">
-        ${icons.size}
-        <select name="page-size" aria-label="Rows per page" disabled><option>5</option></select>
-        ${icons.down}
-      </label>
-      <label class="pagination-jumper">
-        ${icons.jump}
-        <input name="page" aria-label="Jump to page" type="number" min="1" max="4" disabled />
-      </label>
-    </nav>
-  </div>
+  ${pagination}
 
   <dialog class="modal modal-scrollable data-grid-settings-dialog" id="core-orders-settings" aria-labelledby="core-orders-settings-title">
     <div class="modal-box data-grid-settings-box">
@@ -203,11 +242,13 @@ Open **Advanced search**, **Query details**, or **Grid settings** to inspect the
               </label>
               <label class="data-grid-column-setting-pin">
                 <span>Pin</span>
-                <select class="select select-sm select-outlined" name="pin-${label}" aria-label="Pin ${label}" disabled><option>${pin}</option></select>
+                <select class="select select-sm select-outlined" name="pin-${label}" data-grid-pin-column="${label}" aria-label="Pin ${label}">
+                  ${[['none', 'Unpinned'], ['left', 'Left'], ['right', 'Right']].map(([value, text]) => `<option value="${value}"${pin === value ? ' selected' : ''}>${text}</option>`).join('')}
+                </select>
               </label>
               <div class="data-grid-column-setting-move" role="group" aria-label="Move ${label}">
-                <button class="btn btn-sm btn-square btn-ghost" type="button" aria-label="Move ${label} earlier" disabled>↑</button>
-                <button class="btn btn-sm btn-square btn-ghost" type="button" aria-label="Move ${label} later" disabled>↓</button>
+                ${iconButton({ label: `Move ${label} earlier`, description: `Move the ${label} column one position toward the start of the table.`, glyph: '↑', classes: 'btn btn-sm btn-square btn-ghost', attributes: 'aria-disabled="true"' })}
+                ${iconButton({ label: `Move ${label} later`, description: `Move the ${label} column one position toward the end of the table.`, glyph: '↓', classes: 'btn btn-sm btn-square btn-ghost', attributes: 'aria-disabled="true"' })}
               </div>
             </div>`).join('\n            ')}
           </div>
@@ -221,16 +262,113 @@ Open **Advanced search**, **Query details**, or **Grid settings** to inspect the
       </footer>
     </div>
   </dialog>
-</section>`} />
+</section>`}>
+  <DataGridPaginationExample page={page} selected={orders.filter(order => order.selected).length} icons={icons} gridId="core-orders" />
+</DataGridShowcase>
+
+## Scrolling and pinned columns
+
+The ledger opens with 50 orders per page and has room for 20 rows at a time. Its footer shows the visible range and selected count. Use the same controls as the Orders grid to change the page size, jump to a page, or refresh. Scroll down to see more orders or across to see more fields. Order and Customer stay on the left, and Payment stays on the right. The column headings stay above the rows and pagination stays at the bottom of the viewport.
+
+In Advanced search, open the **Placed** DateRange Picker. Choose a start and end date, click **Apply**, then click **Search**. The **Jan 2–3, 2026** preset returns six orders, including both dates.
+
+<WideOrdersGrid icons={icons} />
+
+Use `.data-grid-scrollable` on the grid and place the toolbar, scrollable viewport, and pagination next to each other as direct children. The viewport defaults to 20 single-line rows plus the column headings. Set `--dm-data-grid-visible-rows` on the grid to change the count. If the browser reserves space for a horizontal scrollbar, set `--dm-data-grid-scrollbar-size` on the viewport to its measured thickness (`offsetHeight - clientHeight` for the borderless viewport).
+
+The native `<thead>` sticks when rows scroll inside any grid. To keep the same header visible when the **page** scrolls past a horizontally scrollable grid, attach the Core header helper after mounting. Pass the site header if it occupies the top of the screen. The toolbar scrolls with the page. Set `--dm-data-grid-sticky-bottom` to leave room beneath a sticky pager.
+
+```js
+import { attachDataGridStickyHeader } from '@duskmoon-dev/core/data-grid/sticky-header';
+
+const grid = document.querySelector('[data-grid-id="order-ledger"]');
+const detachHeader = attachDataGridStickyHeader(grid, document.querySelector('.site-header'));
+// Call detachHeader() when the grid unmounts.
+```
+
+## Loading and result states
+
+<ComponentShowcase title="Initial loading" description="Show page one and the requested page size while the first orders load.">
+  <DataGridStateExample state="initial" pageSize={page.size} icons={icons} />
+</ComponentShowcase>
+
+<ComponentShowcase title="Refreshing" description="Browse cached orders while the refresh runs. Row selection and editing resume when the new data arrives.">
+  <DataGridStateExample state="refreshing" orders={orders} page={page} icons={icons} editIcon={icons.edit} progress={refreshProgress} />
+</ComponentShowcase>
+
+<template id="refreshing-order-rows"><table><tbody><DataGridExampleRows orders={allOrders} editIcon={icons.edit} /></tbody></table></template>
+
+<ComponentShowcase title="Empty data">
+  <DataGridStateExample state="empty" message="No orders yet.">
+    <button type="button" class="btn btn-sm btn-primary" commandfor="empty-orders-row-dialog" command="show-modal">Add Order</button>
+  </DataGridStateExample>
+</ComponentShowcase>
+
+<DataGridEmptyOrder />
+
+<ComponentShowcase title="Load error">
+  <DataGridStateExample state="error" message="Orders couldn’t be loaded.">
+    <details>
+      <summary class="btn btn-sm btn-outlined">Show error details</summary>
+      <p>The order service timed out while fetching this page.</p>
+    </details>
+  </DataGridStateExample>
+</ComponentShowcase>
+
+For an empty result or a failed request, place `.data-grid-state` below the table viewport so the message stays centered when the columns scroll. Set its paragraph to your own message and add any links, buttons, or other components after it. Use `.data-grid-state-error` for the error icon color.
+
+During a refresh, set `data-refreshing` on the grid and mark the rows busy with `aria-busy="true"`. Disable selection and row actions while people browse the cached pages. When the response arrives, render the latest page and page size they chose. The progress line and footer icon respect reduced-motion preferences.
 
 ## Use the styles
 
-Import the Core stylesheet, then copy the HTML from the **Code** tab.
+Copy the HTML from the **Code** tab. The standalone stylesheet includes the grid, its controls, and the built-in themes.
 
 ```css
 @import "@duskmoon-dev/core/standalone.css";
 ```
 
-Nest a native table in `.data-grid-viewport` so wide data scrolls inside the grid. Apply `table-compact` or `table-comfortable` for density and a `table-font-*` class for text size. Use `table-row-selected` on selected rows, `data-pinned-actions` on the grid, and `data-grid-actions-cell` on the Actions header and cells. Label the viewport and give it a keyboard tab stop.
+For a Tailwind v4 build that loads components individually, use the Data Grid entry with the base styles and a theme.
+
+```css
+@import "tailwindcss";
+@import "@duskmoon-dev/core/base.css";
+@import "@duskmoon-dev/core/themes/sunshine";
+@import "@duskmoon-dev/core/components/data-grid.css";
+```
+
+Set `data-theme="sunshine"` on the document root. To use Moonlight, import `@duskmoon-dev/core/themes/moonlight` and set `data-theme="moonlight"`. The base supplies shared spacing, shape, and focus styles. The theme supplies color tokens.
+
+The Data Grid entry includes table, pagination, button, badge, checkbox, input, select, popover, modal, tooltip, skeleton, and progress styles for the complete preview. Applications using constructable stylesheets can import the `styles` export from `@duskmoon-dev/core/components/data-grid` and adopt it with their base and theme stylesheets.
+
+For the preview's hover, keyboard, and touch-and-hold behavior, connect each icon button to its `popover="hint"` using `interestfor` and `aria-describedby`. Attach the handler once to the grid after rendering. It also handles new rows after a refresh.
+
+```js
+import { attachDataGridHints } from '@duskmoon-dev/core/data-grid/hints';
+
+const grid = document.querySelector('[data-grid-id="core-orders"]');
+const detachHints = attachDataGridHints(grid);
+// Call detachHints() when the grid unmounts.
+```
+
+## Layout and states
+
+Use the same regions when rendering the grid from another framework. Keep search, settings, and page navigation in place while replacing the rows.
+
+| Region or state | Markup |
+| --- | --- |
+| Grid surface | `.data-grid[data-grid-id]` supplies the full-width surface, border, and rounded corners. Give each grid a unique ID. |
+| Toolbar | In `.data-grid-toolbar-query`, place query details before quick search. On the right, group actions before `.data-grid-toolbar-separator` and `.data-grid-settings-trigger`. Put the primary action last. As space decreases, move other actions into **More actions** starting at the left. Keep Delete’s danger color in both locations. |
+| Column headers | Use a native `<thead>` with `<th scope="col">` cells. Data Grid pins the entire header group above scrolling rows, including headers in pinned columns. |
+| Scrollable table | Nest a native `.table` inside `.data-grid-viewport`. Label the viewport and give it a keyboard tab stop. Set the table's minimum width when columns need horizontal scrolling. |
+| Density and text size | Apply `table-compact` or `table-comfortable` and a `table-font-12`, `table-font-13`, or `table-font-14` class to the grid. |
+| Selection | Use `.data-grid-selection-cell` on the header and row cells, `checked` on selected checkboxes, and `.table-row-selected` on selected rows. |
+| Pinned columns | Place left-pinned columns first and right-pinned columns last in a left-to-right table. Apply `.table-pin-left` or `.table-pin-right` to each pinned header and data cell. Set `--dm-table-pin-offset` to the total width of the columns pinned between that cell and the viewport edge. |
+| Pin shadows | Add `data-pin-edge` to the cells along each pinned group's inner boundary. Browsers with sticky scroll-state queries show the shadow automatically. For a fallback, toggle `data-overflow-left` and `data-overflow-right` on `.data-grid-viewport` as content scrolls beyond each edge. Remove both attributes when the table fits. |
+| Pinned actions | Set `data-pinned-actions` on the grid and `.data-grid-actions-cell` on the Actions header and cells. Group icon buttons in `.data-grid-row-actions` and give each action an accessible name. |
+| Pagination | Start `.data-grid-pagination` with a `.data-grid-pagination-summary` showing the visible range, total records, and selected count. Group the page buttons, size selector, page jumper, and refresh button in a `.pagination` on the right. Mark the active page with `aria-current="page"`. |
+
+Your application updates the rows and their selection, sort state, current page, disabled actions, and settings. Bind the refresh button to reload the current query's rows while retaining page totals, selection, footer controls, and keyboard focus. Announce completion in a live status region without adding height to the footer.
+
+Keep `aria-sort`, `aria-current`, and each control's accessible label synchronized with those updates. The native popovers and dialog provide the overlay behavior shown in this preview.
 
 See [Table](/duskmoonui/docs/en/components/table/), [Pagination](/duskmoonui/docs/en/components/pagination/), and [Modal](/duskmoonui/docs/en/components/modal/) for their individual styles.

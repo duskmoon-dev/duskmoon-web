@@ -1,0 +1,151 @@
+---
+import DataGridLedgerToolbar from './DataGridLedgerToolbar.astro';
+import DataGridPaginationExample, { type Props as PaginationProps } from './DataGridPaginationExample.astro';
+
+interface Props { icons: PaginationProps['icons'] & Record<string, string> }
+const { icons } = Astro.props;
+const pageSize = 50;
+const customers = ['Kim Park', 'Sam Patel', 'Béla Nagy', 'Ana Reyes', 'Lin Chen', 'Maya Singh', 'Noah Williams', 'Mei Wong'];
+const destinations = [
+  ['Seattle, WA', 'Tacoma'],
+  ['Austin, TX', 'Dallas'],
+  ['Portland, OR', 'Salem'],
+  ['Boston, MA', 'Worcester'],
+  ['San Diego, CA', 'Ontario'],
+  ['Denver, CO', 'Aurora'],
+];
+const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+const orders = Array.from({ length: 150 }, (_, index) => {
+  const id = 2001 + index;
+  const [destination, warehouse] = destinations[index % destinations.length];
+  const items = 1 + index % 8;
+  return {
+    Order: `#${id}`, Customer: customers[index % customers.length],
+    Placed: new Date(Date.UTC(2026, 0, 1 + Math.floor(index / 3))).toISOString().slice(0, 10),
+    Channel: ['Online store', 'Wholesale', 'Retail'][index % 3],
+    'Ship to': destination, Warehouse: warehouse,
+    Shipping: ['Standard', 'Express', 'Pickup'][Math.floor(index / 3) % 3],
+    Items: items, Reference: `PO-${String(50041 + index).padStart(6, '0')}`,
+    Amount: money.format(items * (12 + index % 29 + 0.5)), Payment: index % 4 === 1 ? 'Unpaid' : 'Paid',
+  };
+});
+
+type Column = { name: keyof typeof orders[number]; width?: string; pin?: 'left' | 'right'; edge?: boolean; numeric?: boolean };
+const columns: Column[] = [
+  { name: 'Order', width: 'var(--ledger-order-width)', pin: 'left' },
+  { name: 'Customer', width: 'var(--ledger-customer-width)', pin: 'left', edge: true },
+  { name: 'Placed', width: '8rem' }, { name: 'Channel', width: '8rem' },
+  { name: 'Ship to', width: '10rem' }, { name: 'Warehouse', width: '9rem' },
+  { name: 'Shipping', width: '8rem' }, { name: 'Items', width: '5rem', numeric: true },
+  { name: 'Reference' }, { name: 'Amount', width: '8rem', numeric: true },
+  { name: 'Payment', width: 'var(--ledger-payment-width)', pin: 'right', edge: true },
+];
+const cellClasses = (column: Column) => [column.pin && `table-pin-${column.pin}`, column.numeric && 'table-numeric'];
+const pages = Array.from({ length: Math.ceil(orders.length / pageSize) }, (_, index) => orders.slice(index * pageSize, (index + 1) * pageSize));
+---
+
+<section class="data-grid data-grid-scrollable table-compact table-font-13" data-grid-id="order-ledger" aria-label="Order ledger">
+  <DataGridLedgerToolbar icons={icons} columns={columns} />
+  <div class="progress progress-indeterminate data-grid-refresh-progress" role="progressbar" aria-label="Refreshing orders">
+    <div class="progress-bar"></div>
+  </div>
+  <div class="data-grid-viewport" role="region" aria-label="Order ledger table viewport" tabindex="0">
+    <table class="table table-fixed" aria-label="Order ledger">
+      <colgroup>
+        <col data-grid-column="select" style="width: var(--ledger-selection-width)" />
+        {columns.map(column => <col data-grid-column={column.name} style={column.width && `width: ${column.width}`} />)}
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col" class="table-pin-left data-grid-selection-cell" data-grid-column="select">
+            <input class="checkbox checkbox-sm" name="select-page" type="checkbox" aria-label="Select all orders on this page" />
+          </th>
+          {columns.map(column => (
+            <th scope="col" aria-label={column.name} data-grid-column={column.name} class:list={cellClasses(column)} data-pin-edge={column.edge ? '' : undefined}>
+              <button type="button" class="table-sort" data-ledger-sort={column.name}>
+                {column.name}<span class="table-sort-icon" aria-hidden="true">↕</span>
+              </button>
+            </th>
+          ))}
+        </tr>
+      </thead>
+      {pages.map((page, index) => (
+        <tbody hidden={index !== 0}>
+          {page.map(order => (
+            <tr data-row-id={order.Order.slice(1)}>
+              <td class="table-pin-left data-grid-selection-cell" data-grid-column="select">
+                <input class="checkbox checkbox-sm" name="selected-order" type="checkbox" value={order.Order.slice(1)} aria-label={`Select order ${order.Order.slice(1)}`} />
+              </td>
+              {columns.map(column => (
+                <td data-grid-column={column.name} class:list={cellClasses(column)} data-pin-edge={column.edge ? '' : undefined}>
+                  {column.name === 'Payment'
+                    ? <span class:list={['badge badge-sm badge-soft', order.Payment === 'Paid' ? 'badge-success' : 'badge-neutral']}>{order.Payment}</span>
+                    : order[column.name]}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      ))}
+    </table>
+  </div>
+  <p data-ledger-empty class="data-grid-state" hidden>No orders match this search.</p>
+  <DataGridPaginationExample
+    gridId="order-ledger" navLabel="Order ledger pages" pageSizes={[10, 20, 50]}
+    page={{ number: 1, size: pageSize, total: orders.length }} selected={0} icons={icons}
+  />
+  <dialog class="modal modal-md" id="order-ledger-action-dialog" aria-labelledby="order-ledger-action-title">
+    <form class="modal-box" method="dialog">
+      <header class="modal-header"><h3 class="modal-title" id="order-ledger-action-title"></h3></header>
+      <div class="modal-body">
+        <p data-ledger-action-description hidden></p>
+        <fieldset data-ledger-action-fields>
+          <label><span>Customer</span><input class="input input-outlined" name="customer" /></label>
+          <label><span>Amount</span><input class="input input-outlined" name="amount" type="number" min="0" step="0.01" /></label>
+          <label>
+            <span>Payment</span>
+            <select class="select select-outlined" name="payment">
+              <option value="">Keep current payment</option><option value="Paid">Paid</option><option value="Unpaid">Unpaid</option>
+            </select>
+          </label>
+        </fieldset>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-sm btn-outlined" commandfor="order-ledger-action-dialog" command="close">Cancel</button>
+        <button type="submit" class="btn btn-sm btn-primary">Save</button>
+      </footer>
+    </form>
+  </dialog>
+</section>
+
+<style>
+  section {
+    --ledger-selection-width: 2.5rem;
+    --ledger-order-width: 4.75rem;
+    --ledger-customer-width: 9rem;
+    --ledger-payment-width: 5.25rem;
+  }
+  [hidden] { display: none; }
+  fieldset { display: grid; gap: 1rem; padding: 0; margin: 0; border: 0; }
+  fieldset label { display: grid; gap: 0.25rem; }
+  [data-ledger-action-description] { margin-block: 0 1rem; }
+  .table-sort-icon { font-size: 0.8em; opacity: 0.65; }
+  table { min-inline-size: 85rem; }
+  [data-grid-column="Order"] { --dm-table-pin-offset: var(--ledger-selection-width); }
+  [data-grid-column="Customer"] { --dm-table-pin-offset: calc(var(--ledger-selection-width) + var(--ledger-order-width)); }
+  @media (max-width: 40rem) {
+    section {
+      --ledger-selection-width: 1.75rem;
+      --ledger-order-width: 3.75rem;
+      --ledger-customer-width: 6rem;
+      --ledger-payment-width: 4.25rem;
+    }
+  }
+</style>
+
+<script>
+  import { setupLedger } from './data-grid-ledger';
+
+  const grid = document.querySelector<HTMLElement>('[data-grid-id="order-ledger"]');
+  if (grid) setupLedger(grid);
+</script>

@@ -1,0 +1,64 @@
+---
+import DataGridOrderDialog from './DataGridOrderDialog.astro';
+---
+
+<DataGridOrderDialog create />
+<template id="empty-orders-first-row">
+  <table><tbody><tr>
+    <td class="data-grid-selection-cell"><input type="checkbox" class="checkbox checkbox-sm" aria-label="Select order 1" /></td>
+    <td>#1</td>
+    <td data-order-customer></td>
+    <td class="table-numeric" data-order-amount></td>
+    <td class="data-grid-actions-cell"><button type="button" class="btn btn-sm btn-ghost" aria-label="Remove order 1">Remove</button></td>
+  </tr></tbody></table>
+</template>
+
+<script>
+  const grid = document.querySelector<HTMLElement>('[data-grid-id="orders-empty"]');
+  const dialog = document.querySelector<HTMLDialogElement>('#empty-orders-row-dialog');
+  if (grid && dialog) {
+    const form = dialog.querySelector('form')!;
+    const state = grid.querySelector<HTMLElement>('.data-grid-state')!;
+    const body = grid.querySelector('tbody')!;
+    const header = grid.querySelector<HTMLInputElement>('thead input')!;
+    const template = document.querySelector<HTMLTemplateElement>('#empty-orders-first-row')!;
+    const status = document.querySelector('#empty-orders-action-status')!;
+    const customer = form.elements.namedItem('customer') as HTMLInputElement;
+    customer.addEventListener('input', () => customer.setCustomValidity(''));
+    dialog.addEventListener('close', () => {
+      form.reset();
+      customer.setCustomValidity('');
+    });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      customer.setCustomValidity(customer.value.trim() ? '' : 'Enter a customer name.');
+      if (!form.reportValidity()) return;
+      const row = template.content.querySelector('tr')!.cloneNode(true) as HTMLTableRowElement;
+      const data = new FormData(form);
+      row.querySelector('[data-order-customer]')!.textContent = String(data.get('customer')).trim();
+      row.querySelector('[data-order-amount]')!.textContent = `$${Number(data.get('amount')).toFixed(2)}`;
+      const checkbox = row.querySelector('input')!;
+      header.disabled = false;
+      const select = (checked: boolean) => {
+        header.checked = checkbox.checked = checked;
+        row.classList.toggle('table-row-selected', checked);
+      };
+      header.onchange = () => select(header.checked);
+      checkbox.onchange = () => select(checkbox.checked);
+      row.querySelector('button')!.onclick = () => {
+        row.remove();
+        header.onchange = null;
+        header.checked = false;
+        header.disabled = true;
+        state.hidden = false;
+        status.textContent = 'Order removed.';
+        state.querySelector('button')!.focus();
+      };
+      body.replaceChildren(row);
+      dialog.close();
+      state.hidden = true;
+      checkbox.focus();
+      status.textContent = 'Order added.';
+    });
+  }
+</script>

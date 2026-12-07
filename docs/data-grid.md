@@ -4,12 +4,14 @@ The v1 grid separates query, view and selection state. The row model runs filter
 
 | Consumer | Entry point | Example and usage |
 | --- | --- | --- |
-| Core and Tailwind | `@duskmoon-dev/core/components/table.css`, CSS text from `@duskmoon-dev/core/components/table` | [Static HTML showcase](../apps/css-docs/src/content/docs/en/components/data-grid.mdx) |
+| Core and Tailwind | `@duskmoon-dev/core/components/data-grid.css`, CSS text or a constructable stylesheet from `@duskmoon-dev/core/components/data-grid` | [Static HTML style reference](../apps/css-docs/src/content/docs/en/components/data-grid.mdx) |
 | Headless JavaScript | `@duskmoon-dev/data-grid-core`, `/browser`, `/bridge` | [Protocol and fixtures](../specs/data-grid/v1/README.md) · [Engine API](../packages/engines/data-grid-core/README.md) |
-| Native React | `@duskmoon-dev/components/data-grid` | [DataGrid examples](../apps/react-docs/src/components/DataGridExamples.tsx) · [Component package](../packages/react/components/README.md) |
+| Native React | `@duskmoon-dev/components/data-grid` | [Orders and loading states](../apps/react-docs/src/pages/components/data-grid.astro) · [Component package](../packages/react/components/README.md) |
 | Custom elements | `@duskmoon-dev/el-pro-data-grid/register` | [Orders playground](../apps/elements-playground/data-grid.html) · [Interactive example](../apps/elements-docs/src/content/docs/components/data-grid.mdx) · [Properties and events](../apps/elements-docs/src/content/docs/components/pro-data-grid.mdx) |
 | Phoenix LiveView | `dm_data_grid`, `dm_grid_search`, `dm_grid_filters`, `dm_grid_filter_chips`, `dm_grid_column_settings`, `duskmoon_phoenix/react-data-grid` | [HEEx and snapshot guide](../phoenix/apps/duskmoon_phoenix/guides/data-grid.md) · [Server example](../phoenix/apps/duskmoon_storybook/lib/duskmoon_storybook_web/live/components/data_grid_live.ex) |
-| Yew and Trunk | `yew_duskmoon::DataGrid` and native query controls | [Interactive records demo](../yew/example/src/routes/components/detail/pages/data_grid.rs) · [Crate guide](../yew/packages/duskmoon/README.md) · [Standalone consumer](../validation/data-grid-yew/README.md) |
+| Yew and Trunk | `yew_duskmoon::DataGrid` and native query controls | [Orders and records examples](../yew/example/src/routes/components/detail/pages/data_grid.rs) · [Crate guide](../yew/packages/duskmoon/README.md) · [Standalone consumer](../validation/data-grid-yew/README.md) |
+
+Before the first page arrives, show one skeleton per requested row and only the first page and page size in the footer. During a refresh, keep the cached rows, range and pager available. Disable selection and row actions, place the progress line below the toolbar, and animate the footer refresh icon. Empty and error states support a message and an action below the centered icon.
 
 ## Table spacing and type
 

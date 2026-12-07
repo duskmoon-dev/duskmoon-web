@@ -1,0 +1,54 @@
+---
+import { iconButton } from './data-grid-icon-button';
+
+export interface Props {
+  page: { number: number; size: number; total?: number };
+  icons: { previous: string; next: string; refresh: string; size: string; down: string; jump: string };
+  gridId: string;
+  selected?: number;
+  navLabel?: string;
+  pageSizes?: number[];
+  refreshDisabled?: boolean;
+}
+
+const { page, selected = 0, icons, gridId, navLabel = 'Order pages', pageSizes = [10, 20, 50], refreshDisabled = false } = Astro.props;
+const pages = Math.max(1, Math.ceil((page.total ?? 0) / page.size));
+const start = (page.number - 1) * page.size;
+---
+
+<footer class="data-grid-pagination">
+  {page.total !== undefined && <div class="data-grid-pagination-summary">
+    <span data-grid-page-range>{page.total ? start + 1 : 0}–{Math.min(start + page.size, page.total)} of {page.total}</span>
+    <span aria-hidden="true">·</span>
+    <span role="status" data-grid-selected-count>{selected} selected</span>
+  </div>}
+  <nav class="pagination pagination-sm pagination-outlined" aria-label={navLabel}>
+    {page.total !== undefined && <Fragment set:html={iconButton({
+      label: 'Previous page', description: 'Show the preceding page of orders.', glyph: icons.previous,
+      classes: 'pagination-prev', attributes: `data-grid-previous aria-disabled="${page.number === 1}"`,
+    }, gridId)} />}
+    {Array.from({ length: pages }, (_, index) => (
+      <button type="button" class="pagination-item" data-grid-page={index + 1} aria-label={`Page ${index + 1}`} aria-current={index + 1 === page.number ? 'page' : undefined} disabled={page.total === undefined}>{index + 1}</button>
+    ))}
+    {page.total !== undefined && <Fragment set:html={iconButton({
+      label: 'Next page', description: 'Show the following page of orders.', glyph: icons.next,
+      classes: 'pagination-next', attributes: `data-grid-next aria-disabled="${page.number === pages}"`,
+    }, gridId)} />}
+    <label class="pagination-size-changer">
+      <Fragment set:html={icons.size} />
+      <select name="page-size" aria-label="Rows per page" disabled={page.total === undefined}>
+        {(page.total === undefined ? [page.size] : pageSizes).map(size => <option value={size} selected={size === page.size}>{size}</option>)}
+      </select>
+      <Fragment set:html={icons.down} />
+    </label>
+    {page.total !== undefined && <label class="pagination-jumper">
+      <Fragment set:html={icons.jump} />
+      <input name="page" type="number" min="1" max={pages} value={page.number} data-grid-page-jump aria-label="Jump to page" />
+    </label>}
+    {page.total !== undefined && <Fragment set:html={iconButton({
+      label: 'Refresh orders', description: 'Reload this page of orders and keep your selection.', glyph: icons.refresh,
+      classes: 'pagination-item', attributes: refreshDisabled ? 'data-grid-refresh disabled' : 'data-grid-refresh',
+    }, gridId)} />}
+  </nav>
+  {page.total !== undefined && <span class="sr-only" role="status" data-grid-refresh-status></span>}
+</footer>

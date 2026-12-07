@@ -1,0 +1,22 @@
+---
+export interface Order {
+  id: number;
+  customer: string;
+  amount: string;
+  selected?: boolean;
+}
+
+interface Props { orders: Order[]; editIcon: string }
+const { orders, editIcon } = Astro.props;
+---
+{orders.map(order => (
+  <tr class:list={[{ 'table-row-selected': order.selected }]}>
+    <td class="data-grid-selection-cell"><input class="checkbox checkbox-sm" type="checkbox" aria-label={`Select order ${order.id}`} checked={order.selected} disabled /></td>
+    <td>#{order.id}</td>
+    <td>{order.customer}</td>
+    <td class="table-numeric">${order.amount}</td>
+    <td class="data-grid-actions-cell"><div class="data-grid-row-actions">
+      <button class="btn btn-sm btn-square btn-ghost" type="button" aria-label={`Edit order ${order.id}`} disabled set:html={editIcon} />
+    </div></td>
+  </tr>
+))}
