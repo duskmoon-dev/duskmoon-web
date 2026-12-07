@@ -8,6 +8,7 @@ import {
 import React, { useEffect, useId, useRef, useState } from "react";
 import { getSelectClasses } from "../../classes/select";
 import { Button } from "../button";
+import { GridIconButton } from "./GridIconButton";
 import { Checkbox } from "../checkbox";
 import { Modal } from "../modal";
 import { ColumnSettingsFields } from "./ColumnSettings";
@@ -53,16 +54,12 @@ export function GridSettings({
   const close = () => setOpen(false);
 
   return (
-    <div className="data-grid-toolbar-settings">
-      <Button
+    <>
+      <GridIconButton
         ref={settingsButton}
-        type="button"
-        size="sm"
-        shape="square"
-        appearance="outline"
-        className="data-grid-settings-trigger"
-        aria-label="Grid settings"
-        title="Grid settings"
+        className="btn btn-square btn-ghost data-grid-settings-trigger"
+        label="Grid settings"
+        description="Adjust row density, text size, and column layout."
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? id : undefined}
@@ -82,7 +79,7 @@ export function GridSettings({
           <path d="M9.5 3.5h5l.6 2.6 1.5.9 2.6-.8 2.5 4.3-2 1.8v1.5l2 1.8-2.5 4.3-2.6-.8-1.5.9-.6 2.5h-5l-.6-2.5-1.5-.9-2.6.8-2.5-4.3 2-1.8v-1.5l-2-1.8 2.5-4.3 2.6.8 1.5-.9z" />
           <circle cx="12" cy="13" r="3" />
         </svg>
-      </Button>
+      </GridIconButton>
       {open && (
         <Modal
           id={id}
@@ -196,6 +193,6 @@ export function GridSettings({
           </section>
         </Modal>
       )}
-    </div>
+    </>
   );
 }

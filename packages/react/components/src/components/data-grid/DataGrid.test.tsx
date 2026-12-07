@@ -119,6 +119,114 @@ test("showTotal distinguishes an unknown server total and retains the confirmed 
   expect(screen.getByText("4–5/5")).toBeTruthy();
 });
 
+test("initial loading uses one skeleton per page slot and exposes only the first page and its size", () => {
+  const { container } = render(
+    <DataGrid
+      {...base}
+      rows={[]}
+      loading
+      selectable
+      showTotal
+      defaultQuery={{ pageSize: 3 }}
+    />,
+  );
+  expect(
+    container.querySelectorAll('tbody tr[aria-hidden="true"]:has(.skeleton)'),
+  ).toHaveLength(3);
+  expect(container.querySelector(".data-grid-pagination-summary")).toBeNull();
+  expect(screen.getByRole("table").getAttribute("aria-rowcount")).toBe("-1");
+  const nav = within(
+    screen.getByRole("navigation", { name: "Data grid pagination" }),
+  );
+  expect(nav.getAllByRole("button")).toHaveLength(1);
+  expect(
+    nav.getByRole("button", { name: "Page 1" }).getAttribute("aria-current"),
+  ).toBe("page");
+  expect(
+    nav.getByRole<HTMLSelectElement>("combobox", { name: "Page size" }).value,
+  ).toBe("3");
+  expect(nav.queryByRole("spinbutton")).toBeNull();
+});
+
+test("refresh keeps cached rows and selection while paging, resizing, and receiving new rows", () => {
+  let refreshes = 0;
+  const props = {
+    ...base,
+    defaultQuery: { pageSize: 2 },
+    defaultSelection: { rowIds: ["s2"] },
+    pageSizes: [2, 3],
+    selectable: true,
+    showTotal: true,
+    onRowAction: () => {},
+    onRefresh: () => refreshes++,
+  };
+  const { container, rerender } = render(<DataGrid {...props} />);
+  const refresh = screen.getByRole("button", { name: "Refresh rows" });
+  fireEvent.click(refresh);
+  expect(refreshes).toBe(1);
+  rerender(<DataGrid {...props} rows={[]} loading />);
+  expect(rowIds()).toEqual(["s1", "s2"]);
+  expect(
+    container.querySelector('[data-grid-id="fixture"][data-refreshing]'),
+  ).toBeTruthy();
+  expect(screen.getByRole("progressbar").nextElementSibling?.className).toBe(
+    "data-grid-viewport",
+  );
+  fireEvent.click(refresh);
+  expect(refreshes).toBe(1);
+  fireEvent.click(screen.getByRole("button", { name: "Next page" }));
+  expect(rowIds()).toEqual(["s3", "s4"]);
+  expect(
+    container.querySelector(
+      "table input:enabled, .data-grid-row-actions button:enabled",
+    ),
+  ).toBeNull();
+  expect(screen.getByText("1 selected")).toBeTruthy();
+  fireEvent.change(screen.getByRole("combobox", { name: "Page size" }), {
+    target: { value: "3" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Next page" }));
+  rerender(<DataGrid {...props} />);
+  expect(rowIds()).toEqual(["s4", "s5", "s6"]);
+  expect(screen.queryByRole("progressbar")).toBeNull();
+  expect(
+    screen.getByRole<HTMLInputElement>("checkbox", { name: "Select row s4" })
+      .disabled,
+  ).toBe(false);
+});
+
+test("empty and error content stays centered outside the scrolling columns and supports actions", () => {
+  const props = { ...base, rows: [], toolbarTitle: "Orders" };
+  let actions = 0;
+  const { container, rerender } = render(
+    <DataGrid
+      {...props}
+      emptyMessage="No orders yet."
+      emptyContent={<button onClick={() => actions++}>Add Order</button>}
+    />,
+  );
+  expect(
+    container.querySelector(".data-grid-viewport + .data-grid-state > svg"),
+  ).toBeTruthy();
+  expect(screen.getByText("No orders yet.")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "Add Order" }));
+  rerender(
+    <DataGrid
+      {...props}
+      error="Orders could not be loaded."
+      errorContent={
+        <button onClick={() => actions++}>Show error details</button>
+      }
+    />,
+  );
+  expect(container.querySelector(".data-grid-state-error > svg")).toBeTruthy();
+  expect(screen.getByRole("alert").textContent).toBe(
+    "Orders could not be loaded.",
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Show error details" }));
+  expect(actions).toBe(2);
+});
+
 test("Advanced search emits numeric comparison operators and values in server queries", () => {
   const gridColumns = columns.map((column) =>
     column.id === "amount"
@@ -571,7 +679,13 @@ test("unknown totals allow jumps only to available pages", () => {
   expect(changes).toEqual([first, { ...current, pageIndex: 3 }]);
 
   rerender(grid(true, true));
-  expect(previous.disabled && next.disabled && jumper.disabled).toBe(true);
+  expect([previous.disabled, next.disabled, jumper.disabled]).toEqual([
+    false,
+    false,
+    false,
+  ]);
+  fireEvent.click(previous);
+  expect(changes.at(-1)).toEqual({ ...current, pageIndex: 1 });
   expect(size.disabled).toBe(false);
   fireEvent.change(size, { target: { value: "10" } });
   expect(changes.at(-1)).toEqual({ ...first, pageSize: 10 });

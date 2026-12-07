@@ -158,6 +158,7 @@ describe("Pagination", () => {
     );
 
     const input = screen.getByRole("spinbutton", { name: "Jump to page" });
+    expect(input.getAttribute("placeholder")).toBe("1");
     expect(
       input.parentElement?.querySelector('svg[aria-hidden="true"]'),
     ).toBeTruthy();
@@ -169,6 +170,7 @@ describe("Pagination", () => {
     fireEvent.keyDown(input, { key: "Enter" });
 
     expect(nextPage).toBe(7);
+    expect(input.getAttribute("placeholder")).toBe("7");
   });
 
   test("supports page size changer", () => {

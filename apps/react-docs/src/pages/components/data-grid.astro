@@ -2,17 +2,48 @@
 import DocsLayout from "../../layouts/DocsLayout.astro";
 import DocsNavigation from "../../components/DocsNavigation.astro";
 import { LocalDataGrid, DenseDataGrid, ServerDataGrid, LargeDataGrid } from "../../components/DataGridExamples";
+import { OrderGridExample } from "../../components/DataGridOrderExamples";
+import ComponentShowcase from "../../../../css-docs/src/components/showcase/ComponentShowcase.astro";
 import { getComponentDocs } from "../../lib/component-docs";
 import { categoriesForSection } from "../../lib/docs-sections";
 
 const categories = categoriesForSection("components", getComponentDocs());
 const pageLinks = [
   { href: "#overview", label: "Overview" },
+  { href: "#preview", label: "Orders" },
+  { href: "#scrolling-and-pinned-columns", label: "Scrolling and pinned columns" },
+  { href: "#loading-and-result-states", label: "Loading and result states" },
   { href: "#local-data", label: "Local data" },
   { href: "#saved-view", label: "Compact table and saved view" },
   { href: "#server-data", label: "Server data" },
   { href: "#virtualized-data", label: "Virtualized data" },
 ];
+const dataBase = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/components/data-grid/`;
+const showOrderRange = 'showTotal={(total, [start, end]) => `${start}–${end} of ${total ?? "?"}`}';
+const previewCode = `<DataGrid
+  gridId="orders"
+  columns={orderColumns}
+  rows={orders}
+  getRowId={order => String(order.id)}
+  defaultView={{ density: "compact", fontSize: 13 }}
+  defaultQuery={{ pageIndex: 1, pageSize: 10, sorting: [{ columnId: "amount", direction: "desc" }] }}
+  selectable
+  selection={selection}
+  onSelectionChange={setSelection}
+  rowActions={rowActions}
+  onRowAction={handleOrderAction}
+  toolbarActions={toolbarActions}
+  loading={refreshing}
+  onRefresh={refreshOrders}
+  pageSizes={[10, 20, 50]}
+  ${showOrderRange}
+/>`;
+const states = [
+  { example: "initial", title: "Initial loading", description: "Show page one and the requested page size while the first orders load.", props: 'rows={[]}\n  loading\n  defaultQuery={{ pageIndex: 0, pageSize: 10 }}' },
+  { example: "refreshing", title: "Refreshing", description: "Browse cached orders while a refresh is in progress. Row selection and editing resume when the new data arrives.", props: 'rows={cachedOrders}\n  loading\n  defaultQuery={{ pageIndex: 1, pageSize: 10 }}\n  rowActions={rowActions}\n  onRefresh={refreshOrders}\n  pageSizes={[10, 20, 50]}\n  ' + showOrderRange },
+  { example: "empty", title: "Empty data", props: 'rows={[]}\n  pagination={false}\n  emptyMessage="No orders yet."\n  emptyContent={<Button color="primary" onClick={openOrderForm}>Add Order</Button>}' },
+  { example: "error", title: "Load error", props: 'rows={[]}\n  pagination={false}\n  error="Orders couldn’t be loaded."\n  errorContent={\n    <details>\n      <summary className="btn btn-sm btn-outlined">Show error details</summary>\n      <p>The order service timed out while fetching this page.</p>\n    </details>\n  }' },
+] as const;
 ---
 
 <DocsLayout title="DataGrid" description="Native React data grid, query controls, and column settings">
@@ -23,6 +54,28 @@ const pageLinks = [
         <h1>DataGrid</h1>
         <p>Search, filter, sort and select records with <code>@duskmoon-dev/components/data-grid</code>.</p>
       </header>
+
+      <section id="preview">
+        <h2>Preview</h2>
+        <p>Browse 50 orders in pages of 10. Select orders to edit or delete them together. Use Grid settings to change which columns stay pinned.</p>
+        <ComponentShowcase title="Orders" code={previewCode} language="tsx">
+          <OrderGridExample slot="preview" client:load example="orders" sourceUrl={`${dataBase}orders.json`} />
+        </ComponentShowcase>
+      </section>
+      <section id="scrolling-and-pinned-columns">
+        <h2>Scrolling and pinned columns</h2>
+        <p>The ledger opens with 50 orders per page and room for 20 rows at a time. Scroll across to see shipping and warehouse details while Order, Customer, and Payment stay in view.</p>
+        <OrderGridExample client:load example="ledger" sourceUrl={`${dataBase}ledger.json`} />
+      </section>
+      <section id="loading-and-result-states">
+        <h2>Loading and result states</h2>
+        {states.map(state => (
+          <ComponentShowcase title={state.title} description={"description" in state ? state.description : undefined} language="tsx"
+            code={`<DataGrid\n  gridId="orders-${state.example}"\n  columns={orderColumns}\n  getRowId={order => String(order.id)}\n  toolbarTitle={<strong>Orders</strong>}\n  search={false}\n  selectable\n  ${state.props}\n/>`}>
+            <OrderGridExample slot="preview" client:load example={state.example} />
+          </ComponentShowcase>
+        ))}
+      </section>
 
       <section id="local-data">
         <h2>Local data</h2>
@@ -49,6 +102,7 @@ const pageLinks = [
 
 <style>
   .grid-examples {
+    --dm-data-grid-sticky-top: var(--docs-appbar-height);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 2.25rem;
@@ -56,6 +110,26 @@ const pageLinks = [
   .grid-examples > section {
     min-width: 0;
   }
+  :is(#preview, #scrolling-and-pinned-columns, #loading-and-result-states) :global(.data-grid) {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+  }
+  .grid-examples :global(.order-demo-form) {
+    display: grid;
+    gap: 1rem;
+  }
+  .grid-examples :global(.order-demo-form label) {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .grid-examples :global(.order-demo-fields) {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.5rem 1.5rem;
+    margin: 0;
+  }
+  .grid-examples :global(.order-demo-fields dd) { margin: 0; }
+  .grid-examples :global(.order-demo-error p) { margin: 0.75rem 0 0; }
   .grid-examples h2,
   #saved-view :global(.record-demo-heading h2) {
     margin: 0;

@@ -1,3 +1,4 @@
+import { attachDataGridStickyHeader } from "@duskmoon-dev/core/data-grid/sticky-header";
 import {
   clampPageIndex,
   createGridDefaults,
@@ -27,22 +28,22 @@ import React, {
   type ReactNode,
 } from "react";
 import { cn } from "../../utils";
-import {
-  paginationInfoClass,
-  paginationInfoTextClass,
-} from "../../classes/pagination";
+import { paginationInfoClass } from "../../classes/pagination";
 import { Button } from "../button";
 import { Pagination } from "../pagination";
 import type { DataGridProps } from "./DataGrid.types";
 import { AdvancedSearch } from "./AdvancedSearch";
 import { GridSettings } from "./GridSettings";
+import { GridToolbar } from "./GridToolbar";
+import { GridIconButton } from "./GridIconButton";
+import { GridSkeletonRows, GridStatus } from "./GridStatus";
 import { QueryDetails } from "./QueryDetails";
 import { defaultRowActions, RowActionButton } from "./RowActionButton";
 import { useDataGridModel } from "./useDataGridModel";
 import { useVirtualRows } from "./useVirtualRows";
+import { useGridPinShadows } from "./useGridPinShadows";
 
 const emptyRows: readonly never[] = [];
-const selectionWidth = 48;
 
 function activeResult<T>(
   current: DataResult<T> | undefined,
@@ -80,25 +81,28 @@ function spacer(key: number | string, height: number, colSpan: number) {
   ) : null;
 }
 
-function pinnedCell<T>(
+function pinOffset<T>(
   column: Column<T>,
-  selectable: boolean,
+  selectionWidth: number,
   actionWidth: number,
-  selected = false,
 ): CSSProperties {
-  const position = column.getIsPinned();
-  if (position === false) return {};
-  return {
-    position: "sticky",
-    zIndex: 1,
-    [position]:
-      position === "left"
-        ? column.getStart("left") + (selectable ? selectionWidth : 0)
-        : column.getAfter("right") + actionWidth,
-    backgroundColor: selected
-      ? "var(--dm-table-selected, var(--color-primary-container))"
-      : "var(--color-surface, Canvas)",
-  };
+  const side = column.getIsPinned();
+  if (side === "left")
+    return { left: column.getStart("left") + selectionWidth };
+  if (side === "right")
+    return { right: column.getAfter("right") + actionWidth };
+  return {};
+}
+
+// Clip cell content without clipping the shadow painted outside a pinned cell.
+function clipAtPinEdge(content: ReactNode, edge: boolean) {
+  return edge ? (
+    <div style={{ overflow: "hidden", textOverflow: "ellipsis" }}>
+      {content}
+    </div>
+  ) : (
+    content
+  );
 }
 
 function defaultCell(value: unknown): ReactNode {
@@ -136,6 +140,10 @@ export function DataGrid<T>({
   loading,
   error,
   onRetry,
+  onRefresh,
+  emptyMessage,
+  emptyContent,
+  errorContent,
   selectable = false,
   pagination = true,
   pageSizes,
@@ -143,6 +151,8 @@ export function DataGrid<T>({
   virtual,
   search,
   toolbar,
+  toolbarTitle,
+  toolbarActions,
   summary,
   ref,
   className,
@@ -172,7 +182,7 @@ export function DataGrid<T>({
   const queryIdentity = useMemo(() => queryKey(query), [query]);
   const accepted = useServerResult(result, request, query);
   const guarded = mode === "server" && Boolean(request || result);
-  const rows = guarded
+  const deliveredRows = guarded
     ? (accepted?.rows ?? emptyRows)
     : (propsRows ?? emptyRows);
   const total = guarded ? accepted?.rowCount : rowCount;
@@ -180,6 +190,43 @@ export function DataGrid<T>({
   const filterFacets = guarded ? accepted?.facets : facets;
   const isLoading = guarded ? (accepted?.loading ?? !accepted) : loading;
   const errorMessage = guarded ? accepted?.error : error;
+
+  // A request may clear the previous rows and totals before its result arrives.
+  const lastPage = useRef<{
+    gridId: string;
+    mode: typeof mode;
+    schemaVersion: number;
+    instanceId?: string;
+    query: QueryState;
+    rows: readonly T[];
+    rowCount?: number;
+    pageLength: number;
+    hasNextPage: boolean;
+    bodyHeight: string;
+  }>(undefined);
+  const instanceId = request?.instanceId;
+  const previousPage = lastPage.current;
+  const confirmedPage =
+    (isLoading || errorMessage) &&
+    previousPage?.gridId === gridId &&
+    previousPage.mode === mode &&
+    previousPage.schemaVersion === schemaVersion &&
+    previousPage.instanceId === instanceId
+      ? previousPage
+      : undefined;
+  const retainedPage = mode === "server" ? confirmedPage : undefined;
+  // Client rows can be repaged locally. A server page belongs to its exact query.
+  const rows =
+    isLoading &&
+    !deliveredRows.length &&
+    confirmedPage &&
+    (mode === "client" || queryKey(confirmedPage.query) === queryIdentity)
+      ? confirmedPage.rows
+      : deliveredRows;
+  const initialLoading = Boolean(
+    isLoading && !errorMessage && !rows.length && !confirmedPage,
+  );
+  const refreshing = Boolean(isLoading && !errorMessage && !initialLoading);
 
   function dispatch(action: GridAction) {
     const previous = pendingState
@@ -266,13 +313,17 @@ export function DataGrid<T>({
     return [all, !all && pageRows.some((row) => selectedIds.has(row.id))];
   }, [pageRows, selectable, selectedIds]);
   const hasActions = rowActions.length > 0;
-  const actionWidth = hasActions
-    ? Math.max(112, 32 + rowActions.length * 36)
-    : 0;
+  const compact = view.density === "compact";
+  const selectionWidth = selectable ? (compact ? 40 : 48) : 0;
+  const actionWidth = !hasActions
+    ? 0
+    : compact
+      ? Math.max(64, 24 + rowActions.length * 24)
+      : Math.max(112, 32 + rowActions.length * 36);
   const structuralColumns =
     currentColumns.length + Number(selectable) + Number(hasActions);
   const colSpan = Math.max(1, structuralColumns);
-  const structuralWidth = (selectable ? selectionWidth : 0) + actionWidth;
+  const structuralWidth = selectionWidth + actionWidth;
   const [focus, setFocus] = useState<{ rowId: string; columnId: string }>();
   const virtualOptions =
     virtual === true ? { height: 420 } : virtual || undefined;
@@ -291,28 +342,34 @@ export function DataGrid<T>({
   // When pinned tracks occupy the entire viewport, let every column scroll into reach.
   const pinColumns = !viewportWidth || viewportWidth > pinnedWidth;
   const { viewport } = layout;
-  // Server requests can clear both rows and totals before a page is acknowledged.
-  const lastPage = useRef<{
-    gridId: string;
-    schemaVersion: number;
-    instanceId?: string;
-    query: QueryState;
-    rowCount?: number;
-    pageLength: number;
-    hasNextPage: boolean;
-    bodyHeight: string;
-  }>(undefined);
-  const instanceId = request?.instanceId;
-  const previousPage = lastPage.current;
-  const retainedPage =
-    mode === "server" &&
-    pagination &&
-    (isLoading || errorMessage) &&
-    previousPage?.gridId === gridId &&
-    previousPage.schemaVersion === schemaVersion &&
-    previousPage.instanceId === instanceId
-      ? previousPage
-      : undefined;
+  const leftEdge =
+    currentColumns.findLast((column) => column.getIsPinned() === "left")?.id ??
+    "$selection";
+  const rightEdge =
+    currentColumns.find((column) => column.getIsPinned() === "right")?.id ??
+    "$action";
+  useGridPinShadows(viewport, pinColumns && pinnedWidth > 0);
+  React.useLayoutEffect(() => {
+    const grid = viewport.current?.closest<HTMLElement>("[data-grid-id]");
+    if (grid && typeof ResizeObserver !== "undefined")
+      return attachDataGridStickyHeader(grid);
+  }, [viewport]);
+
+  function pinAttributes(
+    id: string,
+    side: false | "left" | "right",
+    baseClass?: string,
+  ) {
+    const pinned = pinColumns && side;
+    return {
+      className: cn(baseClass, pinned && `table-pin-${pinned}`),
+      "data-pin-edge":
+        pinned && id === (side === "left" ? leftEdge : rightEdge)
+          ? ""
+          : undefined,
+    };
+  }
+
   const pagerQuery = retainedPage?.query ?? query;
   const displayedRowCount = retainedPage
     ? retainedPage.rowCount
@@ -324,24 +381,19 @@ export function DataGrid<T>({
   );
   const range: [number, number] =
     rangeEnd > pageOffset ? [pageOffset + 1, rangeEnd] : [0, 0];
-  const proposedQuery = pendingState?.query ?? query;
-  const changingPage =
-    retainedPage &&
-    proposedQuery.pageIndex !== pagerQuery.pageIndex &&
-    queryKey({ ...proposedQuery, pageIndex: pagerQuery.pageIndex }) ===
-      queryKey(pagerQuery);
-
   React.useLayoutEffect(() => {
     const element = viewport.current;
     if (!element) return;
     const measure = () => {
       setViewportWidth(element.clientWidth);
-      if (mode === "server" && pagination && !isLoading && !errorMessage) {
+      if (!isLoading && !errorMessage) {
         lastPage.current = {
           gridId,
+          mode,
           schemaVersion,
           instanceId,
           query,
+          rows,
           rowCount: page.rowCount,
           pageLength: pageRows.length,
           hasNextPage: page.hasNextPage,
@@ -366,6 +418,7 @@ export function DataGrid<T>({
     errorMessage,
     query,
     page.rowCount,
+    rows,
     pageRows.length,
     page.hasNextPage,
   ]);
@@ -464,6 +517,7 @@ export function DataGrid<T>({
   }));
 
   function activate(row: Row<T>, action: string) {
+    if (isLoading) return;
     onRowAction?.(row.original, row.id, action);
     onGridEvent?.({ type: "row", rowId: row.id, action });
   }
@@ -493,23 +547,6 @@ export function DataGrid<T>({
   const fixedCell: CSSProperties = virtualOptions
     ? { padding: 0, border: 0, height: layout.rowHeight }
     : {};
-  const stickySelection: CSSProperties = pinColumns
-    ? {
-        position: "sticky",
-        left: 0,
-        zIndex: 1,
-        backgroundColor: "var(--color-surface, Canvas)",
-      }
-    : {};
-  const headingStyle: CSSProperties = virtualOptions
-    ? {
-        position: "sticky",
-        top: 0,
-        zIndex: 2,
-        backgroundColor: "var(--color-surface-container, Canvas)",
-      }
-    : {};
-
   function renderRow(row: Row<T>, index: number) {
     const selected = selectedIds.has(row.id);
     return (
@@ -541,14 +578,8 @@ export function DataGrid<T>({
         {selectable && (
           <td
             data-column-id="$selection"
-            className="data-grid-selection-cell"
-            style={{
-              ...fixedCell,
-              ...stickySelection,
-              backgroundColor: selected
-                ? "var(--dm-table-selected, var(--color-primary-container))"
-                : stickySelection.backgroundColor,
-            }}
+            {...pinAttributes("$selection", "left", "data-grid-selection-cell")}
+            style={fixedCell}
           >
             {cellContent(
               <input
@@ -556,6 +587,7 @@ export function DataGrid<T>({
                 className="checkbox checkbox-sm"
                 aria-label={`Select row ${row.id}`}
                 checked={selected}
+                disabled={isLoading}
                 onChange={(event) =>
                   dispatch({
                     type: "select",
@@ -570,26 +602,32 @@ export function DataGrid<T>({
         {currentColumns.map((column) => {
           const spec = specs.get(column.id)!;
           const value = row.getValue(column.id);
+          const pin = pinAttributes(column.id, column.getIsPinned());
+          const edge = pin["data-pin-edge"] !== undefined;
           return (
             <td
               key={column.id}
               data-column-id={column.id}
+              {...pin}
               style={{
                 ...fixedCell,
                 ...(pinColumns &&
-                  pinnedCell(column, selectable, actionWidth, selected)),
+                  pinOffset(column, selectionWidth, actionWidth)),
                 textAlign: spec.align,
                 whiteSpace: spec.wrap && !virtualOptions ? "normal" : "nowrap",
-                overflow: "hidden",
+                overflow: edge ? "visible" : "hidden",
                 textOverflow: "ellipsis",
               }}
             >
-              {cellContent(
-                spec.renderCell
-                  ? spec.renderCell(value, row.original, index, (name) =>
-                      activate(row, name),
-                    )
-                  : defaultCell(value),
+              {clipAtPinEdge(
+                cellContent(
+                  spec.renderCell
+                    ? spec.renderCell(value, row.original, index, (name) =>
+                        activate(row, name),
+                      )
+                    : defaultCell(value),
+                ),
+                edge && !virtualOptions,
               )}
             </td>
           );
@@ -597,7 +635,7 @@ export function DataGrid<T>({
         {hasActions && (
           <td
             data-column-id="$action"
-            className="data-grid-actions-cell"
+            {...pinAttributes("$action", "right", "data-grid-actions-cell")}
             style={fixedCell}
           >
             {cellContent(
@@ -606,6 +644,7 @@ export function DataGrid<T>({
                   <RowActionButton
                     key={action.name}
                     action={action}
+                    disabled={isLoading}
                     onClick={() => activate(row, action.name)}
                   />
                 ))}
@@ -643,6 +682,22 @@ export function DataGrid<T>({
     search !== false && columns.some((column) => column.searchable);
   const searchQuery = (controlledQuery && pendingState?.query) ?? query;
 
+  const showSkeletons = Boolean(isLoading && !errorMessage && !pageRows.length);
+  const showState = Boolean(
+    errorMessage ||
+    (!showSkeletons && (!pageRows.length || !structuralColumns)),
+  );
+  const stateMessage = !structuralColumns
+    ? "Use Columns to show a column"
+    : (emptyMessage ??
+      (query.keyword || query.filters.length ? "No matching rows" : "No rows"));
+  const skeletonCount = virtualOptions
+    ? Math.min(
+        query.pageSize,
+        Math.ceil(virtualOptions.height / layout.rowHeight),
+      )
+    : query.pageSize;
+
   return (
     <div
       {...props}
@@ -653,6 +708,7 @@ export function DataGrid<T>({
         className,
       )}
       data-grid-id={gridId}
+      data-refreshing={refreshing ? "" : undefined}
       data-pinned-actions={hasActions && pinColumns ? "" : undefined}
       style={
         {
@@ -661,179 +717,184 @@ export function DataGrid<T>({
         } as CSSProperties
       }
     >
-      <div className="data-grid-toolbar">
-        <div className="data-grid-toolbar-query">
-          <AdvancedSearch
+      <GridToolbar
+        title={toolbarTitle}
+        query={
+          <>
+            <QueryDetails
+              columns={columns}
+              query={query}
+              facets={filterFacets}
+              visibleColumnIds={visibleColumnIds}
+              canReset={queryIdentity !== queryKey(defaults.query)}
+              onChange={dispatch}
+            />
+            <AdvancedSearch
+              columns={columns}
+              facets={filterFacets}
+              keyword={quickSearch ? searchQuery.keyword : undefined}
+              search={search || undefined}
+              filters={searchQuery.filters}
+              onKeyword={(keyword) => dispatch({ type: "keyword", keyword })}
+              onSearch={(filters, keyword) =>
+                dispatch({
+                  type: "search",
+                  keyword: quickSearch ? keyword : searchQuery.keyword,
+                  filters,
+                })
+              }
+            />
+          </>
+        }
+        settings={
+          <GridSettings
             columns={columns}
-            facets={filterFacets}
-            keyword={quickSearch ? searchQuery.keyword : undefined}
-            search={search || undefined}
-            filters={searchQuery.filters}
-            onKeyword={(keyword) => dispatch({ type: "keyword", keyword })}
-            onSearch={(filters, keyword) =>
-              dispatch({
-                type: "search",
-                keyword: quickSearch ? keyword : searchQuery.keyword,
-                filters,
-              })
-            }
-          />
-          <QueryDetails
-            columns={columns}
-            query={query}
-            facets={filterFacets}
-            visibleColumnIds={visibleColumnIds}
-            canReset={queryIdentity !== queryKey(defaults.query)}
+            view={view}
             onChange={dispatch}
+            multiSort={multiSort}
+            onMultiSortChange={setMultiSort}
           />
-        </div>
-        {toolbar != null && (
-          <div className="data-grid-toolbar-extra">{toolbar}</div>
-        )}
-        <GridSettings
-          columns={columns}
-          view={view}
-          onChange={dispatch}
-          multiSort={multiSort}
-          onMultiSortChange={setMultiSort}
-        />
-      </div>
-      {errorMessage && (
-        <div role="alert">
-          {errorMessage}
-          {onRetry && (
-            <Button type="button" size="sm" onClick={onRetry}>
-              Retry
-            </Button>
-          )}
+        }
+        extra={toolbar}
+        actions={toolbarActions}
+        disabled={Boolean(isLoading)}
+      />
+      {isLoading && (
+        <span className="sr-only" role="status">
+          Loading rows
+        </span>
+      )}
+      {refreshing && (
+        <div
+          className="progress progress-indeterminate data-grid-refresh-progress"
+          role="progressbar"
+          aria-label="Refreshing rows"
+        >
+          <div className="progress-bar" />
         </div>
       )}
       <div
-        className="data-grid-body"
-        style={
-          isLoading && retainedPage && !virtualOptions
-            ? { minHeight: retainedPage.bodyHeight }
-            : undefined
-        }
+        className="data-grid-viewport"
+        ref={layout.viewport}
+        tabIndex={0}
+        role="region"
+        aria-label="Table viewport"
+        aria-busy={isLoading || undefined}
+        style={{
+          blockSize: showState ? "auto" : virtualOptions?.height,
+          minHeight:
+            refreshing && retainedPage && !virtualOptions
+              ? retainedPage.bodyHeight
+              : undefined,
+        }}
       >
-        {isLoading && (
-          <div className="data-grid-loading-status" role="status">
-            Loading rows
-          </div>
-        )}
-        <div
-          className="data-grid-viewport"
-          ref={layout.viewport}
-          tabIndex={0}
-          role="region"
-          aria-label="Table viewport"
-          aria-busy={isLoading || undefined}
-          style={virtualOptions && { height: virtualOptions.height }}
-        >
-          {virtualOptions && (
-            <div
-              aria-hidden="true"
-              ref={layout.probe}
-              style={{
-                position: "absolute",
-                visibility: "hidden",
-                width: 0,
-                pointerEvents: "none",
-                lineHeight: "var(--dm-table-line-height, 1.4)",
-                height:
-                  "max(var(--dm-table-row-min-size, 0px), calc(max(var(--dm-table-control-size, 1.75rem), 1lh) + var(--dm-table-cell-padding-block, 0.75rem) * 2 + 1px))",
-              }}
-            />
-          )}
-          <table
-            className="table table-fixed"
-            aria-rowcount={
-              displayedRowCount === undefined
-                ? -1
-                : displayedRowCount + 1 + Number(Boolean(summary))
-            }
-            aria-colcount={colSpan}
+        {virtualOptions && (
+          <div
+            aria-hidden="true"
+            ref={layout.probe}
             style={{
-              width: tableWidth || "100%",
-              minWidth: 0,
-              borderCollapse: "separate",
-              borderSpacing: 0,
+              position: "absolute",
+              visibility: "hidden",
+              width: 0,
+              pointerEvents: "none",
+              lineHeight: "var(--dm-table-line-height, 1.4)",
+              height:
+                "max(var(--dm-table-row-min-size, 0px), calc(max(var(--dm-table-control-size, 1.75rem), 1lh) + var(--dm-table-cell-padding-block, 0.75rem) * 2 + 1px))",
             }}
-          >
-            <colgroup>
-              {selectable && <col style={{ width: selectionWidth }} />}
-              {currentColumns.map((column) => (
-                <col
-                  key={column.id}
-                  style={{ width: displayWidths.get(column.id) }}
-                />
-              ))}
-              {hasActions && <col style={{ width: actionWidth }} />}
-            </colgroup>
-            <thead ref={layout.header} style={headingStyle}>
-              <tr>
-                {selectable && (
+          />
+        )}
+        <table
+          className="table table-fixed"
+          aria-busy={isLoading || undefined}
+          aria-rowcount={
+            initialLoading || displayedRowCount === undefined
+              ? -1
+              : displayedRowCount + 1 + Number(Boolean(summary))
+          }
+          aria-colcount={colSpan}
+          style={{
+            width: tableWidth || "100%",
+            minWidth: 0,
+            borderCollapse: "separate",
+            borderSpacing: 0,
+          }}
+        >
+          <colgroup>
+            {selectable && <col style={{ width: selectionWidth }} />}
+            {currentColumns.map((column) => (
+              <col
+                key={column.id}
+                style={{ width: displayWidths.get(column.id) }}
+              />
+            ))}
+            {hasActions && <col style={{ width: actionWidth }} />}
+          </colgroup>
+          <thead ref={layout.header}>
+            <tr>
+              {selectable && (
+                <th
+                  scope="col"
+                  data-column-id="$selection"
+                  {...pinAttributes(
+                    "$selection",
+                    "left",
+                    "data-grid-selection-cell",
+                  )}
+                >
+                  <input
+                    type="checkbox"
+                    className="checkbox checkbox-sm"
+                    ref={(element) => {
+                      if (element) element.indeterminate = someChecked;
+                    }}
+                    aria-label="Select all rows on this page"
+                    checked={allChecked}
+                    disabled={
+                      isLoading || Boolean(errorMessage) || !pageRows.length
+                    }
+                    onChange={(event) =>
+                      dispatch({
+                        type: "select",
+                        rowIds: pageRows.map((row) => row.id),
+                        selected: event.currentTarget.checked,
+                      })
+                    }
+                  />
+                </th>
+              )}
+              {currentColumns.map((column) => {
+                const spec = specs.get(column.id)!;
+                const position = query.sorting.findIndex(
+                  (rule) => rule.columnId === column.id,
+                );
+                const direction = query.sorting[position]?.direction;
+                const sortable = sortDirections(spec).length > 0;
+                const title = spec.renderHeader?.(spec) ?? spec.label;
+                const pin = pinAttributes(column.id, column.getIsPinned());
+                const edge = pin["data-pin-edge"] !== undefined;
+                return (
                   <th
+                    key={column.id}
                     scope="col"
-                    className="data-grid-selection-cell"
+                    data-column-id={column.id}
+                    {...pin}
+                    aria-sort={
+                      position === 0
+                        ? direction === "asc"
+                          ? "ascending"
+                          : "descending"
+                        : undefined
+                    }
                     style={{
-                      ...stickySelection,
-                      backgroundColor: "var(--color-surface-container, Canvas)",
+                      ...(pinColumns &&
+                        pinOffset(column, selectionWidth, actionWidth)),
+                      overflow: edge ? "visible" : "hidden",
+                      textOverflow: "ellipsis",
+                      textAlign: spec.align,
                     }}
                   >
-                    <input
-                      type="checkbox"
-                      className="checkbox checkbox-sm"
-                      ref={(element) => {
-                        if (element) element.indeterminate = someChecked;
-                      }}
-                      aria-label="Select all rows on this page"
-                      checked={allChecked}
-                      disabled={!pageRows.length}
-                      onChange={(event) =>
-                        dispatch({
-                          type: "select",
-                          rowIds: pageRows.map((row) => row.id),
-                          selected: event.currentTarget.checked,
-                        })
-                      }
-                    />
-                  </th>
-                )}
-                {currentColumns.map((column) => {
-                  const spec = specs.get(column.id)!;
-                  const position = query.sorting.findIndex(
-                    (rule) => rule.columnId === column.id,
-                  );
-                  const direction = query.sorting[position]?.direction;
-                  const sortable = sortDirections(spec).length > 0;
-                  const title = spec.renderHeader?.(spec) ?? spec.label;
-                  const pinStyle = pinColumns
-                    ? pinnedCell(column, selectable, actionWidth)
-                    : {};
-                  return (
-                    <th
-                      key={column.id}
-                      scope="col"
-                      data-column-id={column.id}
-                      aria-sort={
-                        position === 0
-                          ? direction === "asc"
-                            ? "ascending"
-                            : "descending"
-                          : undefined
-                      }
-                      style={{
-                        ...pinStyle,
-                        backgroundColor: pinStyle.position
-                          ? "var(--color-surface-container, Canvas)"
-                          : undefined,
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                        textAlign: spec.align,
-                      }}
-                    >
-                      {sortable ? (
+                    {clipAtPinEdge(
+                      sortable ? (
                         <>
                           {spec.renderHeader && title}
                           <button
@@ -866,80 +927,115 @@ export function DataGrid<T>({
                         </>
                       ) : (
                         title
-                      )}
-                    </th>
-                  );
-                })}
-                {hasActions && (
-                  <th
-                    scope="col"
-                    data-column-id="$action"
-                    className="data-grid-actions-cell"
-                  >
-                    Actions
-                  </th>
-                )}
-                {!structuralColumns && <th scope="col">No visible columns</th>}
-              </tr>
-            </thead>
-            <tbody>
-              {!pageRows.length || !structuralColumns ? (
-                <tr>
-                  <td colSpan={colSpan} className="table-empty">
-                    {isLoading
-                      ? "Loading…"
-                      : errorMessage
-                        ? "Rows unavailable"
-                        : !structuralColumns
-                          ? "Use Columns to show a column"
-                          : query.keyword || query.filters.length
-                            ? "No matching rows"
-                            : "No rows"}
-                  </td>
-                </tr>
-              ) : (
-                renderRows()
-              )}
-            </tbody>
-            {summary && (
-              <tfoot>
-                <tr>
-                  <td colSpan={colSpan}>
-                    {summary(
-                      summaryRows,
-                      currentColumns.map(({ id }) => byId.get(id)!),
+                      ),
+                      edge,
                     )}
-                  </td>
-                </tr>
-              </tfoot>
+                  </th>
+                );
+              })}
+              {hasActions && (
+                <th
+                  scope="col"
+                  data-column-id="$action"
+                  {...pinAttributes(
+                    "$action",
+                    "right",
+                    "data-grid-actions-cell",
+                  )}
+                >
+                  Actions
+                </th>
+              )}
+              {!structuralColumns && <th scope="col">No visible columns</th>}
+            </tr>
+          </thead>
+          <tbody>
+            {showSkeletons ? (
+              <GridSkeletonRows
+                count={skeletonCount}
+                columns={colSpan}
+                selectable={selectable}
+                actions={hasActions}
+              />
+            ) : (
+              !showState && renderRows()
             )}
-          </table>
-        </div>
+          </tbody>
+          {summary && !isLoading && !errorMessage && (
+            <tfoot>
+              <tr>
+                <td colSpan={colSpan}>
+                  {summary(
+                    summaryRows,
+                    currentColumns.map(({ id }) => byId.get(id)!),
+                  )}
+                </td>
+              </tr>
+            </tfoot>
+          )}
+        </table>
       </div>
+      {showState && (
+        <GridStatus
+          error={Boolean(errorMessage)}
+          message={errorMessage || stateMessage}
+        >
+          {errorMessage ? (
+            <>
+              {errorContent}
+              {onRetry && (
+                <Button type="button" size="sm" onClick={onRetry}>
+                  Retry
+                </Button>
+              )}
+            </>
+          ) : (
+            structuralColumns > 0 && emptyContent
+          )}
+        </GridStatus>
+      )}
       {pagination && (
-        <div className="data-grid-pagination">
-          {showTotal && (
-            <div className={paginationInfoClass} aria-live="polite">
-              <span className={paginationInfoTextClass}>
-                {typeof showTotal === "function"
-                  ? showTotal(displayedRowCount, range)
-                  : `${range[0]}–${range[1]}/${displayedRowCount ?? "?"}`}
-              </span>
+        <footer className="data-grid-pagination">
+          {!initialLoading && (showTotal || selectable) && (
+            <div className="data-grid-pagination-summary" aria-live="polite">
+              {showTotal && (
+                <span
+                  data-grid-page-range
+                  className={paginationInfoClass}
+                  style={{ display: "inline" }}
+                >
+                  {typeof showTotal === "function"
+                    ? showTotal(displayedRowCount, range)
+                    : `${range[0]}–${range[1]}/${displayedRowCount ?? "?"}`}
+                </span>
+              )}
+              {showTotal && selectable && <span aria-hidden="true"> · </span>}
+              {selectable && (
+                <span data-grid-selected-count>
+                  {selectedIds.size} selected
+                </span>
+              )}
             </div>
           )}
           <Pagination
             size="sm"
+            className="pagination-outlined"
             aria-label="Data grid pagination"
-            current={pagerQuery.pageIndex + 1}
+            current={initialLoading ? 1 : pagerQuery.pageIndex + 1}
             pageSize={pagerQuery.pageSize}
-            pageSizeOptions={pageSizes}
-            total={displayedRowCount}
+            pageSizeOptions={initialLoading ? [pagerQuery.pageSize] : pageSizes}
+            total={initialLoading ? undefined : displayedRowCount}
             hasNextPage={
-              retainedPage ? retainedPage.hasNextPage : page.hasNextPage
+              initialLoading
+                ? undefined
+                : retainedPage
+                  ? retainedPage.hasNextPage
+                  : page.hasNextPage
             }
-            navigationDisabled={isLoading && !changingPage}
+            disabled={initialLoading}
+            showNavigationButtons={!initialLoading}
             showSizeChanger
-            showQuickJumper
+            showQuickJumper={!initialLoading}
             onChange={(current, pageSize) =>
               dispatch(
                 pageSize === query.pageSize
@@ -947,8 +1043,36 @@ export function DataGrid<T>({
                   : { type: "pageSize", pageSize },
               )
             }
-          />
-        </div>
+          >
+            {!initialLoading && (onRefresh || refreshing) && (
+              <GridIconButton
+                className="pagination-item"
+                label="Refresh rows"
+                description="Reload the current rows and keep your page and selection."
+                data-grid-refresh
+                disabled={!onRefresh}
+                aria-disabled={refreshing || !onRefresh}
+                onClick={() => {
+                  if (!refreshing) onRefresh?.();
+                }}
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="14"
+                  height="14"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M20 7v5h-5M4 17v-5h5M6.1 7a7 7 0 0 1 11.5-2l2.4 2M4 17l2.4 2A7 7 0 0 0 17.9 17" />
+                </svg>
+              </GridIconButton>
+            )}
+          </Pagination>
+        </footer>
       )}
     </div>
   );

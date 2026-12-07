@@ -10,6 +10,7 @@ export interface DataGridSearchProps {
   mode?: "immediate" | "debounced" | "submit";
   delay?: number;
   label?: string;
+  placeholder?: string;
   suspended?: boolean;
 }
 
@@ -21,6 +22,7 @@ export function Search({
   mode = "debounced",
   delay = 250,
   label = "Search",
+  placeholder = label,
   suspended = false,
 }: DataGridSearchProps) {
   const id = useId();
@@ -102,7 +104,7 @@ export function Search({
         id={id}
         type="search"
         size="sm"
-        placeholder={label}
+        placeholder={placeholder}
         prefix={
           mode === "submit" ? (
             <Button

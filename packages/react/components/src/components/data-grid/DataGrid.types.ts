@@ -14,6 +14,7 @@ import type {
   ViewState,
 } from "@duskmoon-dev/data-grid-core";
 import type { DataGridSearchProps } from "./Search";
+import type { DataGridToolbarAction } from "./GridToolbar";
 import type { DataGridVirtualOptions } from "./useVirtualRows";
 
 export type DataGridColumn<T> = Column<T> & {
@@ -32,6 +33,7 @@ export interface DataGridRowAction {
   label: string;
   description: string;
   icon?: ReactNode;
+  danger?: boolean;
 }
 
 export interface DataGridHandle {
@@ -77,6 +79,13 @@ export interface DataGridProps<T> extends Omit<
   loading?: boolean;
   error?: string;
   onRetry?: () => void;
+  /** Reload the current page. Set loading while the request is in flight. */
+  onRefresh?: () => void;
+  emptyMessage?: string;
+  /** Additional controls below the empty-state message. */
+  emptyContent?: ReactNode;
+  /** Additional controls below the error message. */
+  errorContent?: ReactNode;
   selectable?: boolean;
   pagination?: boolean;
   pageSizes?: readonly number[];
@@ -85,8 +94,13 @@ export interface DataGridProps<T> extends Omit<
     | boolean
     | ((total: number | undefined, range: [number, number]) => ReactNode);
   virtual?: boolean | DataGridVirtualOptions;
-  search?: false | Pick<DataGridSearchProps, "mode" | "delay" | "label">;
+  search?:
+    | false
+    | Pick<DataGridSearchProps, "mode" | "delay" | "label" | "placeholder">;
   toolbar?: ReactNode;
+  /** Display a simple title in place of query and settings controls. */
+  toolbarTitle?: ReactNode;
+  toolbarActions?: readonly DataGridToolbarAction[];
   summary?: (
     pageRows: readonly T[],
     visibleColumns: readonly ColumnView[],

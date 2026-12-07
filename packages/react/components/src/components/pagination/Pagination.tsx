@@ -107,6 +107,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
       onChange,
       disabled,
       navigationDisabled = false,
+      showNavigationButtons = true,
       simple,
       showSizeChanger,
       pageSizeOptions = defaultPageSizeOptions,
@@ -114,6 +115,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
       showTotal,
       size = "md",
       className,
+      children,
       ...props
     },
     ref,
@@ -212,27 +214,29 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
           </div>
         ) : null}
 
-        <button
-          type="button"
-          className={paginationPrevClass}
-          disabled={previousDisabled}
-          aria-label="Previous page"
-          onClick={() => changePage(mergedCurrent - 1)}
-        >
-          <svg
-            aria-hidden="true"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+        {showNavigationButtons && (
+          <button
+            type="button"
+            className={paginationPrevClass}
+            disabled={previousDisabled}
+            aria-label="Previous page"
+            onClick={() => changePage(mergedCurrent - 1)}
           >
-            <path d="m15 19-7-7 7-7" />
-          </svg>
-        </button>
+            <svg
+              aria-hidden="true"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="m15 19-7-7 7-7" />
+            </svg>
+          </button>
+        )}
 
         {simple ? (
           <div className={paginationInputClass}>
@@ -291,27 +295,29 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
           )
         )}
 
-        <button
-          type="button"
-          className={paginationNextClass}
-          disabled={nextDisabled}
-          aria-label="Next page"
-          onClick={() => changePage(mergedCurrent + 1)}
-        >
-          <svg
-            aria-hidden="true"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+        {showNavigationButtons && (
+          <button
+            type="button"
+            className={paginationNextClass}
+            disabled={nextDisabled}
+            aria-label="Next page"
+            onClick={() => changePage(mergedCurrent + 1)}
           >
-            <path d="m9 5 7 7-7 7" />
-          </svg>
-        </button>
+            <svg
+              aria-hidden="true"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="m9 5 7 7-7 7" />
+            </svg>
+          </button>
+        )}
 
         {showSizeChanger ? (
           <div className={paginationSizeChangerClass}>
@@ -374,6 +380,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
             <input
               aria-label="Jump to page"
               type="number"
+              placeholder={String(mergedCurrent)}
               min={1}
               max={maxPage}
               value={quickJumpValue}
@@ -383,6 +390,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
             />
           </div>
         ) : null}
+        {children}
       </nav>
     );
   },

@@ -1,3 +1,4 @@
+import { GridIconButton } from "./GridIconButton";
 import {
   filterOperators,
   validateFilterRule,
@@ -34,7 +35,10 @@ interface AdvancedSearchProps {
   facets?: Readonly<Record<string, readonly FilterOption[]>>;
   filters: readonly FilterRule[];
   keyword?: string;
-  search?: Pick<DataGridSearchProps, "mode" | "delay" | "label">;
+  search?: Pick<
+    DataGridSearchProps,
+    "mode" | "delay" | "label" | "placeholder"
+  >;
   onKeyword: (keyword: string) => void;
   onSearch: (filters: FilterRule[], keyword: string) => void;
 }
@@ -531,14 +535,11 @@ export function AdvancedSearch({
         }
       >
         {quickSearch}
-        <Button
+        <GridIconButton
           ref={trigger}
-          type="button"
-          size="sm"
-          shape="square"
-          appearance="outline"
-          className="data-grid-advanced-search-trigger"
-          aria-label="Advanced search"
+          className="btn btn-sm btn-square data-grid-advanced-search-trigger"
+          label="Advanced search"
+          description="Search by keyword or combine column filters."
           aria-expanded={open}
           aria-haspopup="dialog"
           aria-controls={open ? `${id}-popover` : undefined}
@@ -575,9 +576,9 @@ export function AdvancedSearch({
             strokeLinecap="round"
             strokeLinejoin="round"
           >
-            <path d="M4 7h7m4 0h5M4 17h5m4 0h7M11 4v6m2 4v6" />
+            <path d="M3 6h9m5 0h4M3 12h2m5 0h11M3 18h10m5 0h3M14 3v6M7 9v6m8 0v6" />
           </svg>
-        </Button>
+        </GridIconButton>
       </div>
     </Popover>
   );

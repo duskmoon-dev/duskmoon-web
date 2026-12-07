@@ -13,6 +13,7 @@ import React, {
 } from "react";
 import { Button } from "../button";
 import { Popover } from "../popover";
+import { GridIconButton } from "./GridIconButton";
 import { filterDescription } from "./FilterBar";
 
 interface QueryDetailsProps {
@@ -205,15 +206,11 @@ export function QueryDetails({
         </section>
       }
     >
-      <Button
+      <GridIconButton
         ref={trigger}
-        type="button"
-        size="sm"
-        shape="square"
-        color="secondary"
-        appearance={hasFilters || query.sorting.length > 0 ? "tonal" : "outline"}
-        className="data-grid-query-trigger"
-        aria-label="Query details"
+        className="btn btn-sm btn-square btn-ghost data-grid-query-trigger"
+        label="Query details"
+        description="View the active filters and sort order."
         aria-haspopup="dialog"
         aria-expanded={mode !== null}
         aria-controls={mode === null ? undefined : `${id}-popover`}
@@ -242,7 +239,7 @@ export function QueryDetails({
           <circle cx="12" cy="12" r="9" />
           <path d="M12 11v5m0-8h.01" />
         </svg>
-      </Button>
+      </GridIconButton>
     </Popover>
   );
 }

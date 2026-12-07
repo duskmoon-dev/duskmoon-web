@@ -5,6 +5,7 @@ export type {
   DataGridProps,
   DataGridRowAction,
 } from "./DataGrid.types";
+export type { DataGridToolbarAction } from "./GridToolbar";
 export { Search } from "./Search";
 export type { DataGridSearchProps } from "./Search";
 export { FilterBar, FilterChips } from "./FilterBar";

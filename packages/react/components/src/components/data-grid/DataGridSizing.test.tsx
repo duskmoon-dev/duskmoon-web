@@ -119,6 +119,21 @@ test("stretches undeclared center widths while preserving caps, fixed tracks and
         ?.style.right,
     ).toBe("112px");
     expect(
+      [...table.querySelectorAll<HTMLElement>("thead [data-pin-edge]")].map(
+        (cell) => cell.dataset.columnId,
+      ),
+    ).toEqual(["name", "date"]);
+    expect(
+      table
+        .querySelector("tbody .table-pin-left[data-pin-edge]")
+        ?.getAttribute("data-column-id"),
+    ).toBe("name");
+    expect(
+      table
+        .querySelector("tbody .table-pin-right[data-pin-edge]")
+        ?.getAttribute("data-column-id"),
+    ).toBe("date");
+    expect(
       handle.current!.readView().view.columns.map(({ width }) => width),
     ).toEqual([120, 160, 160, 100, 100]);
 
@@ -161,6 +176,8 @@ test("stretches undeclared center widths while preserving caps, fixed tracks and
       handle.current!.readView().view.columns.map(({ width }) => width),
     ).toEqual([120, 160, 220, 100, 100]);
     expect(changes).toHaveLength(1);
+    resize(320);
+    expect(table.querySelector("[data-pin-edge]")).toBeNull();
     unmount();
     expect(callbacks.size).toBe(0);
   } finally {

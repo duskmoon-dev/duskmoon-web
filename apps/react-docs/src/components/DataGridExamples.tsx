@@ -692,6 +692,7 @@ export function ServerDataGrid() {
       loading={!request}
       selectable
       showTotal
+      onRefresh={() => refresh()}
       onRetry={() => {
         setFailNext(false);
         refresh();

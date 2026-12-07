@@ -9,7 +9,7 @@ export type PaginationShowTotal = (
 
 export interface PaginationProps extends Omit<
   ComponentProps<"nav">,
-  "children" | "onChange"
+  "onChange"
 > {
   current?: number;
   defaultCurrent?: number;
@@ -22,6 +22,8 @@ export interface PaginationProps extends Omit<
   disabled?: boolean;
   /** Disable page navigation while leaving page size changes available. */
   navigationDisabled?: boolean;
+  /** Show the previous and next page buttons. */
+  showNavigationButtons?: boolean;
   simple?: boolean;
   showSizeChanger?: boolean;
   pageSizeOptions?: readonly number[];

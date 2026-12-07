@@ -10,6 +10,7 @@ import { cn } from "../../utils";
 import { Button } from "../button";
 import { Checkbox } from "../checkbox";
 import { Input } from "../input";
+import { GridIconButton } from "./GridIconButton";
 
 export type ColumnSettingsAction =
   | Extract<
@@ -130,30 +131,28 @@ export function ColumnSettingsFields({
         );
         const moveButtons = (
           <>
-            <Button
-              type="button"
-              appearance="text"
-              size="sm"
+            <GridIconButton
+              className="btn btn-sm btn-square btn-ghost"
               disabled={!canMoveTo(index - 1)}
-              aria-label={`Move ${spec.label} earlier`}
+              label={`Move ${spec.label} earlier`}
+              description="Move this column one position toward the start of the table."
               onClick={() =>
                 onChange({ type: "move", columnId: column.id, offset: -1 })
               }
             >
               ↑
-            </Button>
-            <Button
-              type="button"
-              appearance="text"
-              size="sm"
+            </GridIconButton>
+            <GridIconButton
+              className="btn btn-sm btn-square btn-ghost"
               disabled={!canMoveTo(index + 1)}
-              aria-label={`Move ${spec.label} later`}
+              label={`Move ${spec.label} later`}
+              description="Move this column one position toward the end of the table."
               onClick={() =>
                 onChange({ type: "move", columnId: column.id, offset: 1 })
               }
             >
               ↓
-            </Button>
+            </GridIconButton>
           </>
         );
         const width = (
