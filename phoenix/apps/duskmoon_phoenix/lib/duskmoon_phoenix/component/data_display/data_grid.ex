@@ -21,7 +21,21 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.DataGrid do
   attr(:font_size, :integer, default: 14, values: [12, 13, 14])
   attr(:row_count, :integer, default: nil)
   attr(:has_next_page, :boolean, default: nil)
-  attr(:show_total, :boolean, default: false, doc: "Show the current pagination range and total")
+  attr(:show_total, :any, default: false, doc: "Show the total, or use `range` for 11–20 of 50")
+  attr(:page_sizes, :list, default: nil)
+  attr(:pagination, :boolean, default: true)
+  attr(:scrollable, :boolean, default: false)
+  attr(:label, :string, default: nil)
+  attr(:search, :any, default: nil, doc: "Search options or false to omit search")
+  attr(:toolbar_title, :string, default: nil)
+  attr(:toolbar_actions, :list, default: nil)
+  attr(:refreshable, :boolean, default: false)
+  attr(:loading, :boolean, default: false)
+  attr(:error, :string, default: nil)
+  attr(:retry, :boolean, default: true)
+  attr(:empty_message, :string, default: nil)
+  attr(:empty_content, :string, default: nil, doc: "Key in the hook's stateRenderers registry")
+  attr(:error_content, :string, default: nil, doc: "Key in the hook's stateRenderers registry")
   attr(:schema_version, :integer, default: 1)
   attr(:virtual, :any, default: false)
   attr(:selectable, :boolean, default: true)
@@ -57,6 +71,20 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.DataGrid do
         rowCount: assigns.row_count,
         hasNextPage: assigns.has_next_page,
         showTotal: assigns.show_total,
+        pageSizes: assigns.page_sizes,
+        pagination: assigns.pagination,
+        scrollable: assigns.scrollable,
+        label: assigns.label,
+        search: assigns.search,
+        toolbarTitle: assigns.toolbar_title,
+        toolbarActions: assigns.toolbar_actions,
+        refreshable: assigns.refreshable,
+        loading: assigns.loading,
+        error: assigns.error,
+        retry: assigns.retry,
+        emptyMessage: assigns.empty_message,
+        emptyContent: assigns.empty_content,
+        errorContent: assigns.error_content,
         selectable: assigns.selectable,
         rowActions: assigns.row_actions,
         virtual: assigns.virtual,

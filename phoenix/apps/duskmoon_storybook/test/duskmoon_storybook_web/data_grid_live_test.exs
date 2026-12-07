@@ -16,6 +16,11 @@ defmodule DuskmoonStorybookWeb.DataGridLiveTest do
   test "presents the order grid before the optional demo controls", %{conn: conn} do
     {:ok, view, html} = live(conn, "/components/data-display/data-grid")
 
+    assert has_element?(
+             view,
+             ~s|#demo-mobile-menu[aria-controls="components-sidebar"][aria-expanded=false]|
+           )
+
     assert has_element?(view, "#orders-heading", "Orders")
     assert has_element?(view, "#order-book-count", "125 orders")
 
@@ -55,6 +60,91 @@ defmodule DuskmoonStorybookWeb.DataGridLiveTest do
                %{"field" => "paid", "renderer" => "order-payment"}
              ]
            } = JSON.decode!(snapshot)
+  end
+
+  test "renders independent Orders, ledger, loading and result examples", %{conn: conn} do
+    {:ok, _, html} = live(conn, "/components/data-display/data-grid")
+    document = LazyHTML.from_document(html)
+
+    config = fn id ->
+      [json] = document |> LazyHTML.query("#orders-#{id}") |> LazyHTML.attribute("data-initial")
+      JSON.decode!(json)
+    end
+
+    primary = config.("orders")
+    assert length(primary["rows"]) == 50
+    assert %{"density" => "compact", "fontSize" => 13} = primary["defaultView"]
+    assert %{"pageIndex" => 1, "pageSize" => 10} = primary["defaultQuery"]
+    assert Enum.map(primary["toolbarActions"], & &1["name"]) == ~w(edit delete add)
+    ledger = config.("ledger")
+    assert length(ledger["rows"]) == 150
+    assert ledger["scrollable"]
+
+    assert Enum.map(Enum.filter(ledger["columns"], & &1["pin"]), &{&1["id"], &1["pin"]}) == [
+             {"order", "left"},
+             {"customer", "left"},
+             {"payment", "right"}
+           ]
+
+    assert %{"rows" => [], "loading" => true, "defaultQuery" => %{"pageIndex" => 0}} =
+             config.("initial")
+
+    assert %{"loading" => true, "pagination" => true, "refreshable" => true, "rows" => [_ | _]} =
+             config.("refreshing")
+
+    assert config.("empty")["emptyContent"] == "add-order"
+    assert config.("error")["errorContent"] == "order-error"
+  end
+
+  test "add an order through the empty grid and refresh the primary grid", %{conn: conn} do
+    {:ok, view, _} = live(conn, "/components/data-display/data-grid")
+
+    send_event = fn id, request, type, value ->
+      view
+      |> with_target("##{id}-example")
+      |> render_hook("data_grid.event", %{
+        "id" => id,
+        "instanceId" => "browser",
+        "requestId" => request,
+        "type" => type,
+        "value" => value
+      })
+    end
+
+    send_event.("orders-empty", 1, "sync", nil)
+
+    assert_push_event(view, "data_grid.update", %{
+      id: "orders-empty",
+      requestId: 1,
+      props: %{rows: []}
+    })
+
+    send_event.("orders-empty", 1, "toolbar", %{"action" => "add"})
+
+    view
+    |> element("#orders-empty-form")
+    |> render_submit(%{"customer" => "New customer", "amount" => "12.50", "paid" => "true"})
+
+    assert_push_event(view, "data_grid.update", %{
+      id: "orders-empty",
+      requestId: 1,
+      props: %{rows: [%{"customer" => "New customer", "amount" => 12.5}]}
+    })
+
+    send_event.("orders-orders", 1, "sync", nil)
+    send_event.("orders-orders", 2, "refresh", nil)
+
+    assert_push_event(view, "data_grid.update", %{
+      requestId: 2,
+      props: %{loading: true, rows: [_ | _]}
+    })
+
+    assert_push_event(
+      view,
+      "data_grid.update",
+      %{requestId: 2, props: %{loading: false, rows: [_ | _]}},
+      1500
+    )
   end
 
   test "add, edit and confirmed delete refresh the active query using the local records", %{

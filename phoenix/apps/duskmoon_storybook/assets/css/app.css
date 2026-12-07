@@ -85,3 +85,31 @@
     font-family: var(--font-sans);
   }
 }
+
+.order-grid-examples {
+  max-inline-size: 65rem;
+  line-height: 1.6;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+#demo-mobile-menu { display: none; }
+
+@media (max-width: 40rem) {
+  #demo-layout:has(> #demo-mobile-menu) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #demo-mobile-menu {
+    display: inline-flex;
+    align-self: flex-start;
+    margin: 0.5rem 0.75rem 0;
+  }
+  #demo-mobile-menu[aria-expanded="false"] + [data-phx-sticky] {
+    display: none;
+  }
+  #demo-mobile-menu + [data-phx-sticky] > nav {
+    position: static;
+    width: 100%;
+    height: min(60dvh, 24rem);
+  }
+}

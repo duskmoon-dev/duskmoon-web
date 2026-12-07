@@ -75,7 +75,7 @@ defmodule DuskmoonStorybookWeb.Components.DataGridLive do
     {:ok,
      assign(socket,
        active_menu: "data-display-data-grid",
-       page_title: "Orders",
+       page_title: "Data Grid",
        id: @grid,
        columns: @columns,
        row_actions: @row_actions,
@@ -112,11 +112,39 @@ defmodule DuskmoonStorybookWeb.Components.DataGridLive do
     ~H"""
     <section
       class="w-full min-w-0 px-3 py-5 sm:px-6 lg:px-8"
-      aria-labelledby="orders-heading"
+      aria-labelledby="data-grid-heading"
     >
+      <h1 id="data-grid-heading" class="mb-6 text-3xl font-bold tracking-tight sm:text-4xl">
+        Data Grid
+      </h1>
+      <div class="order-grid-examples mb-8 grid min-w-0 gap-8">
+        <section
+          :for={
+            {kind, heading} <- [
+              {:orders, "Orders"},
+              {:ledger, "Scrolling and pinned columns"},
+              {:initial, "Initial loading"},
+              {:refreshing, "Refreshing"},
+              {:empty, "Empty data"},
+              {:error, "Load error"}
+            ]
+          }
+          class="min-w-0"
+          aria-label={heading}
+        >
+          <h2 class="mb-3 text-xl font-semibold">{heading}</h2>
+          <.live_component
+            module={DuskmoonStorybookWeb.Components.OrderGridExamples}
+            id={"orders-#{kind}"}
+            kind={kind}
+          />
+        </section>
+      </div>
       <header class="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <h1 id="orders-heading" class="text-3xl font-bold tracking-tight sm:text-4xl">Orders</h1>
+          <h2 id="orders-heading" class="text-xl font-semibold">
+            Server-paged Orders
+          </h2>
           <p id="order-book-count" class="text-sm font-medium text-on-surface-variant tabular-nums">
             {@row_count} {if @row_count == 1, do: "order", else: "orders"}
           </p>
@@ -627,7 +655,8 @@ defmodule DuskmoonStorybookWeb.Components.DataGridLive do
     assign(socket, order_dialog: nil, order_targets: [], order_form: nil, order_error: nil)
   end
 
-  defp parse_order(params, bulk) do
+  @doc false
+  def parse_order(params, bulk) do
     parse_order_fields(
       params["customer"] || "",
       params["amount"] || "",

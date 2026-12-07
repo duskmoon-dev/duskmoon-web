@@ -32,6 +32,22 @@ const hooks = {
 
 The grid uses its default icon when the key is omitted or unregistered.
 
+Set `toolbar_title="Orders"` for a title-only toolbar, or pass `toolbar_actions` to the query toolbar. Each action accepts the same name, label, description and icon as a row action. Set `requiresSelection: true`, `danger: true` or `primary: true` on individual actions. Clicking a toolbar action sends a `toolbar` event with `%{"action" => name}` as its value.
+
+Set `loading` with an empty page to show skeleton rows. With cached rows, the grid keeps pagination available, disables selection and row actions, and displays a progress line under the toolbar. Set `refreshable` to display the footer refresh button. Handle its `refresh` event like a query request and finish with a matching snapshot containing `loading: false`. Use `show_total="range"` for a footer such as `11–20 of 50`.
+
+Use `empty_message` and `error` for state text. Set `empty_content` or `error_content` to a key in the hook’s `stateRenderers` registry to add links, buttons, or error details. State renderers receive a callback that sends the same named toolbar event. Set `retry={false}` to omit the built-in retry button when supplying your own error control.
+
+```js
+createDuskmoonDataGrid({
+  stateRenderers: {
+    "add-order": (sendAction) => createElement("button", {
+      type: "button", className: "btn btn-sm btn-primary", onClick: () => sendAction("add"),
+    }, "Add Order"),
+  },
+});
+```
+
 The quick search updates as you type. In **Advanced search**, edit the keywords and listed column conditions, then choose **Search** to apply them together in one query. **Cancel** discards the draft.
 
 For a timestamp column, set `filter: %{operators: ~w(gte lt range isNull), presentation: "date-time-picker"}`. The picker displays UTC and submits zoned ISO 8601 strings. **Is empty** submits an `isNull` rule without a value. For numeric comparisons, list the allowed operators from `gt`, `gte`, `lt` and `lte`. The LiveView query event carries each operator with its numeric or timestamp value.

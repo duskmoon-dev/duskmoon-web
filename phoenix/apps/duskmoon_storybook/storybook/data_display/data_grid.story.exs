@@ -5,7 +5,7 @@ defmodule Storybook.DataDisplay.DataGrid do
 
   def doc do
     """
-    Search, filter and sort the order book with delayed server pages. Fail the next request to try Retry.
+    Select and edit orders, scroll the pinned ledger, and try the loading, empty, and error states. Search, filter and sort the server-paged order book below the examples. Fail the next request to try Retry.
     Open [the standalone LiveView](/components/data-display/data-grid) to keep the active grid mounted during a reconnection.
     """
   end

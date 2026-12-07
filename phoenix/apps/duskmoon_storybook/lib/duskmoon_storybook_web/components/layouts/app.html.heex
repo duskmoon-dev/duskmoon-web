@@ -1,6 +1,17 @@
 <% sidebar = DemoLayout.sidebar(assigns[:demo_section] || :components) %>
 <main id="demo-layout" class={DemoLayout.classes().main}>
   <.flash_group flash={@flash} />
+  <button
+    :if={assigns[:active_menu] == "data-display-data-grid"}
+    id="demo-mobile-menu"
+    type="button"
+    class="btn btn-sm btn-ghost"
+    aria-controls={sidebar.id}
+    aria-expanded="false"
+    phx-click={JS.toggle_attribute({"aria-expanded", "true", "false"})}
+  >
+    <.dm_mdi name="menu" aria-hidden="true" /> Components
+  </button>
   <.dm_left_menu
     id={sidebar.id}
     sticky

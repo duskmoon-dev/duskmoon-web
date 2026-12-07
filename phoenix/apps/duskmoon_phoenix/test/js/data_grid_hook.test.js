@@ -580,3 +580,57 @@ test("the Phoenix snapshot channel renders the v1 fixture in contract order", as
   }
   hook.destroyed();
 });
+
+test("toolbar and state content send named events and refresh owns a new query token", () => {
+  const plus = createElement("svg");
+  const { rendered, events, deliver } = mount(
+    "orders",
+    {
+      mode: "client",
+      toolbarTitle: "Orders",
+      toolbarActions: [{ name: "edit", icon: "edit", requiresSelection: true }],
+      selection: { rowIds: [] },
+      scrollable: true,
+      refreshable: true,
+      emptyContent: "new",
+      errorContent: "details",
+      retry: false,
+      showTotal: "range",
+    },
+    {
+      actionIcons: { edit: plus },
+      stateRenderers: {
+        new: (send) =>
+          createElement("button", { onClick: () => send("add") }, "Add Order"),
+        details: () => createElement("details", null, "Error details"),
+      },
+    },
+  );
+  const props = rendered.at(-1);
+  expect(props.className).toBe("data-grid-scrollable");
+  expect(props.toolbarTitle.type).toBe("strong");
+  expect(props.showTotal(50, [11, 20])).toBe("11–20 of 50");
+  expect(props.toolbarActions[0]).toMatchObject({ icon: plus, disabled: true });
+  expect(props.errorContent.type).toBe("details");
+  expect(props.onRetry).toBeUndefined();
+  props.emptyContent.props.onClick();
+  expect(events.at(-1)).toMatchObject({
+    type: "toolbar",
+    value: { action: "add" },
+  });
+  const initial = events[0];
+  deliver(initial, 1, { selection: { rowIds: ["3"] } });
+  expect(rendered.at(-1).toolbarActions[0].disabled).toBeFalsy();
+  rendered.at(-1).toolbarActions[0].onClick();
+  expect(events.at(-1)).toMatchObject({
+    type: "toolbar",
+    value: { action: "edit" },
+  });
+  props.onRefresh();
+  const refresh = events.at(-1);
+  expect(refresh).toMatchObject({ type: "refresh", value: query });
+  expect(refresh.requestId).toBeGreaterThan(initial.requestId);
+  deliver(refresh, 0, { loading: true, rows: [{ key: 3 }] });
+  deliver(initial, 2, { rows: [] });
+  expect(rendered.at(-1)).toMatchObject({ loading: true, rows: [{ key: 3 }] });
+});

@@ -10,7 +10,13 @@ import {
 const controlChannels = ["view", "selection"];
 
 function channelFor(type) {
-  if (type === "query" || type === "sync" || type === "retry") return "query";
+  if (
+    type === "query" ||
+    type === "sync" ||
+    type === "retry" ||
+    type === "refresh"
+  )
+    return "query";
   if (controlChannels.includes(type)) return type;
   return null;
 }
@@ -19,6 +25,7 @@ function channelFor(type) {
 export function createDuskmoonDataGrid({
   renderers = {},
   actionIcons = {},
+  stateRenderers = {},
   mountRoot = createRoot,
 } = {}) {
   return {
@@ -238,7 +245,29 @@ export function createDuskmoonDataGrid({
         this.renderColumnSettings();
         return;
       }
-      const { columns, rowId = "id", rowActions = true, ...props } = this.grid;
+      const {
+        columns,
+        rowId = "id",
+        rowActions = true,
+        toolbarActions,
+        toolbarTitle,
+        emptyContent,
+        errorContent,
+        refreshable,
+        retry = true,
+        scrollable,
+        label,
+        showTotal,
+        ...props
+      } = this.grid;
+      const sendAction = (action) => this.sendGrid("toolbar", { action });
+      const content = (key) => {
+        if (key == null) return undefined;
+        if (!Object.hasOwn(stateRenderers, key))
+          throw new Error("Unknown grid state renderer: " + key);
+        return stateRenderers[key](sendAction);
+      };
+      const selected = props.selection ?? this.lastSelection;
       if (this.columnSource !== columns) {
         this.columnSource = columns;
         this.gridColumns = columns.map((column) => {
@@ -271,6 +300,37 @@ export function createDuskmoonDataGrid({
       this.gridRoot.render(
         createElement(DataGrid, {
           ...props,
+          ...(label && { role: "region", "aria-label": label }),
+          className: scrollable
+            ? ["data-grid-scrollable", props.className]
+                .filter(Boolean)
+                .join(" ")
+            : props.className,
+          toolbarTitle:
+            toolbarTitle != null
+              ? createElement("strong", null, toolbarTitle)
+              : undefined,
+          toolbarActions: toolbarActions?.map(
+            ({ icon, requiresSelection, ...action }) => ({
+              ...action,
+              icon: Object.hasOwn(actionIcons, icon)
+                ? actionIcons[icon]
+                : undefined,
+              disabled:
+                action.disabled ||
+                (requiresSelection && !selected?.rowIds.length),
+              onClick: () => sendAction(action.name),
+            }),
+          ),
+          emptyContent: content(emptyContent),
+          errorContent: content(errorContent),
+          showTotal:
+            showTotal === "range"
+              ? (total, [start, end]) => `${start}–${end} of ${total ?? "?"}`
+              : showTotal,
+          onRefresh: refreshable
+            ? () => this.sendGrid("refresh", this.pendingQuery)
+            : undefined,
           pendingState: this.pendingState,
           ref: this.bindGrid,
           gridId: this.el.id,
@@ -286,8 +346,11 @@ export function createDuskmoonDataGrid({
               }
             } else this.sendGrid("view", view);
           },
-          onSelectionChange: (selection) =>
-            this.sendGrid("selection", selection),
+          onSelectionChange: (selection) => {
+            this.lastSelection = selection;
+            this.sendGrid("selection", selection);
+            if (toolbarActions && props.selection == null) this.renderGrid();
+          },
           onRowAction:
             rowActions === true || this.gridActions?.length
               ? (_, rowId, action) => this.sendGrid("row", { rowId, action })
@@ -296,7 +359,9 @@ export function createDuskmoonDataGrid({
             if (event.type === "reset" || event.type === "restore")
               this.sendGrid(event.type, event);
           },
-          onRetry: () => this.sendGrid("retry", this.pendingQuery),
+          onRetry: retry
+            ? () => this.sendGrid("retry", this.pendingQuery)
+            : undefined,
         }),
       );
     },
