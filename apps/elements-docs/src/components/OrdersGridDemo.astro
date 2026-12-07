@@ -1,9 +1,59 @@
 ---
+import ComponentShowcase from '../../../css-docs/src/components/showcase/ComponentShowcase.astro';
+import { docsPath } from '../utils/paths';
 import '../../../elements-playground/orders-grid-demo.css';
----
 
-<div data-orders-demo></div>
+interface Props {
+  example: 'orders' | 'ledger' | 'initial' | 'refreshing' | 'empty' | 'error';
+}
+const { example } = Astro.props;
+const samples = {
+  orders: ['Orders', `grid.data = orders;
+grid.gridConfig = {
+  id: 'orders', columns, selectable: true, rowActions,
+  toolbarActions, refreshable: true, pageSizes: [10, 20, 50],
+  defaultState: {
+    query: { pageIndex: 1, pageSize: 10, sorting: [{ columnId: 'amount', direction: 'desc' }] },
+    view: { density: 'compact', fontSize: 13 }, selection: { rowIds: ['1047'] }
+  }
+};`],
+  initial: ['Initial loading', `grid.gridConfig = { id: 'initial', columns, title: 'Orders', tools: false,
+  selectable: true, rowActions, defaultState: { query: { pageSize: 10 } } };
+grid.data = [];
+grid.setAttribute('loading', '');`],
+  refreshing: ['Refreshing', `grid.gridConfig = { id: 'refreshing', columns, title: 'Orders', tools: false,
+  selectable: true, rowActions, refreshable: true, pageSizes: [10, 20, 50] };
+grid.data = cachedOrders;
+grid.setAttribute('loading', '');`],
+  empty: ['Empty data', `<el-dm-pro-data-grid id="orders" empty-text="No orders yet.">
+  <button slot="empty-actions" class="btn btn-sm btn-primary">Add Order</button>
+</el-dm-pro-data-grid>`],
+  error: ['Load error', `<el-dm-pro-data-grid id="orders" error-text="Orders couldn’t be loaded.">
+  <details slot="error-actions">
+    <summary class="btn btn-sm btn-outlined">Show error details</summary>
+    <p>The order service timed out while fetching this page.</p>
+  </details>
+</el-dm-pro-data-grid>`],
+};
+const source = docsPath(`docs/components/data-grid/${example}.json`);
+---
+{example === 'ledger' ? (
+  <div data-orders-demo={example} data-source={source}></div>
+) : (
+  <ComponentShowcase title={samples[example][0]} code={samples[example][1]}
+    language={['empty','error'].includes(example) ? 'html' : 'javascript'}>
+    <div slot="preview" data-orders-demo={example} data-source={example === 'orders' ? source : undefined}></div>
+  </ComponentShowcase>
+)}
 
 <script>
   import '../../../elements-playground/orders-grid-demo';
+
+  const header = document.querySelector<HTMLElement>('.docs-header');
+  const article = document.querySelector<HTMLElement>('.content-article');
+  if (header && article) {
+    const updateOffset = () => article.style.setProperty('--dm-data-grid-sticky-top', `${header.offsetHeight}px`);
+    updateOffset();
+    new ResizeObserver(updateOffset).observe(header);
+  }
 </script>

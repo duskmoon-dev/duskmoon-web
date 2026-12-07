@@ -46,6 +46,7 @@ export class ElDmGridSearch extends BaseElement {
     this.#composing = false;
     if (!this.#input || this.#input.value === value) return;
     this.#input.value = value;
+    this.#syncClearButton();
     this.emit('draft-change', { draft: value });
     this.#syncControlledDraft();
   }
@@ -70,7 +71,8 @@ export class ElDmGridSearch extends BaseElement {
       this.#previousDraft = this.draft;
     }
     input.setAttribute('aria-label', this.label);
-    input.placeholder = this.label;
+    input.placeholder = this.hasAttribute('data-integrated') ? 'Search' : this.label;
+    this.#syncClearButton();
     input.disabled = this.disabled;
     for (const button of this.shadowRoot.querySelectorAll('button')) {
       button.disabled = this.disabled;
@@ -91,6 +93,7 @@ export class ElDmGridSearch extends BaseElement {
     this.shadowRoot.innerHTML = `
       <form role="search">
         <div class="search-field">
+          <svg class="grid-search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg>
           <input type="search" autocomplete="off">
           <slot name="suffix"></slot>
         </div>
@@ -116,6 +119,7 @@ export class ElDmGridSearch extends BaseElement {
       this.#draftChanged();
     });
     input.addEventListener('input', (event) => {
+      this.#syncClearButton();
       if (!this.#composing && !(event as InputEvent).isComposing) this.#draftChanged();
     });
     this.shadowRoot.querySelector('form')!.addEventListener('submit', (event) => {
@@ -127,6 +131,11 @@ export class ElDmGridSearch extends BaseElement {
       this.#submit();
       input.focus();
     });
+  }
+
+  #syncClearButton(): void {
+    const button = this.shadowRoot.querySelector<HTMLButtonElement>('[aria-label="Clear search"]');
+    if (button) button.hidden = this.hasAttribute('data-integrated') && !this.#input?.value;
   }
 
   #draftChanged(): void {

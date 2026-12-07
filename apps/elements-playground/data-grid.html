@@ -20,7 +20,18 @@
 <body>
   {{> nav}}
   <main aria-label="Data Grid playground">
-    <div data-orders-demo></div>
+    <h1>Orders</h1>
+    <div data-orders-demo="orders"></div>
+    <h2>Scrolling and pinned columns</h2>
+    <div data-orders-demo="ledger"></div>
+    <h2>Initial loading</h2>
+    <div data-orders-demo="initial"></div>
+    <h2>Refreshing</h2>
+    <div data-orders-demo="refreshing"></div>
+    <h2>Empty data</h2>
+    <div data-orders-demo="empty"></div>
+    <h2>Load error</h2>
+    <div data-orders-demo="error"></div>
   </main>
   <script type="module" src="./orders-grid-demo.ts"></script>
 </body>

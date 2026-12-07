@@ -10,9 +10,26 @@ import OrdersGridDemo from '../../../components/OrdersGridDemo.astro';
 
 # Data Grid
 
-Use quick search to find orders, or open **Advanced search** to add conditions. The gear opens display and column settings. Select orders on more than one page to edit fields or confirm removal in one operation.
+## Preview
 
-<OrdersGridDemo />
+Browse 50 orders in pages of 10. Use quick search or **Advanced search** to find orders. Select orders across pages to edit or delete them together.
+
+<OrdersGridDemo example="orders" />
+
+## Scrolling and pinned columns
+
+The ledger opens with 50 orders per page and room for 20 rows. Scroll across to see shipping and warehouse details while Order, Customer and Payment stay in view. Open **Grid settings** to change the pinned columns.
+
+<OrdersGridDemo example="ledger" />
+
+## Loading and result states
+
+Initial loading shows the requested page size and page 1. During refresh you can page through cached orders while selection and row actions are disabled.
+
+<OrdersGridDemo example="initial" />
+<OrdersGridDemo example="refreshing" />
+<OrdersGridDemo example="empty" />
+<OrdersGridDemo example="error" />
 
 ## Set up the grid
 

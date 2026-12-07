@@ -24,15 +24,23 @@ import {
   type ViewSnapshot,
   type ViewState,
 } from '@duskmoon-dev/data-grid-core';
+import { attachDataGridStickyHeader } from '@duskmoon-dev/core/data-grid/sticky-header';
 import { createVirtualWindow } from '@duskmoon-dev/data-grid-core/browser';
 import { ColumnSettingsEditor } from './grid-column-settings.js';
-import { choice, escapeGridText, registerGridFilter } from './grid-filter.js';
+import { choice, registerGridFilter } from './grid-filter.js';
 import {
   advancedSearchTrigger,
   GridQueryControls,
   queryControlsMarkup,
 } from './grid-query-controls.js';
 import { ElDmGridSearch, registerGridSearch, type GridSearchMode } from './grid-search.js';
+import {
+  actionIcon,
+  gridIcon,
+  GridToolbarActions,
+  stateIcon,
+  type GridElementToolbarAction,
+} from './grid-presentation.js';
 import type { Row } from './types.js';
 
 export interface GridElementColumn extends Column<Row> {
@@ -51,6 +59,12 @@ export interface GridElementRowAction {
 export interface GridElementConfig {
   id: string;
   label?: string;
+  title?: string;
+  tools?: boolean;
+  toolbarActions?: readonly GridElementToolbarAction[];
+  refreshable?: boolean;
+  rowLabel?: string;
+  visibleRows?: number;
   schemaVersion?: number;
   columns: readonly GridElementColumn[];
   getRowId?: (row: Row) => string;
@@ -81,26 +95,13 @@ type Model = ReturnType<typeof createGridModel<Row>>;
 type ModelSnapshot = ReturnType<Model['snapshot']>;
 type RowModel = ModelSnapshot['rows'][number];
 type ColumnModel = ModelSnapshot['columns'][number];
-type PagerState = Pick<QueryState, 'pageIndex' | 'pageSize'> &
-  Pick<ModelSnapshot, 'pageCount' | 'hasPreviousPage' | 'hasNextPage'>;
 type FlexibleTrack = { element: HTMLTableColElement; width: number; capacity: number };
 const emptyRows: Row[] = [];
-const selectionWidth = 56;
 const defaultActions: readonly GridElementRowAction[] = [
   { name: 'open', label: 'Open', description: 'View details for this row.' },
 ];
-const actionPaths = new Map([
-  ['open', 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z M15 12a3 3 0 1 0-6 0 3 3 0 0 0 6 0'],
-  ['edit', 'M16 4l4 4M4 20l4-1 12-12a2.8 2.8 0 0 0-4-4L4 15l-1 5z'],
-  ['delete', 'M4 7h16m-14 0 1 14h10l1-14M9 7V4h6v3m-5 4v6m4-6v6'],
-]);
 const largeDataset = 10_000;
 let instance = 0;
-
-function arrowIcon(path: string): string {
-  return `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
-}
 
 function pageNumbers(current: number, last: number): (number | null)[] {
   if (last <= 7) return Array.from({ length: last }, (_, index) => index + 1);
@@ -154,12 +155,14 @@ export class DataGridElementRuntime {
   #settings: HTMLDialogElement;
   #columnEditor: ColumnSettingsEditor;
   #queryControls: GridQueryControls;
+  #toolbar: GridToolbarActions;
   #multiSort = false;
   #virtual?: ReturnType<typeof createVirtualWindow>;
   #rowIds: string[] = [];
   #rowModels?: readonly RowModel[];
   #mounted = new Map<string, { original: Row; element: HTMLTableRowElement }>();
   #observer?: ResizeObserver;
+  #detachHeader?: () => void;
   #rowHeight = 38;
   #columnLayout = '';
   #headerLayout = '';
@@ -175,7 +178,11 @@ export class DataGridElementRuntime {
   #emptyText = 'No data';
   #loading = false;
   #lastPageCorrection?: string;
-  #settledPager?: PagerState;
+  #cachedResult?: DataResult<Row>;
+  #cachedQuery?: QueryState;
+  #errorText = '';
+  #touchTimer?: ReturnType<typeof setTimeout>;
+  #heldButton?: HTMLButtonElement;
   #helpTrigger?: HTMLButtonElement;
   #helpId = 0;
 
@@ -203,9 +210,17 @@ export class DataGridElementRuntime {
     this.#shell.className = 'dm-data-grid';
     this.#shell.innerHTML = `
       <div class="grid-tools">
-        <el-dm-grid-search>${advancedSearchTrigger}</el-dm-grid-search>
-        ${queryControlsMarkup}
-        <button type="button" data-open-settings aria-label="Grid settings" title="Grid settings"
+        <strong data-grid-title hidden></strong>
+        <div data-tools-query>${queryControlsMarkup}
+          <el-dm-grid-search data-integrated>${advancedSearchTrigger}</el-dm-grid-search>
+        </div>
+        <div data-toolbar-actions hidden role="group" aria-label="Grid actions">
+          <button type="button" data-more aria-label="More actions" data-hint="Show actions that do not fit in the toolbar."
+            popovertarget="grid-more-actions" aria-haspopup="dialog" aria-expanded="false" hidden>${gridIcon('M4 12h.01m7.99 0h.01m7.99 0h.01')}</button>
+          <div id="grid-more-actions" popover="auto" role="dialog" aria-label="More actions"></div>
+        </div>
+        <span class="tools-separator" aria-hidden="true" hidden></span>
+        <button type="button" data-open-settings aria-label="Grid settings" data-hint="Adjust row density, text size, and column layout."
           aria-haspopup="dialog" aria-expanded="false" aria-controls="grid-settings">
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -218,54 +233,64 @@ export class DataGridElementRuntime {
       <dialog id="grid-settings" class="grid-settings" aria-labelledby="grid-settings-title">
         <header>
           <h2 id="grid-settings-title">Grid settings</h2>
-          <form method="dialog">
-            <button type="button" data-reset-view>Reset view</button>
-            <button type="submit" data-done-settings>Done</button>
-          </form>
         </header>
         <div class="grid-settings-layout">
           <section aria-labelledby="grid-display-title">
             <h3 id="grid-display-title">Display</h3>
+            <div class="grid-display-options">
             <label>Density <select data-setting="density">
               <option value="compact">Compact</option>
               <option value="default">Default</option>
               <option value="comfortable">Comfortable</option>
             </select></label>
             <label>Font size <select data-setting="fontSize"></select></label>
-            <label class="grid-multi-sort"><input type="checkbox" data-multi-sort> Multi-column sorting</label>
+            <label class="grid-multi-sort"><input class="checkbox checkbox-sm" type="checkbox" data-multi-sort> Multi-column sorting</label>
+            </div>
           </section>
           <section aria-labelledby="grid-columns-title" data-column-editor>
             <h3 id="grid-columns-title">Columns</h3>
             <input type="search" aria-label="Find columns" placeholder="Find columns">
+            <div class="settings-labels" aria-hidden="true"><span>Column</span><span>Width (px)</span><span>Pin</span><span>Move</span></div>
             <ul aria-label="Column settings"></ul>
           </section>
         </div>
+        <form class="grid-settings-footer" method="dialog">
+          <button type="button" data-reset-view>Reset view</button>
+          <button type="submit" data-done-settings>Done</button>
+        </form>
       </dialog>
-      <div class="data-viewport" tabindex="0" aria-label="Data rows">
+      <div class="grid-progress" role="progressbar" aria-label="Refreshing records" hidden></div>
+      <div class="data-viewport data-grid-viewport" tabindex="0" aria-label="Data rows">
         <div class="data-row-probe" aria-hidden="true"></div>
-        <div class="data-status" role="status" hidden></div>
         <table><colgroup></colgroup><thead></thead><tbody></tbody><tfoot></tfoot></table>
       </div>
+      <div class="data-status" hidden></div>
+      <span class="grid-sr-only" role="status" data-loading-status></span>
       <div class="grid-action-help" role="tooltip" popover="manual">
         <strong></strong><span></span>
       </div>
-      <nav class="grid-pager" aria-label="Data grid pagination">
-        <button type="button" data-page="prev" aria-label="Previous page" title="Previous page">
-          ${arrowIcon('M15 19l-7-7 7-7')}
+      <footer class="grid-pager">
+        <div class="grid-summary" hidden><span data-page-range></span> <span data-selected-summary></span></div>
+        <nav class="grid-pager-controls" aria-label="Data grid pagination">
+        <button type="button" data-page="prev" aria-label="Previous page" data-hint="Show the preceding page.">
+          ${gridIcon('M15 19l-7-7 7-7')}
         </button>
         <div class="grid-page-numbers"></div>
-        <button type="button" data-page="next" aria-label="Next page" title="Next page">
-          ${arrowIcon('M9 5l7 7-7 7')}
+        <button type="button" data-page="next" aria-label="Next page" data-hint="Show the following page.">
+          ${gridIcon('M9 5l7 7-7 7')}
         </button>
-        <label>Page size <select data-setting="pageSize"></select></label>
-        <form data-jump-page>
+        <label class="grid-size">${gridIcon('M4 4h16v16H4zM4 10h16m-10 0v10')}<select data-setting="pageSize" aria-label="Rows per page"></select></label>
+        <form data-jump-page>${gridIcon('M3 12h14m-5-5 5 5-5 5m8-14v18')}
           <input type="number" min="1" step="1" aria-label="Jump to page" placeholder="Page">
         </form>
-      </nav>`;
+        <button type="button" data-refresh aria-label="Refresh records" data-hint="Reload this page and keep your selection.">${gridIcon('M20 7v5h-5M4 17v-5h5m10 0a7 7 0 0 0-12-5m-2 5a7 7 0 0 0 12 5')}</button>
+        </nav>
+      </footer>`;
     this.#viewport = this.#query('.data-viewport');
     this.#table = this.#query('table');
     this.#probe = this.#query('.data-row-probe');
     this.#settings = this.#query('.grid-settings');
+    this.#toolbar = new GridToolbarActions(this.#query('.grid-tools'));
     this.#columnEditor = new ColumnSettingsEditor(this.#query('[data-column-editor]'), (action) =>
       this.dispatch(action),
     );
@@ -279,14 +304,21 @@ export class DataGridElementRuntime {
       },
     );
     host.shadowRoot!.replaceChildren(this.#shell);
+    for (const button of this.#shell.querySelectorAll<HTMLButtonElement>('button[data-hint]')) {
+      button.setAttribute('aria-description', button.dataset.hint!);
+    }
     this.#listen();
+    if (typeof ResizeObserver !== 'undefined')
+      this.#detachHeader = attachDataGridStickyHeader(this.#shell);
     const Observer = host.ownerDocument.defaultView?.ResizeObserver;
     if (Observer) {
       this.#observer = new Observer(() => {
         if (!this.#live) return;
         this.#fillColumns();
+        this.#toolbar.fit();
         this.#updateWindow(false);
       });
+      this.#observer.observe(this.#query('.grid-tools'));
       this.#observer.observe(this.#probe);
       this.#observer.observe(this.#table.tHead!);
       this.#observer.observe(this.#viewport);
@@ -317,6 +349,7 @@ export class DataGridElementRuntime {
     rows: readonly Row[],
     loading: boolean,
     emptyText: string,
+    errorText = '',
   ): void {
     if (this.#config.rowActions !== config.rowActions) this.#columnLayout = '';
     if (this.#config.columns !== config.columns) {
@@ -341,10 +374,12 @@ export class DataGridElementRuntime {
     this.#config = config;
     this.#loading = loading;
     this.#emptyText = emptyText;
-    this.#rows = rows;
+    this.#errorText = errorText;
+    if (!loading || rows.length) this.#rows = rows;
     this.#refresh();
     if (
       this.mode === 'client' &&
+      !this.#locked &&
       this.#config.pagination !== false &&
       this.#snapshot.rowCount !== undefined
     )
@@ -377,6 +412,10 @@ export class DataGridElementRuntime {
   applyResult(result: DataResult<Row>): boolean {
     if (!this.#live || this.mode !== 'server' || !this.#requestGate.accept(result)) return false;
     this.#result = result;
+    if (!result.loading && !result.error) {
+      this.#cachedResult = result;
+      this.#cachedQuery = this.#state.query;
+    }
     this.#refresh();
     if (result.rowCount !== undefined && !result.loading && !result.error) {
       this.#correctPage(result.rowCount);
@@ -416,11 +455,14 @@ export class DataGridElementRuntime {
     this.#live = false;
     if (this.#settings.open) this.#settings.close();
     this.#queryControls.close();
+    this.#toolbar.close();
+    clearTimeout(this.#touchTimer);
     this.#hideActionHelp();
     if (this.#queryFrame !== undefined)
       this.#host.ownerDocument.defaultView?.cancelAnimationFrame(this.#queryFrame);
     this.#pendingQueries = [];
     this.#observer?.disconnect();
+    this.#detachHeader?.();
     this.#virtual?.destroy();
     this.#requestGate.destroy();
     this.#shell.remove();
@@ -435,9 +477,17 @@ export class DataGridElementRuntime {
     return actions === true ? defaultActions : (actions ?? []);
   }
 
+  get #selectionWidth(): number {
+    if (!this.#config.selectable) return 0;
+    return this.#state.view.density === 'compact' ? 40 : 56;
+  }
+
   get #actionWidth(): number {
     const length = this.#rowActions.length;
-    return length ? Math.max(112, 32 + length * 36) : 0;
+    if (!length) return 0;
+    return this.#state.view.density === 'compact'
+      ? Math.max(64, 24 + length * 24)
+      : Math.max(112, 32 + length * 36);
   }
 
   #effectiveState(): GridState {
@@ -480,6 +530,28 @@ export class DataGridElementRuntime {
   #rowKey?: string;
   #fallbackRowId?: (row: Row) => string;
 
+  get #pending(): boolean {
+    return this.#loading || (this.mode === 'server' && (!this.#result || !!this.#result.loading));
+  }
+
+  get #error(): string {
+    return this.#errorText || this.#result?.error || '';
+  }
+
+  get #initial(): boolean {
+    return (
+      this.#pending &&
+      !this.#error &&
+      !this.#snapshot.rows.length &&
+      !this.#cachedResult &&
+      !this.#rows.length
+    );
+  }
+
+  get #locked(): boolean {
+    return this.#pending || !!this.#error;
+  }
+
   #modelInput(): GridModelInput<Row> {
     const key = this.#host.getAttribute('row-key') || 'id';
     if (!this.#fallbackRowId || this.#rowKey !== key) {
@@ -489,15 +561,18 @@ export class DataGridElementRuntime {
         return typeof id === 'string' || typeof id === 'number' ? String(id) : '';
       };
     }
+    const result = this.#result;
+    const page =
+      !result || (result.loading && !result.rows.length) ? (this.#cachedResult ?? result) : result;
     return {
       columns: this.#config.columns,
-      rows: this.mode === 'client' ? this.#rows : (this.#result?.rows ?? emptyRows),
+      rows: this.mode === 'client' ? this.#rows : (page?.rows ?? emptyRows),
       getRowId: this.#config.getRowId ?? this.#fallbackRowId,
       state: this.#state,
       mode: this.mode,
       pagination: this.mode === 'server' || this.#config.pagination !== false,
-      rowCount: this.#result?.rowCount,
-      hasNextPage: this.#result?.hasNextPage ?? false,
+      rowCount: page?.rowCount,
+      hasNextPage: page?.hasNextPage ?? false,
     };
   }
 
@@ -588,8 +663,18 @@ export class DataGridElementRuntime {
       )
         return;
       const pageIndex = input.valueAsNumber - 1;
-      input.value = '';
       this.dispatch({ type: 'page', pageIndex });
+      input.value = String(this.#state.query.pageIndex + 1);
+    });
+    this.#query<HTMLInputElement>('[data-jump-page] input').addEventListener('change', (event) => {
+      const input = event.currentTarget as HTMLInputElement;
+      if (
+        Number.isSafeInteger(input.valueAsNumber) &&
+        input.valueAsNumber >= 1 &&
+        input.valueAsNumber <= Number(input.max)
+      )
+        this.dispatch({ type: 'page', pageIndex: input.valueAsNumber - 1 });
+      input.value = String(this.#state.query.pageIndex + 1);
     });
     this.#shell.addEventListener('grid-control', (event) => {
       event.stopPropagation();
@@ -642,6 +727,21 @@ export class DataGridElementRuntime {
     this.#shell.addEventListener('click', (event) => {
       const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button');
       if (!button || button.disabled) return;
+      if (button.dataset.toolbarAction !== undefined) {
+        if (button.getAttribute('aria-disabled') === 'true' || this.#locked) return;
+        if (button.closest('#grid-more-actions')) {
+          this.#toolbar.close();
+          this.#query('[data-more]').focus();
+        }
+        dispatch(this.#host, 'grid-toolbar-action', { action: button.dataset.toolbarAction });
+      }
+      if (button.hasAttribute('data-refresh')) {
+        if (this.mode === 'server') {
+          this.#beginRequest();
+          this.#refresh();
+        }
+        dispatch(this.#host, 'grid-refresh', { query: this.#state.query });
+      }
       if (button.dataset.sortId !== undefined) {
         this.#scheduleQuery({
           type: 'sort',
@@ -652,7 +752,7 @@ export class DataGridElementRuntime {
         });
       }
       if (button.matches('[data-reset-view]')) this.dispatch({ type: 'reset', scope: 'view' });
-      if (button.dataset.rowAction !== undefined) {
+      if (button.dataset.rowAction !== undefined && !this.#locked) {
         const row = button.closest<HTMLTableRowElement>('tr[data-row-id]');
         if (row)
           this.#emit({ type: 'row', rowId: row.dataset.rowId!, action: button.dataset.rowAction });
@@ -678,26 +778,64 @@ export class DataGridElementRuntime {
     });
     this.#table.addEventListener('dblclick', (event) => {
       const row = (event.target as HTMLElement).closest<HTMLTableRowElement>('[data-row-id]');
-      if (row) this.#emit({ type: 'row', rowId: row.dataset.rowId!, action: 'activate' });
+      if (row && !this.#locked)
+        this.#emit({ type: 'row', rowId: row.dataset.rowId!, action: 'activate' });
     });
     this.#table.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') this.#hideActionHelp();
       const row = (event.target as HTMLElement).closest<HTMLTableRowElement>('[data-row-id]');
-      if (row && row === event.target && event.key === 'Enter') {
+      if (row && !this.#locked && row === event.target && event.key === 'Enter') {
         this.#emit({ type: 'row', rowId: row.dataset.rowId!, action: 'activate' });
       }
     });
+    const hintButton = (event: Event) =>
+      (event.target as Element).closest<HTMLButtonElement>('[data-hint]');
+    this.#shell.addEventListener('pointerdown', (event) => {
+      this.#heldButton = undefined;
+      if (event.pointerType === 'mouse') return;
+      const button = hintButton(event);
+      if (!button || button.disabled) return;
+      clearTimeout(this.#touchTimer);
+      this.#touchTimer = setTimeout(() => {
+        this.#heldButton = button;
+        this.#showActionHelp(button);
+      }, 500);
+    });
+    for (const event of ['pointerup', 'pointercancel', 'pointerleave'])
+      this.#shell.addEventListener(event, () => clearTimeout(this.#touchTimer));
+    this.#shell.addEventListener(
+      'click',
+      (event) => {
+        if (this.#heldButton && hintButton(event) === this.#heldButton) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          this.#heldButton = undefined;
+        } else this.#hideActionHelp();
+      },
+      true,
+    );
+    this.#shell.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') this.#hideActionHelp();
+    });
     for (const event of ['pointerover', 'focusin'])
-      this.#table.addEventListener(event, (e) => {
-        const button = (e.target as Element).closest<HTMLButtonElement>('[data-row-action]');
-        if (button) this.#showActionHelp(button);
+      this.#shell.addEventListener(event, (e) => {
+        if (event === 'pointerover' && (e as PointerEvent).pointerType === 'touch') return;
+        const button = hintButton(e);
+        if (button && !button.disabled) this.#showActionHelp(button);
       });
     for (const event of ['pointerout', 'focusout'])
-      this.#table.addEventListener(event, (e) => {
+      this.#shell.addEventListener(event, (e) => {
         const related = (e as MouseEvent | FocusEvent).relatedTarget as Node | null;
         if (this.#helpTrigger && !this.#helpTrigger.contains(related)) this.#hideActionHelp();
       });
-    this.#viewport.addEventListener('scroll', () => this.#hideActionHelp());
+    this.#viewport.addEventListener(
+      'scroll',
+      () => {
+        this.#hideActionHelp();
+        this.#updatePinShadows();
+      },
+      { passive: true },
+    );
   }
 
   #showActionHelp(button: HTMLButtonElement): void {
@@ -705,17 +843,22 @@ export class DataGridElementRuntime {
     this.#hideActionHelp();
     const popup = this.#query('.grid-action-help');
     popup.querySelector('strong')!.textContent = button.getAttribute('aria-label');
-    popup.querySelector('span')!.textContent = button.nextElementSibling?.textContent ?? '';
-    button.style.setProperty('anchor-name', '--grid-action-anchor');
+    popup.querySelector('span')!.textContent = button.dataset.hint ?? '';
+    const anchor = getComputedStyle(button).getPropertyValue('anchor-name').trim();
+    if (anchor && anchor !== 'none') popup.style.setProperty('position-anchor', anchor);
+    else {
+      popup.style.removeProperty('position-anchor');
+      button.style.setProperty('anchor-name', '--grid-action-anchor');
+    }
     this.#helpTrigger = button;
-    popup.showPopover();
+    popup.showPopover?.();
   }
 
   #hideActionHelp(): void {
     if (!this.#helpTrigger) return;
     this.#helpTrigger.style.removeProperty('anchor-name');
     this.#helpTrigger = undefined;
-    this.#query('.grid-action-help').hidePopover();
+    this.#query('.grid-action-help').hidePopover?.();
   }
 
   #scheduleQuery(action: GridAction): void {
@@ -763,6 +906,7 @@ export class DataGridElementRuntime {
       this.#viewport.style.height = `${typeof virtual === 'object' ? (virtual.height ?? 360) : 360}px`;
     else this.#viewport.style.removeProperty('height');
     const search = this.#query<ElDmGridSearch>('el-dm-grid-search');
+    search.label = `Search ${this.#config.rowLabel ?? 'records'}`;
     search.value = query.keyword;
     search.draft = this.#config.searchDraft;
     search.mode = this.#config.searchMode ?? 'debounce';
@@ -775,7 +919,22 @@ export class DataGridElementRuntime {
     this.#query<HTMLInputElement>('[data-multi-sort]').checked = this.#multiSort;
     this.#query<HTMLSelectElement>('[data-setting=density]').value = view.density;
     this.#renderChoices(this.#query('[data-setting=fontSize]'), [12, 13, 14], view.fontSize);
-    this.#query('.grid-pager').hidden = mode !== 'server' && pagination === false;
+    const title = this.#query('[data-grid-title]');
+    title.textContent = this.#config.title ?? '';
+    title.hidden = !this.#config.title;
+    const showTools = this.#config.tools !== false;
+    this.#query('[data-tools-query]').hidden = !showTools;
+    this.#query('[data-open-settings]').hidden = !showTools;
+    this.#query('.tools-separator').hidden = !showTools || !this.#config.toolbarActions?.length;
+    this.#query('.grid-tools').hidden =
+      !showTools && title.hidden && !this.#config.toolbarActions?.length;
+    this.#toolbar.update(this.#config.toolbarActions, this.#locked);
+    this.#shell.toggleAttribute('data-scroll-rows', !!this.#config.visibleRows && !virtual);
+    this.#viewport.style.setProperty('--grid-visible-rows', String(this.#config.visibleRows ?? 20));
+    this.#query('.grid-pager').hidden =
+      (mode !== 'server' && pagination === false) ||
+      !!this.#error ||
+      (!this.#pending && !this.#snapshot.rows.length && !query.pageIndex);
     this.#renderPager();
     this.#table.setAttribute('aria-label', this.#config.label ?? 'Data grid');
     this.#table.setAttribute(
@@ -783,26 +942,18 @@ export class DataGridElementRuntime {
       String(this.#snapshot.columns.length + Number(!!selectable) + Number(this.#actionWidth > 0)),
     );
     const rowCount = this.#snapshot.rowCount;
-    this.#table.setAttribute('aria-rowcount', rowCount === undefined ? '-1' : String(rowCount + 1));
+    this.#table.setAttribute(
+      'aria-rowcount',
+      this.#initial || rowCount === undefined ? '-1' : String(rowCount + 1),
+    );
   }
 
   #renderPager(): void {
     const { pageIndex, pageSize } = this.#state.query;
     const { pageCount, hasPreviousPage, hasNextPage } = this.#snapshot;
-    const pending =
-      this.#loading || (this.mode === 'server' && (!this.#result || this.#result.loading));
-    if (!pending && !this.#result?.error) {
-      this.#settledPager = { pageIndex, pageSize, pageCount, hasPreviousPage, hasNextPage };
-    }
-    const pager = this.#settledPager ?? {
-      pageIndex,
-      pageSize,
-      pageCount,
-      hasPreviousPage,
-      hasNextPage,
-    };
-    const current = pager.pageIndex + 1;
-    const last = pager.pageCount === undefined ? undefined : Math.max(1, pager.pageCount);
+    const initial = this.#initial;
+    const current = initial ? 1 : pageIndex + 1;
+    const last = initial ? 1 : pageCount === undefined ? undefined : Math.max(1, pageCount);
     const numbers = this.#query('.grid-page-numbers');
     const key = `${current}:${last}`;
     if (numbers.dataset.pageKey !== key) {
@@ -818,18 +969,42 @@ export class DataGridElementRuntime {
               )
               .join('');
     }
-    const disabled = !!pending || !!this.#result?.error;
     for (const button of numbers.querySelectorAll<HTMLButtonElement>('button'))
-      button.disabled = disabled;
-    this.#query<HTMLButtonElement>('[data-page=prev]').disabled =
-      disabled || !pager.hasPreviousPage;
-    this.#query<HTMLButtonElement>('[data-page=next]').disabled = disabled || !pager.hasNextPage;
+      button.disabled = initial;
+    const previous = this.#query<HTMLButtonElement>('[data-page=prev]');
+    const next = this.#query<HTMLButtonElement>('[data-page=next]');
+    previous.hidden = next.hidden = initial;
+    previous.disabled = !hasPreviousPage;
+    next.disabled = !hasNextPage;
     const size = this.#query<HTMLSelectElement>('[data-setting=pageSize]');
-    this.#renderChoices(size, this.#config.pageSizes ?? [10, 20, 50, 100], pager.pageSize);
-    size.disabled = disabled;
+    this.#renderChoices(
+      size,
+      initial ? [pageSize] : (this.#config.pageSizes ?? [10, 20, 50, 100]),
+      pageSize,
+    );
+    size.disabled = initial;
+    this.#query('[data-jump-page]').hidden = initial;
     const jump = this.#query<HTMLInputElement>('[data-jump-page] input');
-    jump.max = String(last ?? current + Number(pager.hasNextPage));
-    jump.disabled = disabled;
+    jump.max = String(last ?? current + Number(hasNextPage));
+    if (jump.dataset.page !== String(current)) {
+      jump.value = jump.dataset.page = String(current);
+    }
+    const total = this.#snapshot.rowCount;
+    const previousPage =
+      this.#cachedQuery && this.mode === 'server' && this.#pending && !this.#result?.rows.length;
+    const offset = previousPage
+      ? this.#cachedQuery!.pageIndex * this.#cachedQuery!.pageSize
+      : pageIndex * pageSize;
+    this.#query('.grid-summary').hidden = initial;
+    this.#query('[data-page-range]').textContent =
+      `${this.#snapshot.rows.length ? offset + 1 : 0}–${offset + this.#snapshot.rows.length}${total === undefined ? '' : ` of ${total}`}`;
+    this.#query('[data-selected-summary]').textContent = this.#config.selectable
+      ? `· ${this.#selection.size} selected`
+      : '';
+    const refresh = this.#query<HTMLButtonElement>('[data-refresh]');
+    refresh.hidden = initial || (!this.#config.refreshable && !this.#pending);
+    refresh.disabled = this.#pending;
+    refresh.setAttribute('aria-label', `Refresh ${this.#config.rowLabel ?? 'records'}`);
   }
 
   #renderChoices(select: HTMLSelectElement, options: readonly number[], current: number): void {
@@ -843,43 +1018,50 @@ export class DataGridElementRuntime {
   }
 
   #renderStatus(): void {
-    const empty = this.#snapshot.rows.length === 0;
-    const status = this.#query('.data-status');
-    const pending = this.mode === 'server' && (!this.#result || this.#result.loading);
-    if (pending && !this.#config.virtual) {
-      if (!this.#viewport.style.minBlockSize) {
-        const height = layoutHeight(this.#viewport);
-        if (height > 0) this.#viewport.style.minBlockSize = `${height}px`;
-      }
-    } else this.#viewport.style.removeProperty('min-block-size');
     const computing = this.#pendingQueries.length > 0;
+    const error = this.#error;
+    const refreshing = this.#pending && !this.#initial && !error;
     this.#query('[data-query-pending]').hidden = !computing;
-    this.#table.setAttribute('aria-busy', String(!!pending || this.#loading || computing));
-    const { keyword, filters } = this.#state.query;
-    const message = this.#result?.error
-      ? `${escapeGridText(this.#result.error)} <button type="button" data-retry>Retry</button>`
-      : this.#loading || pending
-        ? 'Loading…'
-        : empty && (keyword || filters.length)
-          ? 'No matching records. <button type="button" data-clear>Clear search and filters</button>'
-          : empty
-            ? escapeGridText(this.#emptyText)
-            : '';
-    if (status.dataset.message !== message) {
-      status.innerHTML = message;
-      status.dataset.message = message;
-    }
-    // Keep status in the viewport for announcements without shifting the row origin.
+    this.#table.setAttribute('aria-busy', String(this.#pending || computing));
+    this.#shell.toggleAttribute('data-refreshing', refreshing);
+    this.#query('.grid-progress').hidden = !refreshing;
+    this.#query('[data-loading-status]').textContent = this.#initial
+      ? 'Loading records…'
+      : refreshing
+        ? 'Refreshing records…'
+        : '';
+    const status = this.#query('.data-status');
+    const filtered = !!(this.#state.query.keyword || this.#state.query.filters.length);
+    const message =
+      error ||
+      (!this.#pending && !this.#snapshot.rows.length
+        ? filtered
+          ? 'No matching records.'
+          : this.#emptyText
+        : '');
     status.hidden = !message;
-    this.#table.hidden = !!message && empty;
+    this.#table.tFoot!.hidden = !!message || this.#initial;
+    const state = error ? 'error' : filtered ? 'filtered' : 'empty';
+    if (message && status.dataset.state !== state) {
+      status.dataset.state = state;
+      const fallback =
+        error && this.mode === 'server'
+          ? '<button type="button" data-retry>Retry</button>'
+          : !error && filtered
+            ? '<button type="button" data-clear>Clear search and filters</button>'
+            : '';
+      status.innerHTML = `${stateIcon(!!error)}<p role="${error ? 'alert' : 'status'}"></p><slot name="${error ? 'error-actions' : 'empty-actions'}">${fallback}</slot>`;
+    }
+    if (message) status.querySelector('p')!.textContent = message;
   }
 
   #renderHeader(): void {
     const { columns } = this.#snapshot;
     const selectable = this.#config.selectable;
+    const selectionWidth = this.#selectionWidth;
     const actionWidth = this.#actionWidth;
     const widths = columns.map((column) => [column.id, column.getSize(), column.getIsPinned()]);
-    const layout = JSON.stringify([!!selectable, actionWidth, widths]);
+    const layout = JSON.stringify([selectionWidth, actionWidth, widths]);
     const colgroup = this.#query('colgroup');
     const headerChanged = layout !== this.#columnLayout;
     if (headerChanged) {
@@ -887,7 +1069,7 @@ export class DataGridElementRuntime {
       colgroup.innerHTML = `${selectable ? `<col style="width:${selectionWidth}px">` : ''}${columns.map((column) => `<col style="width:${column.getSize()}px">`).join('')}${actionWidth ? `<col style="width:${actionWidth}px">` : ''}`;
       this.#baseTableWidth = columns.reduce(
         (width, column) => width + column.getSize(),
-        (selectable ? selectionWidth : 0) + actionWidth,
+        selectionWidth + actionWidth,
       );
       const naturalWidths = new Map(
         normalizeView({}, this.#config.columns).columns.map(({ id, width }) => [id, width]),
@@ -932,7 +1114,7 @@ export class DataGridElementRuntime {
         const selector = this.#host.ownerDocument.createElement('th');
         selector.scope = 'col';
         selector.innerHTML =
-          '<div class="data-heading data-selection"><input type="checkbox" data-select-page aria-label="Select current page"></div>';
+          '<div class="data-heading data-selection"><input class="checkbox checkbox-sm" type="checkbox" data-select-page aria-label="Select current page"></div>';
         this.#pin(selector, 'left', 0);
         tr.append(selector);
       }
@@ -995,7 +1177,7 @@ export class DataGridElementRuntime {
       const selected = this.#selectedOnPage;
       selector.checked = selected > 0 && selected === this.#rowIds.length;
       selector.indeterminate = selected > 0 && selected < this.#rowIds.length;
-      selector.disabled = this.#rowIds.length === 0;
+      selector.disabled = this.#locked || this.#rowIds.length === 0;
     }
   }
 
@@ -1009,6 +1191,28 @@ export class DataGridElementRuntime {
       width += growth;
     }
     this.#table.style.width = `${width}px`;
+    this.#updatePinShadows();
+  }
+
+  #updatePinShadows(): void {
+    const viewport = this.#viewport;
+    const left =
+      viewport.getBoundingClientRect().left + viewport.clientLeft * (viewport.currentCSSZoom || 1);
+    const right = left + viewport.clientWidth * (viewport.currentCSSZoom || 1);
+    const bounds = this.#table.getBoundingClientRect();
+    if (this.#config.visibleRows)
+      viewport.style.setProperty(
+        '--grid-scrollbar-size',
+        `${viewport.offsetHeight - viewport.clientHeight}px`,
+      );
+    viewport.toggleAttribute(
+      'data-overflow-left',
+      viewport.clientWidth > 0 && bounds.left < left - 1,
+    );
+    viewport.toggleAttribute(
+      'data-overflow-right',
+      viewport.clientWidth > 0 && bounds.right > right + 1,
+    );
   }
 
   #renderFooter(): void {
@@ -1060,11 +1264,7 @@ export class DataGridElementRuntime {
   #applyPin(element: HTMLElement, column: ColumnModel): void {
     const pinned = column.getIsPinned();
     if (pinned === 'left')
-      this.#pin(
-        element,
-        'left',
-        column.getStart('left') + (this.#config.selectable ? selectionWidth : 0),
-      );
+      this.#pin(element, 'left', column.getStart('left') + this.#selectionWidth);
     if (pinned === 'right')
       this.#pin(element, 'right', column.getAfter('right') + this.#actionWidth);
   }
@@ -1091,7 +1291,8 @@ export class DataGridElementRuntime {
     if (this.#config.selectable) {
       const td = tr.insertCell();
       this.#pin(td, 'left', 0);
-      td.innerHTML = '<div class="data-cell data-selection"><input type="checkbox"></div>';
+      td.innerHTML =
+        '<div class="data-cell data-selection"><input class="checkbox checkbox-sm" type="checkbox"></div>';
       const checkbox = td.querySelector<HTMLInputElement>('input')!;
       checkbox.dataset.selectRow = row.id;
       checkbox.setAttribute('aria-label', `Select row ${row.id}`);
@@ -1124,13 +1325,15 @@ export class DataGridElementRuntime {
       button.type = 'button';
       button.dataset.rowAction = action.name;
       button.setAttribute('aria-label', action.label);
+      button.dataset.hint = action.description;
+      button.toggleAttribute('data-danger', action.name === 'delete');
       const description = document.createElement('span');
       description.id = `grid-action-description-${++this.#helpId}`;
       description.textContent = action.description;
       description.className = 'grid-sr-only';
       button.setAttribute('aria-describedby', description.id);
       if (action.icon) button.append(action.icon.cloneNode(true));
-      else button.innerHTML = arrowIcon(actionPaths.get(action.name) ?? 'M5 12h14m-6-6 6 6-6 6');
+      else button.innerHTML = actionIcon(action.name);
       content.append(button, description);
     }
     cell.append(content);
@@ -1159,6 +1362,35 @@ export class DataGridElementRuntime {
 
   #renderRows(): void {
     const body = this.#table.tBodies[0];
+    if (this.#initial || this.#error) {
+      this.#mounted.clear();
+      const columns = Math.max(
+        1,
+        this.#snapshot.columns.length +
+          Number(!!this.#config.selectable) +
+          Number(!!this.#actionWidth),
+      );
+      const count = this.#initial ? this.#state.query.pageSize : 0;
+      const key = JSON.stringify([columns, count, !!this.#config.selectable, !!this.#actionWidth]);
+      if (body.dataset.skeleton !== key) {
+        body.dataset.skeleton = key;
+        body.innerHTML = Array.from(
+          { length: count },
+          (_, row) =>
+            `<tr aria-hidden="true" data-skeleton-row>${Array.from(
+              { length: columns },
+              (_, column) => {
+                const control =
+                  (this.#config.selectable && column === 0) ||
+                  (this.#actionWidth && column === columns - 1);
+                return `<td><div class="data-cell"><span class="grid-skeleton${control ? ' grid-skeleton-control' : ''}" style="width:${control ? '1rem' : 55 + ((row + column * 2) % 5) * 7 + '%'}"></span></div></td>`;
+              },
+            ).join('')}</tr>`,
+        ).join('');
+      }
+      return;
+    }
+    delete body.dataset.skeleton;
     const range = this.#virtual?.snapshot();
     const items = range?.items ?? this.#snapshot.rows.map((_, index) => ({ index }));
     const first = range?.items[0];
@@ -1185,16 +1417,19 @@ export class DataGridElementRuntime {
       element.dataset.parity = (index + offset) % 2 === 0 ? 'odd' : 'even';
       const checkbox = element.querySelector<HTMLInputElement>('[data-select-row]');
       if (checkbox) {
+        checkbox.disabled = this.#locked;
         checkbox.checked = this.#selection.has(row.id);
         element.toggleAttribute('data-selected', checkbox.checked);
       }
+      for (const button of element.querySelectorAll<HTMLButtonElement>('[data-row-action]'))
+        button.disabled = this.#locked;
       desired.push(element);
       next.set(row.id, { original: row.original, element });
     }
     desired.push(bottom);
     const keep = new Set(desired);
-    for (const child of Array.from(body.rows)) {
-      if (!keep.has(child)) child.remove();
+    for (const child of Array.from(body.children)) {
+      if (!keep.has(child as HTMLTableRowElement)) child.remove();
     }
     let previous: HTMLTableRowElement | null = null;
     for (const row of desired) {

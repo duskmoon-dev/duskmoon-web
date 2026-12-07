@@ -11,6 +11,7 @@ export * from './types.js';
 export { ElDmGridSearch, registerGridSearch } from './grid-search.js';
 export { ElDmGridFilter, ElDmGridFilterChips, registerGridFilter } from './grid-filter.js';
 export { ElDmGridColumnSettings, registerGridColumnSettings } from './grid-column-settings.js';
+export type { GridElementToolbarAction } from './grid-presentation.js';
 export type { GridSearchMode } from './grid-search.js';
 export type {
   GridElementColumn,

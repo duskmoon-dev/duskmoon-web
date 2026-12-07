@@ -117,15 +117,15 @@ export class ColumnSettingsEditor {
         return `
           <li class="settings-row" data-column="${escapeGridText(view.id)}">
             ${this.#disabled || column.movable === false ? '' : '<span draggable="true" data-drag-handle aria-hidden="true" title="Drag to move">⠿</span>'}
-            <label><input type="checkbox" data-command="visibility" ${view.hidden ? '' : 'checked'}
+            <label><input class="checkbox checkbox-sm" type="checkbox" data-command="visibility" ${view.hidden ? '' : 'checked'}
                 ${disabled(column.hideable === false)}> ${label}</label>
             <button type="button" data-command="up" aria-label="Move ${label} up"
                 ${disabled(!preceding || column.movable === false || specs.get(preceding.id)?.movable === false)}>↑</button>
             <button type="button" data-command="down" aria-label="Move ${label} down"
                 ${disabled(!following || column.movable === false || specs.get(following.id)?.movable === false)}>↓</button>
-            <label>Width <input type="number" data-command="width" aria-label="${label} width"
+            <label><span>Width</span> <input type="number" data-command="width" aria-label="${label} width"
                 step="any" value="${view.width}" ${disabled(column.resizable === false)}></label>
-            <label>Pin <select data-command="pin" aria-label="Pin ${label}" ${disabled(positions.length < 2)}>
+            <label><span>Pin</span> <select data-command="pin" aria-label="Pin ${label}" ${disabled(positions.length < 2)}>
                 ${positions.map((pin) => choice(pin ?? '', pin === 'left' ? 'Left' : pin === 'right' ? 'Right' : 'None', view.pin === pin)).join('')}
             </select></label>
           </li>`;

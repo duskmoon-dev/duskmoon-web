@@ -6,46 +6,21 @@ import {
 } from '@duskmoon-dev/el-pro-data-grid';
 import type { GridEvent } from '@duskmoon-dev/data-grid-core';
 
-type Order = {
-  id: string;
-  customer: string;
-  amount: number;
-  paid: boolean;
-  placed: string;
-};
+import {
+  ledger,
+  orders as sampleOrders,
+  type Order as SampleOrder,
+} from '../shared/data-grid/orders';
 
+type Order = Omit<SampleOrder, 'id'> & { id: string };
 type Operation = { kind: 'add' } | { kind: 'open' | 'edit' | 'delete'; orders: Order[] };
 
 const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
-const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
-const customers = [
-  'Ana Reyes',
-  'Béla Nagy',
-  'Kim Park',
-  'Lin Chen · 上海',
-  'Sam Patel',
-  'Maya Lewis',
-  'Nora Silva',
-];
-const starterOrders: Order[] = Array.from({ length: 125 }, (_, index) => ({
-  id: String(1001 + index),
-  customer: customers[index % customers.length],
-  amount: (499 + ((index * 3257) % 38000)) / 100,
-  paid: index % 4 !== 1,
-  placed: new Date(Date.UTC(2026, 8, 15 + Math.floor(index / 4))).toISOString().slice(0, 10),
-}));
 
 function renderPayment(value: unknown) {
   const badge = document.createElement('span');
   badge.textContent = value ? 'Paid' : 'Unpaid';
-  badge.style.cssText =
-    'border-radius: 999px; padding-inline: .375rem; font-size: .75rem; font-weight: 600';
-  badge.style.backgroundColor = value
-    ? 'var(--color-success-container, #dcefdc)'
-    : 'var(--color-surface-container-high)';
-  badge.style.color = value
-    ? 'var(--color-on-success-container, #24512a)'
-    : 'var(--color-on-surface-variant)';
+  badge.className = `badge badge-sm badge-soft ${value ? 'badge-success' : 'badge-neutral'}`;
   return badge;
 }
 
@@ -55,13 +30,10 @@ const columns: GridElementColumn[] = [
     field: 'id',
     label: 'Order',
     valueType: 'text',
-    width: 92,
+    width: 88,
     searchable: true,
     sort: {},
-    hideable: false,
-    movable: false,
     pin: 'left',
-    pinOptions: ['left'],
     renderCell: (value) => `#${value}`,
   },
   {
@@ -69,7 +41,7 @@ const columns: GridElementColumn[] = [
     field: 'customer',
     label: 'Customer',
     valueType: 'text',
-    width: 210,
+    minWidth: 144,
     searchable: true,
     sort: {},
     filter: {},
@@ -79,7 +51,7 @@ const columns: GridElementColumn[] = [
     field: 'amount',
     label: 'Amount',
     valueType: 'number',
-    width: 116,
+    width: 120,
     align: 'right',
     sort: {},
     filter: {},
@@ -90,97 +62,75 @@ const columns: GridElementColumn[] = [
     field: 'paid',
     label: 'Payment',
     valueType: 'boolean',
-    width: 106,
+    width: 112,
     filter: {},
     renderCell: renderPayment,
   },
-  {
-    id: 'placed',
-    field: 'placed',
-    label: 'Placed',
-    valueType: 'date',
-    width: 132,
-    sort: {},
-    filter: {},
-    renderCell: (value) => date.format(new Date(String(value))),
-  },
 ];
 
+const ledgerColumns: GridElementColumn[] = [
+  { ...columns[0], width: 76, minWidth: 60 },
+  { ...columns[1], width: 144, minWidth: 96, pin: 'left' },
+  { id: 'placed', field: 'placed', label: 'Placed', valueType: 'date', width: 128 },
+  { id: 'channel', field: 'channel', label: 'Channel', valueType: 'text', width: 128 },
+  { id: 'destination', field: 'destination', label: 'Ship to', valueType: 'text', width: 160 },
+  { id: 'warehouse', field: 'warehouse', label: 'Warehouse', valueType: 'text', width: 144 },
+  { id: 'shipping', field: 'shipping', label: 'Shipping', valueType: 'text', width: 128 },
+  { id: 'items', field: 'items', label: 'Items', valueType: 'number', width: 80, align: 'right' },
+  { id: 'reference', field: 'reference', label: 'Reference', valueType: 'text', minWidth: 140 },
+  { ...columns[2], width: 128 },
+  { ...columns[3], width: 84, minWidth: 68, pin: 'right' },
+];
+
+const stateColumns = columns.slice(0, 3).map((column) => ({
+  ...column,
+  pin: null,
+  sort: undefined,
+  width: undefined,
+  minWidth: 64,
+}));
 const rowActions: readonly GridElementRowAction[] = [
   { name: 'open', label: 'Open', description: 'View the order details.' },
-  { name: 'edit', label: 'Edit', description: 'Change the customer, amount, payment or date.' },
+  { name: 'edit', label: 'Edit', description: 'Change the selected order.' },
   { name: 'delete', label: 'Delete', description: 'Review and confirm removing this order.' },
 ];
 
 const toolbarActions = [
-  { name: 'Add', description: 'Create a new order.', path: 'M5 12h14M12 5v14' },
   {
-    name: 'Edit',
-    description: 'Change fields on the selected orders.',
-    path: 'm16 4 4 4M4 20l4-1 12-12a2.8 2.8 0 0 0-4-4L4 15l-1 5Z',
+    name: 'edit',
+    label: 'Edit selected orders',
+    description: 'Update the selected orders.',
   },
   {
-    name: 'Delete',
-    description: 'Review and confirm removing the selected orders.',
-    path: 'M4 7h16m-14 0 1 14h10l1-14M9 7V4h6v3m-5 4v6m4-6v6',
+    name: 'delete',
+    label: 'Delete selected orders',
+    description: 'Remove the selected orders.',
+    danger: true,
   },
-] as const;
+  {
+    name: 'add',
+    label: 'Add order',
+    description: 'Create a new order.',
+    primary: true,
+  },
+];
 
-function actionMarkup(id: string, { name, description, path }: (typeof toolbarActions)[number]) {
-  const hint = `${id}-${name.toLowerCase()}-hint`;
-  return `
-    <span class="orders-action">
-      <button class="btn btn-sm btn-square ${name === 'Add' ? 'btn-primary' : 'btn-ghost'}" type="button"
-        aria-label="${name}" aria-describedby="${hint}" aria-haspopup="dialog"${name === 'Add' ? '' : ' disabled'}>
-        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"></path></svg>
-      </button>
-      <span id="${hint}" popover="manual" role="tooltip" class="tooltip tooltip-bottom tooltip-rich">
-        <strong class="tooltip-rich-title">${name}</strong>
-        <span class="tooltip-rich-description">${description}</span>
-      </span>
-    </span>`;
-}
-
-function attachHint(button: HTMLButtonElement) {
-  const wrapper = button.parentElement!;
-  const hint = wrapper.querySelector<HTMLElement>('[popover]')!;
-  const anchor = `--${hint.id}`;
-  wrapper.style.setProperty('anchor-name', anchor);
-  hint.style.setProperty('position-anchor', anchor);
-
-  const show = () => hint.showPopover();
-  const hide = () => hint.hidePopover();
-  wrapper.addEventListener('pointerenter', show);
-  wrapper.addEventListener('pointerleave', () => {
-    if (!button.matches(':focus-visible')) hide();
-  });
-  button.addEventListener('focusin', () => {
-    if (button.matches(':focus-visible')) show();
-  });
-  button.addEventListener('focusout', () => {
-    if (!wrapper.matches(':hover')) hide();
-  });
-  button.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') hide();
-  });
-  button.addEventListener('click', hide);
-}
+const normalizeOrders = (rows: SampleOrder[]): Order[] =>
+  rows.map((row) => ({ ...row, id: String(row.id) }));
 
 function mountOrdersDemo(host: HTMLElement, index: number) {
-  const id = `elements-orders-${index + 1}`;
+  const example = host.dataset.ordersDemo || 'orders';
+  const wide = example === 'ledger';
+  const narrow = wide ? window.matchMedia('(max-width: 40rem)') : undefined;
+  const primary = wide || example === 'orders';
+  const cached = example === 'refreshing';
+  const id = `elements-${example}-${index + 1}`;
   host.classList.add('orders-demo');
   host.innerHTML = `
-    <header class="orders-header">
-      <div class="orders-title">
-        <h2>Orders</h2>
-        <span data-order-count></span>
-      </div>
-      <div class="orders-actions" role="group" aria-label="Order actions">
-        ${toolbarActions.map((action) => actionMarkup(id, action)).join('')}
-      </div>
-    </header>
-    <el-dm-pro-data-grid></el-dm-pro-data-grid>
+    <el-dm-pro-data-grid tabindex="-1">
+      ${example === 'empty' ? '<button slot="empty-actions" class="btn btn-sm btn-primary" type="button">Add Order</button>' : ''}
+      ${example === 'error' ? '<details slot="error-actions"><summary class="btn btn-sm btn-outlined">Show error details</summary><p>The order service timed out while fetching this page.</p></details>' : ''}
+    </el-dm-pro-data-grid>
     <p class="orders-status" role="status" data-order-status></p>
     <dialog class="modal orders-dialog" aria-labelledby="${id}-dialog-title">
       <div class="modal-box">
@@ -213,11 +163,7 @@ function mountOrdersDemo(host: HTMLElement, index: number) {
     </dialog>`;
 
   const grid = host.querySelector<ElDmProDataGrid>('el-dm-pro-data-grid')!;
-  const group = host.querySelector<HTMLElement>('.orders-actions')!;
-  const addButton = group.querySelector<HTMLButtonElement>('[aria-label="Add"]')!;
-  const editButton = group.querySelector<HTMLButtonElement>('[aria-label="Edit"]')!;
-  const deleteButton = group.querySelector<HTMLButtonElement>('[aria-label="Delete"]')!;
-  const count = host.querySelector<HTMLElement>('[data-order-count]')!;
+  const emptyAdd = grid.querySelector<HTMLButtonElement>('[slot="empty-actions"]');
   const status = host.querySelector<HTMLElement>('[data-order-status]')!;
   const dialog = host.querySelector<HTMLDialogElement>('dialog')!;
   const title = dialog.querySelector<HTMLElement>('h3')!;
@@ -234,36 +180,102 @@ function mountOrdersDemo(host: HTMLElement, index: number) {
   const amount = form.querySelector<HTMLInputElement>('[name="amount"]')!;
   const paid = form.querySelector<HTMLSelectElement>('[name="paid"]')!;
   const placed = form.querySelector<HTMLInputElement>('[name="placed"]')!;
-  const fieldControls = [customer, amount, paid, placed];
-  let orders = starterOrders.slice();
-  let nextId = 1001 + orders.length;
+  placed.closest('label')!.hidden = !wide;
+  const fieldControls = wide ? [customer, amount, paid, placed] : [customer, amount, paid];
+  const seed = wide ? ledger : primary || cached ? sampleOrders : [];
+  let orders = normalizeOrders(seed);
+  const changes = new Map<string, Order | null>();
+  let nextId = Math.max(0, ...orders.map((order) => Number(order.id))) + 1;
   let operation: Operation | undefined;
   let trigger: HTMLElement | undefined;
+  const selectedIds = cached || example === 'orders' ? ['1047'] : [];
+  const actionsFor = (selected: boolean) =>
+    toolbarActions.map((action) => ({
+      ...action,
+      disabled: action.name !== 'add' && !selected,
+    }));
 
+  grid.setAttribute(
+    'empty-text',
+    example === 'empty' ? 'No orders yet.' : 'No orders match this search.',
+  );
+  if (example === 'error') grid.setAttribute('error-text', 'Orders couldn’t be loaded.');
+  grid.toggleAttribute('loading', example === 'initial' || cached);
+  grid.data = orders;
   grid.gridConfig = {
     id,
-    label: 'Orders',
-    columns,
+    label: wide ? 'Order ledger' : 'Orders',
+    rowLabel: 'orders',
+    title: primary ? undefined : 'Orders',
+    tools: primary,
+    refreshable: primary || cached,
+    toolbarActions: primary ? actionsFor(selectedIds.length > 0) : undefined,
+    columns: wide
+      ? ledgerColumns.map((column) =>
+          narrow?.matches && column.pin ? { ...column, width: column.minWidth } : column,
+        )
+      : primary
+        ? columns
+        : stateColumns,
     selectable: true,
-    rowActions,
+    rowActions: wide ? [] : primary ? rowActions : [rowActions[1]],
+    pageSizes: [10, 20, 50],
+    pagination: example !== 'empty' && example !== 'error',
+    visibleRows: wide ? 20 : undefined,
     defaultState: {
-      query: { pageSize: 20 },
-      view: { fontSize: 13 },
+      query: {
+        pageSize: wide ? 50 : 10,
+        pageIndex: selectedIds.length ? 1 : 0,
+        sorting: example === 'orders' ? [{ columnId: 'amount', direction: 'desc' }] : [],
+      },
+      view: { fontSize: 13, density: primary ? 'compact' : 'default' },
+      selection: { rowIds: selectedIds },
     },
-    virtual: { height: 430, overscan: 4 },
   };
-  grid.data = orders;
+
+  function resizeLedgerPins() {
+    for (const column of ledgerColumns) {
+      if (!column.pin || !column.width || !column.minWidth) continue;
+      const width = narrow?.matches ? column.minWidth : column.width;
+      const previous = narrow?.matches ? column.width : column.minWidth;
+      const current = grid.gridState?.view.columns.find((view) => view.id === column.id);
+      if (current?.width === previous) {
+        grid.dispatchGridAction({ type: 'width', columnId: column.id, width });
+      }
+    }
+  }
+  narrow?.addEventListener('change', resizeLedgerPins);
 
   function selectedOrders(rowIds: readonly string[] = grid.gridState?.selection.rowIds ?? []) {
     const selected = new Set(rowIds);
     return orders.filter(({ id }) => selected.has(id));
   }
 
-  function updateToolbar(rowIds?: readonly string[]) {
-    const selected = selectedOrders(rowIds).length;
-    editButton.disabled = deleteButton.disabled = selected === 0;
-    count.textContent = `${orders.length} ${orders.length === 1 ? 'order' : 'orders'}`;
-    if (selected) count.textContent += ` · ${selected} selected`;
+  async function refresh() {
+    if (!primary || grid.hasAttribute('loading')) return;
+    grid.setAttribute('loading', '');
+    try {
+      let snapshot = seed;
+      if (host.dataset.source) {
+        const response = await fetch(host.dataset.source, { cache: 'no-cache' });
+        if (!response.ok) throw new Error(String(response.status));
+        snapshot = await response.json();
+      } else {
+        await new Promise(requestAnimationFrame);
+      }
+      const next = new Map(normalizeOrders(snapshot).map((order) => [order.id, order]));
+      for (const [id, change] of changes) {
+        if (change) next.set(id, change);
+        else next.delete(id);
+      }
+      orders = [...next.values()];
+      grid.data = orders;
+      status.textContent = 'Orders refreshed.';
+    } catch {
+      status.textContent = 'Orders could not be refreshed. Try again.';
+    } finally {
+      grid.removeAttribute('loading');
+    }
   }
 
   function showDetails(order: Order) {
@@ -271,7 +283,7 @@ function mountOrdersDemo(host: HTMLElement, index: number) {
       ['Customer', order.customer],
       ['Amount', currency.format(order.amount)],
       ['Payment', order.paid ? 'Paid' : 'Unpaid'],
-      ['Placed', date.format(new Date(order.placed))],
+      ...(order.placed ? [['Placed', order.placed]] : []),
     ];
     details.replaceChildren();
     for (const [label, value] of values) {
@@ -343,13 +355,18 @@ function mountOrdersDemo(host: HTMLElement, index: number) {
     if (name) changes.customer = name;
     if (amount.value !== '') changes.amount = amount.valueAsNumber;
     if (paid.value !== '') changes.paid = paid.value === 'true';
-    if (placed.value !== '') changes.placed = placed.value;
+    if (wide && placed.value !== '') changes.placed = placed.value;
     return changes;
   }
 
-  function applyEdit(targets: Order[], changes: Partial<Omit<Order, 'id'>>) {
+  function applyEdit(targets: Order[], fields: Partial<Omit<Order, 'id'>>) {
     const ids = new Set(targets.map(({ id }) => id));
-    orders = orders.map((row) => (ids.has(row.id) ? { ...row, ...changes } : row));
+    orders = orders.map((row) => {
+      if (!ids.has(row.id)) return row;
+      const updated = { ...row, ...fields };
+      changes.set(row.id, updated);
+      return updated;
+    });
     return targets.length === 1
       ? `Updated order #${targets[0].id}.`
       : `Updated ${targets.length} orders.`;
@@ -361,6 +378,7 @@ function mountOrdersDemo(host: HTMLElement, index: number) {
     let message: string;
     if (operation.kind === 'delete') {
       const deleted = new Set(operation.orders.map(({ id }) => id));
+      for (const id of deleted) changes.set(id, null);
       orders = orders.filter(({ id }) => !deleted.has(id));
       grid.dispatchGridAction({ type: 'select', rowIds: [...deleted], selected: false });
       message =
@@ -368,8 +386,8 @@ function mountOrdersDemo(host: HTMLElement, index: number) {
           ? `Deleted order #${operation.orders[0].id}.`
           : `Deleted ${deleted.size} orders.`;
     } else {
-      const changes = readFields();
-      if (customer.required && !changes.customer) {
+      const fields = readFields();
+      if (customer.required && !fields.customer) {
         customer.setCustomValidity('Enter a customer name.');
         customer.reportValidity();
         return;
@@ -377,23 +395,23 @@ function mountOrdersDemo(host: HTMLElement, index: number) {
       if (operation.kind === 'add') {
         const order: Order = {
           id: String(nextId++),
-          customer: changes.customer!,
-          amount: changes.amount!,
-          paid: changes.paid!,
-          placed: changes.placed!,
+          customer: fields.customer!,
+          amount: fields.amount!,
+          paid: fields.paid!,
+          placed: fields.placed,
         };
+        changes.set(order.id, order);
         orders = [order, ...orders];
         grid.dispatchGridAction({ type: 'page', pageIndex: 0 });
         message = `Added order #${order.id}.`;
-      } else if (Object.keys(changes).length) {
-        message = applyEdit(operation.orders, changes);
+      } else if (Object.keys(fields).length) {
+        message = applyEdit(operation.orders, fields);
       } else {
         dialog.close();
         return;
       }
     }
     grid.data = orders;
-    updateToolbar();
     status.textContent = message;
     dialog.close();
   });
@@ -401,24 +419,32 @@ function mountOrdersDemo(host: HTMLElement, index: number) {
   cancel.addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
     operation = undefined;
-    const target = trigger?.isConnected && !trigger.matches(':disabled') ? trigger : addButton;
+    const target = trigger?.isConnected && !trigger.matches(':disabled') ? trigger : grid;
     target.focus({ preventScroll: true });
     trigger = undefined;
   });
 
-  for (const button of [addButton, editButton, deleteButton]) attachHint(button);
-  addButton.addEventListener('click', () => open({ kind: 'add' }, addButton));
-  editButton.addEventListener('click', () => {
-    const selected = selectedOrders();
-    if (selected.length) open({ kind: 'edit', orders: selected }, editButton);
-  });
-  deleteButton.addEventListener('click', () => {
-    const selected = selectedOrders();
-    if (selected.length) open({ kind: 'delete', orders: selected }, deleteButton);
+  emptyAdd?.addEventListener('click', () => open({ kind: 'add' }, emptyAdd));
+  grid.addEventListener('grid-refresh', refresh);
+  grid.addEventListener('grid-toolbar-action', (event) => {
+    const { action } = (event as CustomEvent<{ action: string }>).detail;
+    const from = grid.shadowRoot?.activeElement;
+    const target = from instanceof HTMLElement ? from : undefined;
+    if (action === 'add') open({ kind: 'add' }, target);
+    else if (action === 'edit' || action === 'delete') {
+      const selected = selectedOrders();
+      if (selected.length) open({ kind: action, orders: selected }, target);
+    }
   });
   grid.addEventListener('grid-change', (event) => {
     const change = (event as CustomEvent<GridEvent>).detail;
-    if (change.type === 'selection') updateToolbar(change.selection.rowIds);
+    if (wide && change.type === 'reset') queueMicrotask(resizeLedgerPins);
+    if (primary && change.type === 'selection') {
+      grid.gridConfig = {
+        ...grid.gridConfig!,
+        toolbarActions: actionsFor(change.selection.rowIds.length > 0),
+      };
+    }
     if (change.type !== 'row') return;
     const row = orders.find(({ id }) => id === change.rowId);
     if (!row) return;
@@ -428,7 +454,6 @@ function mountOrdersDemo(host: HTMLElement, index: number) {
       open({ kind, orders: [row] }, active instanceof HTMLElement ? active : undefined);
     }
   });
-  updateToolbar();
 }
 
 register();

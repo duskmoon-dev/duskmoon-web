@@ -43,6 +43,45 @@ export const gridControlStyles = css`
     max-block-size: var(--dm-table-control-size, var(--grid-control-size, 1.75rem));
   }
 
+  .grid-search-icon {
+    display: none;
+  }
+  :host([data-integrated]) form {
+    box-sizing: border-box;
+    flex-wrap: nowrap;
+    gap: 0.125rem;
+    block-size: 2rem;
+    padding-inline: 0.375rem;
+    border-radius: 999px;
+    background: var(--color-surface-container-high, #eee);
+  }
+  :host([data-integrated]) form:focus-within {
+    box-shadow: inset 0 0 0 2px var(--color-primary, Highlight);
+  }
+  :host([data-integrated]) .search-field {
+    flex: 1;
+  }
+  :host([data-integrated]) .search-field input {
+    inline-size: 100%;
+    block-size: 2rem;
+    padding-inline-start: 1.875rem;
+    outline: none;
+    border: none;
+    background: transparent;
+  }
+  :host([data-integrated]) .grid-search-icon {
+    display: block;
+    position: absolute;
+    inset-inline-start: 0.375rem;
+    inset-block-start: 0.5rem;
+    inline-size: 1rem;
+    block-size: 1rem;
+    pointer-events: none;
+    color: var(--color-on-surface-variant, GrayText);
+  }
+  :host([data-integrated]) .search-field ::slotted([slot='suffix']) {
+    inset-block: 0.125rem;
+  }
   .search-field {
     position: relative;
     min-inline-size: 0;

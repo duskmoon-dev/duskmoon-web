@@ -1121,8 +1121,9 @@
       "name": "@duskmoon-dev/el-pro-data-grid",
       "version": "2.5.3",
       "dependencies": {
-        "@duskmoon-dev/data-grid-core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.5.3",
+        "@duskmoon-dev/data-grid-core": "2.5.3",
+        "@duskmoon-dev/el-base": "2.5.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",

@@ -99,6 +99,7 @@ export class ElDmProDataGrid extends BaseElement {
     loading: { type: Boolean, reflect: true, default: false },
     stickyHeader: { type: Boolean, reflect: true, attribute: 'sticky-header', default: true },
     rowKey: { type: String, reflect: true, attribute: 'row-key', default: 'id' },
+    errorText: { type: String, reflect: true, attribute: 'error-text', default: '' },
     emptyText: { type: String, reflect: true, attribute: 'empty-text', default: 'No data' },
     quickFilterText: { type: String, reflect: true, attribute: 'quick-filter-text', default: '' },
     floatingFilter: { type: Boolean, reflect: true, attribute: 'floating-filter', default: false },
@@ -200,6 +201,9 @@ export class ElDmProDataGrid extends BaseElement {
   };
 
   declare gridConfig?: GridElementConfig;
+  declare loading: boolean;
+  declare emptyText: string;
+  declare errorText: string;
 
   #runtime?: DataGridElementRuntime;
   #savedRuntime?: { id: string; state: ProtocolGridState };
@@ -865,6 +869,7 @@ export class ElDmProDataGrid extends BaseElement {
 
   protected override update(): void {
     const config = this.gridConfig;
+    this.toggleAttribute('data-protocol-grid', !!config);
     if (config) {
       if (
         !this.#runtime ||
@@ -884,6 +889,7 @@ export class ElDmProDataGrid extends BaseElement {
         this.#data,
         this.hasAttribute('loading'),
         this.getAttribute('empty-text') ?? 'No data',
+        this.getAttribute('error-text') ?? '',
       );
       return;
     }
