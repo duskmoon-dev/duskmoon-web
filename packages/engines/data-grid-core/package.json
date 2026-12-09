@@ -1,6 +1,6 @@
 {
   "name": "@duskmoon-dev/data-grid-core",
-  "version": "2.5.3",
+  "version": "2.6.0",
   "description": "Framework-independent Duskmoon data grid state and row models",
   "type": "module",
   "main": "./dist/index.js",

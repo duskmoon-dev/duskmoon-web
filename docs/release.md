@@ -10,6 +10,21 @@ The unified Web release series starts at `2.0.0` with `2.0.0-rc.0` as its first 
 2. Run `bun install` to update the root lock and `node scripts/release.mjs check`. The checker rejects an omitted public workspace or any same-group dependency that resolves to another version.
 3. Record breaking changes, fixes and additions by package. The rest of the packages are version-alignment-only releases.
 
+## 2.6.0
+
+- `@duskmoon-dev/core`, `@duskmoon-dev/components`, `@duskmoon-dev/el-pro-data-grid`,
+  `duskmoon_phoenix`, and `yew-duskmoon` ship the redesigned Data Grid with
+  updated toolbar and settings controls, pinned columns, and loading states.
+  The React and Phoenix grids add refresh and custom empty and error states.
+  [#10](https://github.com/duskmoon-dev/duskmoon-web/issues/10)
+- `@duskmoon-dev/components` keeps the plain Chat Composer within its row
+  limits during typing and preserves the caret scroll position in long drafts.
+  [#8](https://github.com/duskmoon-dev/duskmoon-web/issues/8)
+- `@duskmoon-dev/components` preserves the track, border, and size of native
+  switches when Core and React styles are both loaded.
+  [#9](https://github.com/duskmoon-dev/duskmoon-web/issues/9)
+- The remaining public packages align at 2.6.0.
+
 ## 2.5.3
 
 - `@duskmoon-dev/el-settings` adds five custom elements for grouped settings,
