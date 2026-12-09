@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
-import { InputNumber, Select } from "@duskmoon-dev/components";
+import { InputNumber, Select, Switch } from "@duskmoon-dev/components";
 import type { SelectProps } from "@duskmoon-dev/components/select";
 import { JsonSchemaForm } from "../../components/src/components/json-schema-form";
 
@@ -70,6 +70,17 @@ function FormControlsFixture() {
         max={3}
         step={0.5}
       />
+      {(["sm", "md", "lg"] as const).map((size) => (
+        <div key={size}>
+          <input
+            aria-label={`Native ${size} switch`}
+            className={`switch switch-${size} switch-primary`}
+            role="switch"
+            type="checkbox"
+          />
+          <Switch aria-label={`React ${size} switch`} size={size} />
+        </div>
+      ))}
       <div style={{ display: "grid", gap: "1rem" }}>
         {(["sm", "md", "lg"] as const).flatMap((size) =>
           [false, true].map((multiple) => (

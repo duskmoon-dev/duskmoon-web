@@ -104,12 +104,20 @@ export const PlainEditor = forwardRef<PlainEditorHandle, PlainEditorProps>(
           (parseFloat(style.borderBottomWidth) || 0);
         const adjustment =
           style.boxSizing === "border-box" ? padding + borders : 0;
-        editor.style.height = "auto";
         const minimum = minimumRows * lineHeight + adjustment;
         const maximum = maximumRows * lineHeight + adjustment;
+        editor.style.setProperty("--chat-composer-min-height", `${minimum}px`);
+        editor.style.setProperty("--chat-composer-max-height", `${maximum}px`);
+
+        // Native content sizing keeps the textarea and caret in place while typing.
+        if (style.getPropertyValue("field-sizing") === "content") return;
+
+        const scrollTop = editor.scrollTop;
+        editor.style.height = "auto";
         const content = editor.scrollHeight - padding + adjustment;
         editor.style.height = `${Math.min(maximum, Math.max(minimum, content))}px`;
         editor.style.overflowY = content > maximum ? "auto" : "hidden";
+        if (editor.scrollTop !== scrollTop) editor.scrollTop = scrollTop;
       }
       measure();
       const observer =

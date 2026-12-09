@@ -58,6 +58,33 @@ test("read-only number keeps focus and value while editable stepping retains bou
   await expect(editable).toHaveValue("2.5");
 });
 
+test("built React styles preserve native switch tracks and sizes", async ({
+  page,
+}) => {
+  const root = await fixture(page);
+  for (const [size, thumbSize] of [
+    ["sm", "0.75rem"],
+    ["md", "1rem"],
+    ["lg", "1.25rem"],
+  ]) {
+    const native = root.getByRole("switch", { name: `Native ${size} switch` });
+    await expect(native).toHaveCSS("border-top-width", "2px");
+    await expect(native).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    expect(
+      await native.evaluate((element) =>
+        getComputedStyle(element)
+          .getPropertyValue("--switch-thumb-size")
+          .trim(),
+      ),
+    ).toBe(thumbSize);
+    const react = root.getByRole("switch", { name: `React ${size} switch` });
+    const track = react.locator("..").locator(".switch-track");
+    await expect(track).toHaveCSS("border-top-width", "2px");
+    await react.press("Space");
+    await expect(react).toBeChecked();
+  }
+});
+
 test("built Select styles show one graphical caret and reserve clear space at every size", async ({
   page,
 }) => {

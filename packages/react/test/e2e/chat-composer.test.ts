@@ -168,6 +168,56 @@ test("multiline composer grows, bounds scrolling, shrinks and respects IME", asy
   expect((await submissions(root)).at(-1)!.value).toBe("Meta shortcut");
 });
 
+test("plain composer keeps its row bounds and caret scroll while typing", async ({
+  page,
+}) => {
+  const root = await fixture(page);
+  const message = root.getByLabel("Fixture message", { exact: true });
+  const transcript = root.getByLabel("Fixture transcript", { exact: true });
+  const scrollToLatest = () =>
+    transcript.evaluate((element) => {
+      element.scrollTop = element.scrollHeight;
+      return element.scrollTop;
+    });
+  const transcriptPosition = () =>
+    transcript.evaluate((element) => element.scrollTop);
+  const height = async () => (await message.boundingBox())!.height;
+  const lineHeight = await message.evaluate((element) =>
+    parseFloat(getComputedStyle(element).lineHeight),
+  );
+  await expect(message).toHaveCSS("min-height", `${2 * lineHeight}px`);
+  await expect(message).toHaveCSS("max-height", `${4 * lineHeight}px`);
+
+  await message.fill("Short");
+  const shortPosition = await scrollToLatest();
+  expect(shortPosition).toBeGreaterThan(0);
+  await message.press("a");
+  expect(await height()).toBe(2 * lineHeight);
+  expect(await transcriptPosition()).toBe(shortPosition);
+
+  const draft = Array.from({ length: 14 }, (_, index) => `Line ${index}`).join(
+    "\n",
+  );
+  await message.fill(draft);
+  const longPosition = await scrollToLatest();
+  await message.press("ArrowDown");
+  await message.press("a");
+  await expect(message).toHaveValue(`${draft}a`);
+  expect(await height()).toBe(4 * lineHeight);
+  expect(await transcriptPosition()).toBe(longPosition);
+  await expect
+    .poll(() =>
+      message.evaluate(
+        (element) =>
+          element.scrollHeight - element.clientHeight - element.scrollTop,
+      ),
+    )
+    .toBeLessThan(lineHeight / 2);
+
+  await message.fill("Short again");
+  expect(await height()).toBe(2 * lineHeight);
+});
+
 test("attachment preview/removal and text or attachment-only submission use native files", async ({
   page,
 }) => {

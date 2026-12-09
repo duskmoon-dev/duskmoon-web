@@ -110,27 +110,37 @@ function ComposerFixture() {
           Replace completions asynchronously
         </button>
       </fieldset>
-      <Chat.Composer
-        key={mount}
-        scope={{ contextKey: context, conversationId: "same-conversation" }}
-        value={value}
-        onValueChange={setValue}
-        attachments={files}
-        onAttachmentsChange={setFiles}
-        allowAttachmentOnly
-        generating={generating}
-        onStop={() => setGenerating(false)}
-        onSubmit={submit}
-        error={error || undefined}
-        minRows={1}
-        maxRows={4}
-        completion={{
-          items: value.startsWith("/") ? items : [],
-          label: "Commands and skills",
-          onSelect: (item) => setValue(`${item.label} `),
-        }}
-        textareaProps={{ "aria-label": "Fixture message" }}
-      />
+      <div style={{ display: "flex", flexDirection: "column", height: 320 }}>
+        <div
+          aria-label="Fixture transcript"
+          style={{ flex: 1, overflowY: "auto" }}
+        >
+          {Array.from({ length: 30 }, (_, index) => (
+            <p key={index}>Message {index + 1}</p>
+          ))}
+        </div>
+        <Chat.Composer
+          key={mount}
+          scope={{ contextKey: context, conversationId: "same-conversation" }}
+          value={value}
+          onValueChange={setValue}
+          attachments={files}
+          onAttachmentsChange={setFiles}
+          allowAttachmentOnly
+          generating={generating}
+          onStop={() => setGenerating(false)}
+          onSubmit={submit}
+          error={error || undefined}
+          minRows={2}
+          maxRows={4}
+          completion={{
+            items: value.startsWith("/") ? items : [],
+            label: "Commands and skills",
+            onSelect: (item) => setValue(`${item.label} `),
+          }}
+          textareaProps={{ "aria-label": "Fixture message" }}
+        />
+      </div>
       <output aria-label="Streaming state">
         {generating ? "Streaming" : "Stopped"}
       </output>
