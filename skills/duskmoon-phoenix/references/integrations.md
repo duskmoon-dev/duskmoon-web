@@ -2,7 +2,7 @@
 
 ## React Form and Chat
 
-Install `@duskmoon-dev/components@2.6.0` with React and React DOM 19. Add `duskmoon_phoenix/react.css` to the route's styles and register the selected hook. Use the app's existing Tailwind source setup to generate utilities from `deps/duskmoon_phoenix/lib` and `deps/duskmoon_phoenix/assets/js/react_form` or `deps/duskmoon_phoenix/assets/js/react_chat` as appropriate. With Duskmoon Bundler, use the same directories in the build profile's `tailwind.sources`.
+Install `@duskmoon-dev/components@2.6.1` with React and React DOM 19. Add `duskmoon_phoenix/react.css` to the route's styles and register the selected hook. Use the app's existing Tailwind source setup to generate utilities from `deps/duskmoon_phoenix/lib` and `deps/duskmoon_phoenix/assets/js/react_form` or `deps/duskmoon_phoenix/assets/js/react_chat` as appropriate. With Duskmoon Bundler, use the same directories in the build profile's `tailwind.sources`.
 
 ```js
 import { DuskmoonReactForm } from "duskmoon_phoenix/react-form";
@@ -16,7 +16,7 @@ const hooks = { DuskmoonReactForm, DuskmoonReactChat };
 
 ## Interactive Data Grid
 
-Use `dm_data_grid` for virtual rows, quick and advanced search, column settings, and selection. Install `@duskmoon-dev/components@2.6.0`, `@duskmoon-dev/data-grid-core@2.6.0`, `react@19`, and `react-dom@19` alongside `duskmoon_phoenix@2.6.0`. Load `duskmoon_phoenix/css` and `duskmoon_phoenix/react.css`. Merge the hook into the existing LiveSocket hooks.
+Use `dm_data_grid` for virtual rows, quick and advanced search, column settings, and selection. Install `@duskmoon-dev/components@2.6.1`, `@duskmoon-dev/data-grid-core@2.6.1`, `react@19`, and `react-dom@19` alongside `duskmoon_phoenix@2.6.1`. Load `duskmoon_phoenix/css` and `duskmoon_phoenix/react.css`. Merge the hook into the existing LiveSocket hooks.
 
 ```js
 import { DuskmoonDataGrid } from "duskmoon_phoenix/react-data-grid";
@@ -50,7 +50,7 @@ The Phoenix grid guide includes the full request contract and Storybook routes. 
 
 ## React charts
 
-Install `@duskmoon-dev/visualization@2.6.0`, React 19, and React DOM 19. Load `duskmoon_phoenix/css` for Core theme tokens. Register `DuskmoonReactVisualization` from `duskmoon_phoenix/react-visualization` in LiveSocket. Import `DuskmoonPhoenix.Component.DataDisplay.ReactVisualization` in the HEEx module and pass a chart map to `dm_react_visualization`. Increase the revision for each new snapshot and validate the chart ID and revision when handling selection or brush events. [LiveView chart guide](https://github.com/duskmoon-dev/duskmoon-web/blob/v2.6.0/docs/visualization-phoenix.md)
+Install `@duskmoon-dev/visualization@2.6.1`, React 19, and React DOM 19. Load `duskmoon_phoenix/css` for Core theme tokens. Register `DuskmoonReactVisualization` from `duskmoon_phoenix/react-visualization` in LiveSocket. Import `DuskmoonPhoenix.Component.DataDisplay.ReactVisualization` in the HEEx module and pass a chart map to `dm_react_visualization`. Increase the revision for each new snapshot and validate the chart ID and revision when handling selection or brush events. [LiveView chart guide](https://github.com/duskmoon-dev/duskmoon-web/blob/v2.6.0/docs/visualization-phoenix.md)
 
 ## Retained Elements and CSS Art
 
@@ -61,4 +61,4 @@ import "@duskmoon-dev/el-markdown-input/register";
 import { FormElementHook, WebComponentHook } from "duskmoon_phoenix/elements";
 ```
 
-Register the bridges the markup actually uses and load `duskmoon_phoenix/elements.css` for shared theme inheritance. For decorative `dm_art_*` wrappers, use `DuskmoonPhoenix.ArtComponent` and register the matching art leaf. When importing `duskmoon_phoenix/art.css` for CSS Art classes, install `@duskmoon-dev/css-art@2.6.0` for the styles it imports.
+Register the bridges the markup actually uses and load `duskmoon_phoenix/elements.css` for shared theme inheritance. For decorative `dm_art_*` wrappers, use `DuskmoonPhoenix.ArtComponent` and register the matching art leaf. When importing `duskmoon_phoenix/art.css` for CSS Art classes, install `@duskmoon-dev/css-art@2.6.1` for the styles it imports.

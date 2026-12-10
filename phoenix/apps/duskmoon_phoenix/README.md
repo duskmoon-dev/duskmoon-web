@@ -7,7 +7,7 @@ hooks, and SVG assets. Both distributions share the Duskmoon Web version.
 Add the Hex dependency to your application:
 
 ```elixir
-{:duskmoon_phoenix, "2.6.0"}
+{:duskmoon_phoenix, "2.6.1"}
 ```
 
 Use `DuskmoonPhoenix.Component` in your view helpers:
@@ -23,12 +23,16 @@ end
 Install the npm distribution at the same version and import its CSS:
 
 ```sh
-bun add --exact duskmoon_phoenix@2.6.0
+bun add --exact duskmoon_phoenix@2.6.1
 ```
 
 ```css
 @import "duskmoon_phoenix/css";
 ```
+
+For an application that generates Tailwind CSS v4 utilities, import the compiled
+Phoenix stylesheet before `@import "tailwindcss"` and include the Hex dependency
+in the Tailwind scan. [Tailwind setup](https://github.com/duskmoon-dev/duskmoon-web/blob/v2.6.1/phoenix/apps/duskmoon_phoenix/guides/getting-started.md#combine-compiled-styles-with-tailwind-utilities)
 
 Import the native hooks where you configure your app's LiveSocket:
 

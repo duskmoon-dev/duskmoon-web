@@ -1,10 +1,10 @@
 # Getting Started
 
-Duskmoon Phoenix 2.6.0 uses Elixir 1.18 or later, Phoenix 1.8, and
+Duskmoon Phoenix 2.6.1 uses Elixir 1.18 or later, Phoenix 1.8, and
 Phoenix LiveView 1.2. Add the Hex dependency to your application.
 
 ```elixir
-{:duskmoon_phoenix, "2.6.0"}
+{:duskmoon_phoenix, "2.6.1"}
 ```
 
 Install the npm counterpart with the same Web version when your asset
@@ -12,10 +12,11 @@ toolchain resolves packages from npm. Duskmoon Bundler can resolve these
 entry points from the Hex dependency.
 
 ```sh
-bun add --exact duskmoon_phoenix@2.6.0
+bun add --exact duskmoon_phoenix@2.6.1
 ```
 
-Import the compiled stylesheet and, when needed, the native hook exports.
+For a standalone stylesheet, import the compiled Phoenix CSS. Import the
+native hook exports when needed.
 
 ```css
 @import "duskmoon_phoenix/css";
@@ -40,12 +41,32 @@ defp html_helpers do
 end
 ```
 
-Use native HEEx and Core classes for the default path. An application building
-Tailwind utilities can use Tailwind CSS v4 and `@duskmoon-dev/core@2.6.0`.
+## Combine compiled styles with Tailwind utilities
+
+If the application generates its own Tailwind CSS v4 utilities, import the
+compiled Phoenix stylesheet first. Both stylesheets use the `utilities` layer.
+With Phoenix first, the application's generated `lg:block` can override the
+compiled `hidden` utility when the breakpoint matches. Scan the application's
+templates and the Hex dependency's sources in the same Tailwind build so it
+also generates the responsive utilities used by Phoenix components.
+
+For `assets/css/app.css` in a Phoenix application with the default `deps/`
+directory, include the application's templates and the dependency sources.
+Keep any additional source paths your application already uses.
+
+```css
+@import "duskmoon_phoenix/css";
+@import "tailwindcss";
+@source "../../lib";
+@source "../../deps/duskmoon_phoenix/lib";
+@source "../../deps/duskmoon_phoenix/assets/js";
+```
+
+## Build styles from Core source
+
+To build from Core source, use Tailwind CSS v4 and `@duskmoon-dev/core@2.6.1`.
 Import the Core plugin and themes, and scan the application's
 `lib/**/*.{ex,heex}` and the Hex dependency's component sources.
-`duskmoon_phoenix/css` includes generated utilities for the library templates,
-and the application's build generates its additional utilities.
 
 For a Duskmoon Bundler profile that builds Tailwind from source, include the
 package templates and any optional bridge's JavaScript classes in `sources`.
@@ -72,16 +93,16 @@ tailwind: [
 ## Optional feature assets
 
 - For [React Form](react-forms.md) and [React Chat](react-chat.md), install React
-  and React DOM 19 and `@duskmoon-dev/components@2.6.0`. Load
+  and React DOM 19 and `@duskmoon-dev/components@2.6.1`. Load
   `duskmoon_phoenix/react.css` and register the hook from
   `duskmoon_phoenix/react-form` or `duskmoon_phoenix/react-chat`. When compiling
   the bridge utilities, include the corresponding `react_form` or `react_chat`
   directory under `deps/duskmoon_phoenix/assets/js` in your Tailwind sources.
 - For the [interactive Data Grid](data-grid.md), use the same React dependencies
-  and stylesheet. Install `@duskmoon-dev/data-grid-core@2.6.0` and register
+  and stylesheet. Install `@duskmoon-dev/data-grid-core@2.6.1` and register
   `DuskmoonDataGrid` from `duskmoon_phoenix/react-data-grid`.
-- For [React charts](https://github.com/duskmoon-dev/duskmoon-web/blob/v2.6.0/docs/visualization-phoenix.md),
-  keep the Core stylesheet and install `@duskmoon-dev/visualization@2.6.0` with
+- For [React charts](https://github.com/duskmoon-dev/duskmoon-web/blob/v2.6.1/docs/visualization-phoenix.md),
+  keep the Core stylesheet and install `@duskmoon-dev/visualization@2.6.1` with
   React and React DOM 19. Register `DuskmoonReactVisualization` from
   `duskmoon_phoenix/react-visualization`.
 - For a custom element, register its same-version leaf package and load

@@ -15,9 +15,10 @@ by route.
 
 ## Quick install
 
-Add `{:duskmoon_phoenix, "2.6.0"}` to Mix dependencies. When using npm assets,
-run `bun add --exact duskmoon_phoenix@2.6.0`. Use `DuskmoonPhoenix.Component`
-and import `duskmoon_phoenix/css`.
+Add `{:duskmoon_phoenix, "2.6.1"}` to Mix dependencies. When using npm assets,
+run `bun add --exact duskmoon_phoenix@2.6.1`. Use `DuskmoonPhoenix.Component`
+and import `duskmoon_phoenix/css`. For applications that generate Tailwind
+utilities, follow the [Tailwind setup](getting-started.md#combine-compiled-styles-with-tailwind-utilities).
 
 ## Component Categories
 

@@ -335,11 +335,13 @@ async function verifyNative() {
   const dir = install("phoenix-native", ["@duskmoon-dev/core", "duskmoon_phoenix"], {
     phoenix: storybook.dependencies.phoenix,
     phoenix_live_view: storybook.dependencies.phoenix_live_view,
+    tailwindcss: storybook.dependencies.tailwindcss,
+    "@tailwindcss/cli": storybook.dependencies.tailwindcss,
   });
   assert(!installedPaths(dir).some((path) =>
     /node_modules\/(?:react(?:-dom)?(?:$|\/)|@duskmoon-dev\/(?:el-|elements|art-elements|components|art-components|code-engine))/.test(path)),
     "Native Phoenix installed an enhancement runtime");
-  for (const file of ["app.js", "mix.exs", "consumer.exs"]) {
+  for (const file of ["app.css", "app.js", "mix.exs", "consumer.exs"]) {
     cpSync(join(root, "validation/phoenix-native", file), join(dir, file));
   }
   const packageDir = join(dir, "hex-package");
@@ -353,7 +355,8 @@ async function verifyNative() {
     /@duskmoon-dev\/(?:el-|elements|art-elements|components|code-engine)|react-dom|customElements\.define\(["']el-dm-/);
   const css = run("node", ["--input-type=module", "-e",
     'console.log(import.meta.resolve("duskmoon_phoenix/css"))'], dir, true).trim();
-  cpSync(fileURLToPath(css), join(dir, "public/app.css"));
+  assert.match(readFileSync(fileURLToPath(css), "utf8"), /\.btn[\s{,.:]/);
+  run(join(dir, "node_modules/.bin/tailwindcss"), ["-i", "app.css", "-o", "public/app.css"], dir);
   for (const spec of ["duskmoon_phoenix/svg/mdi/home.svg", "duskmoon_phoenix/svg/bsi/house.svg"]) {
     const icon = run("node", ["--input-type=module", "-e",
       "console.log(import.meta.resolve(process.argv[1]))", spec], dir, true).trim();
@@ -392,6 +395,18 @@ async function verifyNative() {
         page.on("request", (request) => requests.push(request.url()));
         await page.goto(origin);
         await page.waitForSelector(".phx-connected");
+        const display = (selector) => page.locator(selector).evaluate((element) => getComputedStyle(element).display);
+        const viewports = [
+          [1023, "none", "none"],
+          [1024, "block", "flex"],
+          [1440, "block", "flex"],
+        ];
+        for (const [width, sidebar, title] of viewports) {
+          await page.setViewportSize({ width, height: 800 });
+          assert.equal(await display("#sidebar"), sidebar, `Responsive sidebar at ${width}px`);
+          assert.equal(await display("#appbar .appbar-title"), title, `Phoenix app bar title at ${width}px`);
+          assert.equal(await display("#click"), "inline-flex", `Phoenix button at ${width}px`);
+        }
         await page.click("#click");
         await page.waitForFunction(() => document.querySelector("#counts").textContent === "1/0");
         await page.click("#save");
@@ -405,7 +420,7 @@ async function verifyNative() {
         await page.waitForTimeout(150);
         assert.equal(await page.textContent("#counts"), "1/1");
         assert.deepEqual(requests.sort(), [origin + "/", origin + "/assets/app.css", origin + "/assets/app.js"].sort());
-        console.log("Chrome verified native submission/submitter, payload counts and startup requests");
+        console.log("Chrome verified responsive host utilities, Phoenix component styles, native submission and startup requests");
       } finally {
         await browser.close();
       }

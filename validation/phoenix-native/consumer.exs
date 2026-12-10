@@ -3,6 +3,7 @@ defmodule NativeConsumer.Page do
 
   import DuskmoonPhoenix.Component.Action.Button
   import DuskmoonPhoenix.Component.Icon.Icons
+  import DuskmoonPhoenix.Component.Navigation.Appbar
 
   def mount(_params, _session, socket) do
     {:ok, assign(socket, clicks: 0, submits: 0, payload: %{}, form: to_form(%{}, as: :sample))}
@@ -10,8 +11,10 @@ defmodule NativeConsumer.Page do
 
   def render(assigns) do
     ~H"""
+    <.dm_simple_appbar id="appbar" title="Phoenix app bar" />
     <main>
       <h1>Staged native Duskmoon Phoenix</h1>
+      <aside id="sidebar" class="hidden lg:block">Sidebar</aside>
       <.dm_mdi id="staged-icon" name="home" />
       <.form id="native-form" for={@form} phx-submit="save">
         <label for="entry">Name</label>

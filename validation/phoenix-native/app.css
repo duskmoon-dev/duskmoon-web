@@ -1,0 +1,4 @@
+@import "duskmoon_phoenix/css";
+@import "tailwindcss" source(none);
+@source "./consumer.exs";
+@source "./hex-package/lib";
