@@ -10,6 +10,15 @@ The unified Web release series starts at `2.0.0` with `2.0.0-rc.0` as its first 
 2. Run `bun install` to update the root lock and `node scripts/release.mjs check`. The checker rejects an omitted public workspace or any same-group dependency that resolves to another version.
 3. Record breaking changes, fixes and additions by package. The rest of the packages are version-alignment-only releases.
 
+## 2.6.1
+
+- The `duskmoon_phoenix` guide documents how to import its compiled CSS before
+  Tailwind and scan the application and Hex templates. This keeps responsive
+  utilities working in both the host sidebar and Phoenix components.
+  [#11](https://github.com/duskmoon-dev/duskmoon-web/issues/11)
+- The Core docs improve the layout of Pagefind search results. The remaining
+  public packages align at 2.6.1.
+
 ## 2.6.0
 
 - `@duskmoon-dev/core`, `@duskmoon-dev/components`, `@duskmoon-dev/el-pro-data-grid`,

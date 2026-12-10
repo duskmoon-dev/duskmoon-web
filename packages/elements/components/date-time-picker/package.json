@@ -1,6 +1,6 @@
 {
   "name": "@duskmoon-dev/el-date-time-picker",
-  "version": "2.6.0",
+  "version": "2.6.1",
   "description": "DuskMoon date-time and date-time range picker custom element",
   "type": "module",
   "main": "./dist/cjs/index.cjs",
@@ -34,7 +34,7 @@
     "lint:check": "eslint src --max-warnings 0"
   },
   "dependencies": {
-    "@duskmoon-dev/core": "2.6.0"
+    "@duskmoon-dev/core": "2.6.1"
   },
   "devDependencies": {
     "typescript": "6.0.3"
