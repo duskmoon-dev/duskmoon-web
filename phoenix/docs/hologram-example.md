@@ -9,8 +9,8 @@ upstream `:hologram` alongside the fork: both define the same modules.
 ## Run
 
 Use Elixir 1.18+, OTP 28+ and the published precompiled Duskmoon toolchain.
-All nine toolchain requirements use `~> 10.0` and are locked to 10.1.3 in
-`phoenix/mix.lock`, independently of Web releases.
+The nine toolchain packages share a 10.x version in the [Phoenix lockfile](../mix.lock).
+Run `elixir scripts/check-toolchain.exs` from `phoenix/` to verify the locked version.
 Node.js and the npm CLI are not required for Hologram compilation.
 On Linux GNU, the locked native artifacts require glibc 2.43 or newer
 (for example, Ubuntu 26.04). The Elixir/OTP process must run with a compatible

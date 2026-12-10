@@ -9,16 +9,16 @@
 
 ## Links
 
-- [Documentation and demo](https://duskmoon-dev.github.io/yew-duskmoon-ui/)
+- [Component demo](https://duskmoon-dev.github.io/duskmoon-web/yew/)
 - [Crate](https://crates.io/crates/yew-duskmoon)
-- [Repository](https://github.com/duskmoon-dev/duskmoon-web/tree/main/yew)
+- [Source for Web 2.6.0](https://github.com/duskmoon-dev/duskmoon-web/tree/v2.6.0/yew)
 
 ## Install
 
 ```toml
 [dependencies]
 yew = { version = "0.23", features = ["csr"] }
-yew-duskmoon = "0.9.2"
+yew-duskmoon = "=2.6.0"
 ```
 
 The default `full` feature enables the core components:
@@ -33,7 +33,7 @@ Use explicit features when you want a smaller enabled component surface:
 
 ```toml
 [dependencies]
-yew-duskmoon = { version = "0.9.2", default-features = false, features = ["button", "card"] }
+yew-duskmoon = { version = "=2.6.0", default-features = false, features = ["button", "card"] }
 ```
 
 ## CSS
@@ -388,7 +388,7 @@ Common exports include:
 
 `Accordion`, `Alert`, `Appbar`, `Autocomplete`, `Avatar`, `Badge`, `BottomNavigation`, `Breadcrumbs`, `Button`, `Card`, `Checkbox`, `Chip`, `CodeBlock`, `CodeEditor`, `DatePicker`, `Dialog`, `DmMarkdown`, `Drawer`, `FileUpload`, `Form`, `Grid`, `IconButton`, `Input`, `Link`, `List`, `MarkdownBody`, `Menu`, `Modal`, `Pagination`, `Progress`, `Radio`, `Select`, `Switch`, `Table`, `Tabs`, `Textarea`, `ThemeController`, `Toast`, `Tooltip`, `TreeSelect`, and `Typography`.
 
-See the [demo](https://duskmoon-dev.github.io/yew-duskmoon-ui/) for the full catalog.
+Try a grouped preference in the [Settings demo](https://duskmoon-dev.github.io/duskmoon-web/yew/#/components/settings) or page through orders in the [Data Grid demo](https://duskmoon-dev.github.io/duskmoon-web/yew/#/components/data-grid).
 
 ## Development
 

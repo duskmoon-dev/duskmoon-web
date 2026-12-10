@@ -7,15 +7,15 @@ Duskmoon UI components for [Yew](https://yew.rs/) applications.
 
 ## Links
 
-- [Documentation and demo](https://duskmoon-dev.github.io/yew-duskmoon-ui/)
-- [Repository](https://github.com/duskmoon-dev/duskmoon-web/tree/main/yew)
+- [Component demo](https://duskmoon-dev.github.io/duskmoon-web/yew/)
+- [Source for Web 2.6.0](https://github.com/duskmoon-dev/duskmoon-web/tree/v2.6.0/yew)
 
 ## Install
 
 ```toml
 [dependencies]
 yew = { version = "0.23", features = ["csr"] }
-yew-duskmoon = "0.9.2"
+yew-duskmoon = "=2.6.0"
 ```
 
 The default `full` feature enables the feature-gated components: `AppHeader`, `Button`, `IconButton`, `Card`, `Link`, and `Typography`.
@@ -24,7 +24,7 @@ For explicit feature selection:
 
 ```toml
 [dependencies]
-yew-duskmoon = { version = "0.9.2", default-features = false, features = ["button", "card"] }
+yew-duskmoon = { version = "=2.6.0", default-features = false, features = ["button", "card"] }
 ```
 
 ## CSS
@@ -49,7 +49,7 @@ Add `yew-duskmoon` to the Cargo project and install `@duskmoon-dev/core` at the 
 @source "./src";
 ```
 
-Adjust the scan path relative to your stylesheet. Serve the compiled stylesheet with your application and set `data-theme="sunshine"` or `data-theme="moonlight"` on the document. To use syntax highlighting, [export the Worker resources](https://docs.rs/code-engine/latest/code_engine/fn.write_syntax_assets.html) into the directory your app serves.
+Adjust the scan path relative to your stylesheet. Serve the compiled stylesheet with your application and set `data-theme="sunshine"` or `data-theme="moonlight"` on the document. To use syntax highlighting, [export the Worker resources](https://docs.rs/code-engine/2.6.0/code_engine/fn.write_syntax_assets.html) into the directory your app serves.
 
 Core supplies component styling and native HTML contracts. Layout primitives use structural modifiers; they do not all have color variants. The new colorable primitives support `primary`, `secondary`, `tertiary`, `info`, `success`, `warning`, and `error`; use only modifiers supported by the component's Core CSS.
 
@@ -451,7 +451,7 @@ These wrappers compose Core's documented slots: for example, `.stats` contains `
 
 Common exports include `Accordion`, `Alert`, `Appbar`, `Autocomplete`, `Avatar`, `Badge`, `BottomNavigation`, `Breadcrumbs`, `Button`, `Card`, `Checkbox`, `Chip`, `CodeBlock`, `CodeEditor`, `DatePicker`, `Dialog`, `DmMarkdown`, `Drawer`, `FileUpload`, `Form`, `Grid`, `IconButton`, `Input`, `Link`, `List`, `MarkdownBody`, `Menu`, `Modal`, `Pagination`, `Progress`, `Radio`, `Select`, `Switch`, `Table`, `Tabs`, `Textarea`, `ThemeController`, `Toast`, `Tooltip`, `TreeSelect`, and `Typography`.
 
-See the [demo](https://duskmoon-dev.github.io/yew-duskmoon-ui/) for the full catalog and component examples.
+Try a grouped preference in the [Settings demo](https://duskmoon-dev.github.io/duskmoon-web/yew/#/components/settings) or page through orders in the [Data Grid demo](https://duskmoon-dev.github.io/duskmoon-web/yew/#/components/data-grid).
 
 ## DataGrid
 

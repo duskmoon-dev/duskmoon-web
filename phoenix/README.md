@@ -18,7 +18,7 @@ elixir scripts/check-toolchain.exs
 
 Run the tests and build the Storybook with the published, precompiled Duskmoon
 toolchain. Use Elixir 1.18+ and OTP 28+ and a supported native target from the
-Bundler release. The 10.1.3 cohort remains pinned by `mix.lock`.
+Bundler release. The toolchain check above reports the version pinned for all nine packages in [mix.lock](mix.lock).
 
 ```sh
 MIX_ENV=test scripts/with-precompiled-toolchain.sh mix test

@@ -54,7 +54,7 @@ For a timestamp column, set `filter: %{operators: ~w(gte lt range isNull), prese
 
 For boolean or enum equality, set `filter: %{operators: ["eq"], presentation: "radio"}`. Populate `options` for enums. Clearing a selection removes that criterion from the next submitted query.
 
-Set `show_total` to display a range such as `1–20/398` based on the current page and filtered `row_count`. An unknown total displays as `?`. For standalone `dm_pagination` and `dm_pagination_thin`, use `show_size_changer` with `page_size_options={[10, 25, 50]}` to keep those sizes available after a page-size change.
+Set `show_total={true}` for a compact range such as `1–20/398`, or `show_total="range"` for `1–20 of 398`. Both use the filtered `row_count`, with `?` for an unknown total. For standalone `dm_pagination` and `dm_pagination_thin`, use `show_size_changer` with `page_size_options={[10, 25, 50]}` to keep those sizes available after a page-size change.
 
 Open **Grid settings** using the gear in the toolbar to change density, font size, and multi-column sorting. In the same dialog you can show, hide, reorder, resize, or pin columns. Changes apply as you make them. Choose **Done** to return to the table.
 
@@ -64,7 +64,7 @@ Validate the proposed query before fetching records. On rejection, send the last
 
 ```elixir
 def handle_event("data_grid.event", %{"type" => type} = token, socket)
-    when type in ["query", "sync", "retry"] do
+    when type in ["query", "sync", "retry", "refresh"] do
   proposed = token["value"] || socket.assigns.query
 
   case Orders.validate_query(proposed) do

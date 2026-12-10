@@ -1,16 +1,18 @@
 # Getting Started
 
-Duskmoon Phoenix uses Phoenix LiveView 1.2 and Tailwind CSS v4. Add the release
-of the Hex package that corresponds to the current Web version.
+Duskmoon Phoenix 2.6.0 uses Elixir 1.18 or later, Phoenix 1.8, and
+Phoenix LiveView 1.2. Add the Hex dependency to your application.
 
 ```elixir
-{:duskmoon_phoenix, "2.0.0-rc.0"}
+{:duskmoon_phoenix, "2.6.0"}
 ```
 
-Install the npm counterpart with the same Web version.
+Install the npm counterpart with the same Web version when your asset
+toolchain resolves packages from npm. Duskmoon Bundler can resolve these
+entry points from the Hex dependency.
 
 ```sh
-bun add duskmoon_phoenix@2.0.0-rc.0
+bun add --exact duskmoon_phoenix@2.6.0
 ```
 
 Import the compiled stylesheet and, when needed, the native hook exports.
@@ -39,9 +41,9 @@ end
 ```
 
 Use native HEEx and Core classes for the default path. An application building
-Tailwind utilities itself can also install same-version `@duskmoon-dev/core`,
-import its plugin and themes, and include its own `lib/**/*.{ex,heex}`
-sources and the Hex dependency's component sources in Tailwind scanning.
+Tailwind utilities can use Tailwind CSS v4 and `@duskmoon-dev/core@2.6.0`.
+Import the Core plugin and themes, and scan the application's
+`lib/**/*.{ex,heex}` and the Hex dependency's component sources.
 `duskmoon_phoenix/css` includes generated utilities for the library templates,
 and the application's build generates its additional utilities.
 
@@ -67,8 +69,23 @@ tailwind: [
 </.dm_form>
 ```
 
-React Form and Chat load through separate entry points. If you compile the Form
-bridge's classes, include `deps/duskmoon_phoenix/assets/js/react_form` in the
-same profile. Explicitly register an Elements leaf and its optional bridge only for routes that render a retained
-Element. The [migration guide](migrating-to-duskmoon-web.md) lists these imports and
-their matching styles.
+## Optional feature assets
+
+- For [React Form](react-forms.md) and [React Chat](react-chat.md), install React
+  and React DOM 19 and `@duskmoon-dev/components@2.6.0`. Load
+  `duskmoon_phoenix/react.css` and register the hook from
+  `duskmoon_phoenix/react-form` or `duskmoon_phoenix/react-chat`. When compiling
+  the bridge utilities, include the corresponding `react_form` or `react_chat`
+  directory under `deps/duskmoon_phoenix/assets/js` in your Tailwind sources.
+- For the [interactive Data Grid](data-grid.md), use the same React dependencies
+  and stylesheet. Install `@duskmoon-dev/data-grid-core@2.6.0` and register
+  `DuskmoonDataGrid` from `duskmoon_phoenix/react-data-grid`.
+- For [React charts](https://github.com/duskmoon-dev/duskmoon-web/blob/v2.6.0/docs/visualization-phoenix.md),
+  keep the Core stylesheet and install `@duskmoon-dev/visualization@2.6.0` with
+  React and React DOM 19. Register `DuskmoonReactVisualization` from
+  `duskmoon_phoenix/react-visualization`.
+- For a custom element, register its same-version leaf package and load
+  `duskmoon_phoenix/elements.css` for shared theme inheritance. Register any
+  required LiveView hook from `duskmoon_phoenix/elements`. The
+  [migration guide](migrating-to-duskmoon-web.md) lists the leaf registrations
+  and the hooks for retained integrations.

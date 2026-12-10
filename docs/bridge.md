@@ -11,8 +11,12 @@ consumer's Tailwind build using Core CSS.
 | Native HEEx | `duskmoon_phoenix/hooks`, `duskmoon_phoenix/css` |
 | Classic or schema-driven React JSON form | `duskmoon_phoenix/react-form`, `duskmoon_phoenix/react.css` |
 | React chat and custom composer | `duskmoon_phoenix/react-chat`, optionally `@duskmoon-dev/components/chat/rich`, `duskmoon_phoenix/react.css` |
+| Interactive Data Grid | `DuskmoonDataGrid` from `duskmoon_phoenix/react-data-grid`, plus `@duskmoon-dev/components/styles.css`. Install the matching `@duskmoon-dev/components` and `@duskmoon-dev/data-grid-core` packages. [HEEx grid and snapshot guide](../phoenix/apps/duskmoon_phoenix/guides/data-grid.md) |
+| Charts and maps | `DuskmoonReactVisualization` from `duskmoon_phoenix/react-visualization`, the matching `@duskmoon-dev/visualization` package and the Core theme. [LiveView chart setup](visualization-phoenix.md) |
 | Selected Custom Elements | Matching `@duskmoon-dev/el-*/register` and, when forwarding events, `duskmoon_phoenix/elements`; `duskmoon_phoenix/elements.css` for theme variables where needed |
 | CSS Art | `duskmoon_phoenix/art.css` or direct imports from `@duskmoon-dev/css-art` |
+
+The React integrations require React 19 and React DOM 19 in the application's asset workspace.
 
 Import `WebComponentHook` and `FormElementHook` from `duskmoon_phoenix/elements`.
 The root and native hooks entries no longer provide either hook or the

@@ -33,11 +33,16 @@ CSS Art respectively. The React build verifies its input graph and emitted
 imports. The boundary check also walks the installed dependency closure and
 scans source and built code for Duskmoon Elements imports, tags and registration.
 
+The [Data Grid engine](../packages/engines/data-grid-core) supplies the row model
+for the React and Elements grids. The Yew crate ships its browser bridge.
+The [React chart package](../packages/react/visualization) uses the separate
+[visualization engine](../packages/engines/visualization-core) for chart layout.
+
 The npm Code Engine builds under `packages/engines/code-engine`. The adapter
 externalizes it, the Elements aggregate uses the adapter, and Phoenix Storybook
-loads the adapter on editor routes. Engine changes reach these dependents and
-both playgrounds through workspace metadata. Engine-only source changes select
-the existing Phoenix checks and skip the Rust job.
+loads the adapter on editor routes. Code Engine changes reach these dependents
+and both playgrounds through workspace metadata. A change confined to the npm
+Code Engine selects the Phoenix checks and skips the Rust job.
 
 Build the private editor demo with
 `bun run build:apps @duskmoon-dev/code-engine-playground`. Development resolves
@@ -76,9 +81,9 @@ configuration. Both builds use Next.js static exports and Yew hash routing.
 
 `bun run plan:impacted <git-base>` prints the affected JS workspaces and the
 Phoenix and Yew check flags. Common configuration and the root Bun lockfile
-invalidate all consumers. Core CSS changes trigger the Yew demo build, while
-changes confined to Phoenix skip the Rust job. Phoenix uses the published
-precompiled Bundler toolchain for its verification.
+invalidate all consumers. Changes to Core CSS, the Data Grid engine, or
+`specs/data-grid/` select the Yew checks. Changes confined to Phoenix skip the
+Rust job. Phoenix uses the published precompiled Bundler toolchain for verification.
 
 The imported development guides include package-specific conventions.
 [Core and CSS Art](reference/css/development.md), [Elements](reference/elements/development.md),
