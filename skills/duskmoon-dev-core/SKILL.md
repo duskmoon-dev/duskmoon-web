@@ -1,11 +1,11 @@
 ---
 name: duskmoon-dev-core
-description: Set up Duskmoon Core CSS in Tailwind v4 or plain HTML, including themes, component styles, static Data Grid, native overlays, and date/time pickers.
+description: Set up Duskmoon Core CSS in Tailwind v4 or plain HTML, including themes, grouped settings, static Data Grid, native overlays, and date/time pickers.
 ---
 
 # Duskmoon Core CSS
 
-Use `@duskmoon-dev/core` for the shared CSS classes and semantic theme tokens. The application or browser owns interaction state. Choose a published Web version and match it across Duskmoon packages. During a release candidate series, resolve npm's `rc` tag and pin the version for reproducible installs.
+Use `@duskmoon-dev/core@2.6.0` for the shared CSS classes and semantic theme tokens. The application or browser owns interaction state. Match the Web version across Duskmoon packages. For a Tailwind build, use Tailwind CSS v4.
 
 ## Load CSS
 
@@ -42,10 +42,12 @@ Set `data-theme` on the document root. The built-in Core themes are `sunshine`, 
 
 Use matching native controls for form and overlay styles. For a popover, pair `popovertarget` with a unique `id` on the popover. Actual open, checked, selected, and disabled states should agree with the ARIA and visible state. For controlled composites, use the component's documented markup and implement keyboard navigation and focus with the state owner.
 
-## Compose a data grid or date/time picker
+## Compose settings, grids, and date/time pickers
 
-Use the Core `table` and `pagination` styles to build a static grid. The browser handles the native overlays. Your application applies the query, updates rows and pagination, and handles selection, row actions, and display settings. Keep the paging controls and the scrollable table in separate elements so row updates can leave the controls in place. [Static Data Grid markup](references/data-grid.md)
+Use `@duskmoon-dev/core/components/settings.css` for grouped preferences. Use a native link for navigation and label any inline form control. [Settings markup](references/components.md#grouped-settings)
+
+Use `@duskmoon-dev/core/components/data-grid.css` for a static grid with search and paging controls. The browser handles the native overlays. Your application applies the query, updates rows and pagination, and handles selection, row actions, and display settings. Keep the paging controls and the scrollable table in separate elements so row updates can leave the controls in place. [Static Data Grid markup](references/data-grid.md)
 
 Use `@duskmoon-dev/core/components/date-time-picker.css` with the optional `mountDateTimePicker` JavaScript export for date, time, and local date/time fields, including ranges. [Picker setup and form example](references/components.md#date-and-time-pickers)
 
-See the [Core package at v2.5.1](https://github.com/duskmoon-dev/duskmoon-web/tree/v2.5.1/packages/css/core) for exports and the [Core docs](https://duskmoon-dev.github.io/duskmoon-web/core/) for live examples.
+See the [Core package at v2.6.0](https://github.com/duskmoon-dev/duskmoon-web/tree/v2.6.0/packages/css/core) for exports and the [Core docs](https://duskmoon-dev.github.io/duskmoon-web/core/) for live examples.

@@ -1,11 +1,11 @@
 ---
 name: duskmoon-elements
-description: Use Duskmoon Elements in a browser app, including leaf and aggregate registration, grid controls, date and time forms, properties, events, slots, and CSS parts.
+description: Use Duskmoon Elements in a browser app, including leaf and aggregate registration, grouped settings, grid controls, date and time forms, properties, events, slots, and CSS parts.
 ---
 
 # Duskmoon Elements
 
-Choose a leaf package for the components a route uses. Use the aggregate when the app benefits from shared registrations. Match all Duskmoon packages to the same published Web version. The examples below use [Web 2.5.1](https://github.com/duskmoon-dev/duskmoon-web/releases/tag/v2.5.1).
+Choose a leaf package for the components a route uses. Use the aggregate when the app benefits from shared registrations. Match all Duskmoon packages to the same published Web version. The examples below use [Web 2.6.0](https://github.com/duskmoon-dev/duskmoon-web/releases/tag/v2.6.0).
 
 ```js
 import "@duskmoon-dev/el-button/register";
@@ -43,6 +43,27 @@ applyTheme(document.documentElement, "moonlight");
 
 Read the [Base API](references/core-api.md) for reactive properties, helpers, and theme presets. Use `duskmoon-art-elements` for `el-dm-art-*`.
 
+## Grouped settings
+
+Register `@duskmoon-dev/el-settings/register` and load the Core theme for the containing page. Use a switch tile for a binary preference, a link tile for navigation, and a plain tile with the `trailing` slot for a value or a separately labeled control.
+
+```html
+<form>
+  <el-dm-settings-list>
+    <el-dm-settings-section title="Notifications">
+      <el-dm-settings-switch-tile
+        title="Email updates"
+        description="Receive a weekly summary."
+        name="email_updates"
+        checked
+      ></el-dm-settings-switch-tile>
+    </el-dm-settings-section>
+  </el-dm-settings-list>
+</form>
+```
+
+The switch tile submits its `value` when checked, with `on` as the default. Listen for `change` to read `detail.checked` and `detail.name`. [Versioned Settings package](https://github.com/duskmoon-dev/duskmoon-web/tree/v2.6.0/packages/elements/components/settings)
+
 ## Searchable Data Grid
 
 Register the Pro Data Grid leaf and set `gridConfig` to opt in to the v1 grid. Assign rows via `data`. Use stable row IDs and durable column IDs. Match the host theme to Duskmoon Core for the grid's CSS variables.
@@ -62,6 +83,7 @@ Register the Pro Data Grid leaf and set `gridConfig` to opt in to the v1 grid. A
     label: "Orders",
     selectable: true,
     pageSizes: [10, 20, 50],
+    visibleRows: 10,
     columns: [
       { id: "order", field: "id", label: "Order", valueType: "text", pin: "left" },
       {
@@ -76,7 +98,9 @@ Register the Pro Data Grid leaf and set `gridConfig` to opt in to the v1 grid. A
 ```
 
 - Type in quick search or open **Advanced search** to combine filters. Use **Grid settings** to set density, font size, column visibility, order, and pinning. The footer groups paging, page size, and jump controls.
-- Row actions appear as icon buttons with a label and description. Supply a DOM node in `icon` to customize the glyph. For toolbar actions, leave Add available and enable Edit and Delete from `detail.selection.rowIds` when `grid-change` reports `detail.type === "selection"`. Update records through a new `data` array and remove deleted IDs from controlled selection.
+- Set `visibleRows` for a bounded viewport with sticky headers. Columns with `pin: "left"` or `pin: "right"` stay visible during horizontal scrolling.
+- Row actions appear as icon buttons with a label and description. Supply a DOM node in `icon` to customize the glyph. Set `gridConfig.toolbarActions` and listen for `grid-toolbar-action` with `detail.action`. Mark the main action `primary`. Set `disabled` on selection-dependent actions from `detail.selection.rowIds` when `grid-change` reports `detail.type === "selection"`. Update records through a new `data` array and remove deleted IDs from controlled selection.
+- Set `grid.loading` during a request. With no rows, the grid shows skeletons. During refresh it keeps cached rows and paging visible and disables row selection and actions. Set `refreshable: true` and listen for `grid-refresh` to reload `detail.query`. Use `empty-text` and `error-text` for messages and the `empty-actions` and `error-actions` slots for their controls.
 - For server pages, set `mode: "server"` on `gridConfig`. Listen for `grid-request` and use `detail.query.pageIndex` as zero-based. Apply the returned rows with `grid.applyGridResult({ request, revision: 0, rows, rowCount })` using the event's `detail.request`. Supply `hasNextPage` when the total is unknown.
 - Save and restore column preferences with `getViewSnapshot()` and `restoreViewSnapshot()`. Use `scrollToRowId(id)` to scroll to a loaded row.
 - Use the registered `el-dm-grid-search`, `el-dm-grid-filter`, `el-dm-grid-filter-chips`, and `el-dm-grid-column-settings` for standalone controls. Keep the earlier column APIs for legacy consumers that need editable cells, row grouping, or exports. [Grid controls and legacy APIs](https://duskmoon-dev.github.io/duskmoon-web/elements/docs/components/pro-data-grid/)
@@ -98,4 +122,4 @@ Import `@duskmoon-dev/el-date-time-picker/register` and load the Duskmoon Core s
 ></el-dm-date-time-picker>
 ```
 
-Use `mode="date"` for calendar dates and `mode="time"` for clock times. The default mode uses local date-time strings. Read the committed value from `value` or the bubbling `change` event's `detail.value`. Apply commits a selection, and Cancel or Escape discards the draft. [Versioned picker contract](https://github.com/duskmoon-dev/duskmoon-web/blob/v2.5.1/packages/elements/components/date-time-picker/README.md)
+Use `mode="date"` for calendar dates and `mode="time"` for clock times. The default mode uses local date-time strings. Read the committed value from `value` or the bubbling `change` event's `detail.value`. Apply commits a selection, and Cancel or Escape discards the draft. [Versioned picker contract](https://github.com/duskmoon-dev/duskmoon-web/blob/v2.6.0/packages/elements/components/date-time-picker/README.md)

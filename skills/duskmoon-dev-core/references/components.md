@@ -60,7 +60,8 @@ Import a component's CSS as `@duskmoon-dev/core/components/{name}.css`. The corr
 - `radial-progress` — `.radial-progress`, set `--radial-progress-value`, with size and semantic modifiers.
 - `skeleton` — `.skeleton`, text, circle, rect, rounded, avatar, button, image, card, group, size, and static variants.
 - `stat` — `.stats`, `.stat`, `.stat-title`, `.stat-value`, `.stat-desc`, `.stat-figure`, `.stat-actions`, responsive and semantic variants.
-- `table` — `.table`, surface, zebra/striped, hover, border, density, sticky-header, sortable, selectable, pinned-column, and responsive variants. This stylesheet also supplies the `.data-grid-*` layout. [Static Data Grid markup](data-grid.md)
+- `table` — `.table`, surface, zebra/striped, hover, border, density, sticky-header, sortable, selectable, pinned-column, and responsive variants.
+- `data-grid` — `.data-grid`, `.data-grid-viewport`, `.data-grid-pagination`, and grid states, with the styles for the table and its controls. [Static Data Grid markup](data-grid.md)
 - `timeline` — `.timeline`, `.timeline-item`, `.timeline-marker`, `.timeline-content`, semantic and layout variants.
 
 ### Feedback and Overlays
@@ -104,6 +105,34 @@ Import a component's CSS as `@duskmoon-dev/core/components/{name}.css`. The corr
 - `sidebar-layout` — `.sidebar-layout`, `.sidebar-layout-sidebar`, `.sidebar-layout-content`, start/end, compact, and hidden variants.
 - `sign-page` — `.sign-page`, `.sign-page-frame`, `.sign-page-aside`, `.sign-page-main`, `.sign-page-content`.
 - `stack` — `.stack`, top/bottom/start/end offsets.
+
+## Grouped settings
+
+Import `@duskmoon-dev/core/components/settings.css` in a selective build. The section heading labels the group, and `.settings-section-items` supplies the shared surface and inset separators. Load `@duskmoon-dev/core/components/switch.css` for the native checkbox styled as a switch.
+
+```html
+<form class="settings-list">
+  <section class="settings-section" aria-labelledby="notifications-title">
+    <h2 class="settings-section-title" id="notifications-title">Notifications</h2>
+    <ul class="settings-section-items" role="list">
+      <li>
+        <div class="settings-row">
+          <span class="settings-row-content">
+            <label class="settings-row-title" for="email-updates">Email updates</label>
+            <span class="settings-row-description" id="email-help">Receive a weekly summary.</span>
+          </span>
+          <span class="settings-row-trailing">
+            <input class="switch" type="checkbox" role="switch" id="email-updates"
+                   name="email_updates" aria-describedby="email-help">
+          </span>
+        </div>
+      </li>
+    </ul>
+  </section>
+</form>
+```
+
+For a navigation row, put `.settings-row` on its native link and use `.settings-row-trailing` for the current value. Apply `.settings-row-stacked` to a row with a wider inline control. [Versioned Settings showcase](https://github.com/duskmoon-dev/duskmoon-web/blob/v2.6.0/apps/css-docs/src/content/docs/en/components/settings.mdx)
 
 ## Date and time pickers
 

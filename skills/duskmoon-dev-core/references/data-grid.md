@@ -1,8 +1,8 @@
 # Static Data Grid with Core CSS
 
-Install `@duskmoon-dev/core@2.5.1`. In a stylesheet processed by your app, load the prebuilt CSS with `@import "@duskmoon-dev/core/standalone.css";`. For a plain HTML page, serve the CSS from that package export and reference it with a `<link rel="stylesheet">`. Set `data-theme="sunshine"` or `data-theme="moonlight"` on the document root.
+Install `@duskmoon-dev/core@2.6.0`. In a stylesheet processed by your app, load the prebuilt CSS with `@import "@duskmoon-dev/core/standalone.css";`. For a plain HTML page, serve the CSS from that package export and reference it with a `<link rel="stylesheet">`. Set `data-theme="sunshine"` or `data-theme="moonlight"` on the document root.
 
-The `table.css` component export includes the grid layout and `pagination.css` includes the pager. For the example below, a selective build also needs the base, theme, and the `button`, `checkbox`, `input`, `select`, `popover`, `modal`, and `tooltip` component styles.
+For a selective Tailwind v4 build, import `@duskmoon-dev/core/base.css`, a theme such as `@duskmoon-dev/core/themes/sunshine`, and `@duskmoon-dev/core/components/data-grid.css` after `tailwindcss`. The Data Grid stylesheet includes the table, pager, dialog, popover, and other controls in the example.
 
 ## Markup
 
@@ -13,6 +13,17 @@ This example renders one selected order and page two. Replace its URLs and field
          data-pinned-actions aria-label="Orders">
   <div class="data-grid-toolbar">
     <div class="data-grid-toolbar-query">
+      <button class="btn btn-sm btn-square btn-ghost" type="button" popovertarget="orders-query"
+              aria-label="Query details" aria-haspopup="dialog" style="anchor-name: --orders-query">ⓘ</button>
+      <section id="orders-query" class="popover popover-bottom data-grid-query-popover"
+               style="position-anchor: --orders-query" popover="auto"
+               role="dialog" aria-label="Query details">
+        <div class="data-grid-query-details">
+          <strong>Query details</strong>
+          <span class="data-grid-query-label">Sorting</span>
+          <ol class="data-grid-query-sort"><li>Order ascending</li></ol>
+        </div>
+      </section>
       <div class="popover-wrapper data-grid-search-box" style="anchor-name: --orders-search">
         <form class="data-grid-search" action="/orders" role="search" aria-label="Quick search">
           <span class="input-affix-wrapper">
@@ -40,20 +51,9 @@ This example renders one selected order and page two. Replace its URLs and field
           </form>
         </section>
       </div>
-      <button class="btn btn-sm btn-square btn-outlined" type="button" popovertarget="orders-query"
-              aria-label="Query details" aria-haspopup="dialog" style="anchor-name: --orders-query">ⓘ</button>
-      <section id="orders-query" class="popover popover-bottom data-grid-query-popover"
-               style="position-anchor: --orders-query" popover="auto"
-               role="dialog" aria-label="Query details">
-        <div class="data-grid-query-details">
-          <strong>Query details</strong>
-          <span class="data-grid-query-label">Sorting</span>
-          <ol class="data-grid-query-sort"><li>Order ascending</li></ol>
-        </div>
-      </section>
     </div>
     <div class="data-grid-toolbar-settings">
-      <button class="btn btn-sm btn-square btn-outlined" type="button" commandfor="orders-settings"
+      <button class="btn btn-square btn-ghost data-grid-settings-trigger" type="button" commandfor="orders-settings"
               command="show-modal" aria-label="Grid settings" aria-haspopup="dialog">⚙</button>
     </div>
   </div>
@@ -97,7 +97,8 @@ This example renders one selected order and page two. Replace its URLs and field
   </div>
 
   <div class="data-grid-pagination">
-    <nav class="pagination pagination-sm pagination-outlined" aria-label="Order pages" style="overflow-x: auto">
+    <div class="data-grid-pagination-summary">21–40/56 · 1 selected</div>
+    <nav class="pagination pagination-sm pagination-outlined" aria-label="Order pages">
       <a class="pagination-prev" href="/orders?page=1" aria-label="Previous page"><span aria-hidden="true">‹</span></a>
       <a class="pagination-item" href="/orders?page=1">1</a>
       <span class="pagination-item" aria-current="page">2</span>
@@ -152,4 +153,19 @@ This example renders one selected order and page two. Replace its URLs and field
 - Set `data-pinned-actions` on the grid and `.data-grid-actions-cell` on the Actions header and cells. For a clickable action that changes data, use a native button and handle the action in your application. Native `interestfor` displays the optional hover or focus hint where supported.
 - Set density with `.table-compact` or `.table-comfortable` and text size with `.table-font-12`, `.table-font-13`, or `.table-font-14` on the grid. The dialog can also contain `.data-grid-settings-columns` with `.data-grid-columns` and a `.data-grid-column-setting` per column. Wire the controls to the visibility, width, pinning, order, and sorting state. For browsers without dialog commands, call `showModal()` from the settings button's click handler.
 
-See the rendered showcase for the complete settings panel and field conditions. [Core Data Grid](https://duskmoon-dev.github.io/duskmoon-web/core/docs/en/components/data-grid/) · [Versioned showcase source](https://github.com/duskmoon-dev/duskmoon-web/blob/v2.5.1/apps/css-docs/src/content/docs/en/components/data-grid.mdx)
+## Scrolling and loading states
+
+Use `.data-grid-scrollable` on the grid to limit its table viewport to 20 single-line rows plus column headings, or set `--dm-data-grid-visible-rows` on the grid. Keep the toolbar, viewport, and pager as siblings. The `<thead>` sticks within the viewport. To keep the same header visible during page scroll, attach the helper after mounting. Pass a fixed or sticky site header to leave room for it, and call the returned function on unmount.
+
+```js
+import { attachDataGridStickyHeader } from "@duskmoon-dev/core/data-grid/sticky-header";
+
+const grid = document.querySelector('[data-grid-id="orders"]');
+const detachHeader = attachDataGridStickyHeader(grid, document.querySelector(".site-header"));
+```
+
+Apply `.table-pin-left` or `.table-pin-right` to each pinned header and body cell. Set `--dm-table-pin-offset` to the combined width of the pinned columns closer to that edge. Add `data-pin-edge` to the innermost pinned cells for the shadow. For browsers without sticky scroll-state queries, toggle `data-overflow-left` and `data-overflow-right` on the viewport as content scrolls past either edge.
+
+For initial loading, keep the column headings and requested page size in place and render skeleton rows with `aria-hidden="true"`. During refresh, set `data-refreshing` on the grid, expose its busy state with `aria-busy="true"` on the rows, and disable selection and row actions until the response arrives. Render empty or error content in a `.data-grid-state` below the table viewport, with `.data-grid-state-error` for errors.
+
+See the rendered showcase for the complete settings panel and field conditions. [Core Data Grid](https://duskmoon-dev.github.io/duskmoon-web/core/docs/en/components/data-grid/) · [Versioned showcase source](https://github.com/duskmoon-dev/duskmoon-web/blob/v2.6.0/apps/css-docs/src/content/docs/en/components/data-grid.mdx)

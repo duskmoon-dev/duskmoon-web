@@ -5,7 +5,7 @@ description: Render Duskmoon CSS Art with stylesheets and HTML markup, including
 
 # Duskmoon CSS Art
 
-Install `@duskmoon-dev/css-art@2.5.1`. Use the package root for the complete stylesheet or a public leaf export for an individual art piece.
+Install `@duskmoon-dev/css-art@2.6.0`. Use the package root for the complete stylesheet or a public leaf export for an individual art piece.
 
 ```css
 @import "@duskmoon-dev/css-art";
@@ -23,4 +23,4 @@ Art rules are in `@layer css-art`. Preserve the documented root and child classe
 
 Set public `--art-*` properties on the art root. For purely decorative art, use `aria-hidden="true"`. Preserve image alternatives, accessible control names, and input/link semantics in interactive art. Keep reduced-motion fallbacks and check the supported browser matrix for effects that use newer CSS features.
 
-For React wrappers use `duskmoon-art-components`. For self-contained custom elements use `duskmoon-art-elements`. See [Web docs](https://duskmoon-dev.github.io/duskmoon-web/) for complete examples.
+For React wrappers use `duskmoon-art-components`. For self-contained custom elements use `duskmoon-art-elements`. [Live CSS Art gallery](https://duskmoon-dev.github.io/duskmoon-web/core/css-art/) · [2.6.0 CSS Art examples](https://github.com/duskmoon-dev/duskmoon-web/tree/v2.6.0/apps/css-docs/src/content/docs/en/css-art)

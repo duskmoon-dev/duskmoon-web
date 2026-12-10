@@ -66,6 +66,7 @@ use independent start and end fields.
 | `@duskmoon-dev/el-range` | `el-dm-range` | `ElDmRange` |
 | `@duskmoon-dev/el-segment-control` | `el-dm-segment-control` | `ElDmSegmentControl` |
 | `@duskmoon-dev/el-select` | `el-dm-select` | `ElDmSelect` |
+| `@duskmoon-dev/el-settings` | `el-dm-settings-list`, `el-dm-settings-section`, `el-dm-settings-tile`, `el-dm-settings-link-tile`, `el-dm-settings-switch-tile` | `ElDmSettingsList`, `ElDmSettingsSection`, `ElDmSettingsTile`, `ElDmSettingsLinkTile`, `ElDmSettingsSwitchTile` |
 | `@duskmoon-dev/el-sidebar-layout` | `el-dm-sidebar-layout` | `ElDmSidebarLayout` |
 | `@duskmoon-dev/el-sign-page` | `el-dm-sign-page` | `ElDmSignPage` |
 | `@duskmoon-dev/el-slider` | `el-dm-slider` | `ElDmSlider` |
