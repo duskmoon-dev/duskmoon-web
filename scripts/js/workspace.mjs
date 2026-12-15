@@ -174,6 +174,9 @@ async function main() {
       addPrerequisites(targets);
       await runGraph(targets, "build");
       await runGraph(tests, "test");
+      if (tests.has("@duskmoon-dev/components")) {
+        runCheck(["node", "validation/react-bundles.mjs"]);
+      }
       if (tests.has("@duskmoon-dev/components") || tests.has("@duskmoon-dev/art-components")) {
         runCheck(["node", "validation/react-consumer.mjs"]);
       }

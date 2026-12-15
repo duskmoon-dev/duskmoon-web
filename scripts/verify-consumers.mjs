@@ -164,6 +164,7 @@ function verifyReact() {
   assert.doesNotMatch(readFileSync(join(dir, "build/react-consumer.js"), "utf8"),
     /@duskmoon-dev\/(?:el-|elements|art-elements)|<el-dm-|customElements\.define\(["']el-dm-/);
   assert.equal(run("node", ["build/react-consumer.js"], dir, true), html);
+  run("node", [join(root, "validation/react-bundles.mjs")], dir);
   console.log("Isolated React tarballs: SSR, types, bundle and one React runtime passed");
 }
 

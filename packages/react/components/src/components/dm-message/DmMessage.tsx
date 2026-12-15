@@ -5,6 +5,7 @@ import {
   getDmMessageContentClasses,
 } from "../../classes/dm-message";
 import { MessageHolder, message } from "../message";
+import { ensureDmMessageConfig } from "./defaults";
 import type {
   DmMessageApi,
   DmMessageContentProps,
@@ -19,10 +20,6 @@ function decodeHtmlEntities(content: string) {
     .replace(/&amp;/g, "&")
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'");
-}
-
-function ensureDmMessageConfig() {
-  message.config({ duration: 3, maxCount: 3 });
 }
 
 export function DmMessageContent({
@@ -69,8 +66,6 @@ function open(content: string, key?: string, type: DmMessageType = "info") {
 function destroy(key?: string) {
   message.destroy(key);
 }
-
-message.config({ duration: 3, maxCount: 3 });
 
 export function DmMessageHolder({ className }: DmMessageHolderProps) {
   return <MessageHolder className={className} />;

@@ -27,7 +27,8 @@
     "test:packages": "bun scripts/js/workspace.mjs test",
     "check:impacted": "bun scripts/js/workspace.mjs check",
     "plan:impacted": "bun scripts/js/workspace.mjs plan",
-    "verify:react-boundary": "bun scripts/js/react-boundary.mjs"
+    "verify:react-boundary": "bun scripts/js/react-boundary.mjs",
+    "verify:react-bundles": "node validation/react-bundles.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.13.0",
@@ -41,6 +42,7 @@
     "autoprefixer": "10.6.1",
     "bundlesize": "^0.18.2",
     "del-cli": "7.0.0",
+    "esbuild": "0.28.2",
     "eslint": "10.8.1",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react": "^7.37.5",

@@ -25,6 +25,15 @@ for (const [Provider, Consumer] of [[root.ConfigProvider, ConfigProvider], [Conf
   assert.equal(markup, "rtl");
 }
 
+root.message.config({ maxCount: 1 });
+await import("@duskmoon-dev/components/dm-message");
+root.message.info("first", 0);
+root.message.info("second", 0);
+const messages = renderToStaticMarkup(createElement(root.MessageHolder));
+assert.doesNotMatch(messages, /first/);
+assert.match(messages, /second/);
+root.message.destroy();
+
 const html = renderToStaticMarkup(createElement("main", {}, [
   createElement(Button, { key: "button", type: "button" }, "Native React"),
   createElement(ArtMoon, { key: "moon" }),

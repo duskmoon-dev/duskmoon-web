@@ -1,6 +1,7 @@
 export * from "./theme";
 export * from "./utils";
 export * from "./infrastructure";
+import { initializeDmMessage } from "./components/dm-message/defaults";
 import {
   getDmTheme,
   getUnstableRender,
@@ -26,6 +27,8 @@ type DuskMoonReactGlobals = {
     usePersistedPageSize: typeof usePersistedPageSize;
   };
 };
+
+initializeDmMessage();
 
 if (typeof window !== "undefined") {
   const duskmoonWindow = window as Window & DuskMoonReactGlobals;
@@ -86,7 +89,8 @@ export * from "./components/dm-breadcrumb";
 export * from "./components/dm-drawer";
 export * from "./components/dm-layout";
 export * from "./components/dm-menu";
-export * from "./components/dm-message";
+export * from "./components/dm-message/DmMessage";
+export type * from "./components/dm-message";
 export * from "./components/dm-infinite-scroll";
 export * from "./components/dm-page-header";
 export * from "./components/dm-pagination";

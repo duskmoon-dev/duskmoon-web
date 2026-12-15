@@ -5,7 +5,12 @@
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "sideEffects": true,
+  "sideEffects": [
+    "./src/**",
+    "./dist/index.js",
+    "./dist/components/dm-message/index.js",
+    "./dist/styles.css"
+  ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
