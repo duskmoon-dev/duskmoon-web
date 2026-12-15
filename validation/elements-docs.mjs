@@ -51,7 +51,7 @@ const server = Bun.serve({
 
 try {
   const browser = Bun.spawn([
-    chrome, "--headless", "--disable-background-networking", "--no-first-run",
+    chrome, "--headless", "--disable-gpu", "--disable-background-networking", "--no-first-run",
     ...(process.env.GITHUB_ACTIONS === "true" && process.platform === "linux" ? ["--no-sandbox"] : []),
     "--user-data-dir=" + profile, "--virtual-time-budget=10000", "--dump-dom", server.url.href,
   ], { stdout: "pipe", stderr: "pipe", timeout: 30000 });
