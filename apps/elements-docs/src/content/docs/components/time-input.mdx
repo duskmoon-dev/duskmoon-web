@@ -57,3 +57,10 @@ register();
 | `value` | `string` | `''` | Time value in `HH:MM` format |
 | `disabled` | `boolean` | `false` | Disable the input |
 | `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'success' \| 'warning' \| 'error'` | `'primary'` | Color theme |
+
+## Events
+
+The element updates its `value` property and attribute before emitting
+`dm-input` on edits and `dm-change` on commit. Both events bubble and expose
+the time in `event.detail.value`. Clearing the time gives an empty string.
+Setting `value` from code updates the control without emitting these events.

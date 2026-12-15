@@ -46,13 +46,27 @@ export class ElDmTimeInput extends BaseElement {
     this.attachStyles(styles);
   }
 
+  protected update(): void {
+    // Keep the native time segments and focus intact while editing.
+    let input = this.shadowRoot.querySelector('input');
+    if (!input) {
+      super.update();
+      input = this.shadowRoot.querySelector('input')!;
+      for (const type of ['input', 'change']) {
+        input.addEventListener(type, (event) => {
+          this.value = (event.currentTarget as HTMLInputElement).value;
+          this.emit(`dm-${type}`, { value: this.value });
+        });
+      }
+    }
+    input.parentElement!.className = `time-input time-input-${this.color || 'primary'}`;
+    input.disabled = !!this.disabled;
+    const value = this.value ?? '';
+    if (input.value !== value) input.value = value;
+  }
+
   render(): string {
-    const colorClass = `time-input-${this.color || 'primary'}`;
-    return `
-      <div class="time-input ${colorClass}">
-        <input type="time" class="time-input-field" value="${this.value || ''}" ${this.disabled ? 'disabled' : ''} />
-      </div>
-    `;
+    return '<div class="time-input"><input type="time" class="time-input-field" /></div>';
   }
 }
 
