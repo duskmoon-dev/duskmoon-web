@@ -51,31 +51,14 @@ async function runBuild() {
     process.exit(1);
   }
 
-  // Build main index files (index.ts, theme/index.ts, infrastructure.ts)
-  const mainResult = await build({
+  // Root and subpaths must share React contexts and module-level state.
+  const clientResult = await build({
     ...commonOptions,
-    splitting: false,
+    splitting: true,
     entrypoints: [
       "src/index.ts",
       "src/theme/index.ts",
       "src/infrastructure.ts",
-    ],
-    banner: '"use client";\n',
-  });
-
-  if (!mainResult.success) {
-    console.error("Main entrypoints build failed");
-    for (const message of mainResult.logs) {
-      console.error(message);
-    }
-    process.exit(1);
-  }
-
-  // Client-only entrypoints
-  const clientResult = await build({
-    ...commonOptions,
-    splitting: false,
-    entrypoints: [
       "src/components/button/index.ts",
       "src/components/calendar/index.ts",
       "src/components/card/index.ts",
@@ -203,7 +186,7 @@ async function runBuild() {
     process.exit(1);
   }
 
-  for (const result of [serverResult, mainResult, clientResult, richResult]) {
+  for (const result of [serverResult, clientResult, richResult]) {
     assertNativeReactBuild(result);
   }
 
