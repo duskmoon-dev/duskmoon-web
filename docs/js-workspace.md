@@ -51,6 +51,25 @@ chunks shipped in the npm tarball. The default deployment path is
 `/duskmoon-web/code-engine/`. Set `DOCS_SITE` and `DOCS_BASE` to match the
 deployment origin and path when hosting it elsewhere.
 
+## Consumer bundle checks
+
+After building the public packages, run `bun run verify:react-bundles`.
+It measures minified esbuild browser bundles with React and React DOM external.
+The gzip limits are 6 KB each for Button and Input and 35 KB for Chat from the
+root import, plus 85 KB for DataGrid from `@duskmoon-dev/components/data-grid`.
+The check also exercises the root globals, message defaults and stylesheet
+import. Web CI checks affected React builds and staging checks the npm archives
+in a clean consumer. Keep `./src/**` in the Components `sideEffects` list
+so Bun retains shared imports while building the library. The published files
+under `dist/` allow bundlers to drop unused component chunks.
+
+Build the Elements docs with `bun run --filter @duskmoon-dev/elements-docs build`,
+then run `bun run verify:elements-docs`. Set `CHROME_BIN` to the Chrome executable
+if needed. A fresh headless browser must render the Button demo within a 100 KB
+gzip JavaScript budget. This counts inline scripts and the assets Chrome
+requests, including dynamic imports and module preloads. Web CI runs the check
+when the docs are affected, and the release workflow runs it before staging.
+
 ## GitHub Pages
 
 The **Deploy Duskmoon Web Pages** workflow builds after **Web release** publishes

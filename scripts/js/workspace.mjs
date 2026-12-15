@@ -50,6 +50,7 @@ const sharedInputs = [
   ["apps/elements-playground/orders-grid-demo.", ["@duskmoon-dev/elements-docs"]],
   ["validation/data-grid-react/", ["@duskmoon-dev/components"]],
   ["validation/data-grid-elements/", ["@duskmoon-dev/el-pro-data-grid"]],
+  ["validation/elements-docs.mjs", ["@duskmoon-dev/elements-docs"]],
   ["validation/react-", ["@duskmoon-dev/components", "@duskmoon-dev/art-components"]],
   ["validation/visualization-", ["@duskmoon-dev/visualization-core"]],
   ["validation/code-engine-", ["@duskmoon-dev/code-engine"]],

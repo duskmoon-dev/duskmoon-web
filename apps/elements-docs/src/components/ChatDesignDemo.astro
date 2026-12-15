@@ -35,7 +35,6 @@ const longMessage = [
 </div>
 
 <script>
-  import { register } from '@duskmoon-dev/el-chat';
   import type {
     ElDmChat,
     ElDmChatInput,
@@ -43,8 +42,6 @@ const longMessage = [
     ChatQueueItem,
     ChatSendEventDetail,
   } from '@duskmoon-dev/el-chat';
-
-  register();
 
   function initializeChatDesign(): void {
     document.querySelectorAll<HTMLElement>('.chat-design-demo').forEach((demo) => {
@@ -114,6 +111,6 @@ const longMessage = [
     });
   }
 
-  initializeChatDesign();
+  void customElements.whenDefined('el-dm-chat-input').then(initializeChatDesign);
   document.addEventListener('astro:page-load', initializeChatDesign);
 </script>

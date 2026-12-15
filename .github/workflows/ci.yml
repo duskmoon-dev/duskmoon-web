@@ -12,6 +12,7 @@ jobs:
     runs-on: ubuntu-26.04
     outputs:
       base: ${{ steps.plan.outputs.base }}
+      elements_docs: ${{ steps.plan.outputs.elements_docs }}
       phoenix: ${{ steps.plan.outputs.phoenix }}
       yew: ${{ steps.plan.outputs.yew }}
     steps:
@@ -30,7 +31,10 @@ jobs:
             base=$(git hash-object -w -t tree /dev/null)
           fi
           printf 'base=%s\n' "$base" >> "$GITHUB_OUTPUT"
-          bun scripts/js/workspace.mjs plan "$base" | jq -r '"phoenix=\(.phoenix)", "yew=\(.yew)"' >> "$GITHUB_OUTPUT"
+          bun scripts/js/workspace.mjs plan "$base" | jq -r '
+            "phoenix=\(.phoenix)", "yew=\(.yew)",
+            "elements_docs=\(.js | any(. == "@duskmoon-dev/elements-docs"))"
+          ' >> "$GITHUB_OUTPUT"
   js:
     needs: impact
     runs-on: ubuntu-26.04
@@ -57,6 +61,14 @@ jobs:
           bun test scripts/js/workspace.test.ts
           node specs/visualization/v1/verify.mjs
           bun scripts/js/workspace.mjs check "$BASE"
+      - uses: browser-actions/setup-chrome@v2
+        if: needs.impact.outputs.elements_docs == 'true'
+        id: chrome
+      - name: Check Elements docs JavaScript budget
+        if: needs.impact.outputs.elements_docs == 'true'
+        env:
+          CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
+        run: bun run verify:elements-docs
   phoenix:
     needs: impact
     if: needs.impact.outputs.phoenix == 'true'

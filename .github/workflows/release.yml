@@ -72,6 +72,12 @@ jobs:
           bun run --filter @duskmoon-dev/code-engine-playground build
           bun run test:packages
           bun run verify:react-boundary
+      - name: Check Elements docs JavaScript budget
+        env:
+          CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
+        run: |
+          bun run --filter @duskmoon-dev/elements-docs build
+          bun run verify:elements-docs
       - name: Test Phoenix with locked published precompiled toolchain
         working-directory: phoenix
         env:
