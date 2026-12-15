@@ -10,6 +10,17 @@ The unified Web release series starts at `2.0.0` with `2.0.0-rc.0` as its first 
 2. Run `bun install` to update the root lock and `node scripts/release.mjs check`. The checker rejects an omitted public workspace or any same-group dependency that resolves to another version.
 3. Record breaking changes, fixes and additions by package. The rest of the packages are version-alignment-only releases.
 
+## 2.6.2
+
+- `@duskmoon-dev/components` shares React context across root and subpath
+  imports. Mixed imports now preserve the active theme and configuration.
+- `@duskmoon-dev/el-time-input` synchronizes native edits with the host value,
+  emits `dm-input` and `dm-change`, and keeps focus and the edited time when
+  presentation changes.
+- Web CI runs the Autocomplete and Datepicker suites, rejects missing test
+  scripts for packages with tests, and tracks shared fixtures and demo inputs.
+  The remaining public packages align at 2.6.2.
+
 ## 2.6.1
 
 - The `duskmoon_phoenix` guide documents how to import its compiled CSS before
