@@ -30,8 +30,7 @@ pub(super) fn toolbar_actions(props: &ToolbarProps) -> Html {
             <button type="button" class="btn btn-ghost btn-square data-grid-actions-overflow-trigger"
                 aria-label="More actions" title="More actions" popovertarget={menu_id.clone()}
                 style={format!("anchor-name:{anchor}")} hidden=true>
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/>
-                    <circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>
+                {crate::icons::icon(&crate::icons::generated::ui::more_horizontal::ICON, 16)}
             </button>
             <div class="popover popover-bottom data-grid-actions-overflow-menu" id={menu_id} popover="auto"
                 style={format!("position-anchor:{anchor}")} ref={menu.clone()}>

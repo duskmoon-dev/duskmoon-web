@@ -28,7 +28,7 @@ defmodule DuskmoonPhoenix.Component.Action.Menu do
   """
   use Phoenix.Component
 
-  import DuskmoonPhoenix.Component.Icon.Icons
+  import DuskmoonPhoenix.Component.Icon.Original, only: [dm_icon_compat: 1]
 
   @doc """
   Renders a native popover positioned at its trigger. Use the same stable ID in
@@ -128,7 +128,7 @@ defmodule DuskmoonPhoenix.Component.Action.Menu do
       aria-disabled={@disabled && "true"}
       {@rest}
     >
-      <.dm_mdi :if={@icon} name={@icon} class="w-5 h-5" aria-hidden="true" data-menu-icon />
+      <.dm_icon_compat :if={@icon} name={@icon} class="w-5 h-5" aria-hidden="true" data-menu-icon />
       {render_slot(@inner_block)}
     </button>
     """

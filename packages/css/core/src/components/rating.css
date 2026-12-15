@@ -71,6 +71,12 @@
     color: var(--color-warning);
   }
 
+  /* Original SVG defaults preserve the same radio item interaction contract. */
+  .rating-item-original::before { content: none; }
+  .rating-original-glyph { position: relative; display: inline-flex; width: 1em; height: 1em; }
+  .rating-original-half { position: absolute; inset-inline-start: 0; top: 0; width: 50%; height: 100%; overflow: hidden; color: var(--color-primary); }
+  .rating-original-half > .dm-icon { width: 1em; height: 1em; max-width: none; }
+
   /* Size Variants */
   .rating-xs .rating-icon {
     width: 0.875rem;

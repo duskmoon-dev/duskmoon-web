@@ -229,6 +229,7 @@ function readArtifact(path, entry) {
 
 function stage(dir, sha, hexPath, crateDir) {
   checkedSource(sha);
+  run("node", ["scripts/icons/verify.mjs", "--release"]);
   const order = publicationOrder();
   assert(!existsSync(dir), `Output directory already exists: ${dir}`);
   mkdirSync(dir, { recursive: true });

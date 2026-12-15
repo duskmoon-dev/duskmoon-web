@@ -1,3 +1,5 @@
+import { DmIcon } from "../icon";
+import dmCalendarIcon from "@duskmoon-dev/icons/ui/calendar";
 import React, { forwardRef, useMemo, useState } from "react";
 import { Calendar } from "../calendar";
 import type { CalendarMode } from "../calendar";
@@ -181,21 +183,7 @@ const SpecializedDatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => setVisible(!visible)}
         >
-          <svg
-            aria-hidden="true"
-            focusable="false"
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <rect x="3" y="5" width="18" height="16" rx="2" />
-            <path d="M8 3v4M16 3v4M3 10h18" />
-          </svg>
+          <DmIcon icon={dmCalendarIcon} size={18} />
         </button>
         {visible ? (
           <div

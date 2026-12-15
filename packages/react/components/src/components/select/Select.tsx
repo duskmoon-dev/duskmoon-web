@@ -1,3 +1,6 @@
+import { DmIcon } from "../icon";
+import dmChevronDownIcon from "@duskmoon-dev/icons/ui/chevron-down";
+import dmCloseIcon from "@duskmoon-dev/icons/ui/close";
 import React, {
   forwardRef,
   useCallback,
@@ -476,19 +479,7 @@ const SelectRoot = forwardRef<HTMLDivElement, SelectProps>(
             )}
           </span>
           <span className={selectIconClass} aria-hidden="true">
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="m6 9 6 6 6-6" />
-            </svg>
+            <DmIcon icon={dmChevronDownIcon} size={16} />
           </span>
         </button>
         {allowClear && hasValue && !disabled && !loading ? (
@@ -498,18 +489,7 @@ const SelectRoot = forwardRef<HTMLDivElement, SelectProps>(
             aria-label="Clear selection"
             onClick={clearValue}
           >
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
-              <path d="m6 6 12 12M6 18 18 6" />
-            </svg>
+            <DmIcon icon={dmCloseIcon} size={14} />
           </button>
         ) : null}
         {isOpen ? (

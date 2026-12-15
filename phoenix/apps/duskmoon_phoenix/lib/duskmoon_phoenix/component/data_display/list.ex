@@ -21,7 +21,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.List do
   """
   use Phoenix.Component
 
-  import DuskmoonPhoenix.Component.Icon.Icons
+  import DuskmoonPhoenix.Component.Icon.Original, only: [dm_icon_compat: 1]
 
   @doc """
   Renders a list container with items.
@@ -90,7 +90,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.List do
         aria-disabled={item[:disabled] && "true"}
       >
         <span :if={item[:icon]} class="list-item-icon" aria-hidden="true">
-          <.dm_mdi name={item[:icon]} class="w-6 h-6" />
+          <.dm_icon_compat name={item[:icon]} class="w-6 h-6" />
         </span>
         <div class="list-item-content">
           <div :if={item[:title]} class="list-item-title">{item[:title]}</div>

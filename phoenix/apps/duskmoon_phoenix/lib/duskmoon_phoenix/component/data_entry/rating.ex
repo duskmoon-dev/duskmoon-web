@@ -16,7 +16,7 @@ defmodule DuskmoonPhoenix.Component.DataEntry.Rating do
   """
   use Phoenix.Component
 
-  import DuskmoonPhoenix.Component.Icon.Icons
+  import DuskmoonPhoenix.Component.Icon.Original, only: [dm_icon_compat: 1]
   import DuskmoonPhoenix.Component.DataEntry.Form, only: [dm_error: 1]
   import DuskmoonPhoenix.Component.Helpers, only: [css_color: 1, format_label: 2]
 
@@ -63,7 +63,7 @@ defmodule DuskmoonPhoenix.Component.DataEntry.Rating do
   attr(:disabled, :boolean, default: false, doc: "disable rating entirely")
   attr(:animated, :boolean, default: false, doc: "enable pop animation on filled stars")
   attr(:compact, :boolean, default: false, doc: "reduce spacing between stars")
-  attr(:icon, :string, default: "star", doc: "MDI icon name for rating items")
+  attr(:icon, :string, default: "ui:star", doc: "Original icon ID or compatible legacy MDI name")
   attr(:error, :boolean, default: false, doc: "show error state")
   attr(:errors, :list, default: [], doc: "list of error messages to display")
   attr(:helper, :string, default: nil, doc: "helper text displayed below the component")
@@ -133,7 +133,7 @@ defmodule DuskmoonPhoenix.Component.DataEntry.Rating do
         aria-disabled={(@disabled || @readonly) && "true"}
         tabindex={if(@readonly || @disabled, do: "-1", else: "0")}
       >
-        <.dm_mdi name={@icon} class="rating-icon" />
+        <.dm_icon_compat name={@icon} variant={DuskmoonPhoenix.Component.Icon.Original.state_variant(@icon, i <= @safe_value)} class="rating-icon" />
       </button>
       <span :if={@helper && @errors == []} id={@id && "#{@id}-helper"} class="helper-text">{@helper}</span>
       <div :if={@errors != []} id={@id && "#{@id}-errors"}>

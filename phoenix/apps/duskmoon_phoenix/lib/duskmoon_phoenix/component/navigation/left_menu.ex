@@ -28,7 +28,7 @@ defmodule DuskmoonPhoenix.Component.Navigation.LeftMenu do
   """
   use Phoenix.Component
   import DuskmoonPhoenix.Component.DataDisplay.Tooltip, only: [dm_tooltip: 1]
-  import DuskmoonPhoenix.Component.Icon.Icons, only: [dm_mdi: 1]
+  import DuskmoonPhoenix.Component.Icon.Original, only: [dm_icon: 1, dm_icon_compat: 1]
 
   @doc """
   Generates a left menu container using the nested-menu CSS component.
@@ -291,8 +291,8 @@ defmodule DuskmoonPhoenix.Component.Navigation.LeftMenu do
           aria-label={if @collapsed, do: @expand_label, else: @collapse_label}
           title={if @collapsed, do: @expand_label, else: @collapse_label}
         >
-          <.dm_mdi name="chevron-double-left" class="size-5 group-data-[collapsed=true]/left-menu:hidden" aria-hidden="true" />
-          <.dm_mdi name="chevron-double-right" class="hidden size-5 group-data-[collapsed=true]/left-menu:block" aria-hidden="true" />
+          <.dm_icon name="ui:chevrons-left" class="size-5 group-data-[collapsed=true]/left-menu:hidden" aria-hidden="true" />
+          <.dm_icon name="ui:chevrons-right" class="hidden size-5 group-data-[collapsed=true]/left-menu:block" aria-hidden="true" />
         </button>
       </div>
     </nav>
@@ -301,7 +301,7 @@ defmodule DuskmoonPhoenix.Component.Navigation.LeftMenu do
 
   defp brand_content(assigns) do
     ~H"""
-    <.dm_mdi :if={@brand[:icon]} name={@brand.icon} class="size-7 shrink-0" aria-hidden="true" />
+    <.dm_icon_compat :if={@brand[:icon]} name={@brand.icon} class="size-7 shrink-0" aria-hidden="true" />
     <span data-left-menu-label class="min-w-0 truncate font-semibold">{@brand.label}</span>
     <span :if={@brand[:version]} data-left-menu-label class="text-xs">{@brand.version}</span>
     """
@@ -512,7 +512,7 @@ defmodule DuskmoonPhoenix.Component.Navigation.LeftMenu do
 
   defp menu_content(assigns) do
     ~H"""
-    <.dm_mdi :if={@menu[:icon]} name={@menu[:icon]} class="size-5 shrink-0" aria-hidden="true" />
+    <.dm_icon_compat :if={@menu[:icon]} name={@menu[:icon]} class="size-5 shrink-0" aria-hidden="true" />
     <span :if={@menu[:icon]} data-left-menu-label>{render_slot(@menu)}</span>
     <%= if !@menu[:icon] do %>{render_slot(@menu)}<% end %>
     """

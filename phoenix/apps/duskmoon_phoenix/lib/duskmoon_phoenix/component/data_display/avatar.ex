@@ -25,6 +25,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Avatar do
   """
 
   use Phoenix.Component
+  import DuskmoonPhoenix.Component.Icon.Original, only: [dm_icon: 1]
   import DuskmoonPhoenix.Component.Helpers, only: [css_color: 1]
 
   @doc """
@@ -178,20 +179,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Avatar do
 
   defp render_initials(assigns) do
     ~H"""
-    <svg
-      class="w-1/2 h-1/2 opacity-50"
-      fill="currentColor"
-      viewBox="0 0 20 20"
-      xmlns="http://www.w3.org/2000/svg"
-      role="img"
-      aria-label={@default_icon_label}
-    >
-      <path
-        fill-rule="evenodd"
-        d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
-        clip-rule="evenodd"
-      />
-    </svg>
+    <.dm_icon name="ui:user" class="w-1/2 h-1/2 opacity-50" />
     """
   end
 

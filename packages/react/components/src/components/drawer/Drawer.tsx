@@ -1,3 +1,5 @@
+import { DmIcon } from "../icon";
+import dmCloseIcon from "@duskmoon-dev/icons/ui/close";
 import React, { forwardRef, type CSSProperties } from "react";
 import {
   drawerBodyClass,
@@ -9,7 +11,7 @@ import {
 } from "../../classes/drawer";
 import type { DrawerProps } from "./Drawer.types";
 
-const defaultCloseIcon = "x";
+const defaultCloseIcon = <DmIcon icon={dmCloseIcon} />;
 
 function getDrawerStyle({
   width,

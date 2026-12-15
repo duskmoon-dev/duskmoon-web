@@ -1,3 +1,5 @@
+import { DmIcon } from "../icon";
+import dmCloseIcon from "@duskmoon-dev/icons/ui/close";
 import React, {
   forwardRef,
   useEffect,
@@ -31,7 +33,7 @@ import type {
   TourTargetRect,
 } from "./Tour.types";
 
-const defaultCloseIcon = "x";
+const defaultCloseIcon = <DmIcon icon={dmCloseIcon} />;
 const fallbackRect: TourTargetRect = {
   top: 0,
   left: 0,

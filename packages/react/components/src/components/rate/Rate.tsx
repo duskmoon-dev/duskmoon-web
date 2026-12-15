@@ -1,3 +1,5 @@
+import { DmIcon } from "../icon/DmIcon";
+import starIcon from "@duskmoon-dev/icons/ui/star";
 import React, {
   forwardRef,
   useState,
@@ -55,7 +57,7 @@ export const Rate = forwardRef<HTMLDivElement, RateProps>(
       allowClear = true,
       disabled = false,
       readOnly = false,
-      character = "★",
+      character,
       tooltips,
       className,
       size = "md",
@@ -153,7 +155,12 @@ export const Rate = forwardRef<HTMLDivElement, RateProps>(
               aria-label={`${itemValue} of ${safeCount}`}
               tabIndex={focusable ? 0 : -1}
               title={tooltips?.[itemIndex]}
-              className={getRateItemClasses({ filled, half })}
+              className={getRateItemClasses({
+                filled,
+                half,
+                className:
+                  character === undefined ? "rating-item-original" : undefined,
+              })}
               onClick={(event) =>
                 commitValue(getClickValue(index, allowHalf, event))
               }
@@ -169,10 +176,21 @@ export const Rate = forwardRef<HTMLDivElement, RateProps>(
                 commitValue(itemValue);
               }}
             >
-              {getCharacter({
-                character,
-                info: { index, value: itemValue },
-              })}
+              {character === undefined ? (
+                <span className="rating-original-glyph rating-icon">
+                  <DmIcon
+                    icon={starIcon}
+                    variant={filled ? "solid" : "outline"}
+                  />
+                  {half ? (
+                    <span className="rating-original-half">
+                      <DmIcon icon={starIcon} variant="solid" />
+                    </span>
+                  ) : null}
+                </span>
+              ) : (
+                getCharacter({ character, info: { index, value: itemValue } })
+              )}
             </span>
           );
         })}

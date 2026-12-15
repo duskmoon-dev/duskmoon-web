@@ -1,0 +1,41 @@
+{
+  "name": "@duskmoon-dev/icons",
+  "version": "2.6.3",
+  "description": "Framework-independent renderers and generated original Duskmoon icon data",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./registry": {
+      "types": "./dist/registry.d.ts",
+      "import": "./dist/registry.js"
+    },
+    "./ui/*": {
+      "types": "./dist/generated/ui/*.d.ts",
+      "import": "./dist/generated/ui/*.js"
+    },
+    "./brand/*": {
+      "types": "./dist/generated/brand/*.d.ts",
+      "import": "./dist/generated/brand/*.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "bun test src",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/duskmoon-dev/duskmoon-web.git",
+    "directory": "packages/engines/icons"
+  }
+}

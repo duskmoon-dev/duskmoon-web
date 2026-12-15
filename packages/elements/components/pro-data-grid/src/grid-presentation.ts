@@ -1,3 +1,8 @@
+import { iconSvg, type IconDefinition } from '@duskmoon-dev/icons';
+import dmArrowRightIcon from '@duskmoon-dev/icons/ui/arrow-right';
+import dmEditIcon from '@duskmoon-dev/icons/ui/edit';
+import dmTrashIcon from '@duskmoon-dev/icons/ui/trash';
+import dmAddIcon from '@duskmoon-dev/icons/ui/add';
 export interface GridElementToolbarAction {
   name: string;
   label: string;
@@ -8,20 +13,19 @@ export interface GridElementToolbarAction {
   disabled?: boolean;
 }
 
-const paths = new Map([
-  ['open', 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z M15 12a3 3 0 1 0-6 0 3 3 0 0 0 6 0'],
-  ['edit', 'm15 5 4 4M4 20l4-1L20 7a2.8 2.8 0 0 0-4-4L4 15l-1 5z'],
-  ['delete', 'M4 7h16m-14 0 1 14h10l1-14M9 7V4h6v3m-5 4v6m4-6v6'],
-  ['add', 'M12 5v14M5 12h14'],
-]);
+const actionIcons: Readonly<Record<string, IconDefinition>> = {
+  open: dmArrowRightIcon,
+  edit: dmEditIcon,
+  delete: dmTrashIcon,
+  add: dmAddIcon,
+};
 
-export function gridIcon(path: string): string {
-  return `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
+export function gridIcon(icon: IconDefinition): string {
+  return iconSvg(icon, { size: 16 });
 }
 
 export function actionIcon(name: string): string {
-  return gridIcon(paths.get(name) ?? 'M5 12h14m-6-6 6 6-6 6');
+  return gridIcon(actionIcons[name] ?? dmArrowRightIcon);
 }
 
 export function stateIcon(error: boolean): string {

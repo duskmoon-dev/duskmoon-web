@@ -3644,6 +3644,35 @@
         "maximumMajor": 0,
         "checkedOn": "2026-11-20"
       }
+    },
+    {
+      "name": "@duskmoon-dev/icons",
+      "family": "engines",
+      "registry": "npm",
+      "sourceRepository": "design",
+      "sourceCommit": null,
+      "sourcePath": "icons",
+      "path": "packages/engines/icons",
+      "sourceVersion": null,
+      "sourceRuntimeDependencies": {},
+      "sourceAssets": [
+        "dist",
+        "README.md"
+      ],
+      "sourceChecks": [
+        "build",
+        "typecheck",
+        "test"
+      ],
+      "sourceDocs": [
+        "packages/engines/icons/README.md"
+      ],
+      "sourceLicense": null,
+      "licenseFiles": [],
+      "published": {
+        "status": "not-checked",
+        "note": "Local uncommitted candidate; no registry lookup or publication performed."
+      }
     }
   ]
 }

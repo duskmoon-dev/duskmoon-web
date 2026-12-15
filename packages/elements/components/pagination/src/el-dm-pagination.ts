@@ -1,3 +1,11 @@
+import { iconSvg, type IconDefinition } from '@duskmoon-dev/icons';
+import dmChevronsLeftIcon from '@duskmoon-dev/icons/ui/chevrons-left';
+import dmChevronLeftIcon from '@duskmoon-dev/icons/ui/chevron-left';
+import dmChevronRightIcon from '@duskmoon-dev/icons/ui/chevron-right';
+import dmChevronsRightIcon from '@duskmoon-dev/icons/ui/chevrons-right';
+import dmTableIcon from '@duskmoon-dev/icons/ui/table';
+import dmChevronDownIcon from '@duskmoon-dev/icons/ui/chevron-down';
+import dmPageJumpIcon from '@duskmoon-dev/icons/ui/page-jump';
 /**
  * DuskMoon Pagination Element
  *
@@ -264,14 +272,14 @@ const styles = css`
 
 // SVG icons for navigation buttons
 const ICONS = {
-  first: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M15.79 14.77a.75.75 0 01-1.06.02l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 111.04 1.08L11.832 10l3.938 3.71a.75.75 0 01.02 1.06zm-6 0a.75.75 0 01-1.06.02l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 111.04 1.08L5.832 10l3.938 3.71a.75.75 0 01.02 1.06z" clip-rule="evenodd"/></svg>`,
-  prev: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg>`,
-  next: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg>`,
-  last: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.21 5.23a.75.75 0 011.06-.02l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 11-1.04-1.08L8.168 10 4.23 6.29a.75.75 0 01-.02-1.06zm6 0a.75.75 0 011.06-.02l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 11-1.04-1.08L14.168 10l-3.938-3.71a.75.75 0 01-.02-1.06z" clip-rule="evenodd"/></svg>`,
+  first: iconSvg(dmChevronsLeftIcon, { size: 16 }),
+  prev: iconSvg(dmChevronLeftIcon, { size: 16 }),
+  next: iconSvg(dmChevronRightIcon, { size: 16 }),
+  last: iconSvg(dmChevronsRightIcon, { size: 16 }),
 };
 
-function fieldIcon(path: string, size = 14): string {
-  return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${path}" /></svg>`;
+function fieldIcon(icon: IconDefinition, size = 14): string {
+  return iconSvg(icon, { size });
 }
 
 export class ElDmPagination extends BaseElement {
@@ -621,11 +629,11 @@ export class ElDmPagination extends BaseElement {
           this.showSizeChanger
             ? `
           <label class="pagination-field">
-            ${fieldIcon('m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5')}
+            ${fieldIcon(dmTableIcon)}
             <select part="page-size" data-control="page-size" aria-label="Page size">
               ${sizes.map((size) => `<option${size === pageSize ? ' selected' : ''}>${size}</option>`).join('')}
             </select>
-            ${fieldIcon('m6 9 6 6 6-6', 12)}
+            ${fieldIcon(dmChevronDownIcon, 12)}
           </label>`
             : ''
         }
@@ -633,7 +641,7 @@ export class ElDmPagination extends BaseElement {
           this.showQuickJumper
             ? `
           <label class="pagination-field pagination-jumper">
-            ${fieldIcon('M4 12h12m-5-5 5 5-5 5m9-12v14')}
+            ${fieldIcon(dmPageJumpIcon)}
             <input part="page-jump" data-control="page-jump" type="number" min="1" max="${total}" aria-label="Jump to page" />
           </label>`
             : ''

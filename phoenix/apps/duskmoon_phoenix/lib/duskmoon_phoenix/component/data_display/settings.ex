@@ -31,7 +31,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Settings do
 
   alias DuskmoonPhoenix.Component.DataEntry.Form
   import DuskmoonPhoenix.Component.Helpers, only: [css_color: 1]
-  import DuskmoonPhoenix.Component.Icon.Icons
+  import DuskmoonPhoenix.Component.Icon.Original, only: [dm_icon_compat: 1]
 
   @doc """
   Renders a vertical stack of settings sections.
@@ -366,7 +366,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Settings do
     ~H"""
     <span :if={@leading != [] || @icon} class="settings-row-leading" aria-hidden="true">
       {if @leading != [], do: render_slot(@leading)}
-      <.dm_mdi :if={@leading == [] && @icon} name={@icon} class="w-5 h-5" />
+      <.dm_icon_compat :if={@leading == [] && @icon} name={@icon} class="w-5 h-5" />
     </span>
     """
   end

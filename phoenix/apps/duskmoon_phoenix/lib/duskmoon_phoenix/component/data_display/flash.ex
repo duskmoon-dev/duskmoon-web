@@ -9,7 +9,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Flash do
   """
   use DuskmoonPhoenix.Component, :html
 
-  import DuskmoonPhoenix.Component.Icon.Icons
+  import DuskmoonPhoenix.Component.Icon.Original, only: [dm_icon: 1]
 
   @doc """
   Renders flash notices.
@@ -44,8 +44,8 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Flash do
       {@rest}
     >
       <div :if={@title} class="toast-icon" aria-hidden="true">
-        <.dm_bsi :if={@kind == :info} name="info-circle" class="w-5 h-5" />
-        <.dm_bsi :if={@kind == :error} name="exclamation-circle" class="w-5 h-5" />
+        <.dm_icon :if={@kind == :info} name="ui:info-circle" class="w-5 h-5" />
+        <.dm_icon :if={@kind == :error} name="ui:error-circle" class="w-5 h-5" />
       </div>
       <div class="toast-content">
         <div :if={@title} class="toast-title">{@title}</div>
@@ -61,7 +61,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Flash do
           |> JS.remove_class("toast-open", to: "##{@id}")
         }
       >
-        <.dm_mdi name="close" class="w-4 h-4" />
+        <.dm_icon name="ui:close" class="w-4 h-4" />
       </button>
     </div>
     """
@@ -110,7 +110,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Flash do
           |> JS.remove_class("toast-open", to: "#disconnected")
         }
       >
-        {@reconnecting_text} <.dm_bsi name="arrow-repeat" class="inline ml-1 w-3 h-3 animate-spin" aria-hidden="true" />
+        {@reconnecting_text} <.dm_icon name="ui:refresh" class="inline ml-1 w-3 h-3 animate-spin" aria-hidden="true" />
       </.dm_flash>
     </div>
     """

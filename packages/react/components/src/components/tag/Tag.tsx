@@ -1,3 +1,5 @@
+import { DmIcon } from "../icon";
+import dmCloseIcon from "@duskmoon-dev/icons/ui/close";
 import React, { forwardRef } from "react";
 import {
   getCheckableTagClasses,
@@ -8,7 +10,7 @@ import {
 import { cn } from "../../utils";
 import type { CheckableTagProps, TagComponent, TagProps } from "./Tag.types";
 
-const defaultCloseIcon = "x";
+const defaultCloseIcon = <DmIcon icon={dmCloseIcon} />;
 
 const TagRoot = forwardRef<HTMLSpanElement, TagProps>(
   (

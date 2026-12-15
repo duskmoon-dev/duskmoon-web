@@ -1,3 +1,5 @@
+import { DmIcon } from "../icon";
+import dmInfoCircleIcon from "@duskmoon-dev/icons/ui/info-circle";
 import type {
   ColumnSpec,
   FilterOption,
@@ -226,19 +228,7 @@ export function QueryDetails({
           else setMode("pinned");
         }}
       >
-        <svg
-          aria-hidden="true"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-        >
-          <circle cx="12" cy="12" r="9" />
-          <path d="M12 11v5m0-8h.01" />
-        </svg>
+        <DmIcon icon={dmInfoCircleIcon} size={16} />
       </GridIconButton>
     </Popover>
   );

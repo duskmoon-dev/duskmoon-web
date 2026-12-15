@@ -1,3 +1,5 @@
+import { DmIcon } from "../icon";
+import dmInfoCircleIcon from "@duskmoon-dev/icons/ui/info-circle";
 import React, { forwardRef, useEffect, useState } from "react";
 import {
   dmAuxiliaryActionClass,
@@ -10,22 +12,7 @@ import {
 } from "../../classes/dm-auxiliary";
 import type { DmAuxiliaryProps } from "./DmAuxiliary.types";
 
-const defaultIcon = (
-  <svg
-    aria-hidden="true"
-    focusable="false"
-    width="21"
-    height="21"
-    viewBox="0 0 21 21"
-  >
-    <path
-      fill="currentColor"
-      fillRule="evenodd"
-      clipRule="evenodd"
-      d="M10.5 2.167a8.333 8.333 0 1 1 0 16.666 8.333 8.333 0 0 1 0-16.666Zm0 1.666a6.667 6.667 0 1 0 0 13.334 6.667 6.667 0 0 0 0-13.334Zm0 5c.46 0 .833.374.833.834v4.166a.833.833 0 1 1-1.666 0V9.667c0-.46.373-.834.833-.834Zm0-2.5h.833V8H9.667V6.333h.833Z"
-    />
-  </svg>
-);
+const defaultIcon = <DmIcon icon={dmInfoCircleIcon} size={21} />;
 
 function hasRenderableContent(content?: string, children?: React.ReactNode) {
   return Boolean(content || children);

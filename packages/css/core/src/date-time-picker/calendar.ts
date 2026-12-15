@@ -1,3 +1,6 @@
+import { iconSvg } from "@duskmoon-dev/icons";
+import { icon as chevronLeft } from "@duskmoon-dev/icons/ui/chevron-left";
+import { icon as chevronRight } from "@duskmoon-dev/icons/ui/chevron-right";
 import dayjs, { type Dayjs } from 'dayjs';
 import utc from 'dayjs/plugin/utc';
 
@@ -139,12 +142,12 @@ export function renderCalendar(container: HTMLElement, options: CalendarOptions)
     const yearsId = `dm-datetime-years-${++nextYearGridId}`;
     container.innerHTML = `
       <div class="datepicker-header">
-        <button type="button" class="datepicker-nav-btn" data-calendar-step="-1">&lsaquo;</button>
+        <button type="button" class="datepicker-nav-btn" data-calendar-step="-1">${iconSvg(chevronLeft, {size: 16})}</button>
         <button type="button" class="datepicker-title dm-datetime-calendar-title"
           aria-expanded="false" aria-controls="${yearsId}">
           <span aria-live="polite" aria-atomic="true"></span>
         </button>
-        <button type="button" class="datepicker-nav-btn" data-calendar-step="1">&rsaquo;</button>
+        <button type="button" class="datepicker-nav-btn" data-calendar-step="1">${iconSvg(chevronRight, {size: 16})}</button>
       </div>
       <div class="datepicker-calendar">
         <div class="datepicker-weekdays" aria-hidden="true">

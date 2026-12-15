@@ -1,3 +1,9 @@
+import { iconSvg } from '@duskmoon-dev/icons';
+import dmChevronDownIcon from '@duskmoon-dev/icons/ui/chevron-down';
+import dmChevronRightIcon from '@duskmoon-dev/icons/ui/chevron-right';
+import dmCheckIcon from '@duskmoon-dev/icons/ui/check';
+import dmCloseIcon from '@duskmoon-dev/icons/ui/close';
+import dmSearchIcon from '@duskmoon-dev/icons/ui/search';
 /**
  * @duskmoon-dev/el-select
  *
@@ -8,11 +14,11 @@ import { BaseElement, css } from '@duskmoon-dev/el-base';
 import type { Size, ValidationState } from '@duskmoon-dev/el-base';
 
 // Icons with explicit dimensions for proper rendering
-const chevronDownIcon = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
-const chevronRightIcon = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`;
-const checkIcon = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`;
-const closeIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
-const searchIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`;
+const chevronDownIcon = iconSvg(dmChevronDownIcon, { size: 16 });
+const chevronRightIcon = iconSvg(dmChevronRightIcon, { size: 16 });
+const checkIcon = iconSvg(dmCheckIcon, { size: 12 });
+const closeIcon = iconSvg(dmCloseIcon, { size: 14 });
+const searchIcon = iconSvg(dmSearchIcon, { size: 14 });
 
 /**
  * Option structure for flat select
@@ -88,7 +94,9 @@ const styles = css`
     border: 1px solid var(--color-outline);
     border-radius: var(--radius-md, 0.5rem);
     cursor: pointer;
-    transition: border-color 150ms ease, box-shadow 150ms ease;
+    transition:
+      border-color 150ms ease,
+      box-shadow 150ms ease;
   }
 
   .select-trigger:hover:not(:disabled) {
@@ -161,7 +169,9 @@ const styles = css`
     border-radius: 50%;
     cursor: pointer;
     opacity: 0.7;
-    transition: opacity 150ms ease, background-color 150ms ease;
+    transition:
+      opacity 150ms ease,
+      background-color 150ms ease;
   }
 
   .select-tag-remove svg {
@@ -460,14 +470,14 @@ const styles = css`
   }
 
   /* Size Variants */
-  :host([size="sm"]) .select-trigger {
+  :host([size='sm']) .select-trigger {
     min-height: 2.25rem;
     padding: 0.375rem 0.5rem;
     font-size: var(--font-size-sm, 0.875rem);
     border-radius: var(--radius-sm, 0.375rem);
   }
 
-  :host([size="lg"]) .select-trigger {
+  :host([size='lg']) .select-trigger {
     min-height: 3.25rem;
     padding: 0.625rem 1rem;
     font-size: var(--font-size-lg, 1.125rem);
@@ -475,16 +485,16 @@ const styles = css`
   }
 
   /* Validation States */
-  :host([validation-state="invalid"]) .select-trigger {
+  :host([validation-state='invalid']) .select-trigger {
     border-color: var(--color-error);
   }
 
-  :host([validation-state="invalid"]) .select-trigger:focus {
+  :host([validation-state='invalid']) .select-trigger:focus {
     border-color: var(--color-error);
     box-shadow: 0 0 0 3px color-mix(in oklch, var(--color-error) 15%, transparent);
   }
 
-  :host([validation-state="valid"]) .select-trigger {
+  :host([validation-state='valid']) .select-trigger {
     border-color: var(--color-success);
   }
 
@@ -537,7 +547,12 @@ export class ElDmSelect extends BaseElement {
     clearable: { type: Boolean, reflect: true, default: false },
     cascade: { type: Boolean, reflect: true, default: false },
     checkStrictly: { type: Boolean, reflect: true, attribute: 'check-strictly', default: false },
-    defaultExpandAll: { type: Boolean, reflect: true, attribute: 'default-expand-all', default: false },
+    defaultExpandAll: {
+      type: Boolean,
+      reflect: true,
+      attribute: 'default-expand-all',
+      default: false,
+    },
     maxTagCount: { type: Number, attribute: 'max-tag-count', default: -1 },
     size: { type: String, reflect: true, default: 'md' },
     validationState: { type: String, reflect: true, attribute: 'validation-state' },
@@ -703,9 +718,7 @@ export class ElDmSelect extends BaseElement {
     if (!this._searchValue) return this._options;
     const search = this._searchValue.toLowerCase();
     return this._options.filter(
-      (opt) =>
-        opt.label.toLowerCase().includes(search) ||
-        opt.value.toLowerCase().includes(search)
+      (opt) => opt.label.toLowerCase().includes(search) || opt.value.toLowerCase().includes(search),
     );
   }
 
@@ -792,7 +805,10 @@ export class ElDmSelect extends BaseElement {
   /**
    * Find option by value in tree options
    */
-  private _findTreeOption(value: string, options = this._treeOptions): TreeSelectOption | undefined {
+  private _findTreeOption(
+    value: string,
+    options = this._treeOptions,
+  ): TreeSelectOption | undefined {
     for (const opt of options) {
       if (opt.value === value) return opt;
       if (opt.children) {
@@ -829,10 +845,7 @@ export class ElDmSelect extends BaseElement {
     switch (e.key) {
       case 'ArrowDown':
         e.preventDefault();
-        this._highlightedIndex = Math.min(
-          this._highlightedIndex + 1,
-          enabledOptions.length - 1
-        );
+        this._highlightedIndex = Math.min(this._highlightedIndex + 1, enabledOptions.length - 1);
         this.update();
         break;
 
@@ -899,7 +912,9 @@ export class ElDmSelect extends BaseElement {
       }
 
       // Focus search input if searchable
-      const searchInput = this.shadowRoot?.querySelector('.select-search-input') as HTMLInputElement;
+      const searchInput = this.shadowRoot?.querySelector(
+        '.select-search-input',
+      ) as HTMLInputElement;
       if (searchInput) {
         searchInput.focus();
       }
@@ -1223,7 +1238,9 @@ export class ElDmSelect extends BaseElement {
       isSelected ? 'selected' : '',
       isHighlighted ? 'highlighted' : '',
       option.disabled ? 'disabled' : '',
-    ].filter(Boolean).join(' ');
+    ]
+      .filter(Boolean)
+      .join(' ');
 
     return `
       <button
@@ -1255,7 +1272,11 @@ export class ElDmSelect extends BaseElement {
       .join('');
   }
 
-  private _renderTreeNode(node: FlattenedTreeNode, selectedValues: string[], index: number): string {
+  private _renderTreeNode(
+    node: FlattenedTreeNode,
+    selectedValues: string[],
+    index: number,
+  ): string {
     const { option, level, hasChildren, isExpanded } = node;
     const isSelected = selectedValues.includes(option.value);
     const isHighlighted = index === this._highlightedIndex;
@@ -1266,13 +1287,17 @@ export class ElDmSelect extends BaseElement {
       isSelected ? 'selected' : '',
       isHighlighted ? 'highlighted' : '',
       option.disabled ? 'disabled' : '',
-    ].filter(Boolean).join(' ');
+    ]
+      .filter(Boolean)
+      .join(' ');
 
     const toggleClasses = [
       'select-tree-toggle',
       isExpanded ? 'expanded' : '',
       !hasChildren ? 'hidden' : '',
-    ].filter(Boolean).join(' ');
+    ]
+      .filter(Boolean)
+      .join(' ');
 
     return `
       <button
@@ -1325,7 +1350,9 @@ export class ElDmSelect extends BaseElement {
 
       // Restore search input focus if it had focus before update
       if (hadFocus) {
-        const newSearchInput = this.shadowRoot?.querySelector('.select-search-input') as HTMLInputElement;
+        const newSearchInput = this.shadowRoot?.querySelector(
+          '.select-search-input',
+        ) as HTMLInputElement;
         if (newSearchInput) {
           newSearchInput.focus();
           // Restore cursor position
@@ -1347,7 +1374,11 @@ export class ElDmSelect extends BaseElement {
 
       // Toggle trigger
       const trigger = target.closest('[data-action="toggle"]');
-      if (trigger && !target.closest('[data-action="clear"]') && !target.closest('[data-action="remove-tag"]')) {
+      if (
+        trigger &&
+        !target.closest('[data-action="clear"]') &&
+        !target.closest('[data-action="remove-tag"]')
+      ) {
         this._toggle();
         return;
       }

@@ -41,7 +41,8 @@
     "@duskmoon-dev/el-markdown": "2.6.3",
     "@duskmoon-dev/el-markdown-input": "2.6.3",
     "@duskmoon-dev/el-tooltip": "2.6.3",
-    "@duskmoon-dev/core": "2.6.3"
+    "@duskmoon-dev/core": "2.6.3",
+    "@duskmoon-dev/icons": "2.6.3"
   },
   "devDependencies": {
     "typescript": "6.0.3"

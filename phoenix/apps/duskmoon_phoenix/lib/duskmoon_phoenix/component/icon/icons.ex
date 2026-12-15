@@ -6,6 +6,13 @@ defmodule DuskmoonPhoenix.Component.Icon.Icons do
 
   Render 2000+ Bootstrap Icons with [bsi_icons]
 
+  This module is the legacy compatibility provider. New library defaults use
+  `DuskmoonPhoenix.Component.Icon.Original.dm_icon/1`. The raw `get_mdi_svg/1`
+  and `get_bsi_svg/1` contracts still return provider inner markup; they cannot
+  safely redirect to outline artwork because its root fill/stroke attributes
+  would be lost. Use `Original.svg_string/2` for a complete original SVG.
+  Bundles and provider viewBoxes remain until remaining consumers migrate.
+
   """
   use DuskmoonPhoenix.Component, :html
 

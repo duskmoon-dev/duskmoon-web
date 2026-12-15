@@ -88,4 +88,30 @@ describe("Rate", () => {
 
     expect(screen.getByRole("radiogroup").className).toContain("custom-rate");
   });
+
+  test("uses real original variants for filled and half states", () => {
+    const { container } = render(<Rate allowHalf defaultValue={1.5} />);
+    const items = screen.getAllByRole("radio");
+    expect(
+      items[0].querySelector("svg")?.getAttribute("data-icon-variant"),
+    ).toBe("solid");
+    expect(items[1].querySelectorAll("svg")).toHaveLength(2);
+    expect(
+      items[1]
+        .querySelector(".rating-original-half svg")
+        ?.getAttribute("data-icon-variant"),
+    ).toBe("solid");
+    expect(
+      items[2].querySelector("svg")?.getAttribute("data-icon-variant"),
+    ).toBe("outline");
+    expect(container.querySelectorAll('svg[aria-hidden="true"]')).toHaveLength(
+      6,
+    );
+  });
+
+  test("preserves caller ReactNode character slots", () => {
+    const { container } = render(<Rate character={<strong>自定义</strong>} />);
+    expect(container.querySelectorAll("strong")).toHaveLength(5);
+    expect(container.querySelector("svg")).toBeNull();
+  });
 });

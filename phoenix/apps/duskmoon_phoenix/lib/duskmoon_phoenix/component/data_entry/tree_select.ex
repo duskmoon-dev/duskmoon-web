@@ -26,7 +26,7 @@ defmodule DuskmoonPhoenix.Component.DataEntry.TreeSelect do
   """
   use Phoenix.Component
   import DuskmoonPhoenix.Component.DataEntry.Form, only: [dm_error: 1]
-  import DuskmoonPhoenix.Component.Icon.Icons
+  import DuskmoonPhoenix.Component.Icon.Original, only: [dm_icon: 1]
   import DuskmoonPhoenix.Component.Helpers, only: [format_label: 2]
 
   @doc """
@@ -189,7 +189,7 @@ defmodule DuskmoonPhoenix.Component.DataEntry.TreeSelect do
                 <span :for={label <- @selected_labels} class="tree-select-tag">
                   {label}
                   <span role="button" tabindex="0" class="tree-select-tag-remove" aria-label={format_label(@remove_tag_label, %{"label" => label})}>
-                    <.dm_mdi name="close" class="w-3 h-3" />
+                    <.dm_icon name="ui:close" class="w-3 h-3" />
                   </span>
                 </span>
               </span>
@@ -208,7 +208,7 @@ defmodule DuskmoonPhoenix.Component.DataEntry.TreeSelect do
           class="tree-select-clear"
           aria-label={@clear_label}
         >
-          <.dm_mdi name="close" class="w-3 h-3" />
+          <.dm_icon name="ui:close" class="w-3 h-3" />
         </span>
         <span class="tree-select-arrow"></span>
       </button>

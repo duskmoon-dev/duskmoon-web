@@ -1,3 +1,9 @@
+import { DmIcon } from "../../icon";
+import dmAttachmentIcon from "@duskmoon-dev/icons/ui/attachment";
+import dmSendIcon from "@duskmoon-dev/icons/ui/send";
+import dmStopIcon from "@duskmoon-dev/icons/ui/stop";
+import dmCloseIcon from "@duskmoon-dev/icons/ui/close";
+import dmRefreshIcon from "@duskmoon-dev/icons/ui/refresh";
 import React, { forwardRef, useEffect, useRef, useState } from "react";
 import { Button } from "../../button";
 import { cn } from "../../../utils";
@@ -47,45 +53,16 @@ function AttachmentPreview({ file }: { file: File }) {
   ) : null;
 }
 
-function ComposerIcon({
-  action,
-}: {
-  action: "attach" | "send" | "stop" | "remove" | "retry";
-}) {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      {action === "attach" ? (
-        <path d="M12 5v14M5 12h14" />
-      ) : action === "send" ? (
-        <path d="m5 12 7-7 7 7M12 5v14" />
-      ) : action === "stop" ? (
-        <rect
-          x="6"
-          y="6"
-          width="12"
-          height="12"
-          rx="1"
-          fill="currentColor"
-          stroke="none"
-        />
-      ) : action === "retry" ? (
-        <path d="M3 11a9 9 0 1 1 2.6 7.4M3 4v7h7" />
-      ) : (
-        <path d="m6 6 12 12M6 18 18 6" />
-      )}
-    </svg>
-  );
+const composerIcons = {
+  attach: dmAttachmentIcon,
+  send: dmSendIcon,
+  stop: dmStopIcon,
+  remove: dmCloseIcon,
+  retry: dmRefreshIcon,
+};
+
+function ComposerIcon({ action }: { action: keyof typeof composerIcons }) {
+  return <DmIcon icon={composerIcons[action]} size={18} />;
 }
 
 function AttachmentContent({

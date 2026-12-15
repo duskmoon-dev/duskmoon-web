@@ -505,7 +505,7 @@ pub(super) fn grid_advanced_search(p: &SearchProps) -> Html {
         {searchable.then(||html!{<GridSearch integrated={true} keyword={p.query.keyword.clone()} draft={Some((*quick).clone())} on_draft={quick.setter()} mode={p.mode} suspended={*open} on_submit={send_keyword}/>})}
         {filterable.then(||html!{<>
         <button type="button" class="btn btn-sm btn-square data-grid-advanced-search-trigger" ref={trigger.clone()} aria-label="Advanced search" title="Advanced search" aria-haspopup="dialog" aria-expanded={open.to_string()} popovertarget={id.clone()} onclick={show}>
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h9m5 0h4M3 12h2m5 0h11M3 18h10m5 0h3M14 3v6M7 9v6m8 0v6"/></svg>
+          {crate::icons::icon(&crate::icons::generated::ui::sliders::ICON, 16)}
         </button>
         <div ref={surface} id={id} popover="auto" class="popover popover-bottom data-grid-advanced-search-popover" style={format!("position-anchor:{anchor}")}>
         <form role="dialog" aria-label="Advanced search" class="data-grid-advanced-search" onsubmit={submit} {onkeydown}>
@@ -656,7 +656,7 @@ pub(super) fn grid_query_details(p: &SearchProps) -> Html {
     };
     html! {<div class="popover-wrapper" onpointerleave={onleave}>
         <button type="button" ref={trigger} class={classes!("btn","btn-sm","btn-square","data-grid-query-trigger",if active{"btn-tonal"}else{"btn-outlined"})} style={format!("anchor-name:{anchor}")} aria-label="Query details" title="Query details" aria-haspopup="dialog" aria-expanded={open.to_string()} popovertarget={id.clone()} {onclick} onpointerenter={onenter.clone()}>
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg>
+          {crate::icons::icon(&crate::icons::generated::ui::info_circle::ICON, 16)}
         </button>
         <section ref={surface} {id} onpointerenter={onenter} tabindex="-1" role="dialog" aria-label="Query details" popover="auto" class="popover popover-bottom data-grid-query-popover" style={format!("position-anchor:{anchor}")}>
           <div class="data-grid-query-details"><strong>{"Query details"}</strong>

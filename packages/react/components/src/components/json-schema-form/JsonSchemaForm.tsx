@@ -1,3 +1,5 @@
+import { DmIcon } from "../icon";
+import dmTrashIcon from "@duskmoon-dev/icons/ui/trash";
 import React, { useId, useMemo, useRef, useState } from "react";
 import { Button } from "../button";
 import { Checkbox } from "../checkbox";
@@ -375,20 +377,7 @@ export function JsonSchemaForm({
                 onClick={() => remove([...path, index])}
                 aria-label={`Remove ${label} ${index + 1}`}
               >
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path d="M3 6h18M9 6V4h6v2M5 6l1 14h12l1-14M10 10v6M14 10v6" />
-                </svg>
+                <DmIcon icon={dmTrashIcon} size={18} />
               </Button>
             </div>
           ))}

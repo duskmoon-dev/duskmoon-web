@@ -1,3 +1,9 @@
+import { DmIcon } from "../icon";
+import dmInfoCircleIcon from "@duskmoon-dev/icons/ui/info-circle";
+import dmCheckCircleIcon from "@duskmoon-dev/icons/ui/check-circle";
+import dmWarningTriangleIcon from "@duskmoon-dev/icons/ui/warning-triangle";
+import dmErrorCircleIcon from "@duskmoon-dev/icons/ui/error-circle";
+import dmCloseIcon from "@duskmoon-dev/icons/ui/close";
 import React, {
   useCallback,
   useEffect,
@@ -45,10 +51,10 @@ const defaultConfig: Required<
 };
 
 const defaultIcons: Record<NotificationType, ReactNode> = {
-  info: "i",
-  success: "✓",
-  warning: "!",
-  error: "!",
+  info: <DmIcon icon={dmInfoCircleIcon} />,
+  success: <DmIcon icon={dmCheckCircleIcon} />,
+  warning: <DmIcon icon={dmWarningTriangleIcon} />,
+  error: <DmIcon icon={dmErrorCircleIcon} />,
 };
 
 let globalConfig: NotificationConfig = { ...defaultConfig };
@@ -281,7 +287,9 @@ function NotificationNotice({
   fallbackCloseIcon?: ReactNode;
   onClose: (key: NotificationKey) => void;
 }) {
-  const closeIcon = notice.closeIcon ?? fallbackCloseIcon ?? "x";
+  const closeIcon = notice.closeIcon ?? fallbackCloseIcon ?? (
+    <DmIcon icon={dmCloseIcon} />
+  );
   const icon = notice.icon ?? defaultIcons[notice.type];
   const clickableProps = notice.onClick
     ? {

@@ -1,3 +1,5 @@
+import { DmIcon } from "../icon";
+import dmSlidersIcon from "@duskmoon-dev/icons/ui/sliders";
 import { GridIconButton } from "./GridIconButton";
 import {
   filterOperators,
@@ -565,19 +567,7 @@ export function AdvancedSearch({
             setOpen(true);
           }}
         >
-          <svg
-            aria-hidden="true"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M3 6h9m5 0h4M3 12h2m5 0h11M3 18h10m5 0h3M14 3v6M7 9v6m8 0v6" />
-          </svg>
+          <DmIcon icon={dmSlidersIcon} size={16} />
         </GridIconButton>
       </div>
     </Popover>

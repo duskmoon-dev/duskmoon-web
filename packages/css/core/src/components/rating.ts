@@ -42,6 +42,13 @@ export const ratingStyles: Record<string, any> = {
     color: 'var(--color-primary)',
   },
 
+  // Original SVG defaults render true outline/solid variants. Custom character
+  // slots retain their existing half-character styling.
+  '.rating-item-original::before': { content: 'none' },
+  '.rating-original-glyph': { position: 'relative', display: 'inline-flex', width: '1em', height: '1em' },
+  '.rating-original-half': { position: 'absolute', insetInlineStart: '0', top: '0', width: '50%', height: '100%', overflow: 'hidden', color: 'var(--color-primary)' },
+  '.rating-original-half > .dm-icon': { width: '1em', height: '1em', maxWidth: 'none' },
+
   // Hover state
   '.rating-item:hover': {
     transform: 'scale(1.1)',

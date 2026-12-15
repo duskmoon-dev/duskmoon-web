@@ -24,7 +24,7 @@ defmodule DuskmoonPhoenix.Component.Feedback.Dialog do
 
   alias Phoenix.LiveView.JS
 
-  import DuskmoonPhoenix.Component.Icon.Icons
+  import DuskmoonPhoenix.Component.Icon.Original, only: [dm_icon: 1]
 
   @doc """
   Renders a modal dialog.
@@ -124,7 +124,7 @@ defmodule DuskmoonPhoenix.Component.Feedback.Dialog do
             commandfor={@id}
             aria-label={@close_label}
           >
-            <.dm_mdi name="close" class="w-4 h-4" />
+            <.dm_icon name="ui:close" class="w-4 h-4" />
           </button>
         </div>
         <div

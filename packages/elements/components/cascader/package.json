@@ -35,7 +35,8 @@
   },
   "dependencies": {
     "@duskmoon-dev/el-base": "2.6.3",
-    "@duskmoon-dev/core": "2.6.3"
+    "@duskmoon-dev/core": "2.6.3",
+    "@duskmoon-dev/icons": "2.6.3"
   },
   "devDependencies": {
     "typescript": "6.0.3"

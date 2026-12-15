@@ -1,3 +1,10 @@
+import { iconSvg } from '@duskmoon-dev/icons';
+import dmChevronDownIcon from '@duskmoon-dev/icons/ui/chevron-down';
+import dmChevronRightIcon from '@duskmoon-dev/icons/ui/chevron-right';
+import dmCheckIcon from '@duskmoon-dev/icons/ui/check';
+import dmCloseIcon from '@duskmoon-dev/icons/ui/close';
+import dmSearchIcon from '@duskmoon-dev/icons/ui/search';
+import dmLoadingIcon from '@duskmoon-dev/icons/ui/loading';
 /**
  * @duskmoon-dev/el-cascader
  *
@@ -9,12 +16,12 @@ import type { Size, ValidationState } from '@duskmoon-dev/el-base';
 import { css as cascaderCSS } from '@duskmoon-dev/core/components/cascader';
 
 // Icons with explicit dimensions for proper rendering
-const chevronDownIcon = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
-const chevronRightIcon = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`;
-const checkIcon = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`;
-const closeIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
-const searchIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`;
-const loadingIcon = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="spinner"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>`;
+const chevronDownIcon = iconSvg(dmChevronDownIcon, { size: 16 });
+const chevronRightIcon = iconSvg(dmChevronRightIcon, { size: 16 });
+const checkIcon = iconSvg(dmCheckIcon, { size: 12 });
+const closeIcon = iconSvg(dmCloseIcon, { size: 14 });
+const searchIcon = iconSvg(dmSearchIcon, { size: 14 });
+const loadingIcon = iconSvg(dmLoadingIcon, { size: 16, className: 'spinner' });
 
 /**
  * Cascader option structure
@@ -134,7 +141,9 @@ const styles = css`
     border-radius: 50%;
     cursor: pointer;
     opacity: 0.7;
-    transition: opacity 150ms ease, background-color 150ms ease;
+    transition:
+      opacity 150ms ease,
+      background-color 150ms ease;
   }
 
   .cascader-tag-remove svg {
@@ -225,8 +234,12 @@ const styles = css`
   }
 
   @keyframes spin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
   }
 
   /* Search results (not in core) */
@@ -274,14 +287,14 @@ const styles = css`
   }
 
   /* Size variants via :host (override core's container-class approach) */
-  :host([size="sm"]) .cascader-trigger {
+  :host([size='sm']) .cascader-trigger {
     min-height: 2.25rem;
     padding: 0.375rem 0.5rem;
     font-size: var(--font-size-sm, 0.875rem);
     border-radius: var(--radius-sm, 0.375rem);
   }
 
-  :host([size="lg"]) .cascader-trigger {
+  :host([size='lg']) .cascader-trigger {
     min-height: 3.25rem;
     padding: 0.625rem 1rem;
     font-size: var(--font-size-lg, 1.125rem);
@@ -289,16 +302,16 @@ const styles = css`
   }
 
   /* Validation states via :host (override core's container-class approach) */
-  :host([validation-state="invalid"]) .cascader-trigger {
+  :host([validation-state='invalid']) .cascader-trigger {
     border-color: var(--color-error);
   }
 
-  :host([validation-state="invalid"]) .cascader-trigger:focus {
+  :host([validation-state='invalid']) .cascader-trigger:focus {
     border-color: var(--color-error);
     box-shadow: 0 0 0 3px color-mix(in oklch, var(--color-error) 15%, transparent);
   }
 
-  :host([validation-state="valid"]) .cascader-trigger {
+  :host([validation-state='valid']) .cascader-trigger {
     border-color: var(--color-success);
   }
 
@@ -583,7 +596,7 @@ export class ElDmCascader extends BaseElement {
     const searchRecursive = (
       options: CascaderOption[],
       path: CascaderOption[],
-      pathValues: string[]
+      pathValues: string[],
     ): void => {
       for (const option of options) {
         const newPath = [...path, option];
@@ -680,7 +693,9 @@ export class ElDmCascader extends BaseElement {
       }
 
       // Focus search input if searchable
-      const searchInput = this.shadowRoot?.querySelector('.cascader-search-input') as HTMLInputElement;
+      const searchInput = this.shadowRoot?.querySelector(
+        '.cascader-search-input',
+      ) as HTMLInputElement;
       if (searchInput) {
         searchInput.focus();
       }
@@ -804,9 +819,7 @@ export class ElDmCascader extends BaseElement {
     if (this.multiple) {
       // Toggle path in selected paths
       const pathStr = JSON.stringify(path);
-      const index = this._selectedPaths.findIndex(
-        (p) => JSON.stringify(p) === pathStr
-      );
+      const index = this._selectedPaths.findIndex((p) => JSON.stringify(p) === pathStr);
 
       if (index >= 0) {
         this._selectedPaths.splice(index, 1);
@@ -855,9 +868,9 @@ export class ElDmCascader extends BaseElement {
   }
 
   private _emitChange(): void {
-    const selectedOptions = this._selectedPaths.map((path) =>
-      this._findOptionByPath(path)
-    ).filter((o): o is CascaderOption => o !== undefined);
+    const selectedOptions = this._selectedPaths
+      .map((path) => this._findOptionByPath(path))
+      .filter((o): o is CascaderOption => o !== undefined);
 
     this.emit<CascaderChangeEventDetail>('change', {
       value: this.value,
@@ -973,7 +986,8 @@ export class ElDmCascader extends BaseElement {
         const isActive = option.value === selectedValue;
         const isSelected = this.multiple
           ? selectedPathValues.includes(option.value)
-          : JSON.stringify(this._selectedPaths[0]) === JSON.stringify([...this._activePath.slice(0, level), option.value]);
+          : JSON.stringify(this._selectedPaths[0]) ===
+            JSON.stringify([...this._activePath.slice(0, level), option.value]);
         const isLoading = this._loadingKeys.has(option.value);
         const hasChildren = !this._isLeaf(option);
 
@@ -982,7 +996,9 @@ export class ElDmCascader extends BaseElement {
           isActive ? 'cascader-option-active' : '',
           isSelected ? 'cascader-option-selected' : '',
           option.disabled ? 'cascader-option-disabled' : '',
-        ].filter(Boolean).join(' ');
+        ]
+          .filter(Boolean)
+          .join(' ');
 
         return `
           <button
@@ -1021,13 +1037,16 @@ export class ElDmCascader extends BaseElement {
     const resultsHtml = results
       .map((result) => {
         const isSelected = selectedPathStrs.includes(JSON.stringify(result.pathValues));
-        const classes = ['cascader-search-result', isSelected ? 'selected' : ''].filter(Boolean).join(' ');
+        const classes = ['cascader-search-result', isSelected ? 'selected' : '']
+          .filter(Boolean)
+          .join(' ');
 
         const pathHtml = result.pathLabels
           .map((label, i) => {
-            const separator = i < result.pathLabels.length - 1
-              ? `<span class="cascader-search-result-separator">${this.separator}</span>`
-              : '';
+            const separator =
+              i < result.pathLabels.length - 1
+                ? `<span class="cascader-search-result-separator">${this.separator}</span>`
+                : '';
             return `<span>${this._escapeHtml(label)}</span>${separator}`;
           })
           .join('');
@@ -1057,7 +1076,9 @@ export class ElDmCascader extends BaseElement {
 
   protected update(): void {
     // Preserve search input focus state before DOM replacement
-    const searchInput = this.shadowRoot?.querySelector('.cascader-search-input') as HTMLInputElement;
+    const searchInput = this.shadowRoot?.querySelector(
+      '.cascader-search-input',
+    ) as HTMLInputElement;
     const hadFocus = searchInput && this.shadowRoot?.activeElement === searchInput;
     const cursorPosition = hadFocus ? searchInput.selectionStart : null;
 
@@ -1080,7 +1101,9 @@ export class ElDmCascader extends BaseElement {
 
       // Restore search input focus if it had focus before update
       if (hadFocus) {
-        const newSearchInput = this.shadowRoot?.querySelector('.cascader-search-input') as HTMLInputElement;
+        const newSearchInput = this.shadowRoot?.querySelector(
+          '.cascader-search-input',
+        ) as HTMLInputElement;
         if (newSearchInput) {
           newSearchInput.focus();
           // Restore cursor position
@@ -1102,7 +1125,11 @@ export class ElDmCascader extends BaseElement {
 
       // Toggle trigger
       const trigger = target.closest('[data-action="toggle"]');
-      if (trigger && !target.closest('[data-action="clear"]') && !target.closest('[data-action="remove-tag"]')) {
+      if (
+        trigger &&
+        !target.closest('[data-action="clear"]') &&
+        !target.closest('[data-action="remove-tag"]')
+      ) {
         this._toggle();
         return;
       }
@@ -1163,18 +1190,22 @@ export class ElDmCascader extends BaseElement {
     });
 
     // Mouseenter for hover expand
-    this.shadowRoot?.addEventListener('mouseenter', (e) => {
-      if (this.expandTrigger !== 'hover') return;
-      const target = e.target as HTMLElement;
-      const option = target.closest('[data-action="option"]');
-      if (option) {
-        const value = option.getAttribute('data-value');
-        const level = parseInt(option.getAttribute('data-level') || '0', 10);
-        if (value) {
-          this._handleOptionHover(value, level);
+    this.shadowRoot?.addEventListener(
+      'mouseenter',
+      (e) => {
+        if (this.expandTrigger !== 'hover') return;
+        const target = e.target as HTMLElement;
+        const option = target.closest('[data-action="option"]');
+        if (option) {
+          const value = option.getAttribute('data-value');
+          const level = parseInt(option.getAttribute('data-level') || '0', 10);
+          if (value) {
+            this._handleOptionHover(value, level);
+          }
         }
-      }
-    }, true); // Use capture for mouseenter
+      },
+      true,
+    ); // Use capture for mouseenter
   }
 }
 

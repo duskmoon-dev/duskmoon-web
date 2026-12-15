@@ -1,3 +1,5 @@
+import { iconSvg } from '@duskmoon-dev/icons';
+import dmChevronDownIcon from '@duskmoon-dev/icons/ui/chevron-down';
 /**
  * DuskMoon Accordion Element
  *
@@ -226,9 +228,7 @@ export class ElDmAccordionItem extends BaseElement {
 
   render(): string {
     const expandSvg = `
-      <svg class="accordion-expand" part="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
-        <polyline points="6 9 12 15 18 9"></polyline>
-      </svg>
+      ${iconSvg(dmChevronDownIcon, { size: 20, className: 'accordion-expand', part: 'icon' })}
     `;
 
     return `

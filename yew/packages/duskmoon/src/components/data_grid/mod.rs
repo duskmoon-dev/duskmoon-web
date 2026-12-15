@@ -882,13 +882,9 @@ impl DataGrid {
         let name = action.name.clone();
         let onclick = send.reform(move |_| json!({"type":"row","rowId":row_id,"action":name}));
         let icon = match action.icon {
-            GridRowActionIcon::Open => {
-                "M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Zm12 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"
-            }
-            GridRowActionIcon::Edit => {
-                "M13.5 6.5l4 4M4 20l4.5-1 11-11a2.8 2.8 0 0 0-4-4l-11 11L4 20Z"
-            }
-            GridRowActionIcon::Delete => "M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5",
+            GridRowActionIcon::Open => &crate::icons::generated::ui::arrow_right::ICON,
+            GridRowActionIcon::Edit => &crate::icons::generated::ui::edit::ICON,
+            GridRowActionIcon::Delete => &crate::icons::generated::ui::trash::ICON,
         };
         html! {
             <>
@@ -896,8 +892,7 @@ impl DataGrid {
                     aria-label={action.label.clone()} aria-keyshortcuts="Enter Space"
                     aria-describedby={action.description.is_some().then(|| description_id.clone())}
                     interestfor={tooltip.clone()} style={tooltip_trigger_style(&tooltip)} {onclick}>
-                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d={icon}/></svg>
+                    {crate::icons::icon(icon, 16)}
                 </button>
                 <Tooltip id={tooltip} content={TooltipContent::Rich}>
                     <strong class="tooltip-rich-title">{&action.label}</strong>

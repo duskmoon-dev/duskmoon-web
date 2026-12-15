@@ -20,7 +20,12 @@ describe("DatePicker", () => {
     expect(input.closest(".dm-datetime-fields")?.contains(trigger)).toBe(true);
     expect(input.closest(".dm-datetime-fields")?.contains(clear)).toBe(true);
     expect(icon.getAttribute("aria-hidden")).toBe("true");
-    expect(icon.querySelector('[data-icon="calendar"] rect')).toBeTruthy();
+    expect(icon.getAttribute("data-icon")).toBe("ui:calendar");
+    expect(icon.getAttribute("viewBox")).toBe("0 0 24 24");
+    expect(icon.hasAttribute("hidden")).toBe(false);
+    expect(
+      trigger.querySelector('[data-icon="ui:clock"]')?.hasAttribute("hidden"),
+    ).toBe(true);
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
     fireEvent.click(trigger);
     const dialog = screen.getByRole("dialog", { name: "Choose date" });

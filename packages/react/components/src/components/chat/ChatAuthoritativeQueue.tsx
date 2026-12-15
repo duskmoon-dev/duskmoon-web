@@ -1,3 +1,9 @@
+import { DmIcon } from "../icon";
+import dmEditIcon from "@duskmoon-dev/icons/ui/edit";
+import dmSteerIcon from "@duskmoon-dev/icons/ui/steer";
+import dmTrashIcon from "@duskmoon-dev/icons/ui/trash";
+import dmCheckIcon from "@duskmoon-dev/icons/ui/check";
+import dmCloseIcon from "@duskmoon-dev/icons/ui/close";
 import React, { useId, useLayoutEffect, useRef, useState } from "react";
 import type {
   ComposerDocument,
@@ -23,34 +29,16 @@ function scopeKey(projection: ComposerQueueProjection) {
   ]);
 }
 
-function QueueActionIcon({
-  action,
-}: {
-  action: "edit" | "steer" | "remove" | "save" | "cancel";
-}) {
-  const paths = {
-    edit: "m15 4 5 5-11 11H4v-5ZM13 6l5 5",
-    steer: "m15 4 5 5-5 5M20 9h-9a6 6 0 0 0-6 6v4",
-    remove: "M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7",
-    save: "m5 12 4 4L19 6",
-    cancel: "m6 6 12 12M6 18 18 6",
-  };
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d={paths[action]} />
-    </svg>
-  );
+const queueIcons = {
+  edit: dmEditIcon,
+  steer: dmSteerIcon,
+  remove: dmTrashIcon,
+  save: dmCheckIcon,
+  cancel: dmCloseIcon,
+};
+
+function QueueActionIcon({ action }: { action: keyof typeof queueIcons }) {
+  return <DmIcon icon={queueIcons[action]} size={16} />;
 }
 function safeText(item: ComposerQueueItem) {
   return (

@@ -1,3 +1,4 @@
+import { originalSelectBackground } from "../icons/select.js";
 
 
 /**
@@ -236,7 +237,7 @@ export const inputStyles: Record<string, any> = {
     outline: 'none',
     cursor: 'pointer',
     appearance: 'none',
-    backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")`,
+    backgroundImage: originalSelectBackground,
     backgroundPosition: 'right 0.5rem center',
     backgroundRepeat: 'no-repeat',
     backgroundSize: '1.5rem 1.5rem',

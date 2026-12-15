@@ -25,7 +25,7 @@ defmodule DuskmoonPhoenix.Component.Feedback.Snackbar do
 
   use Phoenix.Component
 
-  import DuskmoonPhoenix.Component.Icon.Icons
+  import DuskmoonPhoenix.Component.Icon.Original, only: [dm_icon: 1]
 
   @doc """
   Renders a snackbar notification.
@@ -96,7 +96,7 @@ defmodule DuskmoonPhoenix.Component.Feedback.Snackbar do
         {render_slot(action)}
       </button>
       <button :for={_close <- @close} type="button" class="snackbar-close" aria-label={@close_label}>
-        <.dm_mdi name="close" class="w-4 h-4" />
+        <.dm_icon name="ui:close" class="w-4 h-4" />
       </button>
     </div>
     """

@@ -1,3 +1,6 @@
+import { DmIcon } from "../../icon";
+import dmSaveIcon from "@duskmoon-dev/icons/ui/save";
+import dmRefreshIcon from "@duskmoon-dev/icons/ui/refresh";
 import React, { useId } from "react";
 import type {
   ComposerDocumentUpdate,
@@ -137,20 +140,7 @@ export function DraftLifecycle({
             ?.hidePopover?.();
         }}
       >
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12l4 4v12a2 2 0 0 1-2 2ZM7 3v6h10V3M7 21v-8h10v8" />
-        </svg>
+        <DmIcon icon={dmSaveIcon} size={18} />
         <span>Save draft</span>
       </button>
       <button
@@ -165,20 +155,7 @@ export function DraftLifecycle({
             ?.hidePopover?.();
         }}
       >
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <path d="M3 11a9 9 0 1 1 2.6 7.4M3 4v7h7" />
-        </svg>
+        <DmIcon icon={dmRefreshIcon} size={18} />
         <span>Reload stored draft</span>
       </button>
     </>

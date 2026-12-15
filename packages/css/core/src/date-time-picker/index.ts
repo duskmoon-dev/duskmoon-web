@@ -1,3 +1,7 @@
+import { iconSvg } from "@duskmoon-dev/icons";
+import { icon as calendarIcon } from "@duskmoon-dev/icons/ui/calendar";
+import { icon as clockIcon } from "@duskmoon-dev/icons/ui/clock";
+import { icon as closeIcon } from "@duskmoon-dev/icons/ui/close";
 import dayjs, { type Dayjs } from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
 import utc from 'dayjs/plugin/utc';
@@ -309,18 +313,9 @@ class Picker implements DateTimePickerController {
           <span class="dm-datetime-separator" aria-hidden="true"><span data-separator-text></span></span>
           <input class="datetime-picker-input" type="text" autocomplete="off" data-input="1">
           <div class="dm-datetime-actions">
-            <button class="btn btn-sm btn-ghost dm-datetime-clear" type="button" aria-label="Clear selection">×</button>
+            <button class="btn btn-sm btn-ghost dm-datetime-clear" type="button" aria-label="Clear selection">${iconSvg(closeIcon, {size: 16})}</button>
             <button class="btn btn-sm btn-ghost dm-datetime-trigger" type="button" aria-haspopup="dialog" aria-expanded="false">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                <g data-icon="calendar">
-                  <rect x="3" y="5" width="18" height="16" rx="2" />
-                  <path d="M8 3v4m8-4v4M3 10h18" />
-                </g>
-                <g data-icon="clock">
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round" />
-                </g>
-              </svg>
+              ${iconSvg(calendarIcon, {size: 20})}${iconSvg(clockIcon, {size: 20})}
             </button>
           </div>
         </div>
@@ -571,8 +566,8 @@ class Picker implements DateTimePickerController {
     this.#calendar.hidden = clockOnly;
     if (clockOnly) this.#calendar.replaceChildren();
     this.#root.querySelector<HTMLElement>('.datetime-picker-time-panel')!.hidden = mode === 'date';
-    this.#trigger.querySelector('[data-icon="calendar"]')!.toggleAttribute('hidden', clockOnly);
-    this.#trigger.querySelector('[data-icon="clock"]')!.toggleAttribute('hidden', !clockOnly);
+    this.#trigger.querySelector('[data-icon="ui:calendar"]')!.toggleAttribute('hidden', clockOnly);
+    this.#trigger.querySelector('[data-icon="ui:clock"]')!.toggleAttribute('hidden', !clockOnly);
     this.#syncTimeColumns();
   }
 
