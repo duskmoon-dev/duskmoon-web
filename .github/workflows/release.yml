@@ -65,6 +65,8 @@ jobs:
           test "$(node scripts/release.mjs version)" = "$RELEASE_VERSION"
           node scripts/release.mjs check
           bun install --frozen-lockfile
+          bun test scripts/js/workspace.test.ts
+          node specs/visualization/v1/verify.mjs
           bun run build:packages
           bun scripts/js/yew-data-grid.mjs --check
           bun run --filter @duskmoon-dev/code-engine-playground build

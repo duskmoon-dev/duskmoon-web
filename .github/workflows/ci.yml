@@ -54,6 +54,8 @@ jobs:
         run: |
           bun install --frozen-lockfile
           node scripts/release.mjs check
+          bun test scripts/js/workspace.test.ts
+          node specs/visualization/v1/verify.mjs
           bun scripts/js/workspace.mjs check "$BASE"
   phoenix:
     needs: impact

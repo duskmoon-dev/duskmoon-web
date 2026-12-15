@@ -85,6 +85,12 @@ invalidate all consumers. Changes to Core CSS, the Data Grid engine, or
 `specs/data-grid/` select the Yew checks. Changes confined to Phoenix skip the
 Rust job. Phoenix uses the published precompiled Bundler toolchain for verification.
 
+Shared order samples select the React and Elements docs, Elements playground and
+Yew demo. Visualization fixtures select the engine and its consumers. Changes to
+validation fixtures select the associated package or framework checks. Run
+`bun test scripts/js/workspace.test.ts` to verify these mappings. A public JS
+package with source tests must define a `test` script.
+
 The imported development guides include package-specific conventions.
 [Core and CSS Art](reference/css/development.md), [Elements](reference/elements/development.md),
 [React](reference/react/README.md).

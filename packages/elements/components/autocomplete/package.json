@@ -28,6 +28,7 @@
     "build:cjs": "bun build ./src/index.ts ./src/register.ts --outdir ./dist/cjs --format cjs --target browser --external @duskmoon-dev/el-base --external @duskmoon-dev/core",
     "build:types": "tsc --emitDeclarationOnly",
     "clean": "rm -rf dist",
+    "test": "bun test",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
