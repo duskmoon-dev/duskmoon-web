@@ -10,6 +10,18 @@ The unified Web release series starts at `2.0.0` with `2.0.0-rc.0` as its first 
 2. Run `bun install` to update the root lock and `node scripts/release.mjs check`. The checker rejects an omitted public workspace or any same-group dependency that resolves to another version.
 3. Record breaking changes, fixes and additions by package. The rest of the packages are version-alignment-only releases.
 
+## 2.6.3
+
+- `@duskmoon-dev/components` lets bundlers remove unused components from
+  root imports while preserving shared context, theme globals, message
+  defaults and the stylesheet import.
+- Elements docs load the components used by each page and load Mermaid
+  with Markdown demos. The docs also remove duplicate inline registrations
+  that caused syntax errors in the browser.
+- Web CI and release verification check the JavaScript sizes of React
+  consumers and the Elements Button page. The remaining public packages
+  align at 2.6.3.
+
 ## 2.6.2
 
 - `@duskmoon-dev/components` shares React context across root and subpath
