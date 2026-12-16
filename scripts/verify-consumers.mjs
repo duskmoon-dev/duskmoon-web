@@ -16,6 +16,7 @@ assert(mode === undefined || modes.includes(mode), "Unknown consumer mode");
 const artifactDir = resolve(output);
 const { artifacts, version } = JSON.parse(readFileSync(join(artifactDir, "release.json"), "utf8"));
 const npm = new Map(artifacts.filter(({ registry }) => registry === "npm").map((entry) => [entry.name, entry]));
+const icons = "@duskmoon-dev/icons";
 const hex = artifacts.find(({ registry }) => registry === "hex");
 const tmp = mkdtempSync(join(tmpdir(), "duskmoon-web-consumers-"));
 const env = { ...process.env, MIX_ENV: "prod", DUSKMOON_NATIVE_MODE: "precompiled" };
@@ -53,7 +54,8 @@ async function verifyCodeEngine() {
   const adapter = "@duskmoon-dev/el-code-engine";
   const base = "@duskmoon-dev/el-base";
   const core = "@duskmoon-dev/core";
-  for (const name of [engine, adapter, base, core]) assert.equal(npm.get(name)?.version, version, name);
+  const adapterPackages = [engine, adapter, base, core, icons];
+  for (const name of adapterPackages) assert.equal(npm.get(name)?.version, version, name);
   const standalone = install("code-engine-consumer", [engine], {
     typescript: rootPackage.devDependencies.typescript,
   });
@@ -69,19 +71,21 @@ async function verifyCodeEngine() {
   writeFileSync(join(standalone, "code-engine-expected-exports.json"), JSON.stringify({ exports, legacyModules }));
   run("node", ["code-engine-exports.mjs", version], standalone);
 
-  const withAdapter = install("code-engine-adapter-consumer", [engine, adapter, base, core]);
+  const withAdapter = install("code-engine-adapter-consumer", adapterPackages);
   const locked = JSON.parse(readFileSync(join(withAdapter, "package-lock.json"), "utf8")).packages;
   assert.deepEqual(Object.keys(locked).filter((path) => path.endsWith(`node_modules/${engine}`)),
     [`node_modules/${engine}`]);
-  for (const name of [engine, adapter, base, core]) {
+  for (const name of adapterPackages) {
     const entry = locked[`node_modules/${name}`];
     assert.equal(entry.version, version);
     assert(entry.resolved.startsWith("file:"));
     assert.equal(resolve(withAdapter, entry.resolved.slice(5)), join(artifactDir, npm.get(name).file));
   }
   assert.equal(locked[`node_modules/${adapter}`].dependencies[engine], version);
+  assert.equal(locked[`node_modules/${adapter}`].dependencies[icons], version);
+  assert.equal(locked[`node_modules/${core}`].dependencies[icons], version);
   assert.deepEqual(installedPaths(withAdapter).filter(Boolean).sort(),
-    [engine, adapter, base, core, "tailwindcss"].map((name) => `node_modules/${name}`).sort());
+    [...adapterPackages, "tailwindcss"].map((name) => `node_modules/${name}`).sort());
   if (mode !== "--no-browser") {
     const { verifyCodeEngineBrowser } = await import("../validation/code-engine-browser/index.mjs");
     const { chromium } = await import("@playwright/test");
@@ -91,7 +95,7 @@ async function verifyCodeEngine() {
 
 function verifyYew() {
   const { dependencies, devDependencies } = JSON.parse(readFileSync(join(root, "yew/example/package.json"), "utf8"));
-  const dir = install("yew-consumer", ["@duskmoon-dev/core", "@duskmoon-dev/css-art"], {
+  const dir = install("yew-consumer", ["@duskmoon-dev/core", icons, "@duskmoon-dev/css-art"], {
     tailwindcss: dependencies.tailwindcss,
     "@tailwindcss/cli": devDependencies["@tailwindcss/cli"],
   });
@@ -140,7 +144,7 @@ code-engine = { path = "${engine}" }
 
 function verifyReact() {
   const dir = install("react-consumer", [
-    "@duskmoon-dev/core", "@duskmoon-dev/css-art", "@duskmoon-dev/data-grid-core",
+    "@duskmoon-dev/core", icons, "@duskmoon-dev/css-art", "@duskmoon-dev/data-grid-core",
     "@duskmoon-dev/components", "@duskmoon-dev/art-components",
   ], Object.fromEntries(["react", "react-dom", "typescript", "@types/react", "@types/react-dom"].map(
     (pkg) => [pkg, rootPackage.devDependencies[pkg]],
@@ -333,7 +337,7 @@ window.unmountCharts = () => root.unmount();
 }
 
 async function verifyNative() {
-  const dir = install("phoenix-native", ["@duskmoon-dev/core", "duskmoon_phoenix"], {
+  const dir = install("phoenix-native", ["@duskmoon-dev/core", icons, "duskmoon_phoenix"], {
     phoenix: storybook.dependencies.phoenix,
     phoenix_live_view: storybook.dependencies.phoenix_live_view,
     tailwindcss: storybook.dependencies.tailwindcss,
@@ -445,6 +449,7 @@ try {
       "scripts/js/check-composer-package.ts",
       "--artifact", join(artifactDir, npm.get("@duskmoon-dev/components").file),
       "--core", join(artifactDir, npm.get("@duskmoon-dev/core").file),
+      "--icons", join(artifactDir, npm.get(icons).file),
       "--data-grid-core", join(artifactDir, npm.get("@duskmoon-dev/data-grid-core").file),
       "--phoenix", join(artifactDir, npm.get("duskmoon_phoenix").file),
     ], root);
