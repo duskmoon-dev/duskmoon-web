@@ -565,7 +565,7 @@ describe('ElDmMarkdownInput', () => {
 
   // ── Dark mode ─────────────────────────────────────────────────────
 
-  describe('dark mode', () => {
+  describe('syntax palette', () => {
     test('applies Prism dark theme when dark attribute is set', () => {
       const darkEl = createElement({ dark: '' });
       return Promise.resolve().then(() => {
@@ -575,9 +575,36 @@ describe('ElDmMarkdownInput', () => {
       });
     });
 
-    test('applies Prism light theme when dark is not set', () => {
+    test('uses the light palette without a host color scheme', () => {
       const prismStyle = el.shadowRoot!.getElementById('prism-theme') as HTMLStyleElement;
       expect(prismStyle?.textContent).toContain('prism-coy');
+      cleanup(el);
+    });
+
+    test('resolves the Phoenix palettes and gives the dark attribute precedence', () => {
+      const style = el.shadowRoot.getElementById('prism-theme')!;
+      el.theme = 'atom-one-dark';
+      expect(style.textContent).toContain('prism-tomorrow');
+      el.theme = 'atom-one-light';
+      expect(style.textContent).toContain('prism-coy');
+      el.dark = true;
+      el.theme = 'github';
+      expect(style.textContent).toContain('prism-tomorrow');
+      el.dark = false;
+      expect(style.textContent).toContain('prism-coy');
+      cleanup(el);
+    });
+
+    test('resolves the current scheme on reconnect and when returning to automatic mode', () => {
+      const style = el.shadowRoot.getElementById('prism-theme')!;
+      el.remove();
+      el.style.setProperty('color-scheme', 'dark');
+      document.body.appendChild(el);
+      expect(style.textContent).toContain('prism-tomorrow');
+      el.theme = 'github';
+      expect(style.textContent).toContain('prism-coy');
+      el.removeAttribute('theme');
+      expect(style.textContent).toContain('prism-tomorrow');
       cleanup(el);
     });
   });

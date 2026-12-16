@@ -245,7 +245,8 @@ The Markdown Input component offers:
 | `readonly` | `boolean` | `false` | Makes the editor read-only (value still submitted with forms) |
 | `upload-url` | `string` | `undefined` | POST endpoint for file uploads |
 | `max-words` | `number` | `undefined` | Optional soft word count cap |
-| `dark` | `boolean` | `false` | Use dark theme variant |
+| `theme` | `string` | `'auto'` | Syntax palette for Write and Preview |
+| `dark` | `boolean` | `false` | Force dark editor colors and syntax, overriding `theme` |
 | `live-preview` | `boolean` | `false` | Auto-update preview while typing |
 | `debounce` | `number` | `300` | Debounce ms for live preview |
 | `katex-css-url` | `string` | CDN URL | Override KaTeX stylesheet location |
@@ -597,6 +598,7 @@ el-dm-markdown-input[dark] {
 | `--md-text` | `#1f2328` | `#c9d1d9` | Primary text color |
 | `--md-text-muted` | `#656d76` | `#8b949e` | Muted text color |
 | `--md-accent` | `#0969da` | `#58a6ff` | Active tab color |
+| `--md-link` | `var(--color-info, #0969da)` | `var(--md-accent)` | Link text and destinations in Write |
 | `--md-radius` | `6px` | `6px` | Border radius |
 | `--md-editor-min-height` | `12rem` | `12rem` | Minimum editor height, including toolbar and status bar |
 | `--md-editor-max-height` | `24rem` | `24rem` | Maximum editor height when `auto-grow` is enabled |
@@ -604,21 +606,17 @@ el-dm-markdown-input[dark] {
 
 ## Dark Mode
 
-Enable dark mode by adding the `dark` attribute:
+By default, the syntax palette follows the inherited color scheme. Switching
+an ancestor's `data-theme` between Moonlight and Sunshine updates the editor
+and preserves the current selection.
 
 ```html
-<el-dm-markdown-input dark></el-dm-markdown-input>
+<el-dm-markdown-input theme="auto"></el-dm-markdown-input>
 ```
 
-Or use the `[dark]` CSS selector:
-
-```css
-el-dm-markdown-input[dark] {
-  /* Dark mode overrides */
-}
-```
-
-The component uses DuskMoon Moonlight theme colors by default in dark mode.
+For a fixed syntax palette, `atom-one-dark` selects dark and `github` or
+`atom-one-light` selects light. Add the `dark` attribute to force both the
+dark editor surface and the dark syntax palette.
 
 ## Editor Height and Auto-Growth
 

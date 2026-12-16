@@ -42,6 +42,12 @@ defmodule DuskmoonPhoenix.Component.DataEntry.MarkdownInput do
   `--md-editor-min-height` and `--md-editor-max-height` control its bounds
   (defaults: 12rem and 24rem). Use `resize="none"` to disable manual resizing.
 
+  The Write and Preview syntax palettes follow the inherited color scheme when
+  `theme` is omitted or set to `"auto"`, including Moonlight and Sunshine theme
+  changes. `"atom-one-dark"` selects the dark palette. `"github"` and
+  `"atom-one-light"` select the light palette. The element's explicit `dark`
+  attribute can be passed through `rest={%{dark: true}}` and takes precedence.
+
   ## Examples
 
       <.dm_markdown_input name="body" value={@body} />
@@ -77,7 +83,8 @@ defmodule DuskmoonPhoenix.Component.DataEntry.MarkdownInput do
   attr(:theme, :string,
     default: nil,
     values: [nil, "github", "atom-one-dark", "atom-one-light", "auto"],
-    doc: "code syntax highlighting theme for the preview pane"
+    doc:
+      "syntax palette for Write and Preview (auto or omitted follows the inherited color scheme)"
   )
 
   attr(:no_mermaid, :boolean,

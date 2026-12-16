@@ -19,6 +19,7 @@ export const elementStyles = css`
     --md-text: var(--color-on-surface, #1f2328);
     --md-text-muted: var(--color-on-surface-variant, #656d76);
     --md-accent: var(--color-primary, #0969da);
+    --md-link: var(--color-info, #0969da);
     --md-radius: 6px;
     --md-upload-bar: var(--color-primary, #0969da);
     --md-color-warning: var(--color-warning, #d97706);
@@ -43,6 +44,7 @@ export const elementStyles = css`
     --md-text: #e6edf3;
     --md-text-muted: #8b949e;
     --md-accent: #58a6ff;
+    --md-link: var(--md-accent);
     --md-upload-bar: #58a6ff;
     --md-color-warning: #f59e0b;
     --md-color-error: #fca5a5;
@@ -159,6 +161,12 @@ export const elementStyles = css`
     word-wrap: break-word;
     overflow-wrap: break-word;
     color: var(--md-text);
+  }
+
+  /* Prism wraps the destination in a second URL token. Coy paints both layers. */
+  .render-layer .token.url {
+    background: transparent;
+    color: var(--md-link);
   }
 
   :host([auto-grow]) .render-layer,

@@ -41,6 +41,9 @@ test("validation changes select the associated framework checks", () => {
   expect(react.js).toContain("@duskmoon-dev/react-docs");
   expect(affected(["validation/data-grid-elements/fixture.ts"]).js).toContain("@duskmoon-dev/el-pro-data-grid");
   expect(affected(["validation/elements-docs.mjs"]).js).toEqual(["@duskmoon-dev/elements-docs"]);
+  const markdown = affected(["validation/markdown-input-browser.mjs"]);
+  expect(markdown.js).toContain("@duskmoon-dev/el-markdown-input");
+  expect(markdown.js).toContain("@duskmoon-dev/elements-docs");
   expect(affected(["validation/react-bundles.mjs"]).js).toContain("@duskmoon-dev/components");
   expect(affected(["validation/data-grid-phoenix/storybook.mjs"]).phoenix).toBe(true);
   expect(affected(["validation/data-grid-yew/demo.mjs"]).yew).toBe(true);

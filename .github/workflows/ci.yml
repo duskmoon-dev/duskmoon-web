@@ -93,11 +93,13 @@ jobs:
       - uses: browser-actions/setup-chrome@v2
         if: needs.impact.outputs.elements_docs == 'true'
         id: chrome
-      - name: Check Elements docs JavaScript budget
+      - name: Check Elements docs JavaScript budget and Markdown Input themes
         if: needs.impact.outputs.elements_docs == 'true'
         env:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
-        run: bun run verify:elements-docs
+        run: |
+          bun run verify:elements-docs
+          node validation/markdown-input-browser.mjs
   phoenix:
     needs: impact
     if: needs.impact.outputs.phoenix == 'true'

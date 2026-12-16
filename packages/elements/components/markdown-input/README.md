@@ -61,7 +61,13 @@ The default math stylesheet also uses jsDelivr and matches KaTeX 0.18.2;
 | `disabled`   | boolean | `false`         | Disables editing                              |
 | `upload-url` | string  | —               | POST endpoint returning `{ url: string }`     |
 | `max-words`  | number  | —               | Soft word cap in status bar                   |
-| `dark`       | boolean | `false`         | Dark Prism theme + dark CSS variable defaults |
+| `theme`      | string  | `"auto"`        | Write and Preview syntax palette. Follows the inherited color scheme by default. |
+| `dark`       | boolean | `false`         | Force dark editor colors and syntax, overriding `theme`. |
+
+With Moonlight and Sunshine styles loaded, changing an ancestor's `data-theme`
+updates the editor automatically. For a fixed syntax palette, use
+`theme="atom-one-dark"` for dark or `theme="github"` or `theme="atom-one-light"`
+for light. These names match the Phoenix wrapper.
 
 ## Public API
 

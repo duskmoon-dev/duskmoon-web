@@ -152,23 +152,17 @@ export async function renderMarkdown(source: string): Promise<string> {
 let mermaidIdCounter = 0;
 
 /**
- * Detect the current theme by checking `data-theme` on `<html>`.
- */
-function getCurrentTheme(): string {
-  if (typeof document === 'undefined') return 'default';
-  return document.documentElement.getAttribute('data-theme') ?? 'default';
-}
-
-/**
  * Post-render step: find all `pre > code.language-mermaid` blocks in the container,
  * lazy-load mermaid, and replace each `<pre>` with the rendered SVG.
  *
  * @param container  The preview container element (inside shadow DOM)
  * @param mermaidSrc Optional override URL for the mermaid ESM bundle
+ * @param dark Use the editor's resolved syntax palette for diagrams
  */
 export async function renderMermaidBlocks(
   container: HTMLElement,
   mermaidSrc?: string,
+  dark = false,
 ): Promise<void> {
   const blocks = container.querySelectorAll('pre > code.language-mermaid');
   if (blocks.length === 0) return;
@@ -203,7 +197,7 @@ export async function renderMermaidBlocks(
 
   mermaid.initialize({
     startOnLoad: false,
-    theme: getCurrentTheme() === 'moonlight' ? 'dark' : 'default',
+    theme: dark ? 'dark' : 'default',
     fontFamily: 'inherit',
   });
 

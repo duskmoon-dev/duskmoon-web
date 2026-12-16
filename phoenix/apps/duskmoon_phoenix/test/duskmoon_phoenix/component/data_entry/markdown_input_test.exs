@@ -55,10 +55,34 @@ defmodule DuskmoonPhoenix.Component.DataEntry.MarkdownInputTest do
     end
   end
 
-  test "does not render theme when nil" do
+  test "omits theme and dark by default so the element inherits the color scheme" do
     result = render_component(&dm_markdown_input/1, %{})
+    editor = result |> LazyHTML.from_fragment() |> LazyHTML.query("el-dm-markdown-input")
 
-    refute result =~ ~s[theme="]
+    assert [] = LazyHTML.attribute(editor, "theme")
+    assert [] = LazyHTML.attribute(editor, "dark")
+  end
+
+  test "preserves explicit dark override and form values with automatic theme" do
+    value = "[Guide](/notes/example.md) · [Index](/index.md)"
+    field = Phoenix.Component.to_form(%{"body" => value}, as: "post")[:body]
+
+    result =
+      render_component(&dm_markdown_input/1, %{
+        field: field,
+        theme: "auto",
+        rest: %{dark: true}
+      })
+
+    editor =
+      result
+      |> LazyHTML.from_fragment()
+      |> LazyHTML.query("el-dm-markdown-input[theme='auto'][dark]")
+
+    assert [_] = Enum.to_list(editor)
+    assert ["post_body"] = LazyHTML.attribute(editor, "id")
+    assert ["post[body]"] = LazyHTML.attribute(editor, "name")
+    assert [^value] = LazyHTML.attribute(editor, "value")
   end
 
   test "renders disabled attribute" do

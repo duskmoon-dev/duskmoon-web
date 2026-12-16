@@ -18,7 +18,8 @@
  * @attr {boolean} readonly     Makes the editor read-only (value still submitted)
  * @attr {string}  upload-url   POST endpoint for file uploads
  * @attr {number}  max-words    Soft word cap shown in status bar
- * @attr {boolean} dark         Activates dark Prism theme + dark CSS variable defaults
+ * @attr {string}  theme        Syntax palette: auto (default), github, atom-one-light, atom-one-dark
+ * @attr {boolean} dark         Forces dark Prism and editor colors, overriding theme
  * @attr {boolean} no-preview   Hides the preview tab and toolbar; write-only mode
  * @attr {boolean} auto-grow    Grows the write area with content up to --md-editor-max-height
  *
@@ -61,6 +62,15 @@ function formatFileSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+// A nested theme can override the page, including across a shadow boundary.
+// Observe only the editor and its ancestors, never the entire document subtree.
+function observeTheme(observer: MutationObserver, node: Element | null): void {
+  while (node) {
+    observer.observe(node, { attributeFilter: ['data-theme', 'class', 'style'] });
+    node = node.parentElement ?? (node.getRootNode() as ShadowRoot).host;
+  }
+}
+
 export class ElDmMarkdownInput extends BaseElement {
   static formAssociated = true as const;
 
@@ -73,6 +83,7 @@ export class ElDmMarkdownInput extends BaseElement {
     required: { type: Boolean, reflect: true },
     uploadUrl: { type: String, reflect: true, attribute: 'upload-url' },
     maxWords: { type: Number, reflect: true, attribute: 'max-words' },
+    theme: { type: String, reflect: true, default: 'auto' },
     dark: { type: Boolean, reflect: true },
     livePreview: { type: Boolean, reflect: true, attribute: 'live-preview' },
     debounce: { type: Number, reflect: true, default: 300 },
@@ -95,6 +106,7 @@ export class ElDmMarkdownInput extends BaseElement {
   declare required: boolean;
   declare uploadUrl: string | undefined;
   declare maxWords: number | undefined;
+  declare theme: 'auto' | 'github' | 'atom-one-light' | 'atom-one-dark';
   declare dark: boolean;
   declare livePreview: boolean;
   declare debounce: number;
@@ -137,7 +149,8 @@ export class ElDmMarkdownInput extends BaseElement {
   #acGeneration = 0;
 
   // ── Render pipeline (lazy-loaded) ───────────────────────────────────
-  #prevDark = false;
+  #darkPalette?: boolean;
+  #themeObserver = new MutationObserver(() => this.#syncTheme());
   #renderFn: typeof RenderFn | null = null;
   #mermaidFn: typeof MermaidFn | null = null;
   #livePreviewTimer: ReturnType<typeof setTimeout> | null = null;
@@ -191,9 +204,12 @@ export class ElDmMarkdownInput extends BaseElement {
 
   connectedCallback(): void {
     super.connectedCallback(); // triggers initial update() → render()
+    observeTheme(this.#themeObserver, this);
+    this.#syncTheme();
   }
 
   disconnectedCallback(): void {
+    this.#themeObserver.disconnect();
     this.#renderAbortController?.abort();
     if (this.#livePreviewTimer !== null) clearTimeout(this.#livePreviewTimer);
     super.disconnectedCallback();
@@ -202,9 +218,9 @@ export class ElDmMarkdownInput extends BaseElement {
   attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null): void {
     super.attributeChangedCallback(name, oldValue, newValue);
 
-    if (name === 'id' && oldValue !== newValue && this.isConnected) {
-      this.#syncEditorIdentity();
-    }
+    if (oldValue === newValue || !this.isConnected || !this.#initialized) return;
+    if (name === 'id') this.#syncEditorIdentity();
+    if (name === 'theme' || name === 'dark') this.#syncTheme();
   }
 
   // ════════════════════════════════════════════════════════════════════
@@ -267,21 +283,6 @@ export class ElDmMarkdownInput extends BaseElement {
       // Re-render preview if the value changed while the preview tab is active
       if (this.#activeTab === 'preview' && this.#previewBody) {
         this.#renderPreview(propVal);
-      }
-    }
-
-    // Update Prism theme when dark attribute changes
-    const dark = !!(this as unknown as { dark: boolean }).dark;
-    applyPrismTheme(this.shadowRoot, dark);
-
-    // Re-render preview if dark attribute changed while preview tab is active
-    // (mermaid diagrams use theme-dependent SVGs, code blocks need matching Prism theme)
-    // Force=true bypasses the source cache so theme-sensitive renders always refresh.
-    if (dark !== this.#prevDark) {
-      this.#prevDark = dark;
-      if (this.#activeTab === 'preview' && this.#previewBody) {
-        this.#lastRenderedSource = null; // invalidate cache on theme change
-        this.#renderPreview(ta.value);
       }
     }
 
@@ -588,9 +589,23 @@ export class ElDmMarkdownInput extends BaseElement {
   // Highlight (Write tab render layer)
   // ════════════════════════════════════════════════════════════════════
 
-  #initHighlight(): void {
-    const dark = !!(this as unknown as { dark: boolean }).dark;
+  #syncTheme(): void {
+    const dark =
+      this.dark ||
+      this.theme === 'atom-one-dark' ||
+      (this.theme !== 'github' &&
+        this.theme !== 'atom-one-light' &&
+        getComputedStyle(this).getPropertyValue('color-scheme') === 'dark');
+    if (dark === this.#darkPalette) return;
+    this.#darkPalette = dark;
     applyPrismTheme(this.shadowRoot, dark);
+
+    // Mermaid embeds its palette in the SVG. Keep the textarea and its selection intact.
+    this.#lastRenderedSource = null;
+    if (this.#activeTab === 'preview') this.#renderPreview(this.getValue());
+  }
+
+  #initHighlight(): void {
     ensurePrism().then(() => {
       // Highlight immediately once Prism is ready
       if (this.#textarea && this.#renderLayer) {
@@ -723,7 +738,7 @@ export class ElDmMarkdownInput extends BaseElement {
 
       // Mermaid post-render step
       const mermaidSrc = (this as unknown as { mermaidSrc: string | undefined }).mermaidSrc;
-      await renderMermaidBlocks(preview, mermaidSrc);
+      await renderMermaidBlocks(preview, mermaidSrc, this.#darkPalette);
       if (controller.signal.aborted) {
         preview.removeAttribute('aria-busy');
         return;
