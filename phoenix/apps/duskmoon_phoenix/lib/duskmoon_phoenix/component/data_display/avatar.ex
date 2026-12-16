@@ -179,7 +179,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Avatar do
 
   defp render_initials(assigns) do
     ~H"""
-    <.dm_icon name="ui:user" class="w-1/2 h-1/2 opacity-50" />
+    <.dm_icon name="ui:user" label={@default_icon_label} class="w-1/2 h-1/2 opacity-50" />
     """
   end
 

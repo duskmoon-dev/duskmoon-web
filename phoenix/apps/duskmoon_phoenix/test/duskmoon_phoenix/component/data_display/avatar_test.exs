@@ -174,7 +174,8 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.AvatarTest do
     test "renders default user icon svg when no name or src" do
       result = render_component(&dm_avatar/1, %{})
       assert result =~ "<svg"
-      assert result =~ ~s[viewBox="0 0 20 20"]
+      assert result =~ ~s[data-icon="ui:user"]
+      assert result =~ ~s[viewBox="0 0 24 24"]
     end
 
     test "renders default svg icon with role img and aria-label" do
