@@ -26,9 +26,19 @@ export const roles: Readonly<Record<string, IconReference>> = {
     "target": "ui:trash",
     "variant": "outline"
   },
+  "action.disable": {
+    "direction": "none",
+    "target": "ui:disable",
+    "variant": "outline"
+  },
   "action.edit": {
     "direction": "none",
     "target": "ui:edit",
+    "variant": "outline"
+  },
+  "action.enable": {
+    "direction": "none",
+    "target": "ui:enable",
     "variant": "outline"
   },
   "action.paste": {

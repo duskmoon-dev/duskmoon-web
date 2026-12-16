@@ -74,9 +74,11 @@ pub mod ui {
   pub mod dashboard;
   pub mod database;
   pub mod devices;
+  pub mod disable;
   pub mod download;
   pub mod drag_handle;
   pub mod edit;
+  pub mod enable;
   pub mod error_circle;
   pub mod expand;
   pub mod external_link;

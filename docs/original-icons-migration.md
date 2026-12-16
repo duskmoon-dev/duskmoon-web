@@ -19,7 +19,7 @@ bun run generate:icons --source ../design --commit "$sha" --check
 
 For a new revision, prepare a clean design checkout at the intended commit and install its locked dependencies. Use `bun run generate:icons --source ../design --commit "$(git -C ../design rev-parse HEAD)"` to regenerate the package and update the lock. For local edits use `--development` in place of `--commit <sha>`. The lock then records `sourceCommit: null` and the release check rejects the preview.
 
-`icons.lock.json` records the exact Git revision, normalized source and content hashes, 265 definitions and SHA-256 hashes for all 543 local output files. Each update stages every file, removes obsolete managed outputs and restores the previous files if replacement fails. The CI icon job regenerates against the pinned source checkout in check mode. `node scripts/icons/verify.mjs` separately checks local files offline and `--release` enforces the commit pin. Neither operation publishes the package.
+`icons.lock.json` records the exact Git revision, normalized source and content hashes, the definition count and a SHA-256 hash for each managed output file. Each update stages every file, removes obsolete managed outputs and restores the previous files if replacement fails. The CI icon job regenerates against the pinned source checkout in check mode. `node scripts/icons/verify.mjs` separately checks local files offline and `--release` enforces the commit pin. Neither operation publishes the package.
 
 Ordinary builds and consumers use the checked-in package sources. They require no design checkout, YAML parsing or artwork downloads.
 

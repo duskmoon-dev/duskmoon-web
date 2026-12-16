@@ -97,174 +97,176 @@ import icon93 from "./ui/cut.js";
 import icon94 from "./ui/dashboard.js";
 import icon95 from "./ui/database.js";
 import icon96 from "./ui/devices.js";
-import icon97 from "./ui/download.js";
-import icon98 from "./ui/drag-handle.js";
-import icon99 from "./ui/edit.js";
-import icon100 from "./ui/error-circle.js";
-import icon101 from "./ui/expand.js";
-import icon102 from "./ui/external-link.js";
-import icon103 from "./ui/eye.js";
-import icon104 from "./ui/eye-off.js";
-import icon105 from "./ui/file.js";
-import icon106 from "./ui/file-audio.js";
-import icon107 from "./ui/file-code.js";
-import icon108 from "./ui/file-diff.js";
-import icon109 from "./ui/file-download.js";
-import icon110 from "./ui/file-image.js";
-import icon111 from "./ui/file-pdf.js";
-import icon112 from "./ui/file-signature.js";
-import icon113 from "./ui/file-text.js";
-import icon114 from "./ui/file-tree.js";
-import icon115 from "./ui/file-upload.js";
-import icon116 from "./ui/file-video.js";
-import icon117 from "./ui/filter.js";
-import icon118 from "./ui/filter-off.js";
-import icon119 from "./ui/fingerprint.js";
-import icon120 from "./ui/folder.js";
-import icon121 from "./ui/folder-add.js";
-import icon122 from "./ui/folder-lock.js";
-import icon123 from "./ui/folder-open.js";
-import icon124 from "./ui/fullscreen.js";
-import icon125 from "./ui/fullscreen-exit.js";
-import icon126 from "./ui/function.js";
-import icon127 from "./ui/gauge.js";
-import icon128 from "./ui/git-branch.js";
-import icon129 from "./ui/git-commit.js";
-import icon130 from "./ui/git-merge.js";
-import icon131 from "./ui/globe.js";
-import icon132 from "./ui/grid.js";
-import icon133 from "./ui/hard-drive.js";
-import icon134 from "./ui/heading.js";
-import icon135 from "./ui/headphones.js";
-import icon136 from "./ui/heart.js";
-import icon137 from "./ui/help-circle.js";
-import icon138 from "./ui/history.js";
-import icon139 from "./ui/home.js";
-import icon140 from "./ui/hook.js";
-import icon141 from "./ui/hub.js";
-import icon142 from "./ui/image.js";
-import icon143 from "./ui/image-error.js";
-import icon144 from "./ui/image-off.js";
-import icon145 from "./ui/inbox.js";
-import icon146 from "./ui/info-circle.js";
-import icon147 from "./ui/italic.js";
-import icon148 from "./ui/key.js";
-import icon149 from "./ui/keyboard.js";
-import icon150 from "./ui/keyboard-hide.js";
-import icon151 from "./ui/keyring.js";
-import icon152 from "./ui/language.js";
-import icon153 from "./ui/laptop.js";
-import icon154 from "./ui/layers.js";
-import icon155 from "./ui/link.js";
-import icon156 from "./ui/link-off.js";
-import icon157 from "./ui/list.js";
-import icon158 from "./ui/list-check.js";
-import icon159 from "./ui/list-ordered.js";
-import icon160 from "./ui/loading.js";
-import icon161 from "./ui/lock.js";
-import icon162 from "./ui/logs.js";
-import icon163 from "./ui/map-pin.js";
-import icon164 from "./ui/maximize.js";
-import icon165 from "./ui/memory.js";
-import icon166 from "./ui/menu.js";
-import icon167 from "./ui/microphone.js";
-import icon168 from "./ui/microphone-off.js";
-import icon169 from "./ui/minimize.js";
-import icon170 from "./ui/minus.js";
-import icon171 from "./ui/minus-circle.js";
-import icon172 from "./ui/monitor.js";
-import icon173 from "./ui/moon.js";
-import icon174 from "./ui/more-horizontal.js";
-import icon175 from "./ui/more-vertical.js";
-import icon176 from "./ui/network.js";
-import icon177 from "./ui/package.js";
-import icon178 from "./ui/page-first.js";
-import icon179 from "./ui/page-jump.js";
-import icon180 from "./ui/page-last.js";
-import icon181 from "./ui/palette.js";
-import icon182 from "./ui/paste.js";
-import icon183 from "./ui/pause.js";
-import icon184 from "./ui/pin.js";
-import icon185 from "./ui/pin-off.js";
-import icon186 from "./ui/play.js";
-import icon187 from "./ui/plug.js";
-import icon188 from "./ui/plug-off.js";
-import icon189 from "./ui/plus-circle.js";
-import icon190 from "./ui/power.js";
-import icon191 from "./ui/puzzle.js";
-import icon192 from "./ui/quote.js";
-import icon193 from "./ui/radio-checked.js";
-import icon194 from "./ui/radio-unchecked.js";
-import icon195 from "./ui/redo.js";
-import icon196 from "./ui/refresh.js";
-import icon197 from "./ui/regex.js";
-import icon198 from "./ui/replace.js";
-import icon199 from "./ui/route.js";
-import icon200 from "./ui/save.js";
-import icon201 from "./ui/save-check.js";
-import icon202 from "./ui/search.js";
-import icon203 from "./ui/send.js";
-import icon204 from "./ui/server.js";
-import icon205 from "./ui/server-network.js";
-import icon206 from "./ui/settings.js";
-import icon207 from "./ui/share.js";
-import icon208 from "./ui/shield.js";
-import icon209 from "./ui/shield-check.js";
-import icon210 from "./ui/shield-key.js";
-import icon211 from "./ui/shield-lock.js";
-import icon212 from "./ui/sidebar-left.js";
-import icon213 from "./ui/sidebar-right.js";
-import icon214 from "./ui/sign-in.js";
-import icon215 from "./ui/sign-out.js";
-import icon216 from "./ui/sliders.js";
-import icon217 from "./ui/smartphone.js";
-import icon218 from "./ui/sort.js";
-import icon219 from "./ui/sort-ascending.js";
-import icon220 from "./ui/sort-descending.js";
-import icon221 from "./ui/sparkles.js";
-import icon222 from "./ui/sparkles-off.js";
-import icon223 from "./ui/split-view.js";
-import icon224 from "./ui/star.js";
-import icon225 from "./ui/steer.js";
-import icon226 from "./ui/stop.js";
-import icon227 from "./ui/stop-circle.js";
-import icon228 from "./ui/strikethrough.js";
-import icon229 from "./ui/sun.js";
-import icon230 from "./ui/sync.js";
-import icon231 from "./ui/table.js";
-import icon232 from "./ui/tablet.js";
-import icon233 from "./ui/tag.js";
-import icon234 from "./ui/tags.js";
-import icon235 from "./ui/terminal.js";
-import icon236 from "./ui/text.js";
-import icon237 from "./ui/text-wrap.js";
-import icon238 from "./ui/theme-auto.js";
-import icon239 from "./ui/thumb-down.js";
-import icon240 from "./ui/thumb-up.js";
-import icon241 from "./ui/timeline.js";
-import icon242 from "./ui/timer.js";
-import icon243 from "./ui/tool.js";
-import icon244 from "./ui/trash.js";
-import icon245 from "./ui/underline.js";
-import icon246 from "./ui/undo.js";
-import icon247 from "./ui/unlock.js";
-import icon248 from "./ui/upload.js";
-import icon249 from "./ui/user.js";
-import icon250 from "./ui/user-add.js";
-import icon251 from "./ui/user-settings.js";
-import icon252 from "./ui/user-voice.js";
-import icon253 from "./ui/users.js";
-import icon254 from "./ui/variable.js";
-import icon255 from "./ui/video.js";
-import icon256 from "./ui/volume.js";
-import icon257 from "./ui/volume-off.js";
-import icon258 from "./ui/warning-triangle.js";
-import icon259 from "./ui/wifi.js";
-import icon260 from "./ui/wifi-off.js";
-import icon261 from "./ui/workflow.js";
-import icon262 from "./ui/wrench.js";
-import icon263 from "./ui/zoom-in.js";
-import icon264 from "./ui/zoom-out.js";
+import icon97 from "./ui/disable.js";
+import icon98 from "./ui/download.js";
+import icon99 from "./ui/drag-handle.js";
+import icon100 from "./ui/edit.js";
+import icon101 from "./ui/enable.js";
+import icon102 from "./ui/error-circle.js";
+import icon103 from "./ui/expand.js";
+import icon104 from "./ui/external-link.js";
+import icon105 from "./ui/eye.js";
+import icon106 from "./ui/eye-off.js";
+import icon107 from "./ui/file.js";
+import icon108 from "./ui/file-audio.js";
+import icon109 from "./ui/file-code.js";
+import icon110 from "./ui/file-diff.js";
+import icon111 from "./ui/file-download.js";
+import icon112 from "./ui/file-image.js";
+import icon113 from "./ui/file-pdf.js";
+import icon114 from "./ui/file-signature.js";
+import icon115 from "./ui/file-text.js";
+import icon116 from "./ui/file-tree.js";
+import icon117 from "./ui/file-upload.js";
+import icon118 from "./ui/file-video.js";
+import icon119 from "./ui/filter.js";
+import icon120 from "./ui/filter-off.js";
+import icon121 from "./ui/fingerprint.js";
+import icon122 from "./ui/folder.js";
+import icon123 from "./ui/folder-add.js";
+import icon124 from "./ui/folder-lock.js";
+import icon125 from "./ui/folder-open.js";
+import icon126 from "./ui/fullscreen.js";
+import icon127 from "./ui/fullscreen-exit.js";
+import icon128 from "./ui/function.js";
+import icon129 from "./ui/gauge.js";
+import icon130 from "./ui/git-branch.js";
+import icon131 from "./ui/git-commit.js";
+import icon132 from "./ui/git-merge.js";
+import icon133 from "./ui/globe.js";
+import icon134 from "./ui/grid.js";
+import icon135 from "./ui/hard-drive.js";
+import icon136 from "./ui/heading.js";
+import icon137 from "./ui/headphones.js";
+import icon138 from "./ui/heart.js";
+import icon139 from "./ui/help-circle.js";
+import icon140 from "./ui/history.js";
+import icon141 from "./ui/home.js";
+import icon142 from "./ui/hook.js";
+import icon143 from "./ui/hub.js";
+import icon144 from "./ui/image.js";
+import icon145 from "./ui/image-error.js";
+import icon146 from "./ui/image-off.js";
+import icon147 from "./ui/inbox.js";
+import icon148 from "./ui/info-circle.js";
+import icon149 from "./ui/italic.js";
+import icon150 from "./ui/key.js";
+import icon151 from "./ui/keyboard.js";
+import icon152 from "./ui/keyboard-hide.js";
+import icon153 from "./ui/keyring.js";
+import icon154 from "./ui/language.js";
+import icon155 from "./ui/laptop.js";
+import icon156 from "./ui/layers.js";
+import icon157 from "./ui/link.js";
+import icon158 from "./ui/link-off.js";
+import icon159 from "./ui/list.js";
+import icon160 from "./ui/list-check.js";
+import icon161 from "./ui/list-ordered.js";
+import icon162 from "./ui/loading.js";
+import icon163 from "./ui/lock.js";
+import icon164 from "./ui/logs.js";
+import icon165 from "./ui/map-pin.js";
+import icon166 from "./ui/maximize.js";
+import icon167 from "./ui/memory.js";
+import icon168 from "./ui/menu.js";
+import icon169 from "./ui/microphone.js";
+import icon170 from "./ui/microphone-off.js";
+import icon171 from "./ui/minimize.js";
+import icon172 from "./ui/minus.js";
+import icon173 from "./ui/minus-circle.js";
+import icon174 from "./ui/monitor.js";
+import icon175 from "./ui/moon.js";
+import icon176 from "./ui/more-horizontal.js";
+import icon177 from "./ui/more-vertical.js";
+import icon178 from "./ui/network.js";
+import icon179 from "./ui/package.js";
+import icon180 from "./ui/page-first.js";
+import icon181 from "./ui/page-jump.js";
+import icon182 from "./ui/page-last.js";
+import icon183 from "./ui/palette.js";
+import icon184 from "./ui/paste.js";
+import icon185 from "./ui/pause.js";
+import icon186 from "./ui/pin.js";
+import icon187 from "./ui/pin-off.js";
+import icon188 from "./ui/play.js";
+import icon189 from "./ui/plug.js";
+import icon190 from "./ui/plug-off.js";
+import icon191 from "./ui/plus-circle.js";
+import icon192 from "./ui/power.js";
+import icon193 from "./ui/puzzle.js";
+import icon194 from "./ui/quote.js";
+import icon195 from "./ui/radio-checked.js";
+import icon196 from "./ui/radio-unchecked.js";
+import icon197 from "./ui/redo.js";
+import icon198 from "./ui/refresh.js";
+import icon199 from "./ui/regex.js";
+import icon200 from "./ui/replace.js";
+import icon201 from "./ui/route.js";
+import icon202 from "./ui/save.js";
+import icon203 from "./ui/save-check.js";
+import icon204 from "./ui/search.js";
+import icon205 from "./ui/send.js";
+import icon206 from "./ui/server.js";
+import icon207 from "./ui/server-network.js";
+import icon208 from "./ui/settings.js";
+import icon209 from "./ui/share.js";
+import icon210 from "./ui/shield.js";
+import icon211 from "./ui/shield-check.js";
+import icon212 from "./ui/shield-key.js";
+import icon213 from "./ui/shield-lock.js";
+import icon214 from "./ui/sidebar-left.js";
+import icon215 from "./ui/sidebar-right.js";
+import icon216 from "./ui/sign-in.js";
+import icon217 from "./ui/sign-out.js";
+import icon218 from "./ui/sliders.js";
+import icon219 from "./ui/smartphone.js";
+import icon220 from "./ui/sort.js";
+import icon221 from "./ui/sort-ascending.js";
+import icon222 from "./ui/sort-descending.js";
+import icon223 from "./ui/sparkles.js";
+import icon224 from "./ui/sparkles-off.js";
+import icon225 from "./ui/split-view.js";
+import icon226 from "./ui/star.js";
+import icon227 from "./ui/steer.js";
+import icon228 from "./ui/stop.js";
+import icon229 from "./ui/stop-circle.js";
+import icon230 from "./ui/strikethrough.js";
+import icon231 from "./ui/sun.js";
+import icon232 from "./ui/sync.js";
+import icon233 from "./ui/table.js";
+import icon234 from "./ui/tablet.js";
+import icon235 from "./ui/tag.js";
+import icon236 from "./ui/tags.js";
+import icon237 from "./ui/terminal.js";
+import icon238 from "./ui/text.js";
+import icon239 from "./ui/text-wrap.js";
+import icon240 from "./ui/theme-auto.js";
+import icon241 from "./ui/thumb-down.js";
+import icon242 from "./ui/thumb-up.js";
+import icon243 from "./ui/timeline.js";
+import icon244 from "./ui/timer.js";
+import icon245 from "./ui/tool.js";
+import icon246 from "./ui/trash.js";
+import icon247 from "./ui/underline.js";
+import icon248 from "./ui/undo.js";
+import icon249 from "./ui/unlock.js";
+import icon250 from "./ui/upload.js";
+import icon251 from "./ui/user.js";
+import icon252 from "./ui/user-add.js";
+import icon253 from "./ui/user-settings.js";
+import icon254 from "./ui/user-voice.js";
+import icon255 from "./ui/users.js";
+import icon256 from "./ui/variable.js";
+import icon257 from "./ui/video.js";
+import icon258 from "./ui/volume.js";
+import icon259 from "./ui/volume-off.js";
+import icon260 from "./ui/warning-triangle.js";
+import icon261 from "./ui/wifi.js";
+import icon262 from "./ui/wifi-off.js";
+import icon263 from "./ui/workflow.js";
+import icon264 from "./ui/wrench.js";
+import icon265 from "./ui/zoom-in.js";
+import icon266 from "./ui/zoom-out.js";
 export { aliases } from './aliases.js';
 export { roles } from './roles.js';
 export { resolveIconReference } from './resolve.js';
@@ -366,173 +368,175 @@ export const icons: Readonly<Record<string, IconDefinition>> = {
   "ui:dashboard": icon94,
   "ui:database": icon95,
   "ui:devices": icon96,
-  "ui:download": icon97,
-  "ui:drag-handle": icon98,
-  "ui:edit": icon99,
-  "ui:error-circle": icon100,
-  "ui:expand": icon101,
-  "ui:external-link": icon102,
-  "ui:eye": icon103,
-  "ui:eye-off": icon104,
-  "ui:file": icon105,
-  "ui:file-audio": icon106,
-  "ui:file-code": icon107,
-  "ui:file-diff": icon108,
-  "ui:file-download": icon109,
-  "ui:file-image": icon110,
-  "ui:file-pdf": icon111,
-  "ui:file-signature": icon112,
-  "ui:file-text": icon113,
-  "ui:file-tree": icon114,
-  "ui:file-upload": icon115,
-  "ui:file-video": icon116,
-  "ui:filter": icon117,
-  "ui:filter-off": icon118,
-  "ui:fingerprint": icon119,
-  "ui:folder": icon120,
-  "ui:folder-add": icon121,
-  "ui:folder-lock": icon122,
-  "ui:folder-open": icon123,
-  "ui:fullscreen": icon124,
-  "ui:fullscreen-exit": icon125,
-  "ui:function": icon126,
-  "ui:gauge": icon127,
-  "ui:git-branch": icon128,
-  "ui:git-commit": icon129,
-  "ui:git-merge": icon130,
-  "ui:globe": icon131,
-  "ui:grid": icon132,
-  "ui:hard-drive": icon133,
-  "ui:heading": icon134,
-  "ui:headphones": icon135,
-  "ui:heart": icon136,
-  "ui:help-circle": icon137,
-  "ui:history": icon138,
-  "ui:home": icon139,
-  "ui:hook": icon140,
-  "ui:hub": icon141,
-  "ui:image": icon142,
-  "ui:image-error": icon143,
-  "ui:image-off": icon144,
-  "ui:inbox": icon145,
-  "ui:info-circle": icon146,
-  "ui:italic": icon147,
-  "ui:key": icon148,
-  "ui:keyboard": icon149,
-  "ui:keyboard-hide": icon150,
-  "ui:keyring": icon151,
-  "ui:language": icon152,
-  "ui:laptop": icon153,
-  "ui:layers": icon154,
-  "ui:link": icon155,
-  "ui:link-off": icon156,
-  "ui:list": icon157,
-  "ui:list-check": icon158,
-  "ui:list-ordered": icon159,
-  "ui:loading": icon160,
-  "ui:lock": icon161,
-  "ui:logs": icon162,
-  "ui:map-pin": icon163,
-  "ui:maximize": icon164,
-  "ui:memory": icon165,
-  "ui:menu": icon166,
-  "ui:microphone": icon167,
-  "ui:microphone-off": icon168,
-  "ui:minimize": icon169,
-  "ui:minus": icon170,
-  "ui:minus-circle": icon171,
-  "ui:monitor": icon172,
-  "ui:moon": icon173,
-  "ui:more-horizontal": icon174,
-  "ui:more-vertical": icon175,
-  "ui:network": icon176,
-  "ui:package": icon177,
-  "ui:page-first": icon178,
-  "ui:page-jump": icon179,
-  "ui:page-last": icon180,
-  "ui:palette": icon181,
-  "ui:paste": icon182,
-  "ui:pause": icon183,
-  "ui:pin": icon184,
-  "ui:pin-off": icon185,
-  "ui:play": icon186,
-  "ui:plug": icon187,
-  "ui:plug-off": icon188,
-  "ui:plus-circle": icon189,
-  "ui:power": icon190,
-  "ui:puzzle": icon191,
-  "ui:quote": icon192,
-  "ui:radio-checked": icon193,
-  "ui:radio-unchecked": icon194,
-  "ui:redo": icon195,
-  "ui:refresh": icon196,
-  "ui:regex": icon197,
-  "ui:replace": icon198,
-  "ui:route": icon199,
-  "ui:save": icon200,
-  "ui:save-check": icon201,
-  "ui:search": icon202,
-  "ui:send": icon203,
-  "ui:server": icon204,
-  "ui:server-network": icon205,
-  "ui:settings": icon206,
-  "ui:share": icon207,
-  "ui:shield": icon208,
-  "ui:shield-check": icon209,
-  "ui:shield-key": icon210,
-  "ui:shield-lock": icon211,
-  "ui:sidebar-left": icon212,
-  "ui:sidebar-right": icon213,
-  "ui:sign-in": icon214,
-  "ui:sign-out": icon215,
-  "ui:sliders": icon216,
-  "ui:smartphone": icon217,
-  "ui:sort": icon218,
-  "ui:sort-ascending": icon219,
-  "ui:sort-descending": icon220,
-  "ui:sparkles": icon221,
-  "ui:sparkles-off": icon222,
-  "ui:split-view": icon223,
-  "ui:star": icon224,
-  "ui:steer": icon225,
-  "ui:stop": icon226,
-  "ui:stop-circle": icon227,
-  "ui:strikethrough": icon228,
-  "ui:sun": icon229,
-  "ui:sync": icon230,
-  "ui:table": icon231,
-  "ui:tablet": icon232,
-  "ui:tag": icon233,
-  "ui:tags": icon234,
-  "ui:terminal": icon235,
-  "ui:text": icon236,
-  "ui:text-wrap": icon237,
-  "ui:theme-auto": icon238,
-  "ui:thumb-down": icon239,
-  "ui:thumb-up": icon240,
-  "ui:timeline": icon241,
-  "ui:timer": icon242,
-  "ui:tool": icon243,
-  "ui:trash": icon244,
-  "ui:underline": icon245,
-  "ui:undo": icon246,
-  "ui:unlock": icon247,
-  "ui:upload": icon248,
-  "ui:user": icon249,
-  "ui:user-add": icon250,
-  "ui:user-settings": icon251,
-  "ui:user-voice": icon252,
-  "ui:users": icon253,
-  "ui:variable": icon254,
-  "ui:video": icon255,
-  "ui:volume": icon256,
-  "ui:volume-off": icon257,
-  "ui:warning-triangle": icon258,
-  "ui:wifi": icon259,
-  "ui:wifi-off": icon260,
-  "ui:workflow": icon261,
-  "ui:wrench": icon262,
-  "ui:zoom-in": icon263,
-  "ui:zoom-out": icon264,
+  "ui:disable": icon97,
+  "ui:download": icon98,
+  "ui:drag-handle": icon99,
+  "ui:edit": icon100,
+  "ui:enable": icon101,
+  "ui:error-circle": icon102,
+  "ui:expand": icon103,
+  "ui:external-link": icon104,
+  "ui:eye": icon105,
+  "ui:eye-off": icon106,
+  "ui:file": icon107,
+  "ui:file-audio": icon108,
+  "ui:file-code": icon109,
+  "ui:file-diff": icon110,
+  "ui:file-download": icon111,
+  "ui:file-image": icon112,
+  "ui:file-pdf": icon113,
+  "ui:file-signature": icon114,
+  "ui:file-text": icon115,
+  "ui:file-tree": icon116,
+  "ui:file-upload": icon117,
+  "ui:file-video": icon118,
+  "ui:filter": icon119,
+  "ui:filter-off": icon120,
+  "ui:fingerprint": icon121,
+  "ui:folder": icon122,
+  "ui:folder-add": icon123,
+  "ui:folder-lock": icon124,
+  "ui:folder-open": icon125,
+  "ui:fullscreen": icon126,
+  "ui:fullscreen-exit": icon127,
+  "ui:function": icon128,
+  "ui:gauge": icon129,
+  "ui:git-branch": icon130,
+  "ui:git-commit": icon131,
+  "ui:git-merge": icon132,
+  "ui:globe": icon133,
+  "ui:grid": icon134,
+  "ui:hard-drive": icon135,
+  "ui:heading": icon136,
+  "ui:headphones": icon137,
+  "ui:heart": icon138,
+  "ui:help-circle": icon139,
+  "ui:history": icon140,
+  "ui:home": icon141,
+  "ui:hook": icon142,
+  "ui:hub": icon143,
+  "ui:image": icon144,
+  "ui:image-error": icon145,
+  "ui:image-off": icon146,
+  "ui:inbox": icon147,
+  "ui:info-circle": icon148,
+  "ui:italic": icon149,
+  "ui:key": icon150,
+  "ui:keyboard": icon151,
+  "ui:keyboard-hide": icon152,
+  "ui:keyring": icon153,
+  "ui:language": icon154,
+  "ui:laptop": icon155,
+  "ui:layers": icon156,
+  "ui:link": icon157,
+  "ui:link-off": icon158,
+  "ui:list": icon159,
+  "ui:list-check": icon160,
+  "ui:list-ordered": icon161,
+  "ui:loading": icon162,
+  "ui:lock": icon163,
+  "ui:logs": icon164,
+  "ui:map-pin": icon165,
+  "ui:maximize": icon166,
+  "ui:memory": icon167,
+  "ui:menu": icon168,
+  "ui:microphone": icon169,
+  "ui:microphone-off": icon170,
+  "ui:minimize": icon171,
+  "ui:minus": icon172,
+  "ui:minus-circle": icon173,
+  "ui:monitor": icon174,
+  "ui:moon": icon175,
+  "ui:more-horizontal": icon176,
+  "ui:more-vertical": icon177,
+  "ui:network": icon178,
+  "ui:package": icon179,
+  "ui:page-first": icon180,
+  "ui:page-jump": icon181,
+  "ui:page-last": icon182,
+  "ui:palette": icon183,
+  "ui:paste": icon184,
+  "ui:pause": icon185,
+  "ui:pin": icon186,
+  "ui:pin-off": icon187,
+  "ui:play": icon188,
+  "ui:plug": icon189,
+  "ui:plug-off": icon190,
+  "ui:plus-circle": icon191,
+  "ui:power": icon192,
+  "ui:puzzle": icon193,
+  "ui:quote": icon194,
+  "ui:radio-checked": icon195,
+  "ui:radio-unchecked": icon196,
+  "ui:redo": icon197,
+  "ui:refresh": icon198,
+  "ui:regex": icon199,
+  "ui:replace": icon200,
+  "ui:route": icon201,
+  "ui:save": icon202,
+  "ui:save-check": icon203,
+  "ui:search": icon204,
+  "ui:send": icon205,
+  "ui:server": icon206,
+  "ui:server-network": icon207,
+  "ui:settings": icon208,
+  "ui:share": icon209,
+  "ui:shield": icon210,
+  "ui:shield-check": icon211,
+  "ui:shield-key": icon212,
+  "ui:shield-lock": icon213,
+  "ui:sidebar-left": icon214,
+  "ui:sidebar-right": icon215,
+  "ui:sign-in": icon216,
+  "ui:sign-out": icon217,
+  "ui:sliders": icon218,
+  "ui:smartphone": icon219,
+  "ui:sort": icon220,
+  "ui:sort-ascending": icon221,
+  "ui:sort-descending": icon222,
+  "ui:sparkles": icon223,
+  "ui:sparkles-off": icon224,
+  "ui:split-view": icon225,
+  "ui:star": icon226,
+  "ui:steer": icon227,
+  "ui:stop": icon228,
+  "ui:stop-circle": icon229,
+  "ui:strikethrough": icon230,
+  "ui:sun": icon231,
+  "ui:sync": icon232,
+  "ui:table": icon233,
+  "ui:tablet": icon234,
+  "ui:tag": icon235,
+  "ui:tags": icon236,
+  "ui:terminal": icon237,
+  "ui:text": icon238,
+  "ui:text-wrap": icon239,
+  "ui:theme-auto": icon240,
+  "ui:thumb-down": icon241,
+  "ui:thumb-up": icon242,
+  "ui:timeline": icon243,
+  "ui:timer": icon244,
+  "ui:tool": icon245,
+  "ui:trash": icon246,
+  "ui:underline": icon247,
+  "ui:undo": icon248,
+  "ui:unlock": icon249,
+  "ui:upload": icon250,
+  "ui:user": icon251,
+  "ui:user-add": icon252,
+  "ui:user-settings": icon253,
+  "ui:user-voice": icon254,
+  "ui:users": icon255,
+  "ui:variable": icon256,
+  "ui:video": icon257,
+  "ui:volume": icon258,
+  "ui:volume-off": icon259,
+  "ui:warning-triangle": icon260,
+  "ui:wifi": icon261,
+  "ui:wifi-off": icon262,
+  "ui:workflow": icon263,
+  "ui:wrench": icon264,
+  "ui:zoom-in": icon265,
+  "ui:zoom-out": icon266,
 };
 export function getIcon(id: string): IconDefinition | undefined { return Object.hasOwn(icons,id) ? icons[id] : undefined; }

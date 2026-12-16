@@ -651,6 +651,13 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "outline"
     ]
   },
+  "ui:disable": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline",
+      "solid"
+    ]
+  },
   "ui:download": {
     "defaultVariant": "outline",
     "variants": [
@@ -664,6 +671,13 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
     ]
   },
   "ui:edit": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline",
+      "solid"
+    ]
+  },
+  "ui:enable": {
     "defaultVariant": "outline",
     "variants": [
       "outline",

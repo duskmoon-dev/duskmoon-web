@@ -6,6 +6,8 @@ From the Web repository root, install the locked dependencies in a trusted desig
 
 The root export is a framework-independent renderer and types only. Import individual data from `@duskmoon-dev/icons/ui/search`; the complete string-name registry is an explicit `@duskmoon-dev/icons/registry` import. Browser applications do not run the source generator, Bun, or network requests.
 
+For a disabled item, offer **Enable** with `@duskmoon-dev/icons/ui/enable` or the registry role `action.enable`. For an enabled item, offer **Disable** with `@duskmoon-dev/icons/ui/disable` or `action.disable`. Both actions support `outline` (default) and `solid`, and keep their orientation in RTL. Give the button a localized action label.
+
 `iconSvg(definition, options)` supports existing Elements string renderers. React and Yew construct normal SVG nodes from the same data. Variant choice is explicit; absent variants return an error instead of pretending a selected state is present. Caller-provided labels are escaped; decorative icons are hidden from accessibility APIs.
 
 The generated design assets remain draft until their provenance and visual review are accepted. This workspace is not published by the icon sync command.

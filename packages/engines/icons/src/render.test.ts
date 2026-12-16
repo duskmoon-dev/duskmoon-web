@@ -3,6 +3,8 @@ import { iconSvg, iconMirrorTransform, reactSvgAttributes } from "./render";
 import { resolveIcon } from "./registry";
 import star from "./generated/ui/star";
 import close from "./generated/ui/close";
+import enable from "./generated/ui/enable";
+import disable from "./generated/ui/disable";
 import type { IconDefinition } from "./generated/types";
 
 describe("original icon adapter", () => {
@@ -72,6 +74,28 @@ describe("original icon adapter", () => {
       expect(resolveIcon(name)).toBeUndefined();
     }
     expect(resolveIcon("ui:star", "missing-variant")).toBeUndefined();
+  });
+
+  test("keeps enable and disable actions distinct in both text directions", () => {
+    for (const [name, icon] of Object.entries({ enable, disable })) {
+      expect(icon.id).toBe(`ui:${name}`);
+      const role = `action.${name}`;
+      const expected = { icon, variant: "outline", mirror: false };
+      for (const key of [name, icon.id, role, `role:${role}`]) {
+        expect(resolveIcon(key)).toEqual(expected);
+      }
+      expect(resolveIcon(role, "solid")?.variant).toBe("solid");
+      for (const variant of ["outline", "solid"]) {
+        expect(iconSvg(icon, { variant, direction: "rtl" })).toBe(
+          iconSvg(icon, { variant, direction: "ltr" }),
+        );
+      }
+    }
+    for (const variant of ["outline", "solid"]) {
+      expect(enable.variants[variant].nodes).not.toEqual(
+        disable.variants[variant].nodes,
+      );
+    }
   });
 
   test("one static icon bundles without a dynamic registry or another icon", async () => {
