@@ -1,4 +1,4 @@
-// GENERATED FROM ORIGINAL DUSKMOON YAML — DO NOT EDIT
+// GENERATED FROM DUSKMOON SVG + YAML — DO NOT EDIT
 export const iconNames = [
   "brand:backplane",
   "brand:backplane-lockup",

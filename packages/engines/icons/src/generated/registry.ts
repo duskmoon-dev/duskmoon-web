@@ -1,4 +1,4 @@
-// GENERATED FROM ORIGINAL DUSKMOON YAML — DO NOT EDIT
+// GENERATED FROM DUSKMOON SVG + YAML — DO NOT EDIT
 import type { IconDefinition } from './types.js';
 import icon0 from "./brand/backplane.js";
 import icon1 from "./brand/backplane-lockup.js";

@@ -1,4 +1,4 @@
-// GENERATED FROM ORIGINAL DUSKMOON YAML — DO NOT EDIT
+// GENERATED FROM DUSKMOON SVG + YAML — DO NOT EDIT
 import type { IconReference } from './types.js';
 export const aliases: Readonly<Record<string, IconReference>> = {
   "bootstrap:arrow-repeat": {

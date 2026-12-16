@@ -1,4 +1,4 @@
-// GENERATED FROM ORIGINAL DUSKMOON YAML — DO NOT EDIT
+// GENERATED FROM DUSKMOON SVG + YAML — DO NOT EDIT
 export type IconAttribute = string | number;
 export type IconNode = Readonly<{ tag: 'path' | 'line' | 'rect' | 'circle' | 'ellipse' | 'polyline' | 'polygon'; attrs: Readonly<Record<string, IconAttribute>> }>;
 export type IconVariant = Readonly<{ style: Readonly<Record<string, IconAttribute>>; nodes: readonly IconNode[]; svg: string }>;

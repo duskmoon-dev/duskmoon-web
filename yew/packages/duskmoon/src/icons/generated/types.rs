@@ -1,4 +1,4 @@
-// GENERATED FROM ORIGINAL DUSKMOON YAML — DO NOT EDIT
+// GENERATED FROM DUSKMOON SVG + YAML — DO NOT EDIT
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct IconNode { pub tag: &'static str, pub attrs: &'static [(&'static str, &'static str)] }
 #[derive(Debug, Clone, Copy, PartialEq)]

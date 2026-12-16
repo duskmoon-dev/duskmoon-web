@@ -1,4 +1,4 @@
-// GENERATED FROM ORIGINAL DUSKMOON YAML — DO NOT EDIT
+// GENERATED FROM DUSKMOON SVG + YAML — DO NOT EDIT
 import type { IconDefinition } from '../types.js';
 export const icon: IconDefinition = {
   "category": "infra",

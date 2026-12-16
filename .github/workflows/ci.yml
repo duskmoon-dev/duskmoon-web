@@ -35,6 +35,33 @@ jobs:
             "phoenix=\(.phoenix)", "yew=\(.yew)",
             "elements_docs=\(.js | any(. == "@duskmoon-dev/elements-docs"))"
           ' >> "$GITHUB_OUTPUT"
+  icons:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.0'
+      - name: Read the pinned design commit
+        id: design
+        run: |
+          sha=$(jq -er '.sourceCommit | select(test("^[0-9a-f]{40}$"))' icons.lock.json)
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          repository: duskmoon-dev/design
+          ref: ${{ steps.design.outputs.sha }}
+          path: .design-source
+          persist-credentials: false
+      - name: Install the design reader dependencies
+        working-directory: .design-source
+        run: bun install --frozen-lockfile
+      - name: Regenerate and compare the Web package against the original SVGs
+        env:
+          DESIGN_SHA: ${{ steps.design.outputs.sha }}
+        run: bun run generate:icons --source .design-source --commit "$DESIGN_SHA" --check
   js:
     needs: impact
     runs-on: ubuntu-26.04

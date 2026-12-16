@@ -1,6 +1,8 @@
 # Original Duskmoon icon data
 
-Generated geometry comes from `duskmoon-dev/design`; `icons.lock.json` records its manifest and content hashes. The snapshot is pinned to design commit `ccac4a2788219b4714b67b32a28917aad2b11fef`. The artwork remains draft and the package has not been published by this migration. Edit the YAML source there and use `node scripts/icons/sync.mjs --source <design-checkout> --commit <commit>` here; do not hand-edit `src/generated`.
+The original SVG artwork and YAML metadata live in [duskmoon-dev/design](https://github.com/duskmoon-dev/design/tree/main/icons). Preview them in the [icon atlas](https://duskmoon-dev.github.io/design/icons/). Web generates this package directly from those files, alongside its Rust, Elixir and native select assets. The artwork remains draft.
+
+From the Web repository root, install the locked dependencies in a trusted design checkout and run `bun run generate:icons --source ../design --commit <full-sha>`. Pass `--check` to compare without writing. The source revision, content hashes and local file hashes live in `icons.lock.json`. Change the original SVGs in design and regenerate here. Leave `src/generated` to the generator.
 
 The root export is a framework-independent renderer and types only. Import individual data from `@duskmoon-dev/icons/ui/search`; the complete string-name registry is an explicit `@duskmoon-dev/icons/registry` import. Browser applications do not run the source generator, Bun, or network requests.
 

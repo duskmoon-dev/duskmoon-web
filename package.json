@@ -30,6 +30,7 @@
     "verify:elements-docs": "bun validation/elements-docs.mjs",
     "verify:react-boundary": "bun scripts/js/react-boundary.mjs",
     "verify:react-bundles": "node validation/react-bundles.mjs",
+    "generate:icons": "bun scripts/icons/sync.mjs",
     "verify:icons": "node scripts/icons/verify.mjs",
     "test:icon-sync": "node --test scripts/icons/sync.test.mjs",
     "verify:icons-browser": "bun validation/original-icons.ts"

@@ -1,4 +1,4 @@
-// GENERATED FROM ORIGINAL DUSKMOON YAML — DO NOT EDIT
+// GENERATED FROM DUSKMOON SVG + YAML — DO NOT EDIT
 export type { IconAttribute, IconNode, IconVariant, IconDefinition, IconReference } from './types.js';
 export { iconNames } from './names.js';
 export type { IconName } from './names.js';

@@ -1,6 +1,6 @@
 defmodule DuskmoonPhoenix.Component.Icon.Original do
   @moduledoc """
-  Original Duskmoon icons generated from the pinned design YAML source.
+  Original Duskmoon icons generated from the pinned design SVGs and YAML metadata.
 
   `dm_icon/1` accepts canonical IDs, public roles, and explicit family aliases.
   `dm_icon_compat/1` is the temporary boundary for existing MDI/BSI-valued

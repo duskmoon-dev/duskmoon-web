@@ -1,4 +1,4 @@
-// GENERATED FROM ORIGINAL DUSKMOON YAML — DO NOT EDIT
+// GENERATED FROM DUSKMOON SVG + YAML — DO NOT EDIT
 import type { IconReference } from './types.js';
 import { aliases } from './aliases.js';
 import { roles } from './roles.js';

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Verify checked-in snapshots without fetching design or running its generator. */
+/** Verify checked-in snapshots without fetching design or running the package generators. */
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile, lstat } from "node:fs/promises";
@@ -8,9 +8,9 @@ import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const lock = JSON.parse(await readFile(join(root, "icons.lock.json"), "utf8"));
-assert.equal(lock.schemaVersion, 1, "Unsupported icon lock schema");
+assert.equal(lock.schemaVersion, 2, "Unsupported icon lock schema");
 assert.equal(lock.source, "https://github.com/duskmoon-dev/design");
-for (const key of ["contentHash", "sourceHash", "manifestHash"]) {
+for (const key of ["contentHash", "sourceHash"]) {
   assert.match(lock[key], /^[0-9a-f]{64}$/, `Invalid ${key}`);
 }
 for (const [path, expected] of Object.entries(lock.files)) {

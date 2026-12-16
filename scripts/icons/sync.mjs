@@ -1,17 +1,19 @@
-#!/usr/bin/env node
-/** Pin design output without making the consuming build depend on Bun or YAML. */
+#!/usr/bin/env bun
+/** Generate Web package sources from a trusted design checkout. */
 import { createHash, randomUUID } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import {
   readFile,
   writeFile,
   mkdir,
+  lstat,
   rename,
   rm,
-  lstat,
+  realpath,
 } from "node:fs/promises";
 import { dirname, resolve, join, relative, sep } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { emitPackages } from "./emit.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const args = process.argv.slice(2);
@@ -21,18 +23,24 @@ const source = value("--source");
 const requestedCommit = value("--commit");
 const development = args.includes("--development");
 const check = args.includes("--check");
-if (!source || (!requestedCommit && !development)) {
+if (!source || development === args.includes("--commit")) {
   throw new Error(
-    "Usage: node scripts/icons/sync.mjs --source ../design --commit <40-hex SHA> [--check]. Use --development only for an explicitly unpinned local preview.",
+    "Usage: bun scripts/icons/sync.mjs --source ../design --commit <40-hex SHA> [--check]. Use --development only for an explicitly unpinned local preview.",
   );
 }
-const sourceRoot = resolve(source);
+const sourceRoot = await realpath(source);
 const git = (...parameters) =>
   execFileSync("git", ["-C", sourceRoot, ...parameters], {
     encoding: "utf8",
   }).trim();
+if ((await realpath(git("rev-parse", "--show-toplevel"))) !== sourceRoot)
+  throw new Error("--source must be the design repository root");
 const head = git("rev-parse", "HEAD");
-const dirty = Boolean(git("status", "--porcelain"));
+// Also reject ignored files inside the raw source and reader trees.
+const dirty = Boolean(
+  git("status", "--porcelain", "--untracked-files=all") ||
+  git("ls-files", "--others", "--", "icons", "scripts/icons"),
+);
 if (
   !development &&
   (!/^[0-9a-f]{40}$/.test(requestedCommit ?? "") ||
@@ -40,123 +48,60 @@ if (
     dirty)
 ) {
   throw new Error(
-    "A production sync requires the exact clean design HEAD matching --commit. Commit design source and generated output first.",
+    "A production sync requires the exact clean design HEAD matching --commit.",
   );
 }
-const generated = join(sourceRoot, "generated/icons");
-const manifestBytes = await readFile(join(generated, "manifest.json"));
-const manifest = JSON.parse(manifestBytes);
-const hash = (data) => createHash("sha256").update(data).digest("hex");
-const committed = new Map();
+
+// A clean status can still hide local changes to files marked assume-unchanged.
+// Verify every reader and raw source blob before loading the catalog.
 if (!development) {
-  for (const line of git("ls-tree", "-r", "HEAD", "--", "generated/icons").split("\n")) {
-    const match = /^(100644|100755) blob ([0-9a-f]{40})\tgenerated\/icons\/(.+)$/.exec(line);
-    if (match) committed.set(match[3], match[2]);
+  const entries = git("ls-tree", "-rz", "HEAD", "--", "icons", "scripts/icons");
+  for (const entry of entries.split("\0").filter(Boolean)) {
+    const match = /^(?:100644|100755) blob ([0-9a-f]{40})\t(.+)$/s.exec(entry);
+    if (!match)
+      throw new Error("Expected only regular files in the design sources");
+    const [, expected, path] = match;
+    const file = join(sourceRoot, path);
+    if (!(await lstat(file)).isFile())
+      throw new Error(`Invalid source: ${path}`);
+    const content = await readFile(file);
+    const actual = createHash("sha1")
+      .update(`blob ${content.length}\0`)
+      .update(content)
+      .digest("hex");
+    if (actual !== expected)
+      throw new Error(`Source differs from the pinned commit: ${path}`);
   }
 }
-function verifyCommitBlob(path, bytes) {
-  if (development) return;
-  const blob = createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
-  if (committed.get(path) !== blob) {
-    throw new Error(`Generated output does not belong to the pinned Git commit: ${path}`);
-  }
-}
-verifyCommitBlob("manifest.json", manifestBytes);
+
+// Only the platform-neutral reader is shared. No upstream build or package
+// outputs are needed. Review the source checkout before running generation.
+const reader = pathToFileURL(join(sourceRoot, "scripts/icons/build.ts"));
+const { readCatalog } = await import(reader.href);
+const catalog = readCatalog(sourceRoot);
+const targets = emitPackages(catalog);
+const hash = (data) => createHash("sha256").update(data).digest("hex");
 const safe = (path) =>
   typeof path === "string" &&
   path.length > 0 &&
   !path.includes("\\") &&
   !path.startsWith("/") &&
   path.split("/").every((part) => part && part !== "." && part !== "..");
-if (
-  manifest.schemaVersion !== 1 ||
-  !manifest.files ||
-  !Array.isArray(manifest.managedPaths)
-) {
-  throw new Error("Unsupported icon manifest");
-}
-const verified = new Map();
-for (const [path, expected] of Object.entries(manifest.files)) {
-  if (!safe(path) || !/^[0-9a-f]{64}$/.test(expected))
-    throw new Error(`Invalid manifest path/hash: ${path}`);
-  const file = join(generated, path);
-  if (!(await lstat(file)).isFile())
-    throw new Error(`Generated output must be a regular file: ${path}`);
-  const bytes = await readFile(file);
-  if (hash(bytes) !== expected)
-    throw new Error(`Generated file hash mismatch: ${path}`);
-  verifyCommitBlob(path, bytes);
-  verified.set(path, bytes);
-}
-for (const path of manifest.managedPaths) {
-  if (!safe(path) || (path !== "manifest.json" && !verified.has(path)))
-    throw new Error(`Unverified managed path: ${path}`);
-}
-const targets = new Map();
-for (const [path, bytes] of verified) {
-  if (path.startsWith("ts/"))
-    targets.set(`packages/engines/icons/src/generated/${path.slice(3)}`, bytes);
-  if (path.startsWith("rust/"))
-    targets.set(
-      `yew/packages/duskmoon/src/icons/generated/${path.slice(5)}`,
-      bytes,
-    );
-  if (path === "elixir/icons.ex")
-    targets.set(
-      "phoenix/apps/duskmoon_phoenix/lib/duskmoon_phoenix/generated/icons.ex",
-      bytes,
-    );
-}
-if (
-  !targets.has("packages/engines/icons/src/generated/types.ts") ||
-  !targets.has("yew/packages/duskmoon/src/icons/generated/mod.rs") ||
-  !targets.has(
-    "phoenix/apps/duskmoon_phoenix/lib/duskmoon_phoenix/generated/icons.ex",
-  )
-) {
-  throw new Error(
-    "Manifest is missing a required TypeScript, Rust, or Elixir target",
-  );
-}
-// Native select backgrounds cannot inherit page currentColor through a data URL.
-// Use original geometry with the existing neutral affordance color; the origin
-// SVG and all other adapter output retain currentColor.
-const select = manifest.icons.find((icon) => icon.id === "ui:chevron-down");
-const selectPath = select?.files?.svg?.outline;
-const selectSvg = verified.get(selectPath)?.toString();
-if (!selectSvg)
-  throw new Error(
-    "Missing original chevron-down SVG for native select affordance",
-  );
-const dataUrl = `url("data:image/svg+xml,${encodeURIComponent(selectSvg.replaceAll("currentColor", "#6b7280").trim())}")`;
-targets.set(
-  "packages/css/core/src/icons/select.ts",
-  Buffer.from(
-    `// Generated by scripts/icons/sync.mjs from the pinned original design catalog.\nexport const originalSelectBackground = ${JSON.stringify(dataUrl)};\n`,
-  ),
-);
-targets.set(
-  "packages/css/core/src/icons/select.css",
-  Buffer.from(
-    `/* Generated from original ui:chevron-down; do not edit geometry here. */\n:where(.select) { --dm-original-select-arrow: ${dataUrl}; }\n`,
-  ),
-);
 const lock = {
-  schemaVersion: 1,
+  schemaVersion: 2,
   source: "https://github.com/duskmoon-dev/design",
   sourceCommit: development ? null : head,
   upstreamBaseCommit: head,
   uncommitted: development,
   developmentSnapshot: development ? { sourceHead: head, dirty } : undefined,
-  catalogVersion: manifest.catalogVersion,
-  generatorVersion: manifest.generatorVersion,
-  contentHash: manifest.contentHash,
-  sourceHash: manifest.sourceHash,
-  manifestHash: hash(manifestBytes),
-  iconCount: manifest.iconCount,
+  catalogVersion: catalog.catalogVersion,
+  generatorVersion: catalog.generatorVersion,
+  contentHash: catalog.contentHash,
+  sourceHash: catalog.sourceHash,
+  iconCount: catalog.icons.length,
   files: Object.fromEntries(
     [...targets]
-      .sort(([a], [b]) => a.localeCompare(b))
+      .sort(([a], [b]) => a.localeCompare(b, "en"))
       .map(([path, bytes]) => [path, hash(bytes)]),
   ),
 };
@@ -180,9 +125,9 @@ const allowedTarget = (path) =>
     path ===
       "phoenix/apps/duskmoon_phoenix/lib/duskmoon_phoenix/generated/icons.ex" ||
     path.startsWith("packages/css/core/src/icons/"));
-for (const path of obsolete)
-  if (!allowedTarget(path))
-    throw new Error(`Unexpected previously managed target: ${path}`);
+for (const path of [...targets.keys(), ...obsolete])
+  if (path !== "icons.lock.json" && !allowedTarget(path))
+    throw new Error(`Unexpected managed target: ${path}`);
 if (check) {
   const differences = [];
   for (const [path, bytes] of targets) {
@@ -198,7 +143,7 @@ if (check) {
   if (differences.length)
     throw new Error(`Pinned icon output is stale: ${differences.join(", ")}`);
   console.log(
-    `Verified ${manifest.iconCount} original icons against ${lock.sourceCommit ?? "an unpinned development snapshot"}.`,
+    `Verified ${catalog.icons.length} original icons against ${lock.sourceCommit ?? "an unpinned development snapshot"}.`,
   );
 } else {
   // Stage and verify every file before replacing anything. Rename is atomic per
@@ -245,6 +190,6 @@ if (check) {
     await rm(transaction, { recursive: true, force: true });
   }
   console.log(
-    `Synced ${manifest.iconCount} original icons. ${development ? "DEVELOPMENT SNAPSHOT: not pinned to a release commit." : `Pinned to ${head}.`}`,
+    `Generated ${catalog.icons.length} original icons. ${development ? "DEVELOPMENT SNAPSHOT: not pinned to a release commit." : `Pinned to ${head}.`}`,
   );
 }

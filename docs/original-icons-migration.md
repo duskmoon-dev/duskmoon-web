@@ -1,26 +1,27 @@
 # Original icons: implementation and PR review
 
-Date: 2026-12-15. Web baseline: `9b37c580cb974a53b0ad73627edba1c4927d4101`.
+Adapter review on 2026-12-15, SVG migration on 2026-12-16. Web baseline `9b37c580cb974a53b0ad73627edba1c4927d4101`.
 
-This change implements the adapters and the first library migration for PR review. The design snapshot is pinned to a real source commit; generated assets remain draft artwork and have not been assigned a new release license by this migration. Package publication and deployment remain separate release actions.
+The Web and Flutter workspaces independently generate their icon packages from the same original artwork. The draft artwork still needs owner review before publication.
 
 ## Source and reproducibility
 
-`icons.lock.json` records 265 definitions (241 UI and 24 owned-product brand definitions), 543 copied or derived adapter files, the exact generated manifest hash, and all downstream file hashes. The PR snapshot records:
+Edit SVG geometry and YAML metadata under [design/icons](https://github.com/duskmoon-dev/design/tree/main/icons). Inspect the artwork in the [design atlas](https://duskmoon-dev.github.io/design/icons/). The Web generator calls the design checkout’s platform-neutral `readCatalog` reader. Local emitters in `scripts/icons/emit.mjs` own the TypeScript package data, Yew Rust modules, Phoenix Elixir module and native select styles. Generation requires no upstream builds or published packages.
 
-- `sourceCommit: ccac4a2788219b4714b67b32a28917aad2b11fef`
-- `upstreamBaseCommit: ccac4a2788219b4714b67b32a28917aad2b11fef`
-- `uncommitted: false`
-- `contentHash: 36080f99ec8abf385876892f6a2c874b495cfeeb290c4941df937d949b02629a`
-- `sourceHash: 261c09a09a1133526eb23d4681ca0a131d2bdda1e3495361870b55efbc5f4a50`
+Use a trusted local design checkout. With the two repositories side by side, run these commands from the Web repository to reproduce the pinned package.
 
-The pin identifies the exact clean design commit containing the original YAML and generated outputs. Recreate the PR snapshot with `node scripts/icons/sync.mjs --source ../design --commit ccac4a2788219b4714b67b32a28917aad2b11fef`. The sync requires a matching clean checkout, matching Git blob contents, and all manifest SHA-256 checks. It stages every file first, replaces managed files, removes obsolete managed files, and restores previous bytes on a failed replacement. It does not run a publisher.
+```sh
+sha=$(node -p "require('./icons.lock.json').sourceCommit")
+git -C ../design checkout --detach "$sha"
+(cd ../design && bun install --frozen-lockfile)
+bun run generate:icons --source ../design --commit "$sha" --check
+```
 
-The initial local milestone used `--development` with `sourceCommit: null` and `uncommitted: true`, based on design checkout `e327b7ec70087438a5881d5a4cc2d3ea799d5ac3`. Its release-gate rejection was verified before the PR source was committed. That development mode remains available for explicitly unpinned previews; it does not describe the current PR snapshot.
+For a new revision, prepare a clean design checkout at the intended commit and install its locked dependencies. Use `bun run generate:icons --source ../design --commit "$(git -C ../design rev-parse HEAD)"` to regenerate the package and update the lock. For local edits use `--development` in place of `--commit <sha>`. The lock then records `sourceCommit: null` and the release check rejects the preview.
 
-`node scripts/icons/verify.mjs` verifies downstream snapshot bytes without fetching design or invoking its generator. The JS CI job runs it and the sync contract tests. `node scripts/icons/verify.mjs --release` additionally requires a commit pin and `uncommitted: false`; the current snapshot satisfies this provenance gate. The existing release staging command invokes that gate before packaging. Passing this check does not publish a package or approve the draft artwork for release.
+`icons.lock.json` records the exact Git revision, normalized source and content hashes, 265 definitions and SHA-256 hashes for all 543 local output files. Each update stages every file, removes obsolete managed outputs and restores the previous files if replacement fails. The CI icon job regenerates against the pinned source checkout in check mode. `node scripts/icons/verify.mjs` separately checks local files offline and `--release` enforces the commit pin. Neither operation publishes the package.
 
-Consumer applications do not depend on Bun, YAML parsing, source directories, or network fetches at runtime. Bun remains a repository build/test tool. The compiled icon package was also imported successfully by native Node 24 ESM.
+Ordinary builds and consumers use the checked-in package sources. They require no design checkout, YAML parsing or artwork downloads.
 
 ## Package and adapter boundaries
 
@@ -72,7 +73,15 @@ Raw lookup functions return provider inner markup and are not silently redirecte
 
 Remaining scope includes legacy documentation/demo calls, third-party identity marks, business consumers outside their own migration pilot, some text-glyph affordances such as DataGrid filter-chip `×`, and existing large empty/error illustrations. Chart geometry, sparklines, progress graphics, QR, Mermaid output, Art packages, and illustration content were not reclassified as 24-unit UI icons. No pre-existing third-party path was copied into the new icon source or adapter definitions.
 
-## Validation evidence
+## Validation of the SVG source migration
+
+The Web generator recreated 543 managed files from the original SVGs and YAML metadata. All geometry remained byte-identical. The provenance headers and Elixir source hash changed. In an isolated clean checkout containing only the reader and artwork, a single control-point edit to `chevron-down.outline.svg` changed exactly five outputs. These were its TypeScript and Rust definitions, the Elixir module, and both select background files. The development snapshot failed the release check as expected.
+
+The generator passed three contract tests. The Web package passed its strict TypeScript build, six renderer tests and five workspace tests. Native Node ESM enumerated 265 icons, rendered all 354 variants and resolved 47 roles and 184 aliases. The release inventory check verified 105 distributions.
+
+## Earlier adapter validation
+
+The following results cover the initial adapter migration. The browser and native application suites were not repeated for the SVG source change.
 
 | Check | Result |
 | --- | --- |
@@ -80,7 +89,6 @@ Remaining scope includes legacy documentation/demo calls, third-party identity m
 | Engine renderer/semantic/bundle tests | 6 passed, including explicit variants, escaping, offset rectangular RTL, unknown names, role prefixes, and static single-icon bundling. |
 | React affected suite | 383 passed across 39 files. The old DatePicker assertion was changed from an internal legacy group selector to canonical icon identity, viewBox, and mode visibility. |
 | Elements affected suite | 202 passed across 8 files: chat, table, pagination, select, cascader, and pro-data-grid. |
-| Node sync contract tests | 3 passed: exact clean commit, manifest drift rejection/no overwrite, and honest development provenance. |
 | Workspace impact tests | 5 passed. The icon package now also marks Yew as affected. |
 | Native Node ESM | Passed for the compiled full registry and `role:action.close`; prototype-property strings remain unknown. |
 | Chromium gate | Passed: SSR hydration without console errors, unique titles, accessible labeling, focus, outline/solid, RTL semantic vs physical arrows, half-rating geometry, and Space-key selection. |
@@ -105,7 +113,7 @@ The following commands ran from `yew/` and exited successfully:
 - `cargo check --locked -p yew-duskmoon --all-features --target wasm32-unknown-unknown`
 - `cargo clippy --locked -p yew-duskmoon --all-targets --all-features -- -D warnings`
 
-Rustfmt adjusted line wrapping in the new handwritten `icons/mod.rs`; no semantic Rust fix was needed. Generated Rust remains byte-for-byte unchanged, and all 543 snapshot file hashes still verify against content hash `36080f99ec8abf385876892f6a2c874b495cfeeb290c4941df937d949b02629a`.
+Rustfmt adjusted line wrapping in the new handwritten `icons/mod.rs`. Generated Rust remained byte-for-byte unchanged during the initial review. All 543 snapshot file hashes verified at that time.
 
 Cargo 1.100.1 reported the existing `wasm-logger` manifest dependency as unused; that unrelated dependency was left untouched. This follow-up verifies native and Wasm compilation and the native library suite. Clippy exited successfully with `-D warnings`; the separate Cargo manifest warning did not become a source warning. This does not claim a Yew browser runtime test, and the existing CI configuration remains intact.
 
@@ -120,7 +128,7 @@ The following bounded checks passed:
 - `elixir scripts/check-toolchain.exs` confirmed all nine toolchain packages remain locked to Hex 10.1.16 under the strict precompiled policy.
 - `elixir scripts/native-policy-test.exs` ran 5 tests with 0 failures.
 - The standard Elixir parser accepted the 27 changed `.ex`/`.exs` files, including the generated module and formatter configuration. `Duskmoon.Icons.Generated` compiled successfully; its 265 definitions, semantic-role mirror policy, and real `ui:star` solid variant were checked at runtime.
-- The Phoenix app's formatter accepted all 26 changed handwritten `.ex`/`.exs` files. The exact managed `lib/duskmoon_phoenix/generated/icons.ex` snapshot is excluded from this formatter because reformatting would invalidate the upstream manifest bytes; the snapshot sync/hash check owns that file. All other handwritten files remain included in the formatter inputs.
+- The Phoenix app's formatter accepted all 26 changed handwritten `.ex`/`.exs` files. The exact managed `lib/duskmoon_phoenix/generated/icons.ex` snapshot is excluded from this formatter because reformatting would change the locally generated bytes. The snapshot check verifies that file. All other handwritten files remain included in the formatter inputs.
 
 The real parser exposed a missing closing HEEx heredoc delimiter in `dm_icon_compat`'s legacy fallback. That syntax defect was corrected before the checks above. No generated geometry or generated bytes were changed.
 

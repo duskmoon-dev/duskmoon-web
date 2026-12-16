@@ -1,4 +1,4 @@
-// GENERATED FROM ORIGINAL DUSKMOON YAML — DO NOT EDIT
+// GENERATED FROM DUSKMOON SVG + YAML — DO NOT EDIT
 use super::super::types::{IconDefinition, IconNode, IconVariant};
 pub static ICON: IconDefinition = IconDefinition {
   id: "ui:microphone",
