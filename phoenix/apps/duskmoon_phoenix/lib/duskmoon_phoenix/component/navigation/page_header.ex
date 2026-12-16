@@ -15,7 +15,7 @@ defmodule DuskmoonPhoenix.Component.Navigation.PageHeader do
   """
   use Phoenix.Component
 
-  import DuskmoonPhoenix.Component.Icon.Icons
+  import DuskmoonPhoenix.Component.Icon.Original, only: [dm_icon: 1]
 
   @doc """
   Generates a Page header.
@@ -146,7 +146,7 @@ defmodule DuskmoonPhoenix.Component.Navigation.PageHeader do
         ]}
       >
         <label for="mobile-menu" aria-label={@toggle_menu_label}>
-          <.dm_mdi name="menu" class="w-8 h-8 cursor-pointer" />
+          <.dm_icon name="ui:menu" class="w-8 h-8 cursor-pointer" />
         </label>
         <input class="sr-only peer" id="mobile-menu" type="checkbox" />
         <div
@@ -231,7 +231,7 @@ defmodule DuskmoonPhoenix.Component.Navigation.PageHeader do
           ]}
         >
           <label for="dm-mobile-menu-control" aria-label={@toggle_menu_label}>
-            <.dm_mdi name="menu" class="w-8 h-8" />
+            <.dm_icon name="ui:menu" class="w-8 h-8" />
           </label>
           <input class="sr-only peer" id="dm-mobile-menu-control" type="checkbox" />
           <div

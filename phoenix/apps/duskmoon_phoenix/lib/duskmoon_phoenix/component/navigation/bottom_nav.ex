@@ -56,7 +56,7 @@ defmodule DuskmoonPhoenix.Component.Navigation.BottomNav do
     List of navigation item maps. Each item should have:
     - `:value` (required) - unique identifier
     - `:label` (required) - display text
-    - `:icon` (optional) - MDI icon name (e.g., "home", "magnify")
+    - `:icon` (optional) - Original icon ID or compatible MDI name (e.g., "ui:home", "magnify")
     - `:disabled` (optional) - boolean to disable item
     - `:href` (optional) - URL to navigate to (renders as link instead of button)
     """
@@ -93,12 +93,6 @@ defmodule DuskmoonPhoenix.Component.Navigation.BottomNav do
   end
 
   defp icon_svg(name) when is_binary(name) do
-    case DuskmoonPhoenix.Component.Icon.Icons.get_mdi_svg(name) do
-      nil ->
-        ""
-
-      inner ->
-        ~s(<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">#{inner}</svg>)
-    end
+    DuskmoonPhoenix.Component.Icon.Original.svg_string(name, legacy_family: "mdi")
   end
 end

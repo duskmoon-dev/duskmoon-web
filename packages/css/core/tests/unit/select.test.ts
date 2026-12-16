@@ -50,8 +50,11 @@ describe('Select Component', () => {
       expect(css).toMatch(/\.select\s*\{[^}]*cursor:\s*pointer/s);
     });
 
-    it('should include a dropdown arrow background-image', () => {
-      expect(css).toMatch(/\.select\s*\{[^}]*background-image:\s*url\(/s);
+    it('uses the generated dropdown arrow as the select background', async () => {
+      const arrow = await readFile(resolve(__dirname, '../../src/icons/select.css'), 'utf-8');
+      expect(css).toContain('@import "../icons/select.css"');
+      expect(css).toMatch(/\.select\s*\{[^}]*background-image:\s*var\(--dm-original-select-arrow\)/s);
+      expect(arrow).toMatch(/--dm-original-select-arrow:\s*url\("data:image\/svg\+xml,%3Csvg/i);
     });
   });
 

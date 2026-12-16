@@ -1,3 +1,9 @@
+import { DmIcon } from "../icon";
+import dmChevronLeftIcon from "@duskmoon-dev/icons/ui/chevron-left";
+import dmChevronRightIcon from "@duskmoon-dev/icons/ui/chevron-right";
+import dmTableIcon from "@duskmoon-dev/icons/ui/table";
+import dmChevronDownIcon from "@duskmoon-dev/icons/ui/chevron-down";
+import dmPageJumpIcon from "@duskmoon-dev/icons/ui/page-jump";
 import React, {
   forwardRef,
   useMemo,
@@ -222,19 +228,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
             aria-label="Previous page"
             onClick={() => changePage(mergedCurrent - 1)}
           >
-            <svg
-              aria-hidden="true"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="m15 19-7-7 7-7" />
-            </svg>
+            <DmIcon icon={dmChevronLeftIcon} size={16} />
           </button>
         )}
 
@@ -303,37 +297,13 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
             aria-label="Next page"
             onClick={() => changePage(mergedCurrent + 1)}
           >
-            <svg
-              aria-hidden="true"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="m9 5 7 7-7 7" />
-            </svg>
+            <DmIcon icon={dmChevronRightIcon} size={16} />
           </button>
         )}
 
         {showSizeChanger ? (
           <div className={paginationSizeChangerClass}>
-            <svg
-              aria-hidden="true"
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" />
-            </svg>
+            <DmIcon icon={dmTableIcon} size={14} />
             <select
               aria-label="Page size"
               value={mergedPageSize}
@@ -346,37 +316,13 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
                 </option>
               ))}
             </select>
-            <svg
-              aria-hidden="true"
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="m6 9 6 6 6-6" />
-            </svg>
+            <DmIcon icon={dmChevronDownIcon} size={12} />
           </div>
         ) : null}
 
         {showQuickJumper && !simple ? (
           <div className={`${paginationInputClass} ${paginationJumperClass}`}>
-            <svg
-              aria-hidden="true"
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M4 12h12m-5-5 5 5-5 5m9-12v14" />
-            </svg>
+            <DmIcon icon={dmPageJumpIcon} size={14} />
             <input
               aria-label="Jump to page"
               type="number"

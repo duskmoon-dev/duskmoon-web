@@ -21,7 +21,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Timeline do
   """
   use Phoenix.Component
 
-  import DuskmoonPhoenix.Component.Icon.Icons
+  import DuskmoonPhoenix.Component.Icon.Original, only: [dm_icon_compat: 1]
   import DuskmoonPhoenix.Component.Helpers, only: [css_color: 1]
 
   @doc """
@@ -100,7 +100,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Timeline do
           css_color(item[:color]) in ~w(secondary tertiary success error neutral base) &&
             "timeline-marker-#{css_color(item[:color])}"
         ]}>
-          <.dm_mdi
+          <.dm_icon_compat
             :if={item[:icon]}
             name={item[:icon]}
             class="timeline-marker-icon"

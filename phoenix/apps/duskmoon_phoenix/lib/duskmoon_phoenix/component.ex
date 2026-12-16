@@ -144,6 +144,7 @@ defmodule DuskmoonPhoenix.Component do
 
       # Icon components
       import DuskmoonPhoenix.Component.Icon.Icons
+      import DuskmoonPhoenix.Component.Icon.Original
 
       # Art components
       import DuskmoonPhoenix.ArtComponent.Atom

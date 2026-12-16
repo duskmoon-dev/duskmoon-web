@@ -1,3 +1,6 @@
+import { DmIcon } from "../icon";
+import dmChevronsRightIcon from "@duskmoon-dev/icons/ui/chevrons-right";
+import dmChevronsLeftIcon from "@duskmoon-dev/icons/ui/chevrons-left";
 import React, { forwardRef, useMemo } from "react";
 import {
   dmMenuCollapseButtonClass,
@@ -171,22 +174,12 @@ export const DmMenu = forwardRef<HTMLDivElement, DmMenuProps>(
               aria-label={inlineCollapsed ? "Expand menu" : "Collapse menu"}
               onClick={onCollapsed}
             >
-              <svg
-                aria-hidden="true"
-                focusable="false"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path
-                  d={inlineCollapsed ? "m9 18 6-6-6-6" : "m15 18-6-6 6-6"}
-                />
-              </svg>
+              <DmIcon
+                icon={
+                  inlineCollapsed ? dmChevronsRightIcon : dmChevronsLeftIcon
+                }
+                size={18}
+              />
             </Button>
           </div>
         ) : null}

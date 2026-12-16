@@ -1,3 +1,5 @@
+import { DmIcon } from "../icon";
+import dmRefreshIcon from "@duskmoon-dev/icons/ui/refresh";
 import { attachDataGridStickyHeader } from "@duskmoon-dev/core/data-grid/sticky-header";
 import {
   clampPageIndex,
@@ -1056,19 +1058,7 @@ export function DataGrid<T>({
                   if (!refreshing) onRefresh?.();
                 }}
               >
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  width="14"
-                  height="14"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M20 7v5h-5M4 17v-5h5M6.1 7a7 7 0 0 1 11.5-2l2.4 2M4 17l2.4 2A7 7 0 0 0 17.9 17" />
-                </svg>
+                <DmIcon icon={dmRefreshIcon} size={14} />
               </GridIconButton>
             )}
           </Pagination>

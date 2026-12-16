@@ -1,3 +1,6 @@
+import { iconSvg } from '@duskmoon-dev/icons';
+import dmSlidersIcon from '@duskmoon-dev/icons/ui/sliders';
+import dmInfoCircleIcon from '@duskmoon-dev/icons/ui/info-circle';
 import {
   filterOperators,
   validateFilterRule,
@@ -28,19 +31,13 @@ type SearchAction = { type: 'search'; keyword: string; filters: readonly FilterR
 export const advancedSearchTrigger = `
   <button type="button" slot="suffix" data-advanced-search aria-label="Advanced search" data-hint="Filter by keyword or column values." aria-description="Filter by keyword or column values."
     aria-haspopup="dialog" aria-expanded="false" aria-controls="grid-advanced-search" popovertarget="grid-advanced-search">
-    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M4 6h8m4 0h4M4 12h4m4 0h8M4 18h10m4 0h2M12 4v4m-4 2v4m6 2v4"/>
-    </svg>
+    ${iconSvg(dmSlidersIcon, { size: 16 })}
   </button>`;
 
 export const queryControlsMarkup = `
   <button type="button" data-query-details aria-label="Query details" title="Query details"
     aria-haspopup="dialog" aria-expanded="false" aria-controls="grid-query-details">
-    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>
-    </svg>
+    ${iconSvg(dmInfoCircleIcon, { size: 16 })}
   </button>
   <section id="grid-query-details" class="grid-query-details" role="dialog" aria-label="Query details" tabindex="-1" popover="auto">
     <h2>Query details</h2>

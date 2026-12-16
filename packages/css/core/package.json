@@ -687,5 +687,8 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "dependencies": {
+    "@duskmoon-dev/icons": "2.6.3"
   }
 }

@@ -159,3 +159,7 @@ export * from "./components/typography";
 export * from "./components/markdown";
 export * from "./components/upload";
 export * from "./components/watermark";
+
+// Original icons: static renderer only; dynamic names are an explicit ./icon/registry import.
+export { DmIcon } from "./components/icon";
+export type { DmIconProps } from "./components/icon";

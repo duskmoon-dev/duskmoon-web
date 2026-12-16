@@ -1,3 +1,5 @@
+import { DmIcon } from "../icon";
+import dmSettingsIcon from "@duskmoon-dev/icons/ui/settings";
 import {
   sortDirections,
   type ColumnSpec,
@@ -65,20 +67,7 @@ export function GridSettings({
         aria-controls={open ? id : undefined}
         onClick={() => setOpen(true)}
       >
-        <svg
-          aria-hidden="true"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M9.5 3.5h5l.6 2.6 1.5.9 2.6-.8 2.5 4.3-2 1.8v1.5l2 1.8-2.5 4.3-2.6-.8-1.5.9-.6 2.5h-5l-.6-2.5-1.5-.9-2.6.8-2.5-4.3 2-1.8v-1.5l-2-1.8 2.5-4.3 2.6.8 1.5-.9z" />
-          <circle cx="12" cy="13" r="3" />
-        </svg>
+        <DmIcon icon={dmSettingsIcon} size={16} />
       </GridIconButton>
       {open && (
         <Modal

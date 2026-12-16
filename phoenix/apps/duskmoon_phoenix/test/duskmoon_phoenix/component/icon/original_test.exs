@@ -1,0 +1,52 @@
+defmodule DuskmoonPhoenix.Component.Icon.OriginalTest do
+  use ExUnit.Case, async: true
+  require Phoenix.LiveViewTest
+  import Phoenix.LiveViewTest
+  alias DuskmoonPhoenix.Component.Icon.Original
+
+  test "outline and selected states render explicit native SVG attributes" do
+    outline = render_component(&Original.dm_icon/1, %{name: "ui:star"})
+    solid = render_component(&Original.dm_icon/1, %{name: "ui:star", variant: "solid"})
+    assert outline =~ ~s[viewBox="0 0 24 24"]
+    assert outline =~ ~s[fill="none"]
+    assert outline =~ ~s[stroke="currentColor"]
+    assert solid =~ ~s[fill="currentColor"]
+    assert solid =~ ~s[data-icon-variant="solid"]
+    refute outline == solid
+  end
+
+  test "local accessible labels are escaped and decorative defaults are hidden" do
+    assert {:ok, %{id: "ui:close"}} = Original.resolve("role:action.close")
+    assert render_component(&Original.dm_icon/1, %{name: "ui:close"}) =~ ~s[aria-hidden="true"]
+    named = render_component(&Original.dm_icon/1, %{name: "action.close", label: "关闭 & 返回"})
+    assert named =~ ~s[aria-label="关闭 &amp; 返回"]
+    refute named =~ ~s[aria-hidden="true"]
+  end
+
+  test "unknown dynamic names and variants are diagnosed with a visible placeholder" do
+    assert {:error, {:unknown_icon, _}} = Original.resolve("unavailable-test-icon")
+    assert {:error, {:unknown_variant, _, _}} = Original.resolve("ui:close", "solid")
+    missing = render_component(&Original.dm_icon/1, %{name: "unavailable-test-icon"})
+    assert missing =~ ~s[data-icon="ui:help-circle"]
+    assert missing =~ ~s[data-icon-missing="unavailable-test-icon"]
+  end
+
+  test "compatibility uses originals for known names and preserves the provider box otherwise" do
+    original = render_component(&Original.dm_icon_compat/1, %{name: "close"})
+    assert original =~ ~s[data-icon="ui:close"]
+    legacy = render_component(&Original.dm_icon_compat/1, %{family: "bsi", name: "0-circle"})
+    assert legacy =~ ~s[data-icon-provider="legacy-bsi"]
+    assert legacy =~ ~s[viewBox="0 0 16 16"]
+    refute legacy =~ ~s[viewBox="0 0 24 24"]
+  end
+
+  test "rating and bottom navigation resolve through the same variant-aware boundary" do
+    assert Original.state_variant("ui:star", true) == "solid"
+    assert Original.state_variant("ui:star", false) == "outline"
+    assert Original.svg_string("ui:home", legacy_family: "mdi") =~ ~s[data-icon="ui:home"]
+    assert Original.svg_string("ui:home", legacy_family: "mdi") =~ ~s[stroke="currentColor"]
+
+    assert Original.svg_string("home", legacy_family: "mdi") =~
+             ~s[data-icon-provider="legacy-mdi"]
+  end
+end

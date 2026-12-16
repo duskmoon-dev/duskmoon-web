@@ -37,7 +37,7 @@ defmodule DuskmoonPhoenix.Component.DataEntry.MultiSelect do
   """
   use Phoenix.Component
   import DuskmoonPhoenix.Component.DataEntry.Form, only: [dm_error: 1]
-  import DuskmoonPhoenix.Component.Icon.Icons
+  import DuskmoonPhoenix.Component.Icon.Original, only: [dm_icon: 1]
   import DuskmoonPhoenix.Component.Helpers, only: [format_label: 2]
 
   @doc """
@@ -260,7 +260,7 @@ defmodule DuskmoonPhoenix.Component.DataEntry.MultiSelect do
           >
             <span class="multi-select-tag-text">{opt[:label]}</span>
             <span role="button" tabindex="0" class="multi-select-tag-remove" aria-label={format_label(@remove_tag_label, %{"label" => opt[:label]})}>
-              <.dm_mdi name="close" class="w-3 h-3" />
+              <.dm_icon name="ui:close" class="w-3 h-3" />
             </span>
           </span>
           <span :if={@overflow_count > 0} class="multi-select-tag-overflow">
@@ -271,7 +271,7 @@ defmodule DuskmoonPhoenix.Component.DataEntry.MultiSelect do
           {length(@selected_options)}
         </span>
         <span :if={@clearable && @selected_options != []} role="button" tabindex="0" class="multi-select-clear-all" aria-label={@clear_label}>
-          <.dm_mdi name="close" class="w-3 h-3" />
+          <.dm_icon name="ui:close" class="w-3 h-3" />
         </span>
         <span class="multi-select-arrow"></span>
       </button>

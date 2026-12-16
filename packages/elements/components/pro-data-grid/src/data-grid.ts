@@ -1,3 +1,11 @@
+import { iconSvg } from '@duskmoon-dev/icons';
+import dmMoreHorizontalIcon from '@duskmoon-dev/icons/ui/more-horizontal';
+import dmChevronLeftIcon from '@duskmoon-dev/icons/ui/chevron-left';
+import dmChevronRightIcon from '@duskmoon-dev/icons/ui/chevron-right';
+import dmTableIcon from '@duskmoon-dev/icons/ui/table';
+import dmPageJumpIcon from '@duskmoon-dev/icons/ui/page-jump';
+import dmRefreshIcon from '@duskmoon-dev/icons/ui/refresh';
+import dmSettingsIcon from '@duskmoon-dev/icons/ui/settings';
 import {
   clampPageIndex,
   createGridDefaults,
@@ -216,17 +224,13 @@ export class DataGridElementRuntime {
         </div>
         <div data-toolbar-actions hidden role="group" aria-label="Grid actions">
           <button type="button" data-more aria-label="More actions" data-hint="Show actions that do not fit in the toolbar."
-            popovertarget="grid-more-actions" aria-haspopup="dialog" aria-expanded="false" hidden>${gridIcon('M4 12h.01m7.99 0h.01m7.99 0h.01')}</button>
+            popovertarget="grid-more-actions" aria-haspopup="dialog" aria-expanded="false" hidden>${gridIcon(dmMoreHorizontalIcon)}</button>
           <div id="grid-more-actions" popover="auto" role="dialog" aria-label="More actions"></div>
         </div>
         <span class="tools-separator" aria-hidden="true" hidden></span>
         <button type="button" data-open-settings aria-label="Grid settings" data-hint="Adjust row density, text size, and column layout."
           aria-haspopup="dialog" aria-expanded="false" aria-controls="grid-settings">
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9.5 3.5h5l.6 2.6 1.5.9 2.6-.8 2.5 4.3-2 1.8v1.5l2 1.8-2.5 4.3-2.6-.8-1.5.9-.6 2.5h-5l-.6-2.5-1.5-.9-2.6.8-2.5-4.3 2-1.8v-1.5l-2-1.8 2.5-4.3 2.6.8 1.5-.9z" />
-            <circle cx="12" cy="13" r="3" />
-          </svg>
+          ${iconSvg(dmSettingsIcon, { size: 16 })}
         </button>
         <span role="status" data-query-pending hidden>Updating records…</span>
       </div>
@@ -273,17 +277,17 @@ export class DataGridElementRuntime {
         <div class="grid-summary" hidden><span data-page-range></span> <span data-selected-summary></span></div>
         <nav class="grid-pager-controls" aria-label="Data grid pagination">
         <button type="button" data-page="prev" aria-label="Previous page" data-hint="Show the preceding page.">
-          ${gridIcon('M15 19l-7-7 7-7')}
+          ${gridIcon(dmChevronLeftIcon)}
         </button>
         <div class="grid-page-numbers"></div>
         <button type="button" data-page="next" aria-label="Next page" data-hint="Show the following page.">
-          ${gridIcon('M9 5l7 7-7 7')}
+          ${gridIcon(dmChevronRightIcon)}
         </button>
-        <label class="grid-size">${gridIcon('M4 4h16v16H4zM4 10h16m-10 0v10')}<select data-setting="pageSize" aria-label="Rows per page"></select></label>
-        <form data-jump-page>${gridIcon('M3 12h14m-5-5 5 5-5 5m8-14v18')}
+        <label class="grid-size">${gridIcon(dmTableIcon)}<select data-setting="pageSize" aria-label="Rows per page"></select></label>
+        <form data-jump-page>${gridIcon(dmPageJumpIcon)}
           <input type="number" min="1" step="1" aria-label="Jump to page" placeholder="Page">
         </form>
-        <button type="button" data-refresh aria-label="Refresh records" data-hint="Reload this page and keep your selection.">${gridIcon('M20 7v5h-5M4 17v-5h5m10 0a7 7 0 0 0-12-5m-2 5a7 7 0 0 0 12 5')}</button>
+        <button type="button" data-refresh aria-label="Refresh records" data-hint="Reload this page and keep your selection.">${gridIcon(dmRefreshIcon)}</button>
         </nav>
       </footer>`;
     this.#viewport = this.#query('.data-viewport');

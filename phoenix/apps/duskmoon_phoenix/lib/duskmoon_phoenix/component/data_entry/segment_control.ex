@@ -21,7 +21,7 @@ defmodule DuskmoonPhoenix.Component.DataEntry.SegmentControl do
   """
   use Phoenix.Component
 
-  import DuskmoonPhoenix.Component.Icon.Icons
+  import DuskmoonPhoenix.Component.Icon.Original, only: [dm_icon_compat: 1]
   import DuskmoonPhoenix.Component.Helpers, only: [css_color: 1]
 
   @doc """
@@ -129,7 +129,7 @@ defmodule DuskmoonPhoenix.Component.DataEntry.SegmentControl do
         value={item[:value]}
         aria-pressed={to_string(item[:active] || false)}
       >
-        <.dm_mdi :if={item[:icon]} name={item[:icon]} class="segment-icon" />
+        <.dm_icon_compat :if={item[:icon]} name={item[:icon]} class="segment-icon" />
         {render_slot(item)}
       </button>
     </div>

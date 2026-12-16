@@ -441,6 +441,14 @@
     "./chat/rich": {
       "types": "./dist/components/chat/rich/index.d.ts",
       "import": "./dist/components/chat/rich/index.js"
+    },
+    "./icon": {
+      "types": "./dist/components/icon/index.d.ts",
+      "import": "./dist/components/icon/index.js"
+    },
+    "./icon/registry": {
+      "types": "./dist/components/icon/registry.d.ts",
+      "import": "./dist/components/icon/registry.js"
     }
   },
   "files": [
@@ -506,7 +514,8 @@
     "remark-breaks": "^4.0.0",
     "remark-gfm": "^4.0.1",
     "ajv": "^8.20.0",
-    "ajv-formats": "^3.0.1"
+    "ajv-formats": "^3.0.1",
+    "@duskmoon-dev/icons": "2.6.3"
   },
   "devDependencies": {
     "@duskmoon-dev/core": "2.6.3",

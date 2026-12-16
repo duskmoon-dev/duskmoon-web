@@ -1,3 +1,7 @@
+import { DmIcon } from "../icon";
+import dmChatTextIcon from "@duskmoon-dev/icons/ui/chat-text";
+import dmSteerIcon from "@duskmoon-dev/icons/ui/steer";
+import dmCloseIcon from "@duskmoon-dev/icons/ui/close";
 import React, { forwardRef, useId } from "react";
 import { cn } from "../../utils";
 import { getChatClasses } from "../../classes/chat";
@@ -173,16 +177,7 @@ export const ChatQueue = forwardRef<HTMLElement, ChatQueueProps>(
                 )}
                 aria-busy={pending || undefined}
               >
-                <svg
-                  className="chat-queue-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path d="m8 6 4 4-4 4M12 10H5m10-4h4m-4 6h4m-4 6h4" />
-                </svg>
+                <DmIcon icon={dmChatTextIcon} className="chat-queue-icon" />
                 <span className="chat-queue-number sr-only">#{index + 1}</span>
                 {item.attachment ? (
                   <img
@@ -209,18 +204,11 @@ export const ChatQueue = forwardRef<HTMLElement, ChatQueueProps>(
                         title={`Steer waiting message ${index + 1}`}
                         onClick={() => onSteer(item.id)}
                       >
-                        <svg
-                          width="16"
-                          height="16"
+                        <DmIcon
+                          icon={dmSteerIcon}
+                          size={16}
                           style={{ flexShrink: 0 }}
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          aria-hidden="true"
-                          focusable="false"
-                        >
-                          <path d="m15 4 5 5-5 5M20 9h-9a6 6 0 0 0-6 6v4" />
-                        </svg>
+                        />
                       </button>
                       <button
                         className="btn btn-ghost btn-sm btn-circle btn-icon btn-icon-sm chat-queue-remove"
@@ -230,18 +218,11 @@ export const ChatQueue = forwardRef<HTMLElement, ChatQueueProps>(
                         title={`Remove waiting message ${index + 1}`}
                         onClick={() => onRemove(item.id)}
                       >
-                        <svg
-                          width="16"
-                          height="16"
+                        <DmIcon
+                          icon={dmCloseIcon}
+                          size={16}
                           style={{ flexShrink: 0 }}
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          aria-hidden="true"
-                          focusable="false"
-                        >
-                          <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7" />
-                        </svg>
+                        />
                       </button>
                     </>
                   )}

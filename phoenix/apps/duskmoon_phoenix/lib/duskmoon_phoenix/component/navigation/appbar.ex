@@ -17,7 +17,7 @@ defmodule DuskmoonPhoenix.Component.Navigation.Appbar do
   use Phoenix.Component
 
   import DuskmoonPhoenix.Component.Action.Link
-  import DuskmoonPhoenix.Component.Icon.Icons
+  import DuskmoonPhoenix.Component.Icon.Original, only: [dm_icon: 1]
 
   @doc """
   Generates an appbar using `@duskmoon-dev/core` CSS classes.
@@ -194,7 +194,7 @@ defmodule DuskmoonPhoenix.Component.Navigation.Appbar do
             aria-haspopup="true"
             aria-controls={@menu_id}
           >
-            <.dm_mdi name="menu" class="w-8 h-8" />
+            <.dm_icon name="ui:menu" class="w-8 h-8" />
           </button>
         </div>
       </div>

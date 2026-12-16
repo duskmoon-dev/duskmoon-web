@@ -1,3 +1,5 @@
+import { iconSvg } from '@duskmoon-dev/icons';
+import dmSearchIcon from '@duskmoon-dev/icons/ui/search';
 import { BaseElement } from '@duskmoon-dev/el-base';
 import { gridControlStyles } from './styles/grid-controls.css.js';
 
@@ -93,7 +95,7 @@ export class ElDmGridSearch extends BaseElement {
     this.shadowRoot.innerHTML = `
       <form role="search">
         <div class="search-field">
-          <svg class="grid-search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg>
+          ${iconSvg(dmSearchIcon, { size: 16, className: 'grid-search-icon' })}
           <input type="search" autocomplete="off">
           <slot name="suffix"></slot>
         </div>

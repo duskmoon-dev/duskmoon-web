@@ -20,7 +20,7 @@ defmodule DuskmoonPhoenix.Component.Feedback.Toast do
   """
   use Phoenix.Component
 
-  import DuskmoonPhoenix.Component.Icon.Icons
+  import DuskmoonPhoenix.Component.Icon.Original, only: [dm_icon: 1, dm_icon_compat: 1]
 
   @doc """
   Renders a positioned container for toast notifications.
@@ -114,14 +114,14 @@ defmodule DuskmoonPhoenix.Component.Feedback.Toast do
       {@rest}
     >
       <div :if={@icon} class="toast-icon" aria-hidden="true">
-        <.dm_mdi name={@icon} class="w-5 h-5" />
+        <.dm_icon_compat name={@icon} class="w-5 h-5" />
       </div>
       <div class="toast-content">
         <div :if={@title} class="toast-title">{@title}</div>
         <div class="toast-message">{render_slot(@inner_block)}</div>
       </div>
       <button :if={@show_close} type="button" class="toast-close" aria-label={@close_label}>
-        <.dm_mdi name="close" class="w-4 h-4" />
+        <.dm_icon name="ui:close" class="w-4 h-4" />
       </button>
     </div>
     """

@@ -22,7 +22,7 @@ defmodule DuskmoonPhoenix.Component.DataEntry.Form do
   """
   use Phoenix.Component
 
-  import DuskmoonPhoenix.Component.Icon.Icons
+  import DuskmoonPhoenix.Component.Icon.Original, only: [dm_icon: 1, dm_icon_compat: 1]
 
   @doc """
   Renders a form container.
@@ -126,7 +126,7 @@ defmodule DuskmoonPhoenix.Component.DataEntry.Form do
   def dm_error(assigns) do
     ~H"""
     <span id={@id} class={["helper-text helper-text-error helper-text-icon", @class]} {@rest}>
-      <.dm_bsi name="exclamation-circle" class="h-3 w-3 flex-none" aria-hidden="true" />
+      <.dm_icon name="ui:error-circle" class="h-3 w-3 flex-none" aria-hidden="true" />
       {render_slot(@inner_block)}
     </span>
     """
@@ -212,7 +212,7 @@ defmodule DuskmoonPhoenix.Component.DataEntry.Form do
       class={@class}
       {@rest}
     >
-      <span :if={@icon} slot="icon"><.dm_mdi name={@icon} class="h-5 w-5" /></span>
+      <span :if={@icon} slot="icon"><.dm_icon_compat name={@icon} class="h-5 w-5" /></span>
       {render_slot(@inner_block)}
     </el-dm-alert>
     """

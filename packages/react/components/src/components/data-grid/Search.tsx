@@ -1,3 +1,5 @@
+import { DmIcon } from "../icon";
+import dmSearchIcon from "@duskmoon-dev/icons/ui/search";
 import React, { useEffect, useId, useRef, useState } from "react";
 import { Button } from "../button";
 import { Input } from "../input";
@@ -71,21 +73,7 @@ export function Search({
     onDraftChange?.(next);
   }
 
-  const searchIcon = (
-    <svg
-      aria-hidden="true"
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-    >
-      <circle cx="10.5" cy="10.5" r="6.5" />
-      <path d="m16 16 4 4" />
-    </svg>
-  );
+  const searchIcon = <DmIcon icon={dmSearchIcon} size={16} />;
   return (
     <form
       className="data-grid-search"

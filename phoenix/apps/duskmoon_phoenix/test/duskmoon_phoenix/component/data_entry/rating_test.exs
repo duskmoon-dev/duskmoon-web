@@ -204,10 +204,9 @@ defmodule DuskmoonPhoenix.Component.DataEntry.RatingTest do
       assert result =~ "M12,21.35"
     end
 
-    test "uses star icon by default (star SVG path)" do
+    test "uses the original star icon by default" do
       result = render_component(&dm_rating/1, %{})
-      # Star icon SVG path starts with M12,17.27
-      assert result =~ "M12,17.27"
+      assert result =~ ~s[data-icon="ui:star"]
     end
   end
 

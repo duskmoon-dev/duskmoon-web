@@ -1,3 +1,5 @@
+import { iconSvg } from '@duskmoon-dev/icons';
+import dmCheckIcon from '@duskmoon-dev/icons/ui/check';
 /**
  * DuskMoon Stepper Element
  *
@@ -154,7 +156,7 @@ export class ElDmStepper extends BaseElement {
     if (state === 'completed') {
       return step.icon
         ? `<span class="step-icon">${step.icon}</span>`
-        : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+        : `${iconSvg(dmCheckIcon, { size: 14 })}`;
     }
     if (step.icon) {
       return `<span class="step-icon">${step.icon}</span>`;
@@ -339,7 +341,7 @@ export class ElDmStep extends BaseElement {
 
   private _renderIndicator(): string {
     if (this.status === 'completed' && !this.icon) {
-      return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+      return `${iconSvg(dmCheckIcon, { size: 14 })}`;
     }
     if (this.icon) {
       return this.icon;

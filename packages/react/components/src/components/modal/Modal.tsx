@@ -1,3 +1,5 @@
+import { DmIcon } from "../icon";
+import dmCloseIcon from "@duskmoon-dev/icons/ui/close";
 import React, {
   forwardRef,
   useCallback,
@@ -24,7 +26,7 @@ import type {
   ModalProps,
 } from "./Modal.types";
 
-const defaultCloseIcon = "x";
+const defaultCloseIcon = <DmIcon icon={dmCloseIcon} />;
 const serviceHandles = new Set<ModalFuncHandle>();
 
 function createServiceHandle(config: ModalFuncProps): ModalFuncHandle {
@@ -101,7 +103,8 @@ const ModalBase = forwardRef<HTMLDivElement, ModalProps>(
     const programmaticClose = useRef(false);
     const titleId = useId();
     const surfaceWidth = width ?? style?.width;
-    const callerNamed = props["aria-label"] != null || props["aria-labelledby"] != null;
+    const callerNamed =
+      props["aria-label"] != null || props["aria-labelledby"] != null;
     const showClose = closable && closeIcon !== null && closeIcon !== false;
     const body = children ?? content;
 
@@ -183,11 +186,23 @@ const ModalBase = forwardRef<HTMLDivElement, ModalProps>(
       <dialog
         ref={dialogRef}
         role={role === "alertdialog" ? role : undefined}
-        aria-label={props["aria-label"] ?? (!callerNamed && title == null ? "Modal" : undefined)}
-        aria-labelledby={props["aria-labelledby"] ?? (!callerNamed && title != null ? titleId : undefined)}
+        aria-label={
+          props["aria-label"] ??
+          (!callerNamed && title == null ? "Modal" : undefined)
+        }
+        aria-labelledby={
+          props["aria-labelledby"] ??
+          (!callerNamed && title != null ? titleId : undefined)
+        }
         aria-describedby={props["aria-describedby"]}
-        className={getModalClasses({ className: cn(maskClassName, centered ? "modal-middle" : "modal-top") })}
-        style={surfaceWidth !== undefined ? { width: surfaceWidth, maxWidth: surfaceWidth } : undefined}
+        className={getModalClasses({
+          className: cn(maskClassName, centered ? "modal-middle" : "modal-top"),
+        })}
+        style={
+          surfaceWidth !== undefined
+            ? { width: surfaceWidth, maxWidth: surfaceWidth }
+            : undefined
+        }
         onCancel={(event) => {
           event.preventDefault();
           requestCancel();
@@ -195,10 +210,13 @@ const ModalBase = forwardRef<HTMLDivElement, ModalProps>(
         onClose={handleNativeClose}
         onMouseDown={(event) => {
           if (!maskClosable || event.target !== event.currentTarget) return;
-          const { left, right, top, bottom } = event.currentTarget.getBoundingClientRect();
+          const { left, right, top, bottom } =
+            event.currentTarget.getBoundingClientRect();
           if (
-            event.clientX < left || event.clientX > right ||
-            event.clientY < top || event.clientY > bottom
+            event.clientX < left ||
+            event.clientX > right ||
+            event.clientY < top ||
+            event.clientY > bottom
           ) {
             requestCancel();
           }
@@ -222,7 +240,9 @@ const ModalBase = forwardRef<HTMLDivElement, ModalProps>(
           {title !== undefined || showClose ? (
             <div className={modalHeaderClass}>
               {title !== undefined ? (
-                <h2 id={titleId} className={modalTitleClass}>{title}</h2>
+                <h2 id={titleId} className={modalTitleClass}>
+                  {title}
+                </h2>
               ) : null}
               {showClose ? (
                 <button

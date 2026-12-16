@@ -1,3 +1,6 @@
+import { iconSvg } from '@duskmoon-dev/icons';
+import dmCopyIcon from '@duskmoon-dev/icons/ui/copy';
+import dmCheckIcon from '@duskmoon-dev/icons/ui/check';
 /**
  * DuskMoon Code Block Element
  *
@@ -128,9 +131,9 @@ const styles = css`
   }
 `;
 
-const COPY_ICON = `<svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+const COPY_ICON = iconSvg(dmCopyIcon, { size: 14, className: 'copy-icon' });
 
-const CHECK_ICON = `<svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+const CHECK_ICON = iconSvg(dmCheckIcon, { size: 14, className: 'copy-icon' });
 
 export class ElDmCodeBlock extends BaseElement {
   static properties = {

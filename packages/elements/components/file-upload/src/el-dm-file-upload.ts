@@ -1,3 +1,7 @@
+import { iconSvg } from '@duskmoon-dev/icons';
+import dmCloseIcon from '@duskmoon-dev/icons/ui/close';
+import dmFileIcon from '@duskmoon-dev/icons/ui/file';
+import dmUploadIcon from '@duskmoon-dev/icons/ui/upload';
 /**
  * DuskMoon File Upload Element
  *
@@ -423,10 +427,7 @@ export class ElDmFileUpload extends BaseElement {
           <div class="file-upload-preview-item" data-id="${f.id}">
             ${f.preview ? `<img class="file-upload-preview-image" src="${f.preview}" alt="${f.file.name}">` : ''}
             <button class="file-upload-preview-remove" type="button" aria-label="Remove file">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-              </svg>
+              ${iconSvg(dmCloseIcon, { size: 14 })}
             </button>
           </div>
         `,
@@ -445,20 +446,14 @@ export class ElDmFileUpload extends BaseElement {
           (f) => `
           <div class="file-upload-item" data-id="${f.id}">
             <span class="file-upload-item-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-              </svg>
+              ${iconSvg(dmFileIcon, { size: 24 })}
             </span>
             <div class="file-upload-item-info">
               <div class="file-upload-item-name">${f.file.name}</div>
               <div class="file-upload-item-size">${this._formatFileSize(f.file.size)}</div>
             </div>
             <button class="file-upload-item-remove" type="button" aria-label="Remove file">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-              </svg>
+              ${iconSvg(dmCloseIcon, { size: 14 })}
             </button>
           </div>
         `,
@@ -500,11 +495,7 @@ export class ElDmFileUpload extends BaseElement {
         >
         <div class="file-upload-dropzone" part="dropzone">
           <span class="file-upload-icon">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="17 8 12 3 7 8"></polyline>
-              <line x1="12" y1="3" x2="12" y2="15"></line>
-            </svg>
+            ${iconSvg(dmUploadIcon, { size: 40 })}
           </span>
           <div class="file-upload-text">
             <div class="file-upload-title">

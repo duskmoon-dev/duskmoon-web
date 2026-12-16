@@ -1,3 +1,15 @@
+import { iconSvg, type IconDefinition } from '@duskmoon-dev/icons';
+import dmCopyIcon from '@duskmoon-dev/icons/ui/copy';
+import dmRefreshIcon from '@duskmoon-dev/icons/ui/refresh';
+import dmEditIcon from '@duskmoon-dev/icons/ui/edit';
+import dmStopIcon from '@duskmoon-dev/icons/ui/stop';
+import dmCloseIcon from '@duskmoon-dev/icons/ui/close';
+import dmExternalLinkIcon from '@duskmoon-dev/icons/ui/external-link';
+import dmDownloadIcon from '@duskmoon-dev/icons/ui/download';
+import dmMoreHorizontalIcon from '@duskmoon-dev/icons/ui/more-horizontal';
+import dmChatTextIcon from '@duskmoon-dev/icons/ui/chat-text';
+import dmSteerIcon from '@duskmoon-dev/icons/ui/steer';
+import dmSendIcon from '@duskmoon-dev/icons/ui/send';
 /**
  * DuskMoon Chat Elements
  *
@@ -450,20 +462,19 @@ function getActionId(label: string): string {
     .replace(/^-|-$/g, '');
 }
 
+const actionIcons: Readonly<Record<string, IconDefinition>> = {
+  copy: dmCopyIcon,
+  regenerate: dmRefreshIcon,
+  retry: dmRefreshIcon,
+  edit: dmEditIcon,
+  stop: dmStopIcon,
+  delete: dmCloseIcon,
+  remove: dmCloseIcon,
+  share: dmExternalLinkIcon,
+  download: dmDownloadIcon,
+};
 function getActionIcon(label: string): string {
-  const icons: Record<string, string> = {
-    copy: '&#x2398;',
-    regenerate: '&#x21bb;',
-    retry: '&#x21bb;',
-    edit: '&#x270e;',
-    stop: '&#x25a0;',
-    delete: '&#x2715;',
-    remove: '&#x2715;',
-    share: '&#x2197;',
-    download: '&#x2b07;',
-  };
-
-  return icons[getActionId(label)] || '&#x22ef;';
+  return iconSvg(actionIcons[getActionId(label)] ?? dmMoreHorizontalIcon, { size: 16 });
 }
 
 function renderMarkdownContent(content: string | undefined): string {
@@ -1305,13 +1316,13 @@ export class ElDmChatQueue extends BaseElement {
           .map((item, index) => {
             const attachment = item.attachment ? safeAttachment(item.attachment) : '';
             return `<li class="chat-queue-item ${item.active ? 'chat-queue-item-active' : ''}" part="item" data-id="${escapeHtml(item.id)}">
-            <svg class="chat-queue-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 6 4 4-4 4M12 10H5m10-4h4m-4 6h4m-4 6h4"/></svg>
+            ${iconSvg(dmChatTextIcon, { className: 'chat-queue-icon' })}
             <span class="chat-queue-number sr-only">${index + 1}.</span>
             ${attachment ? `<img class="chat-queue-attachment" src="${escapeHtml(attachment)}" alt="${escapeHtml(item.attachmentAlt || '')}">` : ''}
             <div class="chat-queue-content" title="${escapeHtml(item.content)}">${escapeHtml(item.content)}</div>
             <div class="chat-actions chat-queue-actions has-content">
-              <button class="btn btn-ghost btn-sm chat-queue-steer" type="button" data-action="steer" data-index="${index}" aria-label="Steer waiting message ${index + 1}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 4 5 5-5 5M20 9h-9a6 6 0 0 0-6 6v4"/></svg>Steer</button>
-              <button class="btn btn-ghost btn-sm btn-square chat-queue-remove" type="button" data-action="remove" data-index="${index}" aria-label="Remove waiting message ${index + 1}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></button>
+              <button class="btn btn-ghost btn-sm chat-queue-steer" type="button" data-action="steer" data-index="${index}" aria-label="Steer waiting message ${index + 1}">${iconSvg(dmSteerIcon, { size: 16 })}Steer</button>
+              <button class="btn btn-ghost btn-sm btn-square chat-queue-remove" type="button" data-action="remove" data-index="${index}" aria-label="Remove waiting message ${index + 1}">${iconSvg(dmCloseIcon, { size: 16 })}</button>
             </div>
           </li>`;
           })
@@ -1509,8 +1520,8 @@ export class ElDmChatInput extends BaseElement {
           ${this.hasAttribute('auto-grow') ? 'auto-grow' : ''}
           ${this.disabled ? 'disabled' : ''} ${this.readonly ? 'readonly' : ''} no-preview>
           <div class="chat-composer-actions chat-input-actions" part="actions" slot="bottom-end">
-            <button class="btn btn-ghost chat-send" part="send" type="button" aria-keyshortcuts="Enter"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>Send</span> <kbd class="chat-composer-hint">Enter</kbd></button>
-            <button class="btn btn-ghost chat-steer" part="steer" type="button" aria-keyshortcuts="Control+Enter Meta+Enter" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 4 5 5-5 5M20 9h-9a6 6 0 0 0-6 6v4"/></svg>Steer <kbd class="chat-composer-hint">Ctrl/⌘+Enter</kbd></button>
+            <button class="btn btn-ghost chat-send" part="send" type="button" aria-keyshortcuts="Enter">${iconSvg(dmSendIcon, { size: 16 })}<span>Send</span> <kbd class="chat-composer-hint">Enter</kbd></button>
+            <button class="btn btn-ghost chat-steer" part="steer" type="button" aria-keyshortcuts="Control+Enter Meta+Enter" disabled>${iconSvg(dmSteerIcon, { size: 16 })}Steer <kbd class="chat-composer-hint">Ctrl/⌘+Enter</kbd></button>
           </div>
         </el-dm-markdown-input>
       </div>

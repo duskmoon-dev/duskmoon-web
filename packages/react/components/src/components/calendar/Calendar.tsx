@@ -1,3 +1,6 @@
+import { DmIcon } from "../icon";
+import dmChevronLeftIcon from "@duskmoon-dev/icons/ui/chevron-left";
+import dmChevronRightIcon from "@duskmoon-dev/icons/ui/chevron-right";
 import React, { forwardRef, useMemo, useState } from "react";
 import {
   calendarBodyClass,
@@ -150,20 +153,7 @@ function Header({
           )
         }
       >
-        <svg
-          aria-hidden="true"
-          focusable="false"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="m15 18-6-6 6-6" />
-        </svg>
+        <DmIcon icon={dmChevronLeftIcon} size={16} />
       </button>
       <div className={calendarControlsClass}>
         <div className={calendarTitleClass}>{title}</div>
@@ -195,20 +185,7 @@ function Header({
           )
         }
       >
-        <svg
-          aria-hidden="true"
-          focusable="false"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="m9 18 6-6-6-6" />
-        </svg>
+        <DmIcon icon={dmChevronRightIcon} size={16} />
       </button>
     </div>
   );

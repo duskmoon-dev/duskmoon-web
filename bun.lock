@@ -292,6 +292,9 @@
     "packages/css/core": {
       "name": "@duskmoon-dev/core",
       "version": "2.6.3",
+      "dependencies": {
+        "@duskmoon-dev/icons": "2.6.3",
+      },
       "devDependencies": {
         "@axe-core/playwright": "4.13.0",
         "@duskmoon-dev/css-art": "2.6.3",
@@ -322,22 +325,22 @@
       "name": "@duskmoon-dev/art-elements",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/el-art-atom": "2.5.2",
-        "@duskmoon-dev/el-art-cat-stargazer": "2.5.2",
-        "@duskmoon-dev/el-art-circular-gallery": "2.5.2",
-        "@duskmoon-dev/el-art-color-spin": "2.5.2",
-        "@duskmoon-dev/el-art-csswitch": "2.5.2",
-        "@duskmoon-dev/el-art-eclipse": "2.5.2",
-        "@duskmoon-dev/el-art-flower-animation": "2.5.2",
-        "@duskmoon-dev/el-art-gemini-input": "2.5.2",
-        "@duskmoon-dev/el-art-moon": "2.5.2",
-        "@duskmoon-dev/el-art-mountain": "2.5.2",
-        "@duskmoon-dev/el-art-plasma-ball": "2.5.2",
-        "@duskmoon-dev/el-art-snow": "2.5.2",
-        "@duskmoon-dev/el-art-snowball-preloader": "2.5.2",
-        "@duskmoon-dev/el-art-sun": "2.5.2",
-        "@duskmoon-dev/el-art-synthwave-starfield": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/el-art-atom": "2.6.3",
+        "@duskmoon-dev/el-art-cat-stargazer": "2.6.3",
+        "@duskmoon-dev/el-art-circular-gallery": "2.6.3",
+        "@duskmoon-dev/el-art-color-spin": "2.6.3",
+        "@duskmoon-dev/el-art-csswitch": "2.6.3",
+        "@duskmoon-dev/el-art-eclipse": "2.6.3",
+        "@duskmoon-dev/el-art-flower-animation": "2.6.3",
+        "@duskmoon-dev/el-art-gemini-input": "2.6.3",
+        "@duskmoon-dev/el-art-moon": "2.6.3",
+        "@duskmoon-dev/el-art-mountain": "2.6.3",
+        "@duskmoon-dev/el-art-plasma-ball": "2.6.3",
+        "@duskmoon-dev/el-art-snow": "2.6.3",
+        "@duskmoon-dev/el-art-snowball-preloader": "2.6.3",
+        "@duskmoon-dev/el-art-sun": "2.6.3",
+        "@duskmoon-dev/el-art-synthwave-starfield": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -347,8 +350,8 @@
       "name": "@duskmoon-dev/el-art-atom",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/css-art": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/css-art": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -358,8 +361,8 @@
       "name": "@duskmoon-dev/el-art-cat-stargazer",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/css-art": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/css-art": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -369,8 +372,8 @@
       "name": "@duskmoon-dev/el-art-circular-gallery",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/css-art": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/css-art": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -380,8 +383,8 @@
       "name": "@duskmoon-dev/el-art-color-spin",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/css-art": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/css-art": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -391,8 +394,8 @@
       "name": "@duskmoon-dev/el-art-csswitch",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/css-art": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/css-art": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -402,8 +405,8 @@
       "name": "@duskmoon-dev/el-art-eclipse",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/css-art": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/css-art": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -413,8 +416,8 @@
       "name": "@duskmoon-dev/el-art-flower-animation",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/css-art": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/css-art": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -424,8 +427,8 @@
       "name": "@duskmoon-dev/el-art-gemini-input",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/css-art": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/css-art": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -435,8 +438,8 @@
       "name": "@duskmoon-dev/el-art-moon",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/css-art": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/css-art": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -446,8 +449,8 @@
       "name": "@duskmoon-dev/el-art-mountain",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/css-art": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/css-art": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -457,8 +460,8 @@
       "name": "@duskmoon-dev/el-art-plasma-ball",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/css-art": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/css-art": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -468,8 +471,8 @@
       "name": "@duskmoon-dev/el-art-snow",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/css-art": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/css-art": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -479,8 +482,8 @@
       "name": "@duskmoon-dev/el-art-snowball-preloader",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/css-art": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/css-art": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -490,8 +493,8 @@
       "name": "@duskmoon-dev/el-art-sun",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/css-art": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/css-art": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -501,8 +504,8 @@
       "name": "@duskmoon-dev/el-art-synthwave-starfield",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/css-art": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/css-art": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -519,8 +522,9 @@
       "name": "@duskmoon-dev/el-accordion",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
+        "@duskmoon-dev/icons": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -530,8 +534,8 @@
       "name": "@duskmoon-dev/el-alert",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -555,8 +559,8 @@
       "name": "@duskmoon-dev/el-badge",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -566,8 +570,8 @@
       "name": "@duskmoon-dev/el-bottom-navigation",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -577,8 +581,8 @@
       "name": "@duskmoon-dev/el-bottom-sheet",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -588,8 +592,8 @@
       "name": "@duskmoon-dev/el-breadcrumbs",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -599,8 +603,8 @@
       "name": "@duskmoon-dev/el-button",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -610,8 +614,8 @@
       "name": "@duskmoon-dev/el-card",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -621,8 +625,8 @@
       "name": "@duskmoon-dev/el-carousel",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -632,8 +636,9 @@
       "name": "@duskmoon-dev/el-cascader",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
+        "@duskmoon-dev/icons": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -643,8 +648,8 @@
       "name": "@duskmoon-dev/el-chart",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -654,11 +659,12 @@
       "name": "@duskmoon-dev/el-chat",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
-        "@duskmoon-dev/el-markdown": "2.5.2",
-        "@duskmoon-dev/el-markdown-input": "2.5.2",
-        "@duskmoon-dev/el-tooltip": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
+        "@duskmoon-dev/el-markdown": "2.6.3",
+        "@duskmoon-dev/el-markdown-input": "2.6.3",
+        "@duskmoon-dev/el-tooltip": "2.6.3",
+        "@duskmoon-dev/icons": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -668,8 +674,9 @@
       "name": "@duskmoon-dev/el-chip",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
+        "@duskmoon-dev/icons": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -679,8 +686,8 @@
       "name": "@duskmoon-dev/el-circle-menu",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -690,8 +697,9 @@
       "name": "@duskmoon-dev/el-code-block",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
+        "@duskmoon-dev/icons": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -701,8 +709,9 @@
       "name": "@duskmoon-dev/el-code-engine",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/code-engine": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/code-engine": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
+        "@duskmoon-dev/icons": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -712,8 +721,8 @@
       "name": "@duskmoon-dev/el-console-page",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -723,8 +732,8 @@
       "name": "@duskmoon-dev/el-countdown",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -734,7 +743,7 @@
       "name": "@duskmoon-dev/el-date-time-picker",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -746,6 +755,7 @@
       "dependencies": {
         "@duskmoon-dev/core": "2.6.3",
         "@duskmoon-dev/el-base": "2.6.3",
+        "@duskmoon-dev/icons": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -758,7 +768,7 @@
       "name": "@duskmoon-dev/el-datetime",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -768,8 +778,8 @@
       "name": "@duskmoon-dev/el-dialog",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -779,8 +789,8 @@
       "name": "@duskmoon-dev/el-diff",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -790,8 +800,9 @@
       "name": "@duskmoon-dev/el-drawer",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
+        "@duskmoon-dev/icons": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -801,8 +812,8 @@
       "name": "@duskmoon-dev/el-dropdown",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -812,8 +823,8 @@
       "name": "@duskmoon-dev/el-fab",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -823,8 +834,8 @@
       "name": "@duskmoon-dev/el-file-input",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -834,8 +845,9 @@
       "name": "@duskmoon-dev/el-file-upload",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
+        "@duskmoon-dev/icons": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -845,8 +857,8 @@
       "name": "@duskmoon-dev/el-filter-group",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -856,8 +868,8 @@
       "name": "@duskmoon-dev/el-footer",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -867,8 +879,8 @@
       "name": "@duskmoon-dev/el-form",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -878,8 +890,8 @@
       "name": "@duskmoon-dev/el-form-group",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -889,8 +901,8 @@
       "name": "@duskmoon-dev/el-hero",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -900,8 +912,8 @@
       "name": "@duskmoon-dev/el-home-page",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -911,8 +923,8 @@
       "name": "@duskmoon-dev/el-indicator",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -922,8 +934,8 @@
       "name": "@duskmoon-dev/el-input",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -933,8 +945,8 @@
       "name": "@duskmoon-dev/el-join",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -944,8 +956,8 @@
       "name": "@duskmoon-dev/el-kbd",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -955,8 +967,8 @@
       "name": "@duskmoon-dev/el-link",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -966,8 +978,8 @@
       "name": "@duskmoon-dev/el-loading",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -977,8 +989,8 @@
       "name": "@duskmoon-dev/el-markdown",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
         "dompurify": "^3.4.16",
         "highlight.js": "11.12.0",
         "marked": "18.1.0",
@@ -998,8 +1010,8 @@
       "name": "@duskmoon-dev/el-markdown-input",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
         "hast-util-sanitize": "5.0.2",
         "katex": "0.18.2",
         "rehype-prism-plus": "2.0.2",
@@ -1023,8 +1035,8 @@
       "name": "@duskmoon-dev/el-mask",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1034,8 +1046,8 @@
       "name": "@duskmoon-dev/el-megamenu",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1045,8 +1057,8 @@
       "name": "@duskmoon-dev/el-menu",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1056,8 +1068,8 @@
       "name": "@duskmoon-dev/el-navbar",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1067,8 +1079,8 @@
       "name": "@duskmoon-dev/el-navigation",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1078,8 +1090,8 @@
       "name": "@duskmoon-dev/el-nested-menu",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1089,8 +1101,8 @@
       "name": "@duskmoon-dev/el-otp-input",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1100,8 +1112,9 @@
       "name": "@duskmoon-dev/el-pagination",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
+        "@duskmoon-dev/icons": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1111,8 +1124,8 @@
       "name": "@duskmoon-dev/el-popover",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1122,9 +1135,10 @@
       "name": "@duskmoon-dev/el-pro-data-grid",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.3",
-        "@duskmoon-dev/data-grid-core": "2.5.3",
-        "@duskmoon-dev/el-base": "2.5.3",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/data-grid-core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
+        "@duskmoon-dev/icons": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1134,8 +1148,8 @@
       "name": "@duskmoon-dev/el-progress",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1145,8 +1159,8 @@
       "name": "@duskmoon-dev/el-radial-progress",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1156,8 +1170,8 @@
       "name": "@duskmoon-dev/el-range",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1167,8 +1181,8 @@
       "name": "@duskmoon-dev/el-segment-control",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1178,8 +1192,9 @@
       "name": "@duskmoon-dev/el-select",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
+        "@duskmoon-dev/icons": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1189,8 +1204,8 @@
       "name": "@duskmoon-dev/el-settings",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1200,8 +1215,8 @@
       "name": "@duskmoon-dev/el-sidebar-layout",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1211,8 +1226,8 @@
       "name": "@duskmoon-dev/el-sign-page",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1222,8 +1237,8 @@
       "name": "@duskmoon-dev/el-slider",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1233,8 +1248,8 @@
       "name": "@duskmoon-dev/el-stack",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1244,8 +1259,8 @@
       "name": "@duskmoon-dev/el-stat",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1255,8 +1270,9 @@
       "name": "@duskmoon-dev/el-stepper",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
+        "@duskmoon-dev/icons": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1266,8 +1282,8 @@
       "name": "@duskmoon-dev/el-swap",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1277,8 +1293,8 @@
       "name": "@duskmoon-dev/el-switch",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1288,8 +1304,9 @@
       "name": "@duskmoon-dev/el-table",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
+        "@duskmoon-dev/icons": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1299,8 +1316,8 @@
       "name": "@duskmoon-dev/el-tabs",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1310,8 +1327,8 @@
       "name": "@duskmoon-dev/el-theme-controller",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1321,8 +1338,8 @@
       "name": "@duskmoon-dev/el-time-input",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1332,8 +1349,8 @@
       "name": "@duskmoon-dev/el-toggle-switch",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1343,8 +1360,8 @@
       "name": "@duskmoon-dev/el-tooltip",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1354,8 +1371,8 @@
       "name": "@duskmoon-dev/el-validator",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/core": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
+        "@duskmoon-dev/core": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1365,81 +1382,81 @@
       "name": "@duskmoon-dev/elements",
       "version": "2.6.3",
       "dependencies": {
-        "@duskmoon-dev/el-accordion": "2.5.2",
-        "@duskmoon-dev/el-alert": "2.5.2",
-        "@duskmoon-dev/el-autocomplete": "2.5.2",
-        "@duskmoon-dev/el-badge": "2.5.2",
-        "@duskmoon-dev/el-base": "2.5.2",
-        "@duskmoon-dev/el-bottom-navigation": "2.5.2",
-        "@duskmoon-dev/el-bottom-sheet": "2.5.2",
-        "@duskmoon-dev/el-breadcrumbs": "2.5.2",
-        "@duskmoon-dev/el-button": "2.5.2",
-        "@duskmoon-dev/el-card": "2.5.2",
-        "@duskmoon-dev/el-carousel": "2.5.2",
-        "@duskmoon-dev/el-cascader": "2.5.2",
-        "@duskmoon-dev/el-chart": "2.5.2",
-        "@duskmoon-dev/el-chat": "2.5.2",
-        "@duskmoon-dev/el-chip": "2.5.2",
-        "@duskmoon-dev/el-circle-menu": "2.5.2",
-        "@duskmoon-dev/el-code-block": "2.5.2",
-        "@duskmoon-dev/el-code-engine": "2.5.2",
-        "@duskmoon-dev/el-console-page": "2.5.2",
-        "@duskmoon-dev/el-countdown": "2.5.2",
-        "@duskmoon-dev/el-date-time-picker": "2.5.2",
-        "@duskmoon-dev/el-datepicker": "2.5.2",
-        "@duskmoon-dev/el-datetime": "2.5.2",
-        "@duskmoon-dev/el-dialog": "2.5.2",
-        "@duskmoon-dev/el-diff": "2.5.2",
-        "@duskmoon-dev/el-drawer": "2.5.2",
-        "@duskmoon-dev/el-dropdown": "2.5.2",
-        "@duskmoon-dev/el-fab": "2.5.2",
-        "@duskmoon-dev/el-file-input": "2.5.2",
-        "@duskmoon-dev/el-file-upload": "2.5.2",
-        "@duskmoon-dev/el-filter-group": "2.5.2",
-        "@duskmoon-dev/el-footer": "2.5.2",
-        "@duskmoon-dev/el-form": "2.5.2",
-        "@duskmoon-dev/el-form-group": "2.5.2",
-        "@duskmoon-dev/el-hero": "2.5.2",
-        "@duskmoon-dev/el-home-page": "2.5.2",
-        "@duskmoon-dev/el-indicator": "2.5.2",
-        "@duskmoon-dev/el-input": "2.5.2",
-        "@duskmoon-dev/el-join": "2.5.2",
-        "@duskmoon-dev/el-kbd": "2.5.2",
-        "@duskmoon-dev/el-link": "2.5.2",
-        "@duskmoon-dev/el-loading": "2.5.2",
-        "@duskmoon-dev/el-markdown": "2.5.2",
-        "@duskmoon-dev/el-markdown-input": "2.5.2",
-        "@duskmoon-dev/el-mask": "2.5.2",
-        "@duskmoon-dev/el-megamenu": "2.5.2",
-        "@duskmoon-dev/el-menu": "2.5.2",
-        "@duskmoon-dev/el-navbar": "2.5.2",
-        "@duskmoon-dev/el-navigation": "2.5.2",
-        "@duskmoon-dev/el-nested-menu": "2.5.2",
-        "@duskmoon-dev/el-otp-input": "2.5.2",
-        "@duskmoon-dev/el-pagination": "2.5.2",
-        "@duskmoon-dev/el-popover": "2.5.2",
-        "@duskmoon-dev/el-pro-data-grid": "2.5.2",
-        "@duskmoon-dev/el-progress": "2.5.2",
-        "@duskmoon-dev/el-radial-progress": "2.5.2",
-        "@duskmoon-dev/el-range": "2.5.2",
-        "@duskmoon-dev/el-segment-control": "2.5.2",
-        "@duskmoon-dev/el-select": "2.5.2",
-        "@duskmoon-dev/el-settings": "2.5.2",
-        "@duskmoon-dev/el-sidebar-layout": "2.5.2",
-        "@duskmoon-dev/el-sign-page": "2.5.2",
-        "@duskmoon-dev/el-slider": "2.5.2",
-        "@duskmoon-dev/el-stack": "2.5.2",
-        "@duskmoon-dev/el-stat": "2.5.2",
-        "@duskmoon-dev/el-stepper": "2.5.2",
-        "@duskmoon-dev/el-swap": "2.5.2",
-        "@duskmoon-dev/el-switch": "2.5.2",
-        "@duskmoon-dev/el-table": "2.5.2",
-        "@duskmoon-dev/el-tabs": "2.5.2",
-        "@duskmoon-dev/el-theme-controller": "2.5.2",
-        "@duskmoon-dev/el-time-input": "2.5.2",
-        "@duskmoon-dev/el-toggle-switch": "2.5.2",
-        "@duskmoon-dev/el-tooltip": "2.5.2",
-        "@duskmoon-dev/el-validator": "2.5.2",
+        "@duskmoon-dev/el-accordion": "2.6.3",
+        "@duskmoon-dev/el-alert": "2.6.3",
+        "@duskmoon-dev/el-autocomplete": "2.6.3",
+        "@duskmoon-dev/el-badge": "2.6.3",
+        "@duskmoon-dev/el-base": "2.6.3",
+        "@duskmoon-dev/el-bottom-navigation": "2.6.3",
+        "@duskmoon-dev/el-bottom-sheet": "2.6.3",
+        "@duskmoon-dev/el-breadcrumbs": "2.6.3",
+        "@duskmoon-dev/el-button": "2.6.3",
+        "@duskmoon-dev/el-card": "2.6.3",
+        "@duskmoon-dev/el-carousel": "2.6.3",
+        "@duskmoon-dev/el-cascader": "2.6.3",
+        "@duskmoon-dev/el-chart": "2.6.3",
+        "@duskmoon-dev/el-chat": "2.6.3",
+        "@duskmoon-dev/el-chip": "2.6.3",
+        "@duskmoon-dev/el-circle-menu": "2.6.3",
+        "@duskmoon-dev/el-code-block": "2.6.3",
+        "@duskmoon-dev/el-code-engine": "2.6.3",
+        "@duskmoon-dev/el-console-page": "2.6.3",
+        "@duskmoon-dev/el-countdown": "2.6.3",
+        "@duskmoon-dev/el-date-time-picker": "2.6.3",
+        "@duskmoon-dev/el-datepicker": "2.6.3",
+        "@duskmoon-dev/el-datetime": "2.6.3",
+        "@duskmoon-dev/el-dialog": "2.6.3",
+        "@duskmoon-dev/el-diff": "2.6.3",
+        "@duskmoon-dev/el-drawer": "2.6.3",
+        "@duskmoon-dev/el-dropdown": "2.6.3",
+        "@duskmoon-dev/el-fab": "2.6.3",
+        "@duskmoon-dev/el-file-input": "2.6.3",
+        "@duskmoon-dev/el-file-upload": "2.6.3",
+        "@duskmoon-dev/el-filter-group": "2.6.3",
+        "@duskmoon-dev/el-footer": "2.6.3",
+        "@duskmoon-dev/el-form": "2.6.3",
+        "@duskmoon-dev/el-form-group": "2.6.3",
+        "@duskmoon-dev/el-hero": "2.6.3",
+        "@duskmoon-dev/el-home-page": "2.6.3",
+        "@duskmoon-dev/el-indicator": "2.6.3",
+        "@duskmoon-dev/el-input": "2.6.3",
+        "@duskmoon-dev/el-join": "2.6.3",
+        "@duskmoon-dev/el-kbd": "2.6.3",
+        "@duskmoon-dev/el-link": "2.6.3",
+        "@duskmoon-dev/el-loading": "2.6.3",
+        "@duskmoon-dev/el-markdown": "2.6.3",
+        "@duskmoon-dev/el-markdown-input": "2.6.3",
+        "@duskmoon-dev/el-mask": "2.6.3",
+        "@duskmoon-dev/el-megamenu": "2.6.3",
+        "@duskmoon-dev/el-menu": "2.6.3",
+        "@duskmoon-dev/el-navbar": "2.6.3",
+        "@duskmoon-dev/el-navigation": "2.6.3",
+        "@duskmoon-dev/el-nested-menu": "2.6.3",
+        "@duskmoon-dev/el-otp-input": "2.6.3",
+        "@duskmoon-dev/el-pagination": "2.6.3",
+        "@duskmoon-dev/el-popover": "2.6.3",
+        "@duskmoon-dev/el-pro-data-grid": "2.6.3",
+        "@duskmoon-dev/el-progress": "2.6.3",
+        "@duskmoon-dev/el-radial-progress": "2.6.3",
+        "@duskmoon-dev/el-range": "2.6.3",
+        "@duskmoon-dev/el-segment-control": "2.6.3",
+        "@duskmoon-dev/el-select": "2.6.3",
+        "@duskmoon-dev/el-settings": "2.6.3",
+        "@duskmoon-dev/el-sidebar-layout": "2.6.3",
+        "@duskmoon-dev/el-sign-page": "2.6.3",
+        "@duskmoon-dev/el-slider": "2.6.3",
+        "@duskmoon-dev/el-stack": "2.6.3",
+        "@duskmoon-dev/el-stat": "2.6.3",
+        "@duskmoon-dev/el-stepper": "2.6.3",
+        "@duskmoon-dev/el-swap": "2.6.3",
+        "@duskmoon-dev/el-switch": "2.6.3",
+        "@duskmoon-dev/el-table": "2.6.3",
+        "@duskmoon-dev/el-tabs": "2.6.3",
+        "@duskmoon-dev/el-theme-controller": "2.6.3",
+        "@duskmoon-dev/el-time-input": "2.6.3",
+        "@duskmoon-dev/el-toggle-switch": "2.6.3",
+        "@duskmoon-dev/el-tooltip": "2.6.3",
+        "@duskmoon-dev/el-validator": "2.6.3",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -1468,6 +1485,10 @@
         "@tanstack/virtual-core": "3.19.13",
       },
     },
+    "packages/engines/icons": {
+      "name": "@duskmoon-dev/icons",
+      "version": "2.6.3",
+    },
     "packages/engines/visualization-core": {
       "name": "@duskmoon-dev/visualization-core",
       "version": "2.6.3",
@@ -1493,6 +1514,7 @@
       "version": "2.6.3",
       "dependencies": {
         "@duskmoon-dev/data-grid-core": "2.6.3",
+        "@duskmoon-dev/icons": "2.6.3",
         "@tanstack/react-table": "8.21.3",
         "@tanstack/react-virtual": "3.14.28",
         "ajv": "^8.20.0",
@@ -1988,6 +2010,8 @@
 
     "@duskmoon-dev/elements-docs": ["@duskmoon-dev/elements-docs@workspace:apps/elements-docs"],
 
+    "@duskmoon-dev/icons": ["@duskmoon-dev/icons@workspace:packages/engines/icons"],
+
     "@duskmoon-dev/playground": ["@duskmoon-dev/playground@workspace:apps/elements-playground"],
 
     "@duskmoon-dev/react-docs": ["@duskmoon-dev/react-docs@workspace:apps/react-docs"],
@@ -2165,8 +2189,6 @@
     "@jridgewell/sourcemap-codec": ["@jridgewell/sourcemap-codec@1.6.0", "", {}, "sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw=="],
 
     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.31", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="],
-
-    "@keyv/bigmap": ["@keyv/bigmap@1.3.1", "", { "dependencies": { "hashery": "^1.4.0", "hookified": "^1.15.0" }, "peerDependencies": { "keyv": "^5.6.0" } }, "sha512-WbzE9sdmQtKy8vrNPa9BRnwZh5UF4s1KTmSK0KUVLo3eff5BlQNNWDnFOouNpKfPKDnms9xynJjsMYjMaT/aFQ=="],
 
     "@keyv/serialize": ["@keyv/serialize@1.1.1", "", {}, "sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA=="],
 
@@ -4264,6 +4286,8 @@
 
     "@bruits/satteri-wasm32-wasi/@napi-rs/wasm-runtime": ["@napi-rs/wasm-runtime@1.2.7", "", { "dependencies": { "@tybys/wasm-util": "^0.10.3" }, "peerDependencies": { "@emnapi/core": "^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3", "@emnapi/runtime": "^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3" } }, "sha512-zJccwplOAbgfZju95IUHazLnx9RAPtPN2YGJXI6UbrgeaR9QfPjGrQL6ERkSAtnVCA4Q+83ApGyaX5zdpCaKkQ=="],
 
+    "@cacheable/memory/@keyv/bigmap": ["@keyv/bigmap@1.3.1", "", { "dependencies": { "hashery": "^1.4.0", "hookified": "^1.15.0" }, "peerDependencies": { "keyv": "^5.6.0" } }, "sha512-WbzE9sdmQtKy8vrNPa9BRnwZh5UF4s1KTmSK0KUVLo3eff5BlQNNWDnFOouNpKfPKDnms9xynJjsMYjMaT/aFQ=="],
+
     "@cacheable/memory/keyv": ["keyv@5.6.0", "", { "dependencies": { "@keyv/serialize": "^1.1.1" } }, "sha512-CYDD3SOtsHtyXeEORYRx2qBtpDJFjRTGXUtmNEMGyzYOKj1TE3tycdlho7kA1Ufx9OYWZzg52QFBGALTirzDSw=="],
 
     "@cacheable/utils/keyv": ["keyv@5.6.0", "", { "dependencies": { "@keyv/serialize": "^1.1.1" } }, "sha512-CYDD3SOtsHtyXeEORYRx2qBtpDJFjRTGXUtmNEMGyzYOKj1TE3tycdlho7kA1Ufx9OYWZzg52QFBGALTirzDSw=="],
@@ -4301,8 +4325,6 @@
     "@img/sharp-wasm32/@emnapi/runtime": ["@emnapi/runtime@1.11.3", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA=="],
 
     "@img/sharp-webcontainers-wasm32/@img/sharp-wasm32": ["@img/sharp-wasm32@0.35.5", "", { "dependencies": { "@emnapi/runtime": "^1.11.3" } }, "sha512-Ptsga1su4tQx+LLF1ECS9U6nz5kmrXKo6XVbtR48Ke3ZRxxgaWBu7IDtEe1quo8hiupwm6WFqxVlXaSf7IINGQ=="],
-
-    "@keyv/bigmap/keyv": ["keyv@5.6.0", "", { "dependencies": { "@keyv/serialize": "^1.1.1" } }, "sha512-CYDD3SOtsHtyXeEORYRx2qBtpDJFjRTGXUtmNEMGyzYOKj1TE3tycdlho7kA1Ufx9OYWZzg52QFBGALTirzDSw=="],
 
     "@next/eslint-plugin-next/@eslint-community/eslint-utils": ["@eslint-community/eslint-utils@4.9.1", "", { "dependencies": { "eslint-visitor-keys": "^3.4.3" }, "peerDependencies": { "eslint": "^6.0.0 || ^7.0.0 || >=8.0.0" } }, "sha512-phrYmNiYppR7znFEdqgfWHXR6NCkZEK7hwWDHZUjit/2/U0r6XvkDl0SYnoM51Hq7FhCGdLDT6zxCCOY1hexsQ=="],
 

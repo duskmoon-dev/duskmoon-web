@@ -106,10 +106,6 @@ pub(super) fn grid_pager(props: &GridPagerProps) -> Html {
             .collect()
     };
     let range = page_range(current, props.page_size, props.loaded, props.total);
-    let icon = |path: &'static str| {
-        html! {<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"
-        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={path}/></svg>}
-    };
     html! {
         <footer class="data-grid-pagination">
             if !props.initial {
@@ -123,7 +119,7 @@ pub(super) fn grid_pager(props: &GridPagerProps) -> Html {
                 } else {
                     <button type="button" class="pagination-prev" aria-label="Previous page" title="Previous page"
                         disabled={props.disabled || current <= 1} onclick={navigate(current.saturating_sub(1).max(1))}>
-                        {icon("m15 19-7-7 7-7")}
+                        {crate::icons::icon(&crate::icons::generated::ui::chevron_left::ICON, 14)}
                     </button>
                     if page_count.is_some() {
                         {for pages(current, max).into_iter().map(|token| match token {
@@ -138,25 +134,25 @@ pub(super) fn grid_pager(props: &GridPagerProps) -> Html {
                     }
                     <button type="button" class="pagination-next" aria-label="Next page" title="Next page"
                         disabled={props.disabled || current >= max} onclick={navigate(current.saturating_add(1))}>
-                        {icon("m9 5 7 7-7 7")}
+                        {crate::icons::icon(&crate::icons::generated::ui::chevron_right::ICON, 14)}
                     </button>
                 }
                 <label class="pagination-size-changer">
-                    {icon("m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5")}
+                    {crate::icons::icon(&crate::icons::generated::ui::table::ICON, 14)}
                     <select aria-label="Page size" name="page-size" disabled={props.initial || props.disabled} onchange={resize}>
                         {for sizes.into_iter().map(|size| html! {<option value={size.to_string()} selected={size == props.page_size}>{size}</option>})}
                     </select>
-                    {icon("m6 9 6 6 6-6")}
+                    {crate::icons::icon(&crate::icons::generated::ui::chevron_down::ICON, 14)}
                 </label>
                 if !props.initial {
                     <label class="pagination-jumper">
-                        {icon("M4 12h12m-5-5 5 5-5 5m9-12v14")}
+                        {crate::icons::icon(&crate::icons::generated::ui::page_jump::ICON, 14)}
                         <input type="number" aria-label="Jump to page" min="1" max={max.to_string()} value={current.to_string()} disabled={props.disabled} onkeydown={jump}/>
                     </label>
                     if let Some(refresh) = &props.on_refresh {
                         <button type="button" data-grid-refresh="" class="pagination-item" aria-label={props.refresh_label.clone()} title={props.refresh_label.clone()}
                             disabled={props.refreshing} onclick={refresh.reform(|_| ())}>
-                            {icon("M20 7v5h-5M4 17v-5h5M6.3 7a7 7 0 0 1 12-.7L20 9M4 15l1.7 2.7a7 7 0 0 0 12-.7")}
+                            {crate::icons::icon(&crate::icons::generated::ui::refresh::ICON, 14)}
                         </button>
                     }
                 }

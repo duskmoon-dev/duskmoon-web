@@ -1,3 +1,8 @@
+import { DmIcon } from "../icon";
+import dmCheckIcon from "@duskmoon-dev/icons/ui/check";
+import dmWarningTriangleIcon from "@duskmoon-dev/icons/ui/warning-triangle";
+import dmCloseIcon from "@duskmoon-dev/icons/ui/close";
+import dmInfoCircleIcon from "@duskmoon-dev/icons/ui/info-circle";
 import React, { forwardRef } from "react";
 import {
   getResultClasses,
@@ -30,66 +35,18 @@ function PresentedIconGlyph({
   }
 
   if (status === "success") {
-    return (
-      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-        <path
-          d="M5 12.5l4.25 4.25L19 7"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="2.5"
-        />
-      </svg>
-    );
+    return <DmIcon icon={dmCheckIcon} size={24} />;
   }
 
   if (status === "warning") {
-    return (
-      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-        <path
-          d="M12 4l8 15H4L12 4z"
-          fill="none"
-          stroke="currentColor"
-          strokeLinejoin="round"
-          strokeWidth="2"
-        />
-        <path
-          d="M12 9v4M12 17h.01"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeWidth="2"
-        />
-      </svg>
-    );
+    return <DmIcon icon={dmWarningTriangleIcon} size={24} />;
   }
 
   if (status === "error") {
-    return (
-      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-        <path
-          d="M8 8l8 8M16 8l-8 8"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeWidth="2.5"
-        />
-      </svg>
-    );
+    return <DmIcon icon={dmCloseIcon} size={24} />;
   }
 
-  return (
-    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-      <path
-        d="M12 11v6M12 7h.01"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeWidth="2.5"
-      />
-    </svg>
-  );
+  return <DmIcon icon={dmInfoCircleIcon} size={24} />;
 }
 
 function PresentedIcon({ status }: { status: ResultStatus }) {

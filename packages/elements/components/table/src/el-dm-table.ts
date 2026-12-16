@@ -1,3 +1,11 @@
+import { iconSvg } from '@duskmoon-dev/icons';
+import dmSortAscendingIcon from '@duskmoon-dev/icons/ui/sort-ascending';
+import dmSortDescendingIcon from '@duskmoon-dev/icons/ui/sort-descending';
+import dmSortIcon from '@duskmoon-dev/icons/ui/sort';
+import dmChevronLeftIcon from '@duskmoon-dev/icons/ui/chevron-left';
+import dmChevronRightIcon from '@duskmoon-dev/icons/ui/chevron-right';
+import dmChevronsLeftIcon from '@duskmoon-dev/icons/ui/chevrons-left';
+import dmChevronsRightIcon from '@duskmoon-dev/icons/ui/chevrons-right';
 /**
  * DuskMoon Table Element
  *
@@ -42,13 +50,13 @@ import { ElDmTableColumn } from './el-dm-table-column.js';
 
 // SVG Icons
 const ICONS = {
-  sortAsc: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="M11 4h4"/><path d="M11 8h7"/><path d="M11 12h10"/></svg>`,
-  sortDesc: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/><path d="M11 12h4"/><path d="M11 16h7"/><path d="M11 20h10"/></svg>`,
-  sort: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/></svg>`,
-  chevronLeft: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>`,
-  chevronRight: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`,
-  chevronFirst: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 18-6-6 6-6"/><path d="M7 6v12"/></svg>`,
-  chevronLast: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 18 6-6-6-6"/><path d="M17 6v12"/></svg>`,
+  sortAsc: iconSvg(dmSortAscendingIcon, { size: 16 }),
+  sortDesc: iconSvg(dmSortDescendingIcon, { size: 16 }),
+  sort: iconSvg(dmSortIcon, { size: 16 }),
+  chevronLeft: iconSvg(dmChevronLeftIcon, { size: 16 }),
+  chevronRight: iconSvg(dmChevronRightIcon, { size: 16 }),
+  chevronFirst: iconSvg(dmChevronsLeftIcon, { size: 16 }),
+  chevronLast: iconSvg(dmChevronsRightIcon, { size: 16 }),
 };
 
 // Strip @layer wrapper for Shadow DOM compatibility

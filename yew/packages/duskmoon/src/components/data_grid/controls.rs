@@ -208,8 +208,7 @@ pub fn grid_search(props: &GridSearchProps) -> Html {
     });
     if props.integrated {
         let icon = html! {
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+            {crate::icons::icon(&crate::icons::generated::ui::search::ICON, 16)}
         };
         let has_value = !value.is_empty();
         return html! {
@@ -737,11 +736,7 @@ pub(super) fn grid_settings(props: &GridSettingsProps) -> Html {
             <button ref={trigger} type="button" class="btn btn-ghost btn-square btn-sm data-grid-settings-trigger"
                 aria-label="Grid settings" aria-haspopup="dialog" aria-expanded={open.to_string()}
                 aria-controls={props.id.clone()} title="Grid settings" {onclick}>
-                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9.5 3.5h5l.6 2.6 1.5.9 2.6-.8 2.5 4.3-2 1.8v1.5l2 1.8-2.5 4.3-2.6-.8-1.5.9-.6 2.5h-5l-.6-2.5-1.5-.9-2.6.8-2.5-4.3 2-1.8v-1.5l-2-1.8 2.5-4.3 2.6.8 1.5-.9z"/>
-                    <circle cx="12" cy="13" r="3"/>
-                </svg>
+                {crate::icons::icon(&crate::icons::generated::ui::settings::ICON, 16)}
             </button>
             <dialog ref={dialog} id={props.id.clone()} class="modal data-grid-settings-dialog"
                 aria-labelledby={title.clone()} {onkeydown} {onclose}>

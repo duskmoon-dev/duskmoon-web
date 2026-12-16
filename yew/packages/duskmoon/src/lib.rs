@@ -36,3 +36,6 @@ pub use typography::Typography;
 
 pub mod components;
 pub use components::*;
+
+/// Original SVG icon definitions and the native Yew node adapter.
+pub mod icons;

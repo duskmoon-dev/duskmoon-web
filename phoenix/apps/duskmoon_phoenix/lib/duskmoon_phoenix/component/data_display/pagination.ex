@@ -11,7 +11,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Pagination do
   """
   use Phoenix.Component
 
-  import DuskmoonPhoenix.Component.Icon.Icons
+  import DuskmoonPhoenix.Component.Icon.Original, only: [dm_icon: 1]
   import DuskmoonPhoenix.Component.Helpers, only: [format_label: 2]
 
   @doc """
@@ -143,7 +143,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Pagination do
       {@rest}
     >
       <div :if={@show_total} class="flex items-center gap-1 text-sm text-on-surface-variant">
-        <.dm_mdi name="view-dashboard" class="w-5 h-5" />
+        <.dm_icon name="ui:list" class="w-5 h-5" />
         <code>{@total}</code>
       </div>
       <ul
@@ -165,7 +165,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Pagination do
             style={@control_size_style}
           >
             <span class="sr-only">{@prev_label}</span>
-            <.dm_mdi name="page-previous" class="w-5 h-5" />
+            <.dm_icon name="ui:chevron-left" class="w-5 h-5" />
           </button>
           <.link
             :if={!is_nil(@page_url) && @page_num > 1}
@@ -189,7 +189,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Pagination do
             style={@control_size_style}
           >
             <span class="sr-only">{@prev_label}</span>
-            <.dm_mdi name="page-previous" class="w-5 h-5" />
+            <.dm_icon name="ui:chevron-left" class="w-5 h-5" />
           </.link>
         </li>
 
@@ -248,7 +248,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Pagination do
             style={@control_size_style}
           >
             <span class="sr-only">{@next_label}</span>
-            <.dm_mdi name="page-next" class="w-5 h-5" />
+            <.dm_icon name="ui:chevron-right" class="w-5 h-5" />
           </button>
           <.link
             :if={!is_nil(@page_url) && @page_num < @max_page}
@@ -272,7 +272,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Pagination do
             style={@control_size_style}
           >
             <span class="sr-only">{@next_label}</span>
-            <.dm_mdi name="page-next" class="w-5 h-5" />
+            <.dm_icon name="ui:chevron-right" class="w-5 h-5" />
           </.link>
         </li>
         <li :if={@show_size_changer} class="flex items-center">
@@ -398,7 +398,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Pagination do
       {@rest}
     >
       <div :if={@show_total} class="pagination-info">
-        <.dm_mdi name="view-dashboard" class="w-5 h-5" />
+        <.dm_icon name="ui:list" class="w-5 h-5" />
         <code>{@total}</code>
       </div>
       <button
@@ -411,7 +411,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Pagination do
         class={["pagination-prev", @loading && "opacity-50"]}
       >
         <span class="sr-only">{@prev_label}</span>
-        <.dm_mdi name="chevron-left" class="w-5 h-5" />
+        <.dm_icon name="ui:chevron-left" class="w-5 h-5" />
       </button>
 
       <button
@@ -435,7 +435,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Pagination do
         class={["pagination-next", @loading && "opacity-50"]}
       >
         <span class="sr-only">{@next_label}</span>
-        <.dm_mdi name="chevron-right" class="w-5 h-5" />
+        <.dm_icon name="ui:chevron-right" class="w-5 h-5" />
       </button>
 
       <.pagination_size_changer
@@ -474,15 +474,11 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Pagination do
 
     ~H"""
     <form id={@id} class="pagination-size-changer" phx-change={!@disabled && @event} phx-target={@target}>
-      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" />
-      </svg>
+      <.dm_icon name="ui:table" width="14" height="14" />
       <select name="page_size" aria-label={@label} disabled={@disabled}>
         <option :for={size <- @options} value={size} selected={size == max(@page_size, 1)}>{size}</option>
       </select>
-      <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="m6 9 6 6 6-6" />
-      </svg>
+      <.dm_icon name="ui:chevron-down" width="12" height="12" />
     </form>
     """
   end
@@ -496,9 +492,7 @@ defmodule DuskmoonPhoenix.Component.DataDisplay.Pagination do
       phx-submit={!@disabled && @event}
       phx-target={@target}
     >
-      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 12h12m-5-5 5 5-5 5m9-12v14" />
-      </svg>
+      <.dm_icon name="ui:page-jump" width="14" height="14" />
       <input
         type="number"
         name="current"

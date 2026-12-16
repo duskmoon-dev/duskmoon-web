@@ -16,7 +16,7 @@ defmodule DuskmoonPhoenix.Component.DataEntry.Input do
   """
 
   use DuskmoonPhoenix.Component, :html
-  import DuskmoonPhoenix.Component.Icon.Icons
+  import DuskmoonPhoenix.Component.Icon.Original, only: [dm_icon: 1]
   import DuskmoonPhoenix.Component.DataEntry.Form
   import DuskmoonPhoenix.Component.Helpers, only: [css_color: 1, format_label: 2]
 
@@ -555,7 +555,7 @@ defmodule DuskmoonPhoenix.Component.DataEntry.Input do
             disabled={@readonly}
             aria-disabled={@readonly && "true"}
           >
-            <.dm_mdi name="star" class="rating-icon" />
+            <.dm_icon name="ui:star" variant={if(i <= (@value || 0), do: "solid", else: "outline")} class="rating-icon" />
           </button>
         </div>
         <span :if={@helper && @errors == []} id={@id && "#{@id}-helper"} class="helper-text">{@helper}</span>
@@ -590,7 +590,7 @@ defmodule DuskmoonPhoenix.Component.DataEntry.Input do
             aria-describedby={(@errors != [] && @id && "#{@id}-errors") || (@helper && @errors == [] && @id && "#{@id}-helper")}
             {@rest}
           />
-          <.dm_mdi name="calendar" class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-on-surface-variant pointer-events-none" />
+          <.dm_icon name="ui:calendar" class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-on-surface-variant pointer-events-none" />
         </div>
         <span :if={@helper && @errors == []} id={@id && "#{@id}-helper"} class="helper-text">{@helper}</span>
         <div :if={@errors != []} id={@id && "#{@id}-errors"}>
@@ -624,7 +624,7 @@ defmodule DuskmoonPhoenix.Component.DataEntry.Input do
             aria-describedby={(@errors != [] && @id && "#{@id}-errors") || (@helper && @errors == [] && @id && "#{@id}-helper")}
             {@rest}
           />
-          <.dm_mdi name="clock" class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-on-surface-variant pointer-events-none" />
+          <.dm_icon name="ui:clock" class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-on-surface-variant pointer-events-none" />
         </div>
         <span :if={@helper && @errors == []} id={@id && "#{@id}-helper"} class="helper-text">{@helper}</span>
         <div :if={@errors != []} id={@id && "#{@id}-errors"}>
@@ -758,7 +758,7 @@ defmodule DuskmoonPhoenix.Component.DataEntry.Input do
             ]}
             {@rest}
           />
-          <.dm_mdi name="magnify" class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-on-surface-variant pointer-events-none" />
+          <.dm_icon name="ui:search" class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-on-surface-variant pointer-events-none" />
         </div>
         <div :if={@suggestions != []} class="dropdown dropdown-open">
           <ul class="dropdown-content menu w-full" role="listbox" id={@id && "#{@id}-listbox"}>
@@ -785,7 +785,7 @@ defmodule DuskmoonPhoenix.Component.DataEntry.Input do
       <div class="file-upload">
         <div class="file-upload-dropzone">
           <div class="file-upload-icon" aria-hidden="true">
-            <.dm_mdi name="cloud-upload" />
+            <.dm_icon name="ui:cloud-upload" />
           </div>
           <div class="file-upload-text">
             <p class="file-upload-title">{@drop_text}</p>
@@ -813,13 +813,13 @@ defmodule DuskmoonPhoenix.Component.DataEntry.Input do
         <div :if={@value} class="file-upload-list">
           <div class="file-upload-item">
             <div class="file-upload-item-icon" aria-hidden="true">
-              <.dm_mdi name="file" />
+              <.dm_icon name="ui:file" />
             </div>
             <div class="file-upload-item-info">
               <span class="file-upload-item-name">{@value}</span>
             </div>
             <button type="button" class="file-upload-item-remove" aria-label={@remove_file_label}>
-              <.dm_mdi name="close" />
+              <.dm_icon name="ui:close" />
             </button>
           </div>
         </div>
@@ -839,24 +839,24 @@ defmodule DuskmoonPhoenix.Component.DataEntry.Input do
       <div class="flex flex-col gap-2">
         <div class="toolbar flex items-center gap-1 p-2 bg-surface-container-low rounded-t-lg" role="toolbar" aria-label={@toolbar_label}>
           <button type="button" class="btn btn-ghost btn-xs" aria-label={@bold_label}>
-            <.dm_mdi name="format-bold" class="w-4 h-4" />
+            <.dm_icon name="ui:bold" class="w-4 h-4" />
           </button>
           <button type="button" class="btn btn-ghost btn-xs" aria-label={@italic_label}>
-            <.dm_mdi name="format-italic" class="w-4 h-4" />
+            <.dm_icon name="ui:italic" class="w-4 h-4" />
           </button>
           <button type="button" class="btn btn-ghost btn-xs" aria-label={@underline_label}>
-            <.dm_mdi name="format-underline" class="w-4 h-4" />
+            <.dm_icon name="ui:underline" class="w-4 h-4" />
           </button>
           <div class="divider"></div>
           <button type="button" class="btn btn-ghost btn-xs" aria-label={@bulleted_list_label}>
-            <.dm_mdi name="format-list-bulleted" class="w-4 h-4" />
+            <.dm_icon name="ui:list" class="w-4 h-4" />
           </button>
           <button type="button" class="btn btn-ghost btn-xs" aria-label={@numbered_list_label}>
-            <.dm_mdi name="format-list-numbered" class="w-4 h-4" />
+            <.dm_icon name="ui:list-ordered" class="w-4 h-4" />
           </button>
           <div class="divider"></div>
           <button type="button" class="btn btn-ghost btn-xs" aria-label={@insert_link_label}>
-            <.dm_mdi name="link" class="w-4 h-4" />
+            <.dm_icon name="ui:link" class="w-4 h-4" />
           </button>
         </div>
         <div
@@ -907,7 +907,7 @@ defmodule DuskmoonPhoenix.Component.DataEntry.Input do
               class="btn btn-ghost btn-xs p-0"
               aria-label={format_label(@remove_tag_label, %{"tag" => tag})}
             >
-              <.dm_mdi name="close" class="w-3 h-3" />
+              <.dm_icon name="ui:close" class="w-3 h-3" />
             </button>
           </span>
           <input
@@ -1037,7 +1037,7 @@ defmodule DuskmoonPhoenix.Component.DataEntry.Input do
             class="absolute right-3 top-1/2 -translate-y-1/2"
             aria-label={@toggle_password_label}
           >
-            <.dm_mdi name="eye" class="w-4 h-4 text-on-surface-variant" />
+            <.dm_icon name="ui:eye" class="w-4 h-4 text-on-surface-variant" />
           </button>
         </div>
         <div class="flex items-center gap-2">

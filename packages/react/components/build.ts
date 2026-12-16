@@ -60,6 +60,8 @@ async function runBuild() {
       "src/theme/index.ts",
       "src/infrastructure.ts",
       "src/components/button/index.ts",
+      "src/components/icon/index.ts",
+      "src/components/icon/registry.tsx",
       "src/components/calendar/index.ts",
       "src/components/card/index.ts",
       "src/components/chat/index.ts",

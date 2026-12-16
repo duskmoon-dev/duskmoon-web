@@ -84,7 +84,7 @@ export function affected(paths) {
     js,
     phoenix: shared || (paths ?? []).some((path) => dependsOnPhoenix(path) || /^validation\/(data-grid-phoenix|phoenix-native)\//.test(path)) ||
       js.some((name) => publicPackages.has(name)),
-    yew: shared || changed.has("@duskmoon-dev/core") || changed.has("@duskmoon-dev/data-grid-core") ||
+    yew: shared || changed.has("@duskmoon-dev/core") || changed.has("@duskmoon-dev/data-grid-core") || changed.has("@duskmoon-dev/icons") ||
       (paths ?? []).some((path) => /^(yew\/|apps\/shared\/data-grid\/|validation\/(data-grid-yew\/|yew-consumer\.rs$))/.test(path)),
   };
 }

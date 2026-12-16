@@ -1,3 +1,5 @@
+import { DmIcon } from "../icon";
+import dmMoreHorizontalIcon from "@duskmoon-dev/icons/ui/more-horizontal";
 import React, {
   cloneElement,
   forwardRef,
@@ -290,17 +292,7 @@ const DropdownButton = forwardRef<HTMLSpanElement, DropdownButtonProps>(
         aria-label="Open dropdown"
         disabled={disabled || isLoading}
       >
-        <svg
-          aria-hidden="true"
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-        >
-          <circle cx="5" cy="12" r="1.75" />
-          <circle cx="12" cy="12" r="1.75" />
-          <circle cx="19" cy="12" r="1.75" />
-        </svg>
+        <DmIcon icon={dmMoreHorizontalIcon} size={18} />
       </Button>,
     ];
     const renderedButtons = buttonsRender ? buttonsRender(buttons) : buttons;
