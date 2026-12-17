@@ -1,6 +1,6 @@
 {
   "name": "@duskmoon-dev/el-pro-data-grid",
-  "version": "2.7.0",
+  "version": "2.7.1",
   "type": "module",
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",
@@ -38,10 +38,10 @@
     "lint:fix": "eslint src --fix"
   },
   "dependencies": {
-    "@duskmoon-dev/core": "2.7.0",
-    "@duskmoon-dev/el-base": "2.7.0",
-    "@duskmoon-dev/data-grid-core": "2.7.0",
-    "@duskmoon-dev/icons": "2.7.0"
+    "@duskmoon-dev/core": "2.7.1",
+    "@duskmoon-dev/el-base": "2.7.1",
+    "@duskmoon-dev/data-grid-core": "2.7.1",
+    "@duskmoon-dev/icons": "2.7.1"
   },
   "devDependencies": {
     "typescript": "6.0.3"
