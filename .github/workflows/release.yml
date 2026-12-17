@@ -90,7 +90,7 @@ jobs:
           scripts/with-precompiled-toolchain.sh mix storybook.assets
           scripts/with-precompiled-toolchain.sh mix test
           bun test --cwd apps/duskmoon_phoenix
-      - name: Build immutable production assets and Hex package
+      - name: Build immutable production assets and Hex packages
         working-directory: phoenix
         env:
           MIX_ENV: prod
@@ -101,8 +101,9 @@ jobs:
           scripts/with-precompiled-toolchain.sh mix phx.digest
           scripts/with-precompiled-toolchain.sh mix release storybook
           elixir scripts/check-release-applications.exs _build/prod/rel/storybook
-          cd apps/duskmoon_phoenix
-          mix hex.build --output "$RUNNER_TEMP/duskmoon_phoenix.tar"
+          for app in duskmoon_icons duskmoon_phoenix; do
+            (cd "apps/$app" && mix hex.build --output "$RUNNER_TEMP/$app.tar")
+          done
       - name: Exercise the production Storybook editor
         env:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
@@ -125,7 +126,7 @@ jobs:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
         run: |
           cargo package --manifest-path yew/Cargo.toml --locked --workspace
-          node scripts/release.mjs stage "$RUNNER_TEMP/web" "$SOURCE_SHA" "$RUNNER_TEMP/duskmoon_phoenix.tar" yew/target/package
+          node scripts/release.mjs stage "$RUNNER_TEMP/web" "$SOURCE_SHA" "$RUNNER_TEMP" yew/target/package
           node scripts/verify-consumers.mjs "$RUNNER_TEMP/web"
           node scripts/release.mjs dry-run "$RUNNER_TEMP/web" "$SOURCE_SHA"
       - uses: actions/upload-artifact@v6

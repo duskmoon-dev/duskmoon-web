@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run after building Core, data-grid-core, React Components and Phoenix assets.
+# Run after building icons, Core, data-grid-core, React Components and Phoenix assets.
 set -euo pipefail
 repo=$(cd "$(dirname "$0")/../.." && pwd)
 consumer=$(mktemp -d)
@@ -13,14 +13,17 @@ case "${1:-}" in
   ""|--scale) ;;
   *) echo "Usage: $0 [--scale]" >&2; exit 2 ;;
 esac
-mkdir -p "$consumer"/{npm,hex-package}
-for path in packages/css/core packages/engines/data-grid-core packages/react/components phoenix/apps/duskmoon_phoenix; do
+mkdir -p "$consumer"/{npm,hex-package,hex-icons}
+for path in packages/engines/icons packages/css/core packages/engines/data-grid-core packages/react/components phoenix/apps/duskmoon_phoenix; do
   (cd "$repo/$path" && npm pack --silent --pack-destination "$consumer/npm")
 done
 (cd "$repo/phoenix/apps/duskmoon_phoenix" && MIX_ENV=prod mix hex.build --output "$consumer/grid.tar")
+(cd "$repo/phoenix/apps/duskmoon_icons" && MIX_ENV=prod mix hex.build --output "$consumer/icons.tar")
 cd "$consumer"
 tar -xf grid.tar -C hex-package
 tar -xzf hex-package/contents.tar.gz -C hex-package
+tar -xf icons.tar -C hex-icons
+tar -xzf hex-icons/contents.tar.gz -C hex-icons
 node --input-type=module <<'JS'
 import { execFileSync } from "node:child_process";
 import { readdirSync, writeFileSync } from "node:fs";

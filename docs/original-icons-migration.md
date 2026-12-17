@@ -30,9 +30,11 @@ Ordinary builds and consumers use the checked-in package sources. They require n
 | Shared JS | `packages/engines/icons`, package `@duskmoon-dev/icons`. The root exports renderer functions and types, without geometry. `ui/<name>` and `brand/<name>` export one definition. `registry` is a separate opt-in full string registry. |
 | React | `@duskmoon-dev/components/icon` exports `DmIcon`. It builds normal SVG nodes, uses `useId` for SSR/hydration title IDs, forwards SVG props/ref, and preserves existing `ReactNode` slots. `icon/registry` separately exports `DmIconByName`. |
 | Elements | Existing string render methods call `iconSvg(definition, options)`. Tags and SVG attributes are a finite vocabulary; text attributes are escaped. There is no SVG parser or arbitrary XML input. |
-| Phoenix | `DuskmoonPhoenix.Component.Icon.Original`: `dm_icon`, `dm_icon_compat`, `resolve`, `state_variant`, and whole-SVG `svg_string`. It consumes `Duskmoon.Icons.Generated`, serializes validated nodes, and preserves global/phx attributes. |
-| Yew | `icons::render_icon`, static `icons::icon`, and opt-in `icons::icon_by_name` construct native `VTag` nodes. Generated Rust structs are copied into a dedicated module. No `Html::from_html_unchecked` or XML parsing was added. |
+| Phoenix | The [`duskmoon_icons` Hex package](../phoenix/apps/duskmoon_icons) provides `Duskmoon.Icons.dm_icon/1`, `resolve/2`, `icon_names/0` and `svg_string/2`. The existing `DuskmoonPhoenix.Component.Icon.Original` adapter delegates to the package and retains `dm_icon_compat/1`, `state_variant/3` and the legacy providers. |
+| Yew | The [`duskmoon-icons` crate](../yew/packages/icons) exports `duskmoon_icons::{render_icon, icon, icon_by_name}` and the generated catalog. It constructs native `VTag` nodes. `yew_duskmoon::icons` re-exports the same API. |
 | CSS | Native select arrows are derived from the original `ui:chevron-down` SVG during sync. Date/time calendar, clock, dismissal, and navigation controls use the shared renderer. |
+
+Both native icon packages work independently of the Duskmoon component libraries. They follow the coordinated Web version. The Web generator writes each catalog once, directly into its icon package.
 
 Variants retain their complete generated root fill/stroke attributes. An absent explicit variant is rejected rather than silently becoming outline. Canonical IDs, unprefixed canonical UI names, explicit legacy family aliases, bare semantic roles, and `role:<name>` use the same precedence as the generated resolver. Generic action words such as `remove` are not invented global aliases.
 

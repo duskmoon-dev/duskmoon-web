@@ -17,8 +17,16 @@ const npmTag = version.includes("-") ? "rc" : "latest";
 const registries = ["npm", "hex", "crates.io"];
 const npmInventory = inventory.filter(({ registry }) => registry === "npm");
 const group = new Set(npmInventory.map(({ name }) => name));
-const hex = inventory.find(({ registry }) => registry === "hex");
+const hexPackages = inventory.filter(({ registry }) => registry === "hex");
 const crates = inventory.filter(({ registry }) => registry === "crates.io");
+// Recovery can run this script against a staged revision from before the split.
+const standaloneIcons = existsSync(join(root, "phoenix/apps/duskmoon_icons/mix.exs"));
+const phoenixDependencies = standaloneIcons ? ["duskmoon_icons"] : [];
+const yewDependencies = standaloneIcons ? ["code-engine", "duskmoon-icons"] : ["code-engine"];
+const packageDependencies = new Map([
+  ["hex:duskmoon_phoenix", phoenixDependencies],
+  ["crates.io:yew-duskmoon", yewDependencies],
+]);
 const cargoWorkspace = join(root, "yew");
 const lockfiles = ["bun.lock", "phoenix/mix.lock", "yew/Cargo.lock", "yew/example/Cargo.lock"];
 const dependencyFields = ["dependencies", "peerDependencies", "optionalDependencies", "devDependencies"];
@@ -56,7 +64,7 @@ function requirementEntries(manifest) {
 
 function manifests() {
   assert.equal(group.size, npmInventory.length, "Duplicate npm inventory entry");
-  assert.equal(inventory.length, npmInventory.length + crates.length + 1, "Unexpected release registry");
+  assert.equal(inventory.length, npmInventory.length + crates.length + hexPackages.length, "Unexpected release registry");
   const workspacePatterns = readJson(join(root, "package.json")).workspaces;
   const publicManifests = new Set(globSync(workspacePatterns.map((p) => p + "/package.json"), { cwd: root })
     .filter((path) => !readJson(join(root, path)).private));
@@ -84,13 +92,13 @@ function sync() {
     }
     writeFileSync(join(root, entry.path, "package.json"), JSON.stringify(manifest, null, 2) + "\n");
   }
-  writeFileSync(join(root, hex.path, "VERSION"), version + "\n");
+  for (const hex of hexPackages) writeFileSync(join(root, hex.path, "VERSION"), version + "\n");
   writeFileSync(reactVersionFile, reactVersionSource);
   const cargoFile = join(cargoWorkspace, "Cargo.toml");
   const cargo = readFileSync(cargoFile, "utf8");
   writeFileSync(cargoFile, cargo
     .replace(/^version = "[^"]+"$/m, `version = "${version}"`)
-    .replace(/^(code-engine = \{ version = "=)[^"]+(", path = .+)$/m,
+    .replace(/^((?:code-engine|duskmoon-icons) = \{ version = "=)[^"]+(", path = .+)$/gm,
       (_, prefix, suffix) => `${prefix}${version}${suffix}`));
   for (const cwd of [cargoWorkspace, join(cargoWorkspace, "example")]) {
     run("cargo", ["update", "--workspace"], cwd);
@@ -114,7 +122,10 @@ function publicationOrder() {
     assert.equal(manifest.repository?.url, repository, entry.name);
     assert.equal(manifest.repository?.directory, entry.path, entry.name);
   }
-  assert.equal(readFileSync(join(root, hex.path, "VERSION"), "utf8").trim(), version);
+  assert.deepEqual(hexPackages.map(({ name }) => name), [...phoenixDependencies, "duskmoon_phoenix"]);
+  for (const hex of hexPackages) {
+    assert.equal(readFileSync(join(root, hex.path, "VERSION"), "utf8").trim(), version, hex.name);
+  }
   assert.equal(readFileSync(reactVersionFile, "utf8"), reactVersionSource);
   const byName = new Map(npmInventory.map((entry) => [entry.name, entry]));
   const pending = new Set();
@@ -134,16 +145,18 @@ function publicationOrder() {
   }
 
   for (const name of [...group].sort()) visit(name);
-  assert.deepEqual(crates.map(({ name }) => name), ["code-engine", "yew-duskmoon"]);
+  assert.deepEqual(crates.map(({ name }) => name), [...yewDependencies, "yew-duskmoon"]);
   const cargo = readFileSync(join(cargoWorkspace, "Cargo.toml"), "utf8");
   assert(cargo.includes(`version = "${version}"\n`), "Cargo workspace version differs from VERSION");
-  assert(cargo.includes(`code-engine = { version = "=${version}",`), "Cargo dependency version differs from VERSION");
+  for (const name of yewDependencies) {
+    assert(cargo.includes(`${name} = { version = "=${version}",`), `${name} dependency version differs from VERSION`);
+  }
   for (const crate of crates) {
     const manifest = readFileSync(join(root, crate.path, "Cargo.toml"), "utf8");
     assert(manifest.includes(`name = "${crate.name}"\n`), crate.path);
     assert(manifest.includes("version.workspace = true\n"), `${crate.name} must inherit the Cargo workspace version`);
   }
-  return [...order, hex, ...crates];
+  return [...order, ...hexPackages, ...crates];
 }
 
 function checkedSource(sha) {
@@ -180,14 +193,22 @@ function auditNpm(path, name) {
   for (const field of ["main", "module", "style", "types"]) verifyTargets(manifest[field]);
 }
 
-function auditHex(path) {
+function auditHex(path, hex) {
   const metadata = run("tar", ["-xOf", path, "metadata.config"]);
-  assert(metadata.includes(`{<<"name">>,<<"${hex.name}">>}`), "Wrong Hex package name");
-  assert(metadata.includes(`{<<"app">>,<<"${hex.name}">>}`), "Wrong OTP application");
+  assert(metadata.includes(`{<<"name">>,<<"${hex.name}">>}.`), "Wrong Hex package name");
+  assert(metadata.includes(`{<<"app">>,<<"${hex.name}">>}.`), "Wrong OTP application");
   assert(metadata.includes(`{<<"version">>,<<"${version}">>}`), "Wrong Hex package version");
-  for (const file of ["VERSION", "LICENSE", "mix.exs", "priv/static", "lib/duskmoon_phoenix"]) {
-    assert(metadata.includes(`<<"${file}`) || metadata.includes(`<<"${file}/`),
+  const required = hex.name === "duskmoon_icons"
+    ? ["lib/duskmoon/icons.ex", "lib/duskmoon/icons/generated.ex"]
+    : ["priv/static", "lib/duskmoon_phoenix"];
+  for (const file of ["VERSION", "LICENSE", "mix.exs", ...required]) {
+    assert(metadata.includes(`<<"${file}">>`) || metadata.includes(`<<"${file}/`),
       `Hex metadata missing ${file}`);
+  }
+  if (hex.name === "duskmoon_phoenix" && standaloneIcons) {
+    const dependency = metadata.match(/\[\{<<"app">>,<<"duskmoon_icons">>\}[^\]]+\]/)?.[0];
+    assert(dependency?.includes(`{<<"requirement">>,<<"${version}">>}`), "Missing or mismatched Hex icon dependency");
+    assert(!metadata.includes("lib/duskmoon_phoenix/generated/icons.ex"), "Duplicate icon catalog in Phoenix");
   }
 }
 
@@ -209,10 +230,13 @@ function auditCrate(path, name) {
     }
   }
   if (name === "yew-duskmoon") {
-    assert(manifest.includes(`[dependencies.code-engine]\nversion = "=${version}"\n`));
+    for (const dependency of yewDependencies) {
+      assert(manifest.includes(`[dependencies.${dependency}]\nversion = "=${version}"\n`), dependency);
+    }
   }
   const files = new Set(run("tar", ["-tf", path]).trim().split("\n"));
   const required = ["LICENSE", "Cargo.lock", "README.md"];
+  if (name === "duskmoon-icons") required.push("src/lib.rs", "src/generated/registry.rs");
   if (name === "code-engine") {
     required.push("assets/worker.js", "assets/manifest.json", "assets/SHA256SUMS.json",
       "assets/web-tree-sitter.wasm", "examples/export_syntax_assets.rs");
@@ -222,12 +246,12 @@ function auditCrate(path, name) {
 
 function readArtifact(path, entry) {
   if (entry.registry === "npm") auditNpm(path, entry.name);
-  else if (entry.registry === "hex") auditHex(path);
+  else if (entry.registry === "hex") auditHex(path, entry);
   else auditCrate(path, entry.name);
   return { name: entry.name, registry: entry.registry, version, ...fileMetadata(path) };
 }
 
-function stage(dir, sha, hexPath, crateDir) {
+function stage(dir, sha, hexDir, crateDir) {
   checkedSource(sha);
   run("node", ["scripts/icons/verify.mjs", "--release"]);
   const order = publicationOrder();
@@ -236,7 +260,7 @@ function stage(dir, sha, hexPath, crateDir) {
   const artifacts = order.map((entry) => {
     const path = join(dir, artifactFile(entry));
     if (entry.registry === "hex") {
-      copyFileSync(hexPath, path);
+      copyFileSync(join(hexDir, `${entry.name}.tar`), path);
     } else if (entry.registry === "crates.io") {
       copyFileSync(join(crateDir, artifactFile(entry)), path);
     } else {
@@ -301,7 +325,7 @@ async function get(url) {
 }
 
 function realRegistry(dir, artifacts) {
-  const codeEngine = artifacts.find(({ registry, name }) => registry === "crates.io" && name === "code-engine");
+  const staged = new Map(artifacts.map((artifact) => [id(artifact), artifact]));
 
   async function lookup(artifact) {
     const { name, registry, version } = artifact;
@@ -341,6 +365,10 @@ function realRegistry(dir, artifacts) {
     lookup,
     async publish(artifact) {
       const file = join(dir, artifact.file);
+      for (const name of packageDependencies.get(id(artifact)) ?? []) {
+        const dependency = staged.get(`${artifact.registry}:${name}`);
+        assert.equal(await this.confirm(dependency), dependency.sha256, `${name} differs from the staged release`);
+      }
       console.log(`Publishing ${id(artifact)}@${artifact.version}`);
       assert.equal(digest(readFileSync(file)), artifact.sha256);
       if (artifact.registry === "npm") {
@@ -358,9 +386,6 @@ function realRegistry(dir, artifacts) {
         assert(response.ok, `Hex upload returned HTTP ${response.status}`);
       } else {
         assert(process.env.CARGO_REGISTRY_TOKEN, "CARGO_REGISTRY_TOKEN is required for crates.io publication");
-        if (artifact.name === "yew-duskmoon") {
-          assert.equal(await this.confirm(codeEngine), codeEngine.sha256, "code-engine differs from the staged release");
-        }
         const packageArgs = ["--locked", "--registry", "crates-io", "--no-verify", "-p", artifact.name];
         console.log(run("cargo", ["package", ...packageArgs], cargoWorkspace).trim());
         const candidate = join(cargoWorkspace, "target", "package", artifact.file);
@@ -419,11 +444,12 @@ async function dryRun(artifacts) {
   const engine = npm.findIndex(({ name }) => name === "@duskmoon-dev/code-engine");
   const adapter = npm.findIndex(({ name }) => name === "@duskmoon-dev/el-code-engine");
   assert(engine >= 0 && engine < adapter, "npm code-engine must publish before its adapter");
-  assert.deepEqual(rust.map(({ name }) => name), ["code-engine", "yew-duskmoon"]);
+  assert.deepEqual(hexArtifacts.map(({ name }) => name), [...phoenixDependencies, "duskmoon_phoenix"]);
+  assert.deepEqual(rust.map(({ name }) => name), [...yewDependencies, "yew-duskmoon"]);
   await Promise.all([
     dryRunRegistry(npm, [engine + 1, Math.floor(npm.length / 2)]),
     dryRunRegistry(hexArtifacts, [1]),
-    dryRunRegistry(rust, [1]),
+    dryRunRegistry(rust, [1, yewDependencies.length]),
   ]);
   console.log(`Dry-run passed for all ${artifacts.length} artifacts across three parallel registries`);
 }
@@ -448,5 +474,5 @@ if (command === "version") {
   if (command === "publish") await reconcile(artifacts, realRegistry(dir, artifacts));
   console.log(`${command} verified ${artifacts.length} distributions for ${version}`);
 } else {
-  throw new Error("Usage: release.mjs version|sync|check | stage OUTPUT SHA HEX_TAR CRATE_DIR | verify|dry-run OUTPUT SHA | publish OUTPUT SHA [npm|hex|crates.io]");
+  throw new Error("Usage: release.mjs version|sync|check | stage OUTPUT SHA HEX_DIR CRATE_DIR | verify|dry-run OUTPUT SHA | publish OUTPUT SHA [npm|hex|crates.io]");
 }

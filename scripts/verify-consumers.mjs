@@ -17,7 +17,6 @@ const artifactDir = resolve(output);
 const { artifacts, version } = JSON.parse(readFileSync(join(artifactDir, "release.json"), "utf8"));
 const npm = new Map(artifacts.filter(({ registry }) => registry === "npm").map((entry) => [entry.name, entry]));
 const icons = "@duskmoon-dev/icons";
-const hex = artifacts.find(({ registry }) => registry === "hex");
 const tmp = mkdtempSync(join(tmpdir(), "duskmoon-web-consumers-"));
 const env = { ...process.env, MIX_ENV: "prod", DUSKMOON_NATIVE_MODE: "precompiled" };
 const rootPackage = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
@@ -106,6 +105,7 @@ function verifyYew() {
     return `./${name}-${artifact.version}`;
   };
   const engine = unpack("code-engine");
+  const rustIcons = unpack("duskmoon-icons");
   const components = unpack("yew-duskmoon");
   writeFileSync(join(dir, "Cargo.toml"), `[package]
 name = "duskmoon-yew-consumer"
@@ -115,11 +115,13 @@ publish = false
 
 [dependencies]
 code-engine = { path = "${engine}" }
+duskmoon-icons = { path = "${rustIcons}" }
 yew-duskmoon = { path = "${components}" }
 yew = { version = "0.23.0", features = ["csr"] }
 
 [patch.crates-io]
 code-engine = { path = "${engine}" }
+duskmoon-icons = { path = "${rustIcons}" }
 `);
   mkdirSync(join(dir, "src"));
   cpSync(join(root, "validation", "yew-consumer.rs"), join(dir, "src", "main.rs"));
@@ -349,10 +351,14 @@ async function verifyNative() {
   for (const file of ["app.css", "app.js", "mix.exs", "consumer.exs"]) {
     cpSync(join(root, "validation/phoenix-native", file), join(dir, file));
   }
-  const packageDir = join(dir, "hex-package");
-  mkdirSync(packageDir);
-  run("tar", ["-xf", join(artifactDir, hex.file), "-C", packageDir], dir);
-  run("tar", ["-xzf", join(packageDir, "contents.tar.gz"), "-C", packageDir], dir);
+  for (const [name, folder] of [["duskmoon_phoenix", "hex-package"], ["duskmoon_icons", "hex-icons"]]) {
+    const artifact = artifacts.find((entry) => entry.registry === "hex" && entry.name === name);
+    assert(artifact, `Missing Hex archive for ${name}`);
+    const packageDir = join(dir, folder);
+    mkdirSync(packageDir);
+    run("tar", ["-xf", join(artifactDir, artifact.file), "-C", packageDir], dir);
+    run("tar", ["-xzf", join(packageDir, "contents.tar.gz"), "-C", packageDir], dir);
+  }
 
   mkdirSync(join(dir, "public"));
   run("bun", ["build", "app.js", "--target=browser", "--minify", "--outdir=public"], dir);
@@ -386,6 +392,8 @@ async function verifyNative() {
     const html = await response.text();
     assert.match(html, /<button[^>]*id="save"/);
     assert.match(html, /<svg[^>]*id="staged-icon"/);
+    assert.match(html, /<svg[^>]*data-icon="ui:enable"/);
+    assert.match(html, /<svg[^>]*data-icon="ui:disable"/);
     assert.doesNotMatch(html, /<el-dm-/);
     assert.match(await (await fetch(origin + "/assets/app.css")).text(), /\.btn[\s{,.:]/);
     console.log(`Staged native Phoenix consumer at ${origin}`);

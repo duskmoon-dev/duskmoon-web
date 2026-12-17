@@ -5,6 +5,10 @@ Duskmoon UI components for [Yew](https://yew.rs/) applications.
 [![yew-duskmoon crates version](https://badgen.net/crates/v/yew-duskmoon)](https://crates.io/crates/yew-duskmoon)
 [![yew-duskmoon crates download](https://badgen.net/crates/d/yew-duskmoon)](https://crates.io/crates/yew-duskmoon)
 
+## Icons
+
+`yew_duskmoon::icons` re-exports the standalone [`duskmoon-icons`](https://github.com/duskmoon-dev/duskmoon-web/tree/main/yew/packages/icons) crate. Use the standalone crate to render SVGs in a Yew application that only needs icons.
+
 ## Links
 
 - [Component demo](https://duskmoon-dev.github.io/duskmoon-web/yew/)

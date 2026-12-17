@@ -12,3 +12,4 @@ version = "2.6.4"
 
 [workspace.dependencies]
 code-engine = { version = "=2.6.4", path = "packages/code-engine" }
+duskmoon-icons = { version = "=2.6.4", path = "packages/icons" }

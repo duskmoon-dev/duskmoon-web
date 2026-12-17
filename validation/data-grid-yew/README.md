@@ -7,11 +7,13 @@ Core CSS and engine.
 bun install --frozen-lockfile
 bun run build:packages @duskmoon-dev/core @duskmoon-dev/data-grid-core
 bun scripts/js/yew-data-grid.mjs --check
-cargo package --allow-dirty --locked --manifest-path yew/Cargo.toml -p yew-duskmoon
+cargo package --allow-dirty --locked --manifest-path yew/Cargo.toml --workspace
 bun validation/data-grid-yew/verify.mjs
 ```
 
 The verifier builds an independent Trunk app from the unpacked Cargo archive.
+It uses matching `duskmoon-icons` and `code-engine` archives from the same
+directory when present, so a local build can run before publication.
 It expects Trunk, the wasm32 Rust target, and Chromium and Firefox available
 through Playwright. Set `TRUNK_BIN`, `CHROME_BIN`, and `FIREFOX_BIN` to use
 explicit executables. Pass a Cargo archive as the first argument to exercise

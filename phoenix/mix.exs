@@ -9,7 +9,7 @@ defmodule DuskmoonPhoenix.Umbrella.MixProject do
   def project do
     [
       apps_path: "apps",
-      apps: [:duskmoon_phoenix, :duskmoon_storybook],
+      apps: [:duskmoon_icons, :duskmoon_phoenix, :duskmoon_storybook],
       version: @version,
       lockfile: "mix.lock",
       elixir: ">= 1.18.0",

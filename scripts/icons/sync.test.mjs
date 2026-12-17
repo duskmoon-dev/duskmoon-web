@@ -150,8 +150,8 @@ test("a source SVG edit updates all targets and clears the pin", async () => {
     assert.notEqual(before.contentHash, lock.contentHash);
     for (const file of [
       "packages/engines/icons/src/generated/ui/chevron-down.ts",
-      "yew/packages/duskmoon/src/icons/generated/ui/chevron_down.rs",
-      "phoenix/apps/duskmoon_phoenix/lib/duskmoon_phoenix/generated/icons.ex",
+      "yew/packages/icons/src/generated/ui/chevron_down.rs",
+      "phoenix/apps/duskmoon_icons/lib/duskmoon/icons/generated.ex",
       "packages/css/core/src/icons/select.css",
       "packages/css/core/src/icons/select.ts",
     ]) {

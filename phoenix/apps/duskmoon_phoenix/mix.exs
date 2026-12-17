@@ -161,7 +161,15 @@ defmodule DuskmoonPhoenix.Mixfile do
   end
 
   defp deps do
+    # Use the sibling app only when Mix loads this project from our umbrella.
+    # Standalone builds, including mix hex.build, require the matching Hex version.
+    icons =
+      if Mix.Project.get() == DuskmoonPhoenix.Umbrella.MixProject,
+        do: {:duskmoon_icons, @version, in_umbrella: true},
+        else: {:duskmoon_icons, @version}
+
     [
+      icons,
       {:phoenix, "~> 1.8"},
       {:phoenix_html, "~> 4.4"},
       {:phoenix_live_view, "~> 1.2"},

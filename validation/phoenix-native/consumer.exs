@@ -16,6 +16,8 @@ defmodule NativeConsumer.Page do
       <h1>Staged native Duskmoon Phoenix</h1>
       <aside id="sidebar" class="hidden lg:block">Sidebar</aside>
       <.dm_mdi id="staged-icon" name="home" />
+      <Duskmoon.Icons.dm_icon name="action.enable" label="Enable" />
+      <DuskmoonPhoenix.Component.Icon.Original.dm_icon name="action.disable" label="Disable" />
       <.form id="native-form" for={@form} phx-submit="save">
         <label for="entry">Name</label>
         <input id="entry" name="sample[name]" value="" required />
