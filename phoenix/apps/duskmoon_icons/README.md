@@ -24,10 +24,21 @@ and omit the label for a decorative icon next to text.
 Applications using `duskmoon_phoenix` can continue using its existing icon
 component and legacy provider fallback. Import only one `dm_icon/1` per scope.
 
-## Source and licensing
+## Source
 
 Edit the [original SVG and YAML](https://github.com/duskmoon-dev/design/tree/main/icons)
 and regenerate from the Web workspace. The [icon atlas](https://duskmoon-dev.github.io/design/icons/)
-previews the catalog. The MIT license in this package covers the Elixir code.
-The [draft artwork policy](https://github.com/duskmoon-dev/design/blob/main/icons/POLICY-DRAFT.md)
-leaves artwork and product mark permissions pending owner review.
+previews the catalog.
+
+## License
+
+`duskmoon_icons`, including its UI and brand artwork, is licensed under
+[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+See [LICENSE](./LICENSE) for the full terms.
+
+You may share the original icons for noncommercial purposes with attribution
+to [Duskmoon](https://github.com/duskmoon-dev/design/tree/main/icons) and a link
+to the license. The license does not permit sharing adaptations or grant
+trademark rights.
+
+Elixir implementation © 2022 Jonathan Gao.

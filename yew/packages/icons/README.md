@@ -37,6 +37,13 @@ from the Web repository as described in the
 [generator guide](https://github.com/duskmoon-dev/duskmoon-web/blob/main/docs/original-icons-migration.md).
 The checked-in Rust catalog is sufficient to build this crate.
 
-The adapter retains the Yew workspace code license. See the
-[draft design policy](https://github.com/duskmoon-dev/design/blob/main/icons/POLICY-DRAFT.md)
-for the separate status of artwork and product marks.
+## License
+
+`duskmoon-icons`, including its UI and brand artwork, is licensed under
+[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+See [LICENSE](./LICENSE) for the full terms.
+
+You may share the original icons for noncommercial purposes with attribution
+to [Duskmoon](https://github.com/duskmoon-dev/design/tree/main/icons) and a link
+to the license. The license does not permit sharing adaptations or grant
+trademark rights.

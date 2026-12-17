@@ -78,6 +78,30 @@ async function fixture() {
   return { directory, source, consumer, commit, git, run };
 }
 
+test("standalone icon packages share the CC BY-NC-ND 4.0 license", async () => {
+  const read = (path) =>
+    readFile(new URL(`../../${path}`, import.meta.url), "utf8");
+  const npm = JSON.parse(await read("packages/engines/icons/package.json"));
+  assert.equal(npm.license, "CC-BY-NC-ND-4.0");
+  assert.match(
+    await read("phoenix/apps/duskmoon_icons/mix.exs"),
+    /^\s*licenses:\s*\["CC-BY-NC-ND-4\.0"\]/m,
+  );
+  assert.match(
+    await read("yew/packages/icons/Cargo.toml"),
+    /^license\s*=\s*"CC-BY-NC-ND-4\.0"$/m,
+  );
+
+  const terms = await read("packages/engines/icons/LICENSE");
+  assert.match(
+    terms,
+    /^Attribution-NonCommercial-NoDerivatives 4\.0 International/,
+  );
+  for (const path of ["phoenix/apps/duskmoon_icons", "yew/packages/icons"]) {
+    assert.equal(await read(`${path}/LICENSE`), terms, path);
+  }
+});
+
 test("generates Web packages without upstream build artifacts and detects drift", async () => {
   const data = await fixture();
   try {

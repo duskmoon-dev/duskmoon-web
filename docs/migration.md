@@ -29,7 +29,7 @@ Design and the Bundler toolchain retain their release schedules. The Hologram ex
 
 ## Package and demo relocation
 
-The [package inventory](package-inventory.json) maps the npm, Hex, and crates.io distributions to their original manifests and trees. It records source assets, runtime and peer requirements, validation commands, documentation and license evidence, as well as observed registry versions. The Yew crates retain GPL-3.0 and Code Engine ships the bundled resources' third-party notices. The imported Elements README identifies MIT. Several upstream Elements and React manifests omit individual license fields and their source trees have no standalone license file.
+The [package inventory](package-inventory.json) maps the npm, Hex, and crates.io distributions to their original manifests and trees. It records source assets, runtime and peer requirements, validation commands, documentation and license evidence, as well as observed registry versions. The `yew-duskmoon` and `code-engine` crates retain GPL-3.0. Code Engine ships the bundled resources' third-party notices. The [standalone icon packages](original-icons-migration.md) use CC BY-NC-ND 4.0. The imported Elements README identifies MIT. Several upstream Elements and React manifests omit individual license fields and their source trees have no standalone license file.
 
 | Source tree | Destination |
 | --- | --- |

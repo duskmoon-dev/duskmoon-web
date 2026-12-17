@@ -3,6 +3,7 @@
   "version": "2.6.4",
   "description": "Framework-independent renderers and generated original Duskmoon icon data",
   "type": "module",
+  "license": "CC-BY-NC-ND-4.0",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "sideEffects": false,
@@ -26,6 +27,7 @@
   },
   "files": [
     "dist",
+    "LICENSE",
     "README.md"
   ],
   "scripts": {

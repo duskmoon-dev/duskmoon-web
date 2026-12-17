@@ -12,7 +12,13 @@ For a disabled item, offer **Enable** with `@duskmoon-dev/icons/ui/enable` or th
 
 The generated design assets remain draft until their provenance and visual review are accepted. This workspace is not published by the icon sync command.
 
-The upstream `icons/POLICY-DRAFT.md` leaves publication terms for the new artwork
-and product marks pending owner selection. This candidate does not assert a new
-blanket asset license or trademark permission. Existing repository code-license
-files are unchanged.
+## License
+
+`@duskmoon-dev/icons`, including its UI and brand artwork, is licensed under
+[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+See [LICENSE](./LICENSE) for the full terms.
+
+You may share the original icons for noncommercial purposes with attribution
+to [Duskmoon](https://github.com/duskmoon-dev/design/tree/main/icons) and a link
+to the license. The license does not permit sharing adaptations or grant
+trademark rights.

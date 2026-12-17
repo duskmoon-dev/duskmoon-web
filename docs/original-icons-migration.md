@@ -4,6 +4,8 @@ Adapter review on 2026-12-15, SVG migration on 2026-12-16. Web baseline `9b37c58
 
 The Web and Flutter workspaces independently generate their icon packages from the same original artwork. The draft artwork still needs owner review before publication.
 
+The three standalone Web packages `@duskmoon-dev/icons`, `duskmoon_icons` and `duskmoon-icons` use [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). This license grants no trademark rights. The component libraries retain their own licenses.
+
 ## Source and reproducibility
 
 Edit SVG geometry and YAML metadata under [design/icons](https://github.com/duskmoon-dev/design/tree/main/icons). Inspect the artwork in the [design atlas](https://duskmoon-dev.github.io/design/icons/). The Web generator calls the design checkout’s platform-neutral `readCatalog` reader. Local emitters in `scripts/icons/emit.mjs` own the TypeScript package data, Yew Rust modules, Phoenix Elixir module and native select styles. Generation requires no upstream builds or published packages.
