@@ -359,11 +359,11 @@ export function emitPackages(catalog) {
     );
   for (const [file, code] of Object.entries(rust))
     targets.set(
-      "yew/packages/duskmoon/src/icons/generated/" + file,
+      "yew/packages/icons/src/generated/" + file,
       Buffer.from(code),
     );
   targets.set(
-    "phoenix/apps/duskmoon_phoenix/lib/duskmoon_phoenix/generated/icons.ex",
+    "phoenix/apps/duskmoon_icons/lib/duskmoon/icons/generated.ex",
     Buffer.from(emitElixir(catalog)),
   );
   emitSelect(catalog, targets);

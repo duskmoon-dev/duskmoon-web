@@ -1,0 +1,15 @@
+[package]
+authors = ["Jonathan Gao <gsmlg.com@gmail.com>"]
+categories = ["wasm", "web-programming", "gui"]
+description = "Original Duskmoon UI and brand icons rendered as native Yew SVG nodes."
+edition = "2021"
+keywords = ["icons", "svg", "wasm", "web", "yew"]
+license = "GPL-3.0"
+name = "duskmoon-icons"
+readme = "./README.md"
+repository = "https://github.com/duskmoon-dev/duskmoon-web"
+version.workspace = true
+
+[dependencies]
+log = "0.4"
+yew = "0.23.0"

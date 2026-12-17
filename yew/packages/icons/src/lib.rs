@@ -1,4 +1,5 @@
-//! Thin Yew adapter for the pinned original icon catalog. No XML parsing or raw HTML.
+#![doc = include_str!("../README.md")]
+
 // Keep the generated modules byte-identical to the Web icons.lock.json hashes.
 #[rustfmt::skip]
 pub mod generated;

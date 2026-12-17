@@ -4,6 +4,21 @@ defmodule DuskmoonPhoenix.Component.Icon.OriginalTest do
   import Phoenix.LiveViewTest
   alias DuskmoonPhoenix.Component.Icon.Original
 
+  test "the Phoenix adapter uses the standalone package and preserves global attributes" do
+    attrs = %{
+      :name => "action.disable",
+      :variant => "solid",
+      :"aria-label" => "Disable",
+      :"phx-click" => "turn-off"
+    }
+
+    html = render_component(&Original.dm_icon/1, attrs)
+    assert html == render_component(&Duskmoon.Icons.dm_icon/1, attrs)
+    assert html =~ ~s[phx-click="turn-off"]
+    assert Original.icon_names() == Duskmoon.Icons.icon_names()
+    assert Original.svg_string("action.enable") == Duskmoon.Icons.svg_string("action.enable")
+  end
+
   test "outline and selected states render explicit native SVG attributes" do
     outline = render_component(&Original.dm_icon/1, %{name: "ui:star"})
     solid = render_component(&Original.dm_icon/1, %{name: "ui:star", variant: "solid"})

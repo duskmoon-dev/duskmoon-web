@@ -21,6 +21,19 @@ fn main() {
 
 #[cfg(not(target_arch = "wasm32"))]
 fn main() {
+    use duskmoon_icons::{generated::ui, icon_by_name, IconOptions};
+
+    for (role, icon) in [
+        ("action.enable", &ui::enable::ICON),
+        ("action.disable", &ui::disable::ICON),
+    ] {
+        let options = IconOptions::default();
+        assert_eq!(
+            icon_by_name(role, options),
+            yew_duskmoon::icons::render_icon(icon, options).unwrap()
+        );
+    }
+
     let rendered = yew_duskmoon::render_markdown_to_html(
         "**Hello Web**\n\n```mermaid\nflowchart LR\nA[Markdown] --> B[HTML]\n```",
     );

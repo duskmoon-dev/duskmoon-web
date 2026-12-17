@@ -121,9 +121,9 @@ const obsolete = Object.keys(previous?.files ?? {}).filter(
 const allowedTarget = (path) =>
   safe(path) &&
   (path.startsWith("packages/engines/icons/src/generated/") ||
-    path.startsWith("yew/packages/duskmoon/src/icons/generated/") ||
+    path.startsWith("yew/packages/icons/src/generated/") ||
     path ===
-      "phoenix/apps/duskmoon_phoenix/lib/duskmoon_phoenix/generated/icons.ex" ||
+      "phoenix/apps/duskmoon_icons/lib/duskmoon/icons/generated.ex" ||
     path.startsWith("packages/css/core/src/icons/"));
 for (const path of [...targets.keys(), ...obsolete])
   if (path !== "icons.lock.json" && !allowedTarget(path))

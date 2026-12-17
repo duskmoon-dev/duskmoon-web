@@ -171,6 +171,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "duskmoon-icons"
+version = "2.6.4"
+dependencies = [
+ "log",
+ "yew",
+]
+
+[[package]]
 name = "encoding_rs"
 version = "0.8.44"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2155,6 +2163,7 @@ name = "yew-duskmoon"
 version = "2.6.4"
 dependencies = [
  "code-engine",
+ "duskmoon-icons",
  "htmlize",
  "js-sys",
  "log",

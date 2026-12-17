@@ -7,6 +7,7 @@ defmodule NativeConsumer.MixProject do
       version: "0.0.0",
       deps: [
         {:duskmoon_phoenix, path: "hex-package"},
+        {:duskmoon_icons, path: "hex-icons", override: true},
         {:bandit, "~> 1.0"},
         {:plug, "~> 1.20"}
       ]

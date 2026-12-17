@@ -1,7 +1,7 @@
 import { chromium, expect, firefox } from "@playwright/test";
 import { mkdir, mkdtemp, readFile, writeFile, copyFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, normalize, resolve } from "node:path";
+import { basename, dirname, join, normalize, resolve } from "node:path";
 import { columns, makeRows } from "../../specs/data-grid/v1/scale.mjs";
 import fixture from "../../specs/data-grid/v1/fixture.json";
 
@@ -39,7 +39,16 @@ let server;
 try {
   await mkdir(join(temp, "src"));
   await run(["tar", "-xmzf", archive]);
-  const name = archive.split("/").at(-1).replace(/.crate$/, "");
+  const name = basename(archive, ".crate");
+  // A staged release can reference workspace crates that aren't on crates.io yet.
+  const patches = [];
+  for (const dependency of ["code-engine", "duskmoon-icons"]) {
+    const sibling = name.replace(/^yew-duskmoon-/, dependency + "-");
+    const file = join(dirname(archive), sibling + ".crate");
+    if (sibling === name || !(await Bun.file(file).exists())) continue;
+    await run(["tar", "-xmzf", file]);
+    patches.push(`${dependency} = { path = "./${sibling}" }`);
+  }
   const packed = join(temp, name);
   for (const file of ["js/data-grid-LICENSE.txt", "js/data-grid.js"]) {
     const bytes = await readFile(join(packed, file), "utf8");
@@ -63,6 +72,9 @@ serde_json = "1"
 wasm-bindgen = "0.2"
 wasm-bindgen-futures = "0.4"
 web-sys = { version = "0.3", features = ["Window"] }
+
+[patch.crates-io]
+${patches.join("\n")}
 `);
   await copyFile(join(packed, "Cargo.lock"), join(temp, "Cargo.lock"));
   await copyFile(join(import.meta.dirname, "main.rs"), join(temp, "src/main.rs"));
@@ -76,7 +88,8 @@ web-sys = { version = "0.3", features = ["Window"] }
 <link data-trunk rel="css" href="core.css">
 <style>body{margin:12px;font-family:system-ui}aside{margin-block:2rem}button{cursor:pointer}</style>
 <link data-trunk rel="rust" data-wasm-opt="0"><main></main>`);
-  await run(["cargo", "generate-lockfile", "--offline"]);
+  // Resolve the local patches without discarding the packaged dependency versions.
+  await run(["cargo", "tree", "--offline", "--depth", "1"]);
   const { NO_COLOR, ...buildEnv } = process.env;
   await run([process.env.TRUNK_BIN ?? "trunk", "build", "--release", "--locked"], {
     env: { ...buildEnv, CARGO_TARGET_DIR: process.env.CARGO_TARGET_DIR ?? join(root, "yew/target/verify-packed-data-grid") },

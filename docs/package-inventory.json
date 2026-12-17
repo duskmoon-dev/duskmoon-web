@@ -3247,6 +3247,35 @@
       }
     },
     {
+      "name": "duskmoon_icons",
+      "family": "phoenix",
+      "registry": "hex",
+      "sourceRepository": "design",
+      "sourceCommit": null,
+      "sourcePath": "icons",
+      "path": "phoenix/apps/duskmoon_icons",
+      "sourceVersion": null,
+      "sourceRuntimeDependencies": {},
+      "sourceAssets": [
+        "lib",
+        "VERSION"
+      ],
+      "sourceChecks": [
+        "mix test",
+        "mix hex.build"
+      ],
+      "sourceDocs": [
+        "phoenix/apps/duskmoon_icons/README.md"
+      ],
+      "sourceLicense": null,
+      "licenseFiles": [
+        "phoenix/apps/duskmoon_icons/LICENSE"
+      ],
+      "published": {
+        "status": "not-checked"
+      }
+    },
+    {
       "name": "duskmoon_phoenix",
       "family": "phoenix",
       "registry": "hex",
@@ -3474,6 +3503,36 @@
         "highestStable": "0.11.2",
         "maximumMajor": 0,
         "checkedOn": "2026-11-19"
+      }
+    },
+    {
+      "name": "duskmoon-icons",
+      "family": "yew",
+      "registry": "crates.io",
+      "sourceRepository": "design",
+      "sourceCommit": null,
+      "sourcePath": "icons",
+      "path": "yew/packages/icons",
+      "sourceVersion": null,
+      "sourceRuntimeDependencies": {},
+      "sourceAssets": [
+        "src"
+      ],
+      "sourceChecks": [
+        "cargo fmt",
+        "cargo clippy",
+        "cargo test",
+        "cargo check --target wasm32-unknown-unknown"
+      ],
+      "sourceDocs": [
+        "yew/packages/icons/README.md"
+      ],
+      "sourceLicense": null,
+      "licenseFiles": [
+        "yew/packages/icons/LICENSE"
+      ],
+      "published": {
+        "status": "not-checked"
       }
     },
     {
