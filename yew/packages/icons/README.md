@@ -39,11 +39,15 @@ The checked-in Rust catalog is sufficient to build this crate.
 
 ## License
 
-`duskmoon-icons`, including its UI and brand artwork, is licensed under
-[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
-See [LICENSE](./LICENSE) for the full terms.
+The `duskmoon-icons` implementation is licensed under
+[CC BY-NC-ND 4.0](./LICENSE).
 
-You may share the original icons for noncommercial purposes with attribution
-to [Duskmoon](https://github.com/duskmoon-dev/design/tree/main/icons) and a link
-to the license. The license does not permit sharing adaptations or grant
-trademark rights.
+[Duskmoon UI icons](https://github.com/duskmoon-dev/design/tree/main/icons/ui)
+by Duskmoon design / OpenAI are separately licensed under
+[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+When sharing the original UI artwork for noncommercial purposes, retain
+the credit, notices and license link. The license does not permit sharing
+adapted artwork.
+
+Neither grant covers [brand drafts](https://github.com/duskmoon-dev/design/blob/main/icons/POLICY-DRAFT.md#product-identities),
+product marks or trademarks.

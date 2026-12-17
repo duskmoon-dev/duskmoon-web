@@ -19,9 +19,12 @@ The unified Web release series starts at `2.0.0` with `2.0.0-rc.0` as its first 
 - `duskmoon_phoenix` uses `duskmoon_icons` and retains its existing icon
   component and legacy providers. `yew-duskmoon` re-exports the standalone
   crate through `yew_duskmoon::icons`.
-- `@duskmoon-dev/icons`, `duskmoon_icons` and `duskmoon-icons` ship under
-  [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
-  The component libraries retain their existing licenses.
+- The implementations of `@duskmoon-dev/icons`, `duskmoon_icons` and
+  `duskmoon-icons` use [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+  The [UI artwork](https://github.com/duskmoon-dev/design/blob/main/icons/ui/LICENSE.md)
+  carries a separate grant under the same terms. Neither grant covers brand
+  drafts, product marks or trademarks. The component libraries retain their
+  existing licenses.
 - The remaining public packages align at 2.7.0.
 
 ## 2.6.4
