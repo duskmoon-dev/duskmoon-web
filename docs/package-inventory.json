@@ -3727,7 +3727,9 @@
         "packages/engines/icons/README.md"
       ],
       "sourceLicense": null,
-      "licenseFiles": [],
+      "licenseFiles": [
+        "packages/engines/icons/LICENSE"
+      ],
       "published": {
         "status": "not-checked",
         "note": "Local uncommitted candidate; no registry lookup or publication performed."

@@ -13,7 +13,7 @@ import {
 } from "node:fs/promises";
 import { dirname, resolve, join, relative, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { artworkNotices, emitPackages } from "./emit.mjs";
+import { emitPackages } from "./emit.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const args = process.argv.slice(2);
@@ -79,6 +79,32 @@ if (!development) {
 const reader = pathToFileURL(join(sourceRoot, "scripts/icons/build.ts"));
 const { readCatalog } = await import(reader.href);
 const catalog = readCatalog(sourceRoot);
+const {
+  spdx,
+  credit,
+  source: artworkSource,
+  url,
+} = catalog.uiArtworkLicense ?? {};
+if (
+  spdx !== "CC-BY-NC-ND-4.0" ||
+  url !== "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+) {
+  throw new Error("Review the design UI artwork license before syncing");
+}
+const notices = [
+  "SPDX-License-Identifier: " + spdx,
+  credit,
+  artworkSource,
+  url,
+];
+for (const icon of catalog.icons) {
+  if (!icon.id.startsWith("ui:")) continue;
+  for (const [variant, { svg }] of Object.entries(icon.variants)) {
+    if (!notices.every((value) => value && svg.includes(value))) {
+      throw new Error(`Missing UI artwork notice on ${icon.id}/${variant}`);
+    }
+  }
+}
 const targets = emitPackages(catalog);
 const hash = (data) => createHash("sha256").update(data).digest("hex");
 const safe = (path) =>
@@ -121,8 +147,7 @@ const obsolete = Object.keys(previous?.files ?? {}).filter(
 );
 const allowedTarget = (path) =>
   safe(path) &&
-  (artworkNotices.has(path) ||
-    path.startsWith("packages/engines/icons/src/generated/") ||
+  (path.startsWith("packages/engines/icons/src/generated/") ||
     path.startsWith("yew/packages/icons/src/generated/") ||
     path === "phoenix/apps/duskmoon_icons/lib/duskmoon/icons/generated.ex" ||
     path.startsWith("packages/css/core/src/icons/"));

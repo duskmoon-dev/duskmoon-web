@@ -10,6 +10,23 @@ The unified Web release series starts at `2.0.0` with `2.0.0-rc.0` as its first 
 2. Run `bun install` to update the root lock and `node scripts/release.mjs check`. The checker rejects an omitted public workspace or any same-group dependency that resolves to another version.
 3. Record breaking changes, fixes and additions by package. The rest of the packages are version-alignment-only releases.
 
+## 2.7.0
+
+- The new `duskmoon_icons` Hex package and `duskmoon-icons` crate let Phoenix
+  and Yew applications render icons without installing the full component
+  libraries. Both packages include all 267 icons and support lookup by name
+  or semantic role. [#14](https://github.com/duskmoon-dev/duskmoon-web/pull/14)
+- `duskmoon_phoenix` uses `duskmoon_icons` and retains its existing icon
+  component and legacy providers. `yew-duskmoon` re-exports the standalone
+  crate through `yew_duskmoon::icons`.
+- The implementations of `@duskmoon-dev/icons`, `duskmoon_icons` and
+  `duskmoon-icons` use [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+  The [UI artwork](https://github.com/duskmoon-dev/design/blob/main/icons/ui/LICENSE.md)
+  carries a separate grant under the same terms. Neither grant covers brand
+  drafts, product marks or trademarks. The component libraries retain their
+  existing licenses.
+- The remaining public packages align at 2.7.0.
+
 ## 2.6.4
 
 - `@duskmoon-dev/el-markdown-input` follows the inherited color scheme in Write

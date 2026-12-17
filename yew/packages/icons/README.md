@@ -37,7 +37,17 @@ from the Web repository as described in the
 [generator guide](https://github.com/duskmoon-dev/duskmoon-web/blob/main/docs/original-icons-migration.md).
 The checked-in Rust catalog is sufficient to build this crate.
 
-The Rust code uses the [Yew workspace license](LICENSE). The UI artwork in
-the generated modules is licensed under [CC BY-NC-ND 4.0](ICON-LICENSE.md).
-Retain its credit and license when bundling icons. The UI artwork license
-excludes [brand drafts](https://github.com/duskmoon-dev/design/blob/main/icons/POLICY-DRAFT.md#product-identities).
+## License
+
+The `duskmoon-icons` implementation is licensed under
+[CC BY-NC-ND 4.0](./LICENSE).
+
+[Duskmoon UI icons](https://github.com/duskmoon-dev/design/tree/main/icons/ui)
+by Duskmoon design / OpenAI are separately licensed under
+[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+When sharing the original UI artwork for noncommercial purposes, retain
+the credit, notices and license link. The license does not permit sharing
+adapted artwork.
+
+Neither grant covers [brand drafts](https://github.com/duskmoon-dev/design/blob/main/icons/POLICY-DRAFT.md#product-identities),
+product marks or trademarks.

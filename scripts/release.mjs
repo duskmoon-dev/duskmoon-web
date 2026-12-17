@@ -21,6 +21,7 @@ const hexPackages = inventory.filter(({ registry }) => registry === "hex");
 const crates = inventory.filter(({ registry }) => registry === "crates.io");
 // Recovery can run this script against a staged revision from before the split.
 const standaloneIcons = existsSync(join(root, "phoenix/apps/duskmoon_icons/mix.exs"));
+const iconLicense = "CC-BY-NC-ND-4.0";
 const phoenixDependencies = standaloneIcons ? ["duskmoon_icons"] : [];
 const yewDependencies = standaloneIcons ? ["code-engine", "duskmoon-icons"] : ["code-engine"];
 const packageDependencies = new Map([
@@ -176,6 +177,10 @@ function auditNpm(path, name) {
   const manifest = JSON.parse(run("tar", ["-xOf", path, "package/package.json"]));
   validateManifest(manifest, name, { shipped: true });
   const files = new Set(run("tar", ["-tf", path]).trim().split("\n").map((p) => p.replace(/^package\//, "")));
+  if (standaloneIcons && name === "@duskmoon-dev/icons") {
+    assert.equal(manifest.license, iconLicense, name);
+    assert(files.has("LICENSE"), `${name} is missing LICENSE`);
+  }
 
   function verifyTargets(target) {
     if (target == null) return;
@@ -198,6 +203,9 @@ function auditHex(path, hex) {
   assert(metadata.includes(`{<<"name">>,<<"${hex.name}">>}.`), "Wrong Hex package name");
   assert(metadata.includes(`{<<"app">>,<<"${hex.name}">>}.`), "Wrong OTP application");
   assert(metadata.includes(`{<<"version">>,<<"${version}">>}`), "Wrong Hex package version");
+  if (hex.name === "duskmoon_icons") {
+    assert(metadata.includes(`{<<"licenses">>,[<<"${iconLicense}">>]}`), `${hex.name} must use ${iconLicense}`);
+  }
   const required = hex.name === "duskmoon_icons"
     ? ["lib/duskmoon/icons.ex", "lib/duskmoon/icons/generated.ex"]
     : ["priv/static", "lib/duskmoon_phoenix"];
@@ -223,7 +231,8 @@ function auditCrate(path, name) {
   const manifest = run("tar", ["-xOf", path, `${prefix}Cargo.toml`]);
   assert(manifest.includes(`name = "${name}"\n`), name);
   assert(manifest.includes(`version = "${version}"\n`), name);
-  assert(manifest.includes('license = "GPL-3.0"\n'), name);
+  const license = name === "duskmoon-icons" ? iconLicense : "GPL-3.0";
+  assert(manifest.includes(`license = "${license}"\n`), `${name} must use ${license}`);
   for (const section of manifest.split(/^\[/m)) {
     if (/^[^\n]*dependencies\./.test(section)) {
       assert(!/^path = /m.test(section), `${name} ships a local dependency`);

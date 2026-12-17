@@ -14,6 +14,13 @@ import { fileURLToPath } from "node:url";
 import { execFileSync, spawnSync } from "node:child_process";
 
 const art = "icons/ui/navigation/chevron-down.outline.svg";
+const license = {
+  spdx: "CC-BY-NC-ND-4.0",
+  url: "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+  credit: "Fixture artist",
+  source: "https://example.org/ui",
+};
+const original = `<svg stroke="currentColor"><!-- SPDX-License-Identifier: ${license.spdx} --><!-- ${license.credit} | ${license.source} | ${license.url} --><path d="M0 0L1 1"/></svg>`;
 async function fixture() {
   const directory = await mkdtemp(join(tmpdir(), "duskmoon-icon-sync-"));
   const source = join(directory, "source");
@@ -30,10 +37,7 @@ async function fixture() {
   // CI also regenerates the complete package against the pinned design SHA.
   await mkdir(join(source, "icons/ui/navigation"), { recursive: true });
   await mkdir(join(source, "scripts/icons"), { recursive: true });
-  await writeFile(
-    join(source, art),
-    '<svg stroke="currentColor"><path d="M0 0L1 1"/></svg>',
-  );
+  await writeFile(join(source, art), original);
   await writeFile(
     join(source, "scripts/icons/build.ts"),
     `import { readFileSync } from "node:fs";
@@ -44,12 +48,7 @@ async function fixture() {
       const hash = createHash("sha256").update(svg).digest("hex");
       return {
         schemaVersion: 1, catalogVersion: "test", generatorVersion: "test",
-        uiArtworkLicense: {
-          spdx: "CC-BY-NC-ND-4.0",
-          url: "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-          source: "https://example.org/ui",
-          credit: "Fixture artist",
-        },
+        uiArtworkLicense: ${JSON.stringify(license)},
         sourceHash: hash, contentHash: hash, aliases: {}, roles: {},
         icons: [{
           id: "ui:chevron-down", defaultVariant: "outline", viewBox: [0,0,24,24],
@@ -84,6 +83,69 @@ async function fixture() {
   return { directory, source, consumer, commit, git, run };
 }
 
+test("standalone icon packages share the CC BY-NC-ND 4.0 license", async () => {
+  const read = (path) =>
+    readFile(new URL(`../../${path}`, import.meta.url), "utf8");
+  const npm = JSON.parse(await read("packages/engines/icons/package.json"));
+  assert.equal(npm.license, "CC-BY-NC-ND-4.0");
+  assert.match(
+    await read("phoenix/apps/duskmoon_icons/mix.exs"),
+    /^\s*licenses:\s*\["CC-BY-NC-ND-4\.0"\]/m,
+  );
+  assert.match(
+    await read("yew/packages/icons/Cargo.toml"),
+    /^license\s*=\s*"CC-BY-NC-ND-4\.0"$/m,
+  );
+
+  const terms = await read("packages/engines/icons/LICENSE");
+  assert.match(
+    terms,
+    /^Attribution-NonCommercial-NoDerivatives 4\.0 International/,
+  );
+  for (const path of ["phoenix/apps/duskmoon_icons", "yew/packages/icons"]) {
+    assert.equal(await read(`${path}/LICENSE`), terms, path);
+  }
+});
+
+test("UI attribution matches the pinned design in each package README", async () => {
+  const read = (path) =>
+    readFile(new URL(`../../${path}`, import.meta.url), "utf8");
+  const { uiArtworkLicense } = JSON.parse(await read("icons.lock.json"));
+  assert.equal(uiArtworkLicense.spdx, "CC-BY-NC-ND-4.0");
+  for (const path of [
+    "packages/engines/icons",
+    "packages/css/core",
+    "phoenix/apps/duskmoon_icons",
+    "yew/packages/icons",
+  ]) {
+    const readme = await read(`${path}/README.md`);
+    for (const key of ["credit", "source", "url"])
+      assert.ok(
+        readme.includes(uiArtworkLicense[key]),
+        `${path} missing ${key}`,
+      );
+  }
+});
+
+test("a missing UI credit fails before writing the icon snapshot", async () => {
+  const data = await fixture();
+  try {
+    assert.equal(data.run("--commit", data.commit).status, 0);
+    const path = join(data.consumer, "icons.lock.json");
+    const before = await readFile(path, "utf8");
+    await writeFile(
+      join(data.source, art),
+      original.replace(license.credit, ""),
+    );
+    const result = data.run("--development");
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /Missing UI artwork notice on ui:chevron-down/);
+    assert.equal(await readFile(path, "utf8"), before);
+  } finally {
+    await rm(data.directory, { recursive: true, force: true });
+  }
+});
+
 test("generates Web packages without upstream build artifacts and detects drift", async () => {
   const data = await fixture();
   try {
@@ -92,51 +154,14 @@ test("generates Web packages without upstream build artifacts and detects drift"
       await readFile(join(data.consumer, "icons.lock.json"), "utf8"),
     );
     assert.equal(lock.sourceCommit, data.commit);
+    assert.deepEqual(lock.uiArtworkLicense, license);
     assert.equal(lock.uncommitted, false);
-    for (const directory of [
-      "packages/engines/icons",
-      "packages/css/core",
-      "phoenix/apps/duskmoon_icons",
-      "yew/packages/icons",
-    ]) {
-      const file = directory + "/ICON-LICENSE.md";
-      assert.ok(lock.files[file], file);
-      const notice = await readFile(join(data.consumer, file), "utf8");
-      for (const value of Object.values(lock.uiArtworkLicense)) {
-        assert.ok(notice.includes(value), file);
-      }
-      assert.match(notice, /no rights to brand drafts/);
-      assert.equal(
-        notice.includes("#6b7280"),
-        directory === "packages/css/core",
-      );
-    }
     assert.equal(data.run("--commit", data.commit, "--check").status, 0);
     await writeFile(
       join(data.consumer, "packages/engines/icons/src/generated/types.ts"),
       "drift",
     );
     assert.notEqual(data.run("--commit", data.commit, "--check").status, 0);
-  } finally {
-    await rm(data.directory, { recursive: true, force: true });
-  }
-});
-
-test("rejects a missing UI artwork notice before replacing package files", async () => {
-  const data = await fixture();
-  try {
-    assert.equal(data.run("--commit", data.commit).status, 0);
-    const file = join(data.consumer, "packages/engines/icons/ICON-LICENSE.md");
-    const original = await readFile(file, "utf8");
-    const reader = join(data.source, "scripts/icons/build.ts");
-    await writeFile(
-      reader,
-      (await readFile(reader, "utf8")).replace("uiArtworkLicense:", "other:"),
-    );
-    const result = data.run("--development");
-    assert.notEqual(result.status, 0);
-    assert.match(result.stderr, /UI artwork license/);
-    assert.equal(await readFile(file, "utf8"), original);
   } finally {
     await rm(data.directory, { recursive: true, force: true });
   }
@@ -183,7 +208,7 @@ test("a source SVG edit updates all targets and clears the pin", async () => {
     const before = await readLock();
     await writeFile(
       join(data.source, art),
-      '<svg stroke="currentColor"><path d="M4 4L8 8"/></svg>',
+      original.replace("M0 0L1 1", "M4 4L8 8"),
     );
     assert.equal(data.run("--development").status, 0);
     const lock = await readLock();
@@ -204,6 +229,8 @@ test("a source SVG edit updates all targets and clears the pin", async () => {
         ? decodeURIComponent(code)
         : code;
       assert.ok(svg.includes("M4 4L8 8"), file);
+      for (const value of Object.values(license))
+        assert.ok(svg.includes(value), file);
       assert.notEqual(before.files[file], lock.files[file]);
     }
   } finally {

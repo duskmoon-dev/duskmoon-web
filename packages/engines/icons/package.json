@@ -1,8 +1,9 @@
 {
   "name": "@duskmoon-dev/icons",
-  "version": "2.6.4",
+  "version": "2.7.0",
   "description": "Framework-independent renderers and generated original Duskmoon icon data",
   "type": "module",
+  "license": "CC-BY-NC-ND-4.0",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "sideEffects": false,
@@ -26,7 +27,7 @@
   },
   "files": [
     "dist",
-    "ICON-LICENSE.md",
+    "LICENSE",
     "README.md"
   ],
   "scripts": {
