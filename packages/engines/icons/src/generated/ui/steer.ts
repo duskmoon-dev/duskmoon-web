@@ -34,7 +34,7 @@ export const icon: IconDefinition = {
         "stroke-linejoin": "round",
         "stroke-width": 2
       },
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <path d=\"M 5 21 V 15 C 5 10 8 8 13 8 H 20\"/>\n  <polyline points=\"15 3 20 8 15 13\"/>\n</svg>\n"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <!-- SPDX-License-Identifier: CC-BY-NC-ND-4.0 -->\n  <!-- Duskmoon design / OpenAI | https://github.com/duskmoon-dev/design/tree/main/icons/ui | https://creativecommons.org/licenses/by-nc-nd/4.0/ -->\n  <path d=\"M 5 21 V 15 C 5 10 8 8 13 8 H 20\"/>\n  <polyline points=\"15 3 20 8 15 13\"/>\n</svg>\n"
     }
   },
   "viewBox": [

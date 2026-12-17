@@ -48,7 +48,7 @@ export const icon: IconDefinition = {
         "stroke-linejoin": "round",
         "stroke-width": 2
       },
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <rect height=\"18\" rx=\"2\" width=\"18\" x=\"3\" y=\"3\"/>\n  <circle cx=\"8\" cy=\"8\" fill=\"currentColor\" r=\"1.3\" stroke=\"none\"/>\n  <polyline points=\"3.5 18 9 12 13 16 16 13 20.5 18\"/>\n</svg>\n"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <!-- SPDX-License-Identifier: CC-BY-NC-ND-4.0 -->\n  <!-- Duskmoon design / OpenAI | https://github.com/duskmoon-dev/design/tree/main/icons/ui | https://creativecommons.org/licenses/by-nc-nd/4.0/ -->\n  <rect height=\"18\" rx=\"2\" width=\"18\" x=\"3\" y=\"3\"/>\n  <circle cx=\"8\" cy=\"8\" fill=\"currentColor\" r=\"1.3\" stroke=\"none\"/>\n  <polyline points=\"3.5 18 9 12 13 16 16 13 20.5 18\"/>\n</svg>\n"
     }
   },
   "viewBox": [

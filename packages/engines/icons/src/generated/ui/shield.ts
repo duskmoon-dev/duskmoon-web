@@ -28,7 +28,7 @@ export const icon: IconDefinition = {
         "stroke-linejoin": "round",
         "stroke-width": 2
       },
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <path d=\"M 12 3.5 L 20 6.5 V 12 C 20 16.5 15.8 20 12 21.5 C 8.2 20 4 16.5 4 12 V 6.5 Z\"/>\n</svg>\n"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <!-- SPDX-License-Identifier: CC-BY-NC-ND-4.0 -->\n  <!-- Duskmoon design / OpenAI | https://github.com/duskmoon-dev/design/tree/main/icons/ui | https://creativecommons.org/licenses/by-nc-nd/4.0/ -->\n  <path d=\"M 12 3.5 L 20 6.5 V 12 C 20 16.5 15.8 20 12 21.5 C 8.2 20 4 16.5 4 12 V 6.5 Z\"/>\n</svg>\n"
     }
   },
   "viewBox": [

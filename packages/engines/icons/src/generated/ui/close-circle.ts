@@ -48,7 +48,7 @@ export const icon: IconDefinition = {
         "stroke-linejoin": "round",
         "stroke-width": 2
       },
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <circle cx=\"12\" cy=\"12\" r=\"9\"/>\n  <line x1=\"8\" x2=\"16\" y1=\"8\" y2=\"16\"/>\n  <line x1=\"16\" x2=\"8\" y1=\"8\" y2=\"16\"/>\n</svg>\n"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <!-- SPDX-License-Identifier: CC-BY-NC-ND-4.0 -->\n  <!-- Duskmoon design / OpenAI | https://github.com/duskmoon-dev/design/tree/main/icons/ui | https://creativecommons.org/licenses/by-nc-nd/4.0/ -->\n  <circle cx=\"12\" cy=\"12\" r=\"9\"/>\n  <line x1=\"8\" x2=\"16\" y1=\"8\" y2=\"16\"/>\n  <line x1=\"16\" x2=\"8\" y1=\"8\" y2=\"16\"/>\n</svg>\n"
     },
     "solid": {
       "nodes": [
@@ -64,7 +64,7 @@ export const icon: IconDefinition = {
         "fill": "currentColor",
         "stroke": "none"
       },
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"none\">\n  <path d=\"M 2 12 A 10 10 0 1 0 22 12 A 10 10 0 1 0 2 12 Z M 8.2 6.9 L 12 10.7 L 15.8 6.9 L 17.1 8.2 L 13.3 12 L 17.1 15.8 L 15.8 17.1 L 12 13.3 L 8.2 17.1 L 6.9 15.8 L 10.7 12 L 6.9 8.2 Z\" fill-rule=\"evenodd\"/>\n</svg>\n"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"none\">\n  <!-- SPDX-License-Identifier: CC-BY-NC-ND-4.0 -->\n  <!-- Duskmoon design / OpenAI | https://github.com/duskmoon-dev/design/tree/main/icons/ui | https://creativecommons.org/licenses/by-nc-nd/4.0/ -->\n  <path d=\"M 2 12 A 10 10 0 1 0 22 12 A 10 10 0 1 0 2 12 Z M 8.2 6.9 L 12 10.7 L 15.8 6.9 L 17.1 8.2 L 13.3 12 L 17.1 15.8 L 15.8 17.1 L 12 13.3 L 8.2 17.1 L 6.9 15.8 L 10.7 12 L 6.9 8.2 Z\" fill-rule=\"evenodd\"/>\n</svg>\n"
     }
   },
   "viewBox": [

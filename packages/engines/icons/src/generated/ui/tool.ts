@@ -66,7 +66,7 @@ export const icon: IconDefinition = {
         "stroke-linejoin": "round",
         "stroke-width": 2
       },
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <rect height=\"13\" rx=\"2\" width=\"18\" x=\"3\" y=\"8\"/>\n  <path d=\"M 8 8 V 4 H 16 V 8\"/>\n  <line x1=\"3\" x2=\"9\" y1=\"13\" y2=\"13\"/>\n  <line x1=\"15\" x2=\"21\" y1=\"13\" y2=\"13\"/>\n  <rect height=\"4\" rx=\"0.7\" width=\"5\" x=\"9.5\" y=\"11.5\"/>\n</svg>\n"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <!-- SPDX-License-Identifier: CC-BY-NC-ND-4.0 -->\n  <!-- Duskmoon design / OpenAI | https://github.com/duskmoon-dev/design/tree/main/icons/ui | https://creativecommons.org/licenses/by-nc-nd/4.0/ -->\n  <rect height=\"13\" rx=\"2\" width=\"18\" x=\"3\" y=\"8\"/>\n  <path d=\"M 8 8 V 4 H 16 V 8\"/>\n  <line x1=\"3\" x2=\"9\" y1=\"13\" y2=\"13\"/>\n  <line x1=\"15\" x2=\"21\" y1=\"13\" y2=\"13\"/>\n  <rect height=\"4\" rx=\"0.7\" width=\"5\" x=\"9.5\" y=\"11.5\"/>\n</svg>\n"
     }
   },
   "viewBox": [

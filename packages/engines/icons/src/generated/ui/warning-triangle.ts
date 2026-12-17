@@ -47,7 +47,7 @@ export const icon: IconDefinition = {
         "stroke-linejoin": "round",
         "stroke-width": 2
       },
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <polygon points=\"12 3 21 20 3 20\"/>\n  <line x1=\"12\" x2=\"12\" y1=\"9\" y2=\"14\"/>\n  <circle cx=\"12\" cy=\"17\" fill=\"currentColor\" r=\"0.9\" stroke=\"none\"/>\n</svg>\n"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <!-- SPDX-License-Identifier: CC-BY-NC-ND-4.0 -->\n  <!-- Duskmoon design / OpenAI | https://github.com/duskmoon-dev/design/tree/main/icons/ui | https://creativecommons.org/licenses/by-nc-nd/4.0/ -->\n  <polygon points=\"12 3 21 20 3 20\"/>\n  <line x1=\"12\" x2=\"12\" y1=\"9\" y2=\"14\"/>\n  <circle cx=\"12\" cy=\"17\" fill=\"currentColor\" r=\"0.9\" stroke=\"none\"/>\n</svg>\n"
     }
   },
   "viewBox": [

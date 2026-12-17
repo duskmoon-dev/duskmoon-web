@@ -50,7 +50,7 @@ export const icon: IconDefinition = {
         "stroke-linejoin": "round",
         "stroke-width": 2
       },
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <path d=\"M 3.5 8.5 C 8.5 4 15.5 4 20.5 8.5\"/>\n  <path d=\"M 7 12.5 C 10 10 14 10 17 12.5\"/>\n  <path d=\"M 10 16.5 C 11.3 15.5 12.7 15.5 14 16.5\"/>\n  <circle cx=\"12\" cy=\"20\" fill=\"currentColor\" r=\"1\" stroke=\"none\"/>\n</svg>\n"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <!-- SPDX-License-Identifier: CC-BY-NC-ND-4.0 -->\n  <!-- Duskmoon design / OpenAI | https://github.com/duskmoon-dev/design/tree/main/icons/ui | https://creativecommons.org/licenses/by-nc-nd/4.0/ -->\n  <path d=\"M 3.5 8.5 C 8.5 4 15.5 4 20.5 8.5\"/>\n  <path d=\"M 7 12.5 C 10 10 14 10 17 12.5\"/>\n  <path d=\"M 10 16.5 C 11.3 15.5 12.7 15.5 14 16.5\"/>\n  <circle cx=\"12\" cy=\"20\" fill=\"currentColor\" r=\"1\" stroke=\"none\"/>\n</svg>\n"
     }
   },
   "viewBox": [

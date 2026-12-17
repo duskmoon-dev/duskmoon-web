@@ -89,7 +89,7 @@ export const icon: IconDefinition = {
         "stroke-linejoin": "round",
         "stroke-width": 2
       },
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <rect height=\"18\" rx=\"1.5\" width=\"18\" x=\"3\" y=\"3\"/>\n  <circle cx=\"6.5\" cy=\"7\" fill=\"currentColor\" r=\"0.7\" stroke=\"none\"/>\n  <line x1=\"10\" x2=\"18\" y1=\"7\" y2=\"7\"/>\n  <circle cx=\"6.5\" cy=\"12\" fill=\"currentColor\" r=\"0.7\" stroke=\"none\"/>\n  <line x1=\"10\" x2=\"18\" y1=\"12\" y2=\"12\"/>\n  <circle cx=\"6.5\" cy=\"17\" fill=\"currentColor\" r=\"0.7\" stroke=\"none\"/>\n  <line x1=\"10\" x2=\"18\" y1=\"17\" y2=\"17\"/>\n</svg>\n"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <!-- SPDX-License-Identifier: CC-BY-NC-ND-4.0 -->\n  <!-- Duskmoon design / OpenAI | https://github.com/duskmoon-dev/design/tree/main/icons/ui | https://creativecommons.org/licenses/by-nc-nd/4.0/ -->\n  <rect height=\"18\" rx=\"1.5\" width=\"18\" x=\"3\" y=\"3\"/>\n  <circle cx=\"6.5\" cy=\"7\" fill=\"currentColor\" r=\"0.7\" stroke=\"none\"/>\n  <line x1=\"10\" x2=\"18\" y1=\"7\" y2=\"7\"/>\n  <circle cx=\"6.5\" cy=\"12\" fill=\"currentColor\" r=\"0.7\" stroke=\"none\"/>\n  <line x1=\"10\" x2=\"18\" y1=\"12\" y2=\"12\"/>\n  <circle cx=\"6.5\" cy=\"17\" fill=\"currentColor\" r=\"0.7\" stroke=\"none\"/>\n  <line x1=\"10\" x2=\"18\" y1=\"17\" y2=\"17\"/>\n</svg>\n"
     }
   },
   "viewBox": [

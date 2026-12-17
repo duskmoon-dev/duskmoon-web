@@ -40,7 +40,7 @@ export const icon: IconDefinition = {
         "stroke-linejoin": "round",
         "stroke-width": 2
       },
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <polygon points=\"3 9 7 9 12 4 12 20 7 15 3 15\"/>\n  <path d=\"M 15 8 C 18.5 10 18.5 14 15 16\"/>\n  <path d=\"M 18 5 C 23 9 23 15 18 19\"/>\n</svg>\n"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <!-- SPDX-License-Identifier: CC-BY-NC-ND-4.0 -->\n  <!-- Duskmoon design / OpenAI | https://github.com/duskmoon-dev/design/tree/main/icons/ui | https://creativecommons.org/licenses/by-nc-nd/4.0/ -->\n  <polygon points=\"3 9 7 9 12 4 12 20 7 15 3 15\"/>\n  <path d=\"M 15 8 C 18.5 10 18.5 14 15 16\"/>\n  <path d=\"M 18 5 C 23 9 23 15 18 19\"/>\n</svg>\n"
     }
   },
   "viewBox": [

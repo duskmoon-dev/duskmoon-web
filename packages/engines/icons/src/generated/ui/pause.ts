@@ -42,7 +42,7 @@ export const icon: IconDefinition = {
         "stroke-linejoin": "round",
         "stroke-width": 2
       },
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <rect height=\"16\" rx=\"0.7\" width=\"4\" x=\"5\" y=\"4\"/>\n  <rect height=\"16\" rx=\"0.7\" width=\"4\" x=\"15\" y=\"4\"/>\n</svg>\n"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <!-- SPDX-License-Identifier: CC-BY-NC-ND-4.0 -->\n  <!-- Duskmoon design / OpenAI | https://github.com/duskmoon-dev/design/tree/main/icons/ui | https://creativecommons.org/licenses/by-nc-nd/4.0/ -->\n  <rect height=\"16\" rx=\"0.7\" width=\"4\" x=\"5\" y=\"4\"/>\n  <rect height=\"16\" rx=\"0.7\" width=\"4\" x=\"15\" y=\"4\"/>\n</svg>\n"
     },
     "solid": {
       "nodes": [
@@ -71,7 +71,7 @@ export const icon: IconDefinition = {
         "fill": "currentColor",
         "stroke": "none"
       },
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"none\">\n  <rect height=\"17\" rx=\"1\" width=\"5\" x=\"4.5\" y=\"3.5\"/>\n  <rect height=\"17\" rx=\"1\" width=\"5\" x=\"14.5\" y=\"3.5\"/>\n</svg>\n"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"none\">\n  <!-- SPDX-License-Identifier: CC-BY-NC-ND-4.0 -->\n  <!-- Duskmoon design / OpenAI | https://github.com/duskmoon-dev/design/tree/main/icons/ui | https://creativecommons.org/licenses/by-nc-nd/4.0/ -->\n  <rect height=\"17\" rx=\"1\" width=\"5\" x=\"4.5\" y=\"3.5\"/>\n  <rect height=\"17\" rx=\"1\" width=\"5\" x=\"14.5\" y=\"3.5\"/>\n</svg>\n"
     }
   },
   "viewBox": [

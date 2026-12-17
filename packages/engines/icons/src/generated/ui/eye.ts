@@ -36,7 +36,7 @@ export const icon: IconDefinition = {
         "stroke-linejoin": "round",
         "stroke-width": 2
       },
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <path d=\"M 2.5 12 C 7 4.2 17 4.2 21.5 12 C 17 19.8 7 19.8 2.5 12 Z\"/>\n  <circle cx=\"12\" cy=\"12\" r=\"3\"/>\n</svg>\n"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <!-- SPDX-License-Identifier: CC-BY-NC-ND-4.0 -->\n  <!-- Duskmoon design / OpenAI | https://github.com/duskmoon-dev/design/tree/main/icons/ui | https://creativecommons.org/licenses/by-nc-nd/4.0/ -->\n  <path d=\"M 2.5 12 C 7 4.2 17 4.2 21.5 12 C 17 19.8 7 19.8 2.5 12 Z\"/>\n  <circle cx=\"12\" cy=\"12\" r=\"3\"/>\n</svg>\n"
     },
     "solid": {
       "nodes": [
@@ -62,7 +62,7 @@ export const icon: IconDefinition = {
         "fill": "currentColor",
         "stroke": "none"
       },
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"none\">\n  <path d=\"M 1.5 12 C 6 3.5 18 3.5 22.5 12 C 18 20.5 6 20.5 1.5 12 Z M 8.5 12 A 3.5 3.5 0 1 0 15.5 12 A 3.5 3.5 0 1 0 8.5 12 Z\" fill-rule=\"evenodd\"/>\n  <circle cx=\"12\" cy=\"12\" fill=\"currentColor\" r=\"1.6\" stroke=\"none\"/>\n</svg>\n"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"none\">\n  <!-- SPDX-License-Identifier: CC-BY-NC-ND-4.0 -->\n  <!-- Duskmoon design / OpenAI | https://github.com/duskmoon-dev/design/tree/main/icons/ui | https://creativecommons.org/licenses/by-nc-nd/4.0/ -->\n  <path d=\"M 1.5 12 C 6 3.5 18 3.5 22.5 12 C 18 20.5 6 20.5 1.5 12 Z M 8.5 12 A 3.5 3.5 0 1 0 15.5 12 A 3.5 3.5 0 1 0 8.5 12 Z\" fill-rule=\"evenodd\"/>\n  <circle cx=\"12\" cy=\"12\" fill=\"currentColor\" r=\"1.6\" stroke=\"none\"/>\n</svg>\n"
     }
   },
   "viewBox": [
