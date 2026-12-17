@@ -452,4 +452,5 @@ See [specs/004-oklch-color-system/quickstart.md](./specs/004-oklch-color-system/
 
 ## License
 
-MIT
+The code is licensed under MIT. The original UI artwork used for the native
+select arrow is licensed separately under [CC BY-NC-ND 4.0](ICON-LICENSE.md).

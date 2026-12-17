@@ -79,7 +79,7 @@ export const icon: IconDefinition = {
         "stroke-linejoin": "round",
         "stroke-width": 2
       },
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <circle cx=\"4\" cy=\"6\" fill=\"currentColor\" r=\"1\" stroke=\"none\"/>\n  <line x1=\"8\" x2=\"20\" y1=\"6\" y2=\"6\"/>\n  <circle cx=\"4\" cy=\"12\" fill=\"currentColor\" r=\"1\" stroke=\"none\"/>\n  <line x1=\"8\" x2=\"20\" y1=\"12\" y2=\"12\"/>\n  <circle cx=\"4\" cy=\"18\" fill=\"currentColor\" r=\"1\" stroke=\"none\"/>\n  <line x1=\"8\" x2=\"20\" y1=\"18\" y2=\"18\"/>\n</svg>\n"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <!-- SPDX-License-Identifier: CC-BY-NC-ND-4.0 -->\n  <!-- Duskmoon design / OpenAI | https://github.com/duskmoon-dev/design/tree/main/icons/ui | https://creativecommons.org/licenses/by-nc-nd/4.0/ -->\n  <circle cx=\"4\" cy=\"6\" fill=\"currentColor\" r=\"1\" stroke=\"none\"/>\n  <line x1=\"8\" x2=\"20\" y1=\"6\" y2=\"6\"/>\n  <circle cx=\"4\" cy=\"12\" fill=\"currentColor\" r=\"1\" stroke=\"none\"/>\n  <line x1=\"8\" x2=\"20\" y1=\"12\" y2=\"12\"/>\n  <circle cx=\"4\" cy=\"18\" fill=\"currentColor\" r=\"1\" stroke=\"none\"/>\n  <line x1=\"8\" x2=\"20\" y1=\"18\" y2=\"18\"/>\n</svg>\n"
     }
   },
   "viewBox": [

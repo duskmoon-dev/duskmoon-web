@@ -29,5 +29,6 @@ component and legacy provider fallback. Import only one `dm_icon/1` per scope.
 Edit the [original SVG and YAML](https://github.com/duskmoon-dev/design/tree/main/icons)
 and regenerate from the Web workspace. The [icon atlas](https://duskmoon-dev.github.io/design/icons/)
 previews the catalog. The MIT license in this package covers the Elixir code.
-The [draft artwork policy](https://github.com/duskmoon-dev/design/blob/main/icons/POLICY-DRAFT.md)
-leaves artwork and product mark permissions pending owner review.
+The generated UI artwork is licensed under [CC BY-NC-ND 4.0](ICON-LICENSE.md).
+Retain its attribution and license when distributing icons. The UI artwork
+license excludes [brand drafts](https://github.com/duskmoon-dev/design/blob/main/icons/POLICY-DRAFT.md#product-identities).

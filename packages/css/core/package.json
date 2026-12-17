@@ -617,6 +617,7 @@
   },
   "files": [
     "dist",
+    "ICON-LICENSE.md",
     "README.md",
     "LICENSE"
   ],

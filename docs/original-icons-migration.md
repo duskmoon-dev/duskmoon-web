@@ -2,7 +2,9 @@
 
 Adapter review on 2026-12-15, SVG migration on 2026-12-16. Web baseline `9b37c580cb974a53b0ad73627edba1c4927d4101`.
 
-The Web and Flutter workspaces independently generate their icon packages from the same original artwork. The draft artwork still needs owner review before publication.
+The Web and Flutter workspaces independently generate their icon packages from the same original artwork. The [design UI artwork license](https://github.com/duskmoon-dev/design/blob/main/icons/ui/LICENSE.md) covers the UI icons under CC BY-NC-ND 4.0. It excludes software and [brand drafts](https://github.com/duskmoon-dev/design/blob/main/icons/POLICY-DRAFT.md#product-identities).
+
+Each sync reads `uiArtworkLicense` from the design catalog and records it in `icons.lock.json`. The generator writes an `ICON-LICENSE.md` with the credit, source and reuse terms into the JavaScript, Phoenix, Yew and Core CSS packages. Ship the notice with the artwork even if an optimizer removes SVG comments. The Core notice also documents the select arrow's CSS background color.
 
 ## Source and reproducibility
 

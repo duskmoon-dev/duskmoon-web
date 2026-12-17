@@ -26,6 +26,7 @@
   },
   "files": [
     "dist",
+    "ICON-LICENSE.md",
     "README.md"
   ],
   "scripts": {

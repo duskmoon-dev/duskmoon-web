@@ -13,7 +13,7 @@ import {
 } from "node:fs/promises";
 import { dirname, resolve, join, relative, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { emitPackages } from "./emit.mjs";
+import { artworkNotices, emitPackages } from "./emit.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const args = process.argv.slice(2);
@@ -98,6 +98,7 @@ const lock = {
   generatorVersion: catalog.generatorVersion,
   contentHash: catalog.contentHash,
   sourceHash: catalog.sourceHash,
+  uiArtworkLicense: catalog.uiArtworkLicense,
   iconCount: catalog.icons.length,
   files: Object.fromEntries(
     [...targets]
@@ -120,10 +121,10 @@ const obsolete = Object.keys(previous?.files ?? {}).filter(
 );
 const allowedTarget = (path) =>
   safe(path) &&
-  (path.startsWith("packages/engines/icons/src/generated/") ||
+  (artworkNotices.has(path) ||
+    path.startsWith("packages/engines/icons/src/generated/") ||
     path.startsWith("yew/packages/icons/src/generated/") ||
-    path ===
-      "phoenix/apps/duskmoon_icons/lib/duskmoon/icons/generated.ex" ||
+    path === "phoenix/apps/duskmoon_icons/lib/duskmoon/icons/generated.ex" ||
     path.startsWith("packages/css/core/src/icons/"));
 for (const path of [...targets.keys(), ...obsolete])
   if (path !== "icons.lock.json" && !allowedTarget(path))

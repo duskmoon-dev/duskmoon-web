@@ -28,7 +28,7 @@ export const icon: IconDefinition = {
         "stroke-linejoin": "round",
         "stroke-width": 2
       },
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <path d=\"M 20.5 14.7 A 9 9 0 1 1 9.3 3.5 A 7.1 7.1 0 0 0 20.5 14.7 Z\"/>\n</svg>\n"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <!-- SPDX-License-Identifier: CC-BY-NC-ND-4.0 -->\n  <!-- Duskmoon design / OpenAI | https://github.com/duskmoon-dev/design/tree/main/icons/ui | https://creativecommons.org/licenses/by-nc-nd/4.0/ -->\n  <path d=\"M 20.5 14.7 A 9 9 0 1 1 9.3 3.5 A 7.1 7.1 0 0 0 20.5 14.7 Z\"/>\n</svg>\n"
     },
     "solid": {
       "nodes": [
@@ -43,7 +43,7 @@ export const icon: IconDefinition = {
         "fill": "currentColor",
         "stroke": "none"
       },
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"none\">\n  <path d=\"M 21.5 14.8 A 10 10 0 1 1 9.2 2.5 A 7.8 7.8 0 0 0 21.5 14.8 Z\"/>\n</svg>\n"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"none\">\n  <!-- SPDX-License-Identifier: CC-BY-NC-ND-4.0 -->\n  <!-- Duskmoon design / OpenAI | https://github.com/duskmoon-dev/design/tree/main/icons/ui | https://creativecommons.org/licenses/by-nc-nd/4.0/ -->\n  <path d=\"M 21.5 14.8 A 10 10 0 1 1 9.2 2.5 A 7.8 7.8 0 0 0 21.5 14.8 Z\"/>\n</svg>\n"
     }
   },
   "viewBox": [

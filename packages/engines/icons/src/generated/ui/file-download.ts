@@ -49,7 +49,7 @@ export const icon: IconDefinition = {
         "stroke-linejoin": "round",
         "stroke-width": 2
       },
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <path d=\"M 5 3 H 14 L 20 9 V 21 H 5 Z\"/>\n  <path d=\"M 14 3 V 9 H 20\"/>\n  <line x1=\"12.5\" x2=\"12.5\" y1=\"11\" y2=\"18\"/>\n  <polyline points=\"9.5 15 12.5 18 15.5 15\"/>\n</svg>\n"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <!-- SPDX-License-Identifier: CC-BY-NC-ND-4.0 -->\n  <!-- Duskmoon design / OpenAI | https://github.com/duskmoon-dev/design/tree/main/icons/ui | https://creativecommons.org/licenses/by-nc-nd/4.0/ -->\n  <path d=\"M 5 3 H 14 L 20 9 V 21 H 5 Z\"/>\n  <path d=\"M 14 3 V 9 H 20\"/>\n  <line x1=\"12.5\" x2=\"12.5\" y1=\"11\" y2=\"18\"/>\n  <polyline points=\"9.5 15 12.5 18 15.5 15\"/>\n</svg>\n"
     }
   },
   "viewBox": [

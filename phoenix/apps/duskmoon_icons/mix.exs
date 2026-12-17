@@ -13,8 +13,8 @@ defmodule Duskmoon.Icons.MixProject do
       description: "Original Duskmoon SVG icons, Phoenix components and catalog lookup",
       package: [
         maintainers: ["Jonathan Gao"],
-        licenses: ["MIT"],
-        files: ~w(lib LICENSE mix.exs README.md VERSION),
+        licenses: ["MIT", "CC-BY-NC-ND-4.0"],
+        files: ~w(lib LICENSE ICON-LICENSE.md mix.exs README.md VERSION),
         links: %{
           "GitHub" => @source_url <> "/tree/main/phoenix/apps/duskmoon_icons",
           "Icon atlas" => "https://duskmoon-dev.github.io/design/icons/"

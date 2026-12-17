@@ -99,7 +99,7 @@ export const icon: IconDefinition = {
         "stroke-linejoin": "round",
         "stroke-width": 2
       },
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <rect height=\"10\" rx=\"1.5\" width=\"14\" x=\"5\" y=\"3\"/>\n  <line x1=\"5\" x2=\"19\" y1=\"8\" y2=\"8\"/>\n  <circle cx=\"8\" cy=\"5.5\" fill=\"currentColor\" r=\"0.65\" stroke=\"none\"/>\n  <circle cx=\"8\" cy=\"10.5\" fill=\"currentColor\" r=\"0.65\" stroke=\"none\"/>\n  <line x1=\"12\" x2=\"12\" y1=\"13\" y2=\"18\"/>\n  <line x1=\"5\" x2=\"19\" y1=\"18\" y2=\"18\"/>\n  <rect height=\"4\" rx=\"0.5\" width=\"4\" x=\"3\" y=\"17\"/>\n  <rect height=\"4\" rx=\"0.5\" width=\"4\" x=\"17\" y=\"17\"/>\n</svg>\n"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <!-- SPDX-License-Identifier: CC-BY-NC-ND-4.0 -->\n  <!-- Duskmoon design / OpenAI | https://github.com/duskmoon-dev/design/tree/main/icons/ui | https://creativecommons.org/licenses/by-nc-nd/4.0/ -->\n  <rect height=\"10\" rx=\"1.5\" width=\"14\" x=\"5\" y=\"3\"/>\n  <line x1=\"5\" x2=\"19\" y1=\"8\" y2=\"8\"/>\n  <circle cx=\"8\" cy=\"5.5\" fill=\"currentColor\" r=\"0.65\" stroke=\"none\"/>\n  <circle cx=\"8\" cy=\"10.5\" fill=\"currentColor\" r=\"0.65\" stroke=\"none\"/>\n  <line x1=\"12\" x2=\"12\" y1=\"13\" y2=\"18\"/>\n  <line x1=\"5\" x2=\"19\" y1=\"18\" y2=\"18\"/>\n  <rect height=\"4\" rx=\"0.5\" width=\"4\" x=\"3\" y=\"17\"/>\n  <rect height=\"4\" rx=\"0.5\" width=\"4\" x=\"17\" y=\"17\"/>\n</svg>\n"
     }
   },
   "viewBox": [

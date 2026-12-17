@@ -44,6 +44,12 @@ async function fixture() {
       const hash = createHash("sha256").update(svg).digest("hex");
       return {
         schemaVersion: 1, catalogVersion: "test", generatorVersion: "test",
+        uiArtworkLicense: {
+          spdx: "CC-BY-NC-ND-4.0",
+          url: "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          source: "https://example.org/ui",
+          credit: "Fixture artist",
+        },
         sourceHash: hash, contentHash: hash, aliases: {}, roles: {},
         icons: [{
           id: "ui:chevron-down", defaultVariant: "outline", viewBox: [0,0,24,24],
@@ -87,12 +93,50 @@ test("generates Web packages without upstream build artifacts and detects drift"
     );
     assert.equal(lock.sourceCommit, data.commit);
     assert.equal(lock.uncommitted, false);
+    for (const directory of [
+      "packages/engines/icons",
+      "packages/css/core",
+      "phoenix/apps/duskmoon_icons",
+      "yew/packages/icons",
+    ]) {
+      const file = directory + "/ICON-LICENSE.md";
+      assert.ok(lock.files[file], file);
+      const notice = await readFile(join(data.consumer, file), "utf8");
+      for (const value of Object.values(lock.uiArtworkLicense)) {
+        assert.ok(notice.includes(value), file);
+      }
+      assert.match(notice, /no rights to brand drafts/);
+      assert.equal(
+        notice.includes("#6b7280"),
+        directory === "packages/css/core",
+      );
+    }
     assert.equal(data.run("--commit", data.commit, "--check").status, 0);
     await writeFile(
       join(data.consumer, "packages/engines/icons/src/generated/types.ts"),
       "drift",
     );
     assert.notEqual(data.run("--commit", data.commit, "--check").status, 0);
+  } finally {
+    await rm(data.directory, { recursive: true, force: true });
+  }
+});
+
+test("rejects a missing UI artwork notice before replacing package files", async () => {
+  const data = await fixture();
+  try {
+    assert.equal(data.run("--commit", data.commit).status, 0);
+    const file = join(data.consumer, "packages/engines/icons/ICON-LICENSE.md");
+    const original = await readFile(file, "utf8");
+    const reader = join(data.source, "scripts/icons/build.ts");
+    await writeFile(
+      reader,
+      (await readFile(reader, "utf8")).replace("uiArtworkLicense:", "other:"),
+    );
+    const result = data.run("--development");
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /UI artwork license/);
+    assert.equal(await readFile(file, "utf8"), original);
   } finally {
     await rm(data.directory, { recursive: true, force: true });
   }

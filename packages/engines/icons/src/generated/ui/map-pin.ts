@@ -36,7 +36,7 @@ export const icon: IconDefinition = {
         "stroke-linejoin": "round",
         "stroke-width": 2
       },
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <path d=\"M 12 21.5 C 9.5 18 5 13 5 9 C 5 -0.3 19 -0.3 19 9 C 19 13 14.5 18 12 21.5 Z\"/>\n  <circle cx=\"12\" cy=\"9\" r=\"2.5\"/>\n</svg>\n"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <!-- SPDX-License-Identifier: CC-BY-NC-ND-4.0 -->\n  <!-- Duskmoon design / OpenAI | https://github.com/duskmoon-dev/design/tree/main/icons/ui | https://creativecommons.org/licenses/by-nc-nd/4.0/ -->\n  <path d=\"M 12 21.5 C 9.5 18 5 13 5 9 C 5 -0.3 19 -0.3 19 9 C 19 13 14.5 18 12 21.5 Z\"/>\n  <circle cx=\"12\" cy=\"9\" r=\"2.5\"/>\n</svg>\n"
     }
   },
   "viewBox": [

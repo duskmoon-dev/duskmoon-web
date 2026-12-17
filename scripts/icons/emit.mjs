@@ -344,10 +344,51 @@ function emitSelect({ icons }, targets) {
   );
 }
 
+export const artworkNotices = new Set([
+  "packages/engines/icons/ICON-LICENSE.md",
+  "packages/css/core/ICON-LICENSE.md",
+  "phoenix/apps/duskmoon_icons/ICON-LICENSE.md",
+  "yew/packages/icons/ICON-LICENSE.md",
+]);
+
+function emitArtworkNotices({ uiArtworkLicense }, targets) {
+  const { spdx, url, source, credit } = uiArtworkLicense ?? {};
+  if (
+    spdx !== "CC-BY-NC-ND-4.0" ||
+    url !== "https://creativecommons.org/licenses/by-nc-nd/4.0/" ||
+    !source ||
+    !credit
+  ) {
+    throw new Error("Review the design UI artwork license before syncing");
+  }
+  for (const path of artworkNotices) {
+    const usage = path.startsWith("packages/css/core/")
+      ? "The native select arrow embeds ui:chevron-down as an SVG data URL.\nIts currentColor is resolved to #6b7280 for use as a CSS background."
+      : "This package encodes the original UI artwork as SVG strings and drawing data.";
+    targets.set(
+      path,
+      Buffer.from(`# Duskmoon UI icon artwork
+
+[${spdx}](${url}) · [Duskmoon UI icons](${source}) by ${credit}
+
+${usage}
+
+When sharing under this license, credit the source, retain the notices and
+license link, and indicate any changes. Only noncommercial use is permitted.
+Do not distribute adapted artwork. The [full terms](${url}legalcode.en) govern.
+
+This notice covers UI artwork only. Package code has separate terms.
+It grants no rights to brand drafts, product marks or trademarks.
+`),
+    );
+  }
+}
+
 export function emitPackages(catalog) {
   if (catalog.schemaVersion !== 1 || !Array.isArray(catalog.icons))
     throw new Error("Unsupported design catalog");
   const targets = new Map();
+  emitArtworkNotices(catalog, targets);
   const typescript = {};
   const rust = {};
   emitTypeScript(catalog, typescript);
@@ -358,10 +399,7 @@ export function emitPackages(catalog) {
       Buffer.from(code),
     );
   for (const [file, code] of Object.entries(rust))
-    targets.set(
-      "yew/packages/icons/src/generated/" + file,
-      Buffer.from(code),
-    );
+    targets.set("yew/packages/icons/src/generated/" + file, Buffer.from(code));
   targets.set(
     "phoenix/apps/duskmoon_icons/lib/duskmoon/icons/generated.ex",
     Buffer.from(emitElixir(catalog)),
