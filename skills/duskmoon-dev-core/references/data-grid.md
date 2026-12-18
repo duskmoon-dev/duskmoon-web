@@ -1,6 +1,6 @@
 # Static Data Grid with Core CSS
 
-Install `@duskmoon-dev/core@2.6.0`. In a stylesheet processed by your app, load the prebuilt CSS with `@import "@duskmoon-dev/core/standalone.css";`. For a plain HTML page, serve the CSS from that package export and reference it with a `<link rel="stylesheet">`. Set `data-theme="sunshine"` or `data-theme="moonlight"` on the document root.
+Install `@duskmoon-dev/core@2.7.1`. In a stylesheet processed by your app, load the prebuilt CSS with `@import "@duskmoon-dev/core/standalone.css";`. For a plain HTML page, serve the CSS from that package export and reference it with a `<link rel="stylesheet">`. Set `data-theme="sunshine"` or `data-theme="moonlight"` on the document root.
 
 For a selective Tailwind v4 build, import `@duskmoon-dev/core/base.css`, a theme such as `@duskmoon-dev/core/themes/sunshine`, and `@duskmoon-dev/core/components/data-grid.css` after `tailwindcss`. The Data Grid stylesheet includes the table, pager, dialog, popover, and other controls in the example.
 
@@ -168,4 +168,4 @@ Apply `.table-pin-left` or `.table-pin-right` to each pinned header and body cel
 
 For initial loading, keep the column headings and requested page size in place and render skeleton rows with `aria-hidden="true"`. During refresh, set `data-refreshing` on the grid, expose its busy state with `aria-busy="true"` on the rows, and disable selection and row actions until the response arrives. Render empty or error content in a `.data-grid-state` below the table viewport, with `.data-grid-state-error` for errors.
 
-See the rendered showcase for the complete settings panel and field conditions. [Core Data Grid](https://duskmoon-dev.github.io/duskmoon-web/core/docs/en/components/data-grid/) · [Versioned showcase source](https://github.com/duskmoon-dev/duskmoon-web/blob/v2.6.0/apps/css-docs/src/content/docs/en/components/data-grid.mdx)
+See the rendered showcase for the complete settings panel and field conditions. [Core Data Grid](https://duskmoon-dev.github.io/duskmoon-web/core/docs/en/components/data-grid/) · [Versioned showcase source](https://github.com/duskmoon-dev/duskmoon-web/blob/v2.7.1/apps/css-docs/src/content/docs/en/components/data-grid.mdx)

@@ -18,6 +18,7 @@ Import a component's CSS as `@duskmoon-dev/core/components/{name}.css`. The corr
 - `cascader` — `.cascader`, `.cascader-trigger`, `.cascader-dropdown`, `.cascader-panels`, `.cascader-panel`, `.cascader-option`, use a native Popover surface.
 - `checkbox` — `.checkbox`, sizes, semantic variants, and native `:indeterminate` styling.
 - `datepicker` — `.datepicker`, `.datepicker-input`, `.datepicker-trigger`, `.datepicker-dropdown`, `.datepicker-calendar`, `.datepicker-day`, native inputs are preferred when sufficient.
+- `date-picker` and `time-picker` — convenience CSS bundles for the corresponding `.dm-datetime-picker` mode. Set the controller's `mode` explicitly.
 - `date-time-picker` — `.dm-datetime-picker` and its controls, calendar, and popover. Use the optional Core controller to mount date, time, and local date/time pickers. [Picker setup](#date-and-time-pickers)
 - `file-input` — `.file-input`, size, semantic, and `.file-input-ghost` variants.
 - `file-upload` — `.file-upload`, `.file-upload-dropzone`, `.file-upload-input`, `.file-upload-list`, `.file-upload-item`, the application owns drag/drop and uploads.
@@ -59,6 +60,7 @@ Import a component's CSS as `@duskmoon-dev/core/components/{name}.css`. The corr
 - `progress` — `.progress`, `.progress-bar`, semantic, size, striped, and indeterminate variants.
 - `radial-progress` — `.radial-progress`, set `--radial-progress-value`, with size and semantic modifiers.
 - `skeleton` — `.skeleton`, text, circle, rect, rounded, avatar, button, image, card, group, size, and static variants.
+- `settings` — `.settings-list`, `.settings-section` and `.settings-row` for grouped preferences. [Settings markup](#grouped-settings)
 - `stat` — `.stats`, `.stat`, `.stat-title`, `.stat-value`, `.stat-desc`, `.stat-figure`, `.stat-actions`, responsive and semantic variants.
 - `table` — `.table`, surface, zebra/striped, hover, border, density, sticky-header, sortable, selectable, pinned-column, and responsive variants.
 - `data-grid` — `.data-grid`, `.data-grid-viewport`, `.data-grid-pagination`, and grid states, with the styles for the table and its controls. [Static Data Grid markup](data-grid.md)
@@ -71,7 +73,7 @@ Import a component's CSS as `@duskmoon-dev/core/components/{name}.css`. The corr
 - `collapse` — `.collapse`, `.collapse-trigger`, `.collapse-content`, native `details[open]` or controlled `.collapse-open` / `.collapse-closed`.
 - `dialog` — style a native `<dialog class="dialog">`, `.dialog-box`, `.dialog-header`, `.dialog-body`, `.dialog-footer`, sizes and placement modifiers.
 - `drawer` — `.drawer`, `.drawer-header`, `.drawer-body`, `.drawer-footer`, native Popover or Dialog variants and controlled directional aliases.
-- `modal` — `.modal`, `.modal-box`, `.modal-backdrop`, `.modal-action`, controlled compatibility surface with sizes, placement, and animation modifiers.
+- `modal` — use `<dialog class="modal">` with `.modal-box` and `.modal-action` or `.modal-footer`. The browser provides `::backdrop`. [Confirmation dialog](#confirmation-dialog)
 - `popover` — `.popover`, `.popover-body`, `.popover-header`, `.popover-footer`, placement, size, color, modal, and arrow modifiers.
 - `snackbar` — `.snackbar-container`, `.snackbar`, `.snackbar-message`, `.snackbar-action`, `.snackbar-close`, positions, open aliases, and semantic variants.
 - `toast` — `.toast-container`, `.toast`, `.toast-content`, `.toast-actions`, native Popover or controlled aliases, positions, and semantic variants.
@@ -132,7 +134,7 @@ Import `@duskmoon-dev/core/components/settings.css` in a selective build. The se
 </form>
 ```
 
-For a navigation row, put `.settings-row` on its native link and use `.settings-row-trailing` for the current value. Apply `.settings-row-stacked` to a row with a wider inline control. [Versioned Settings showcase](https://github.com/duskmoon-dev/duskmoon-web/blob/v2.6.0/apps/css-docs/src/content/docs/en/components/settings.mdx)
+For a navigation row, put `.settings-row` on its native link and use `.settings-row-trailing` for the current value. Apply `.settings-row-stacked` to a row with a wider inline control. [Versioned Settings showcase](https://github.com/duskmoon-dev/duskmoon-web/blob/v2.7.1/apps/css-docs/src/content/docs/en/components/settings.mdx)
 
 ## Date and time pickers
 
@@ -161,9 +163,32 @@ if (host) {
 
 Use `mode: "date"` or `mode: "time"` to show one set of controls. Set `range: true` and provide `startInput` and `endInput` for named range endpoints. The picker submits confirmed values as `YYYY-MM-DD`, `HH:mm:ss`, or local `YYYY-MM-DDTHH:mm:ss` according to the mode. Apply commits a draft and Cancel restores the confirmed value. Use the returned controller's `destroy()` when the host is removed.
 
+## Confirmation dialog
+
+Interrupt the task only when the user needs to make a decision. State what will be lost, let the safer option receive initial focus and keep the current draft on Escape. Place this dialog outside any existing form.
+
+```html
+<button type="button" class="btn btn-ghost" commandfor="discard-draft" command="show-modal">
+  Discard draft
+</button>
+<dialog class="modal modal-sm" id="discard-draft"
+        aria-labelledby="discard-title" aria-describedby="discard-reason">
+  <div class="modal-box">
+    <h2 id="discard-title" class="modal-title">Discard this draft?</h2>
+    <p id="discard-reason">Your unsaved edits will be lost.</p>
+    <form method="dialog" class="modal-footer">
+      <button type="submit" class="btn btn-ghost" value="cancel" autofocus>Keep editing</button>
+      <button type="submit" class="btn btn-error" value="discard">Discard changes</button>
+    </form>
+  </div>
+</dialog>
+```
+
+Handle the dialog form's `submit` once. Discard only when `event.submitter?.value === "discard"`. The browser closes the dialog on submission and returns focus to the trigger. If the target browser lacks `commandfor`, open the dialog with `showModal()` from the trigger's click handler. Test both cancellation paths.
+
 ## Utilities
 
-Grid utilities use the positive integer suffix in units of `0.25rem`.
+With Tailwind v4 and the Core plugin, the positive integer suffix sets the minimum column width in units of `0.25rem`. Scan the templates containing these classes. For example, `48` sets a 12rem minimum capped at the container width. Use `auto-fill` to retain empty tracks or `auto-fit` to stretch the occupied tracks.
 
 ```html
 <div class="grid grid-cols-auto-fill-48 gap-4">...</div>
@@ -174,10 +199,9 @@ Use `.sr-only` for visually hidden accessible text and `focus:not-sr-only` for a
 
 ## Optional Effects
 
-Import the effects bundle or the individual effect the page uses.
+For a single effect, import just the leaf. Use `@duskmoon-dev/core/effects.css` instead when the page needs the bundle.
 
 ```css
-@import "@duskmoon-dev/core/effects.css";
 @import "@duskmoon-dev/core/effects/aura.css";
 ```
 

@@ -5,32 +5,44 @@ description: Render Duskmoon CSS Art in React or Next.js using typed Art compone
 
 # Duskmoon React Art
 
-In an app with React and React DOM 19, install `@duskmoon-dev/art-components@2.6.0` and its peer `@duskmoon-dev/css-art@2.6.0`. Load `@duskmoon-dev/art-components/styles.css` once in the app entry or Next.js layout. That entry imports the CSS Art stylesheet.
+In an app with React and React DOM 19, install `@duskmoon-dev/art-components@2.7.1` and its peer `@duskmoon-dev/css-art@2.7.1`. Load `@duskmoon-dev/art-components/styles.css` once in the app entry or Next.js layout. That entry imports the CSS Art stylesheet.
 
 ```tsx
-import { ArtAtom, ArtMoon, ArtSun } from "@duskmoon-dev/art-components";
+import { ArtMoon } from "@duskmoon-dev/art-components";
 
-export function HeaderArt() {
+export function EmptySchedule({ allowMotion = false }) {
   return (
-    <div>
-      <ArtMoon crescent glow size="lg" />
-      <ArtSun rays pulse size="sm" />
-      <ArtAtom decorative={false} aria-label="Orbiting atom logo" />
-    </div>
+    <section aria-label="Schedule">
+      <ArtMoon crescent glow={allowMotion} size="sm" />
+      <h2>No upcoming events</h2>
+      <a href="/events/new">Schedule an event</a>
+    </section>
   );
 }
 ```
 
+Use art to support a specific message. Here the heading and next action work with the moon hidden. Enable glow only when the user's motion preference allows it. For an informative illustration use `decorative={false}` with `role="img"` and a localized `aria-label`.
+
 The package also exports `ArtEclipse`, `ArtMountain`, `ArtSnowflake`, `ArtPlasmaBall`, `ArtCircularGallery`, `ArtCatStargazer`, `ArtFlowerAnimation`, `ArtColorSpin`, `ArtSynthwaveStarfield`, `ArtCsswitch` (also `ArtCSSwitch`), `ArtSnowballPreloader`, and `ArtGeminiInput`. Read each wrapper's props for variants and sizing. `ArtCircularGallery` accepts typed items with image source and title. Use meaningful image alternatives.
 
-Decorative wrappers hide art by default. Use `decorative={false}` and an accessible name when the illustration carries meaning. For interactive wrappers, configure the real input or textarea by using the wrapper's supported props.
+For interactive wrappers, name the actual input or textarea. Use a client component for callbacks in Next.js.
 
 ```tsx
+"use client";
+
+import { useState } from "react";
 import { ArtPlasmaBall } from "@duskmoon-dev/art-components";
 
 export function PlasmaSwitch() {
-  return <ArtPlasmaBall defaultChecked onCheckedChange={console.log} />;
+  const [powered, setPowered] = useState(false);
+  return (
+    <ArtPlasmaBall
+      checked={powered}
+      onCheckedChange={setPowered}
+      inputProps={{ "aria-label": "Power the plasma ball" }}
+    />
+  );
 }
 ```
 
-Use `className`, `style`, and documented art custom properties for app-specific presentation. [React Art API and examples](https://github.com/duskmoon-dev/duskmoon-web/tree/v2.6.0/packages/react/art-components)
+Use `className`, `style`, and documented art custom properties for app-specific presentation. [React Art API and examples](https://github.com/duskmoon-dev/duskmoon-web/tree/v2.7.1/packages/react/art-components)

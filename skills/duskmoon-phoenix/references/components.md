@@ -1,6 +1,6 @@
 # Native components and hooks
 
-Use `DuskmoonPhoenix.Component` for the `dm_*` functions in HEEx. Check the component documentation for the supported attributes, slots, renderer, and assets. [Renderer reference](https://github.com/duskmoon-dev/duskmoon-web/blob/v2.6.0/phoenix/docs/component-audit.md)
+Use `DuskmoonPhoenix.Component` for the `dm_*` functions in HEEx. Check the component documentation for the supported attributes, slots, renderer, and assets. [Renderer reference](https://github.com/duskmoon-dev/duskmoon-web/blob/v2.7.1/phoenix/docs/component-audit.md)
 
 | Need | Entry point | Contract |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ Use `DuskmoonPhoenix.Component` for the `dm_*` functions in HEEx. Check the comp
 | Dialog | `dm_modal` | Preserve browser-owned visibility, focus restoration and dismissal. Use the library's slots for content and actions. |
 | Resizable layout | `dm_split_pane` | Register `DuskmoonSplitPane`. Keep IDs stable across LiveView patches. |
 | Theme preference | `dm_theme_switcher` | Register `ThemeSwitcher`. Style the document through `data-theme` and Core tokens. |
-| Icons | `dm_mdi`, `dm_bsi` | Render inline SVG from Hex. npm additionally exposes `duskmoon_phoenix/svg/mdi/*.svg` and `duskmoon_phoenix/svg/bsi/*.svg`. |
+| Icons | `dm_icon`, `dm_mdi`, `dm_bsi` | Use `dm_icon` with an original ID or role, `label` for a standalone accessible image and `direction="rtl"` for RTL navigation. npm also exposes legacy `duskmoon_phoenix/svg/mdi/*.svg` and `duskmoon_phoenix/svg/bsi/*.svg`. |
 | Server-rendered Markdown | `dm_markdown_body` | Use the native server renderer for static Markdown. Use the explicit Elements route for the client Markdown wrapper when its features are required. |
 
 ```js
@@ -28,11 +28,27 @@ Merge these hooks into the app's existing LiveSocket options. In a static docume
 
 ## Native pickers
 
-The date, time, and local date-time range components are `dm_date_range_picker`, `dm_time_range_picker`, and `dm_datetime_range_picker`. Bind `start_field` and `end_field`, or supply `start_name` and `end_name` with a stable component ID. Apply commits the two endpoints together. Submit the values as calendar dates, clock times, or local date-times and validate them on the server. [Picker component reference](https://github.com/duskmoon-dev/duskmoon-web/blob/v2.6.0/phoenix/apps/duskmoon_phoenix/lib/duskmoon_phoenix/component/data_entry/datetime_picker.ex)
+The date, time, and local date-time range components are `dm_date_range_picker`, `dm_time_range_picker`, and `dm_datetime_range_picker`. Bind `start_field` and `end_field`, or supply `start_name` and `end_name` with a stable component ID. Apply commits the two endpoints together. Submit the values as calendar dates, clock times, or local date-times and validate them on the server. [Picker component reference](https://github.com/duskmoon-dev/duskmoon-web/blob/v2.7.1/phoenix/apps/duskmoon_phoenix/lib/duskmoon_phoenix/component/data_entry/datetime_picker.ex)
 
 ## Grouped settings
 
-Place tiles in `dm_settings_section` within `dm_settings_list`. A link tile accepts `href`, `navigate`, or `patch`. Bind a switch tile to a Phoenix form field or give it a name for native form submission. The switch submits its unchecked fallback value when cleared. A custom control can go in the static tile's `:trailing` slot, and `stacked` moves it below the title. The settings components use the native stylesheet. [Settings component reference](https://github.com/duskmoon-dev/duskmoon-web/blob/v2.6.0/phoenix/apps/duskmoon_phoenix/lib/duskmoon_phoenix/component/data_display/settings.ex)
+Place tiles in `dm_settings_section` within `dm_settings_list`. A link tile accepts `href`, `navigate`, or `patch`. Bind a switch tile to a Phoenix form field or give it a name for native form submission. The switch submits its unchecked fallback value when cleared. A custom control can go in the static tile's `:trailing` slot, and `stacked` moves it below the title. The settings components use the native stylesheet. [Settings component reference](https://github.com/duskmoon-dev/duskmoon-web/blob/v2.7.1/phoenix/apps/duskmoon_phoenix/lib/duskmoon_phoenix/component/data_display/settings.ex)
+
+This immediate preference uses one switch event. Handle `toggle_email` in the LiveView and update the assigned value when the change succeeds. For deferred saving, bind the switch to a form field instead.
+
+```heex
+<.dm_settings_list>
+  <.dm_settings_section title="Notifications">
+    <.dm_settings_switch_tile
+      title="Weekly summary"
+      description="Email a report every Monday."
+      checked={@email_updates}
+      phx-click="toggle_email"
+    />
+    <.dm_settings_link_tile title="Recipients" href="/settings/recipients" />
+  </.dm_settings_section>
+</.dm_settings_list>
+```
 
 ## Search and page a native table
 
@@ -54,4 +70,4 @@ Use these controls with a table or another application-owned result list. The ex
 />
 ```
 
-On `orders.query`, call `DuskmoonPhoenix.Component.DataEntry.GridFilters.apply_input(query, params, columns)` with the current query and columns from the socket assigns. Handle its `{:ok, query}` and `{:error, reason}` results. The filters include active chips by default. To render the chips separately, use `show_chips={false}` and `dm_grid_filter_chips` with the same query and event. The pager sends `"current"` on `orders.page` and `"page_size"` on `orders.page_size`. Convert the one-based page number to the grid query's zero-based `pageIndex`. [Phoenix grid guide](https://github.com/duskmoon-dev/duskmoon-web/blob/v2.6.0/phoenix/apps/duskmoon_phoenix/guides/data-grid.md#native-search-and-filters)
+On `orders.query`, call `DuskmoonPhoenix.Component.DataEntry.GridFilters.apply_input(query, params, columns)` with the current query and columns from the socket assigns. Handle its `{:ok, query}` and `{:error, reason}` results. The filters include active chips by default. To render the chips separately, use `show_chips={false}` and `dm_grid_filter_chips` with the same query and event. The pager sends `"current"` on `orders.page` and `"page_size"` on `orders.page_size`. Convert the one-based page number to the grid query's zero-based `pageIndex`. [Phoenix grid guide](https://github.com/duskmoon-dev/duskmoon-web/blob/v2.7.1/phoenix/apps/duskmoon_phoenix/guides/data-grid.md#native-search-and-filters)

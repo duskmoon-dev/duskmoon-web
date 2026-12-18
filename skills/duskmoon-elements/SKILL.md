@@ -5,24 +5,27 @@ description: Use Duskmoon Elements in a browser app, including leaf and aggregat
 
 # Duskmoon Elements
 
-Choose a leaf package for the components a route uses. Use the aggregate when the app benefits from shared registrations. Match all Duskmoon packages to the same published Web version. The examples below use [Web 2.6.0](https://github.com/duskmoon-dev/duskmoon-web/releases/tag/v2.6.0).
+Install a leaf such as `@duskmoon-dev/el-button@2.7.1` for a route or `@duskmoon-dev/elements@2.7.1` for shared registrations. Run registrations in the browser. Match all Duskmoon packages to the same published Web version. The examples below use [Web 2.7.1](https://github.com/duskmoon-dev/duskmoon-web/releases/tag/v2.7.1).
 
 ```js
 import "@duskmoon-dev/el-button/register";
 ```
 
-The equivalent explicit registration uses `register()` from the leaf's root. To register the common aggregate in an app, use `registerAll()` from `@duskmoon-dev/elements` or import `@duskmoon-dev/elements/register`. From an app already using the aggregate, a leaf entry can be selected as `@duskmoon-dev/elements/el-button/register`. The Code Engine adapter registers separately through `@duskmoon-dev/el-code-engine/register`.
+The equivalent explicit registration uses `register()` from the leaf's root. To register the common aggregate in an app, use `registerAll()` from `@duskmoon-dev/elements` or import `@duskmoon-dev/elements/register`. From an app already using the aggregate, a leaf entry can be selected as `@duskmoon-dev/elements/el-button/register`. `registerAll()` starts Code Engine registration asynchronously. For a route that needs just the editor, import `@duskmoon-dev/el-code-engine/register` directly.
 
 ```html
-<el-dm-button variant="primary" size="md">Save</el-dm-button>
+<el-dm-button type="submit" variant="primary" size="md">Save</el-dm-button>
 ```
 
 ## Integrate with the browser app
 
 - Look up the [registered tags and classes](references/element-catalog.md) and the leaf's documented events, slots, and `part` names. The `variant`, `size`, and event contracts belong to each element.
 - Use attributes for supported scalar and boolean values. Set JavaScript properties for data with `attribute: false`, such as table rows and columns. Await `customElements.whenDefined(tag)` before interacting with lazily registered elements.
+- Listen for the containing form's `submit` once. `el-dm-button` defaults to `type="button"` and forwards submitter attributes when its type is `submit`.
 - Bind events directly when crossing a framework boundary. Use the dispatched name and `event.detail` from the element's contract. For example, tabs emit `change` with `value` and `oldValue`, and input uses `dm-input` and `dm-change`.
 - Use `slot` on light-DOM children and `::part()` with documented parts for styling. Keep interactive controls and accessible labels in their expected slots.
+
+With `<el-dm-table></el-dm-table>` in the page, assign the data after registration.
 
 ```js
 import "@duskmoon-dev/el-table/register";
@@ -33,13 +36,13 @@ table.data = [{ name: "Alice" }, { name: "Bob" }];
 table.addEventListener("sort", (event) => console.log(event.detail));
 ```
 
-For a shared page theme, import the matching Core theme and set `data-theme`. The Base theme helper can also apply a preset directly to a host.
+## Design the page and theme
 
-```js
-import { applyTheme } from "@duskmoon-dev/el-base";
+Use `el-dm-sidebar-layout` for a persistent navigation rail, `el-dm-table` for simple rows and `el-dm-pro-data-grid` for managed filtering or selection. Keep controls close to the content they change and let the table viewport own horizontal scrolling.
 
-applyTheme(document.documentElement, "moonlight");
-```
+For a shared page, import the matching Core stylesheet and set `document.documentElement.dataset.theme = "moonlight"`. Pair Sunshine with Moonlight and Forest with Ocean. `applyTheme` from `@duskmoon-dev/el-base` writes a different preset as inline properties. Reserve it for an isolated host, since those overrides can mask later Core theme switches.
+
+For prose editing, import `@duskmoon-dev/el-markdown-input/register`. `<el-dm-markdown-input name="body" theme="auto"></el-dm-markdown-input>` follows the inherited color scheme in Write and Preview. Its `change` event carries `detail.value` on edits. Change the parent theme without recreating the editor so the draft and caret survive.
 
 Read the [Base API](references/core-api.md) for reactive properties, helpers, and theme presets. Use `duskmoon-art-elements` for `el-dm-art-*`.
 
@@ -62,7 +65,7 @@ Register `@duskmoon-dev/el-settings/register` and load the Core theme for the co
 </form>
 ```
 
-The switch tile submits its `value` when checked, with `on` as the default. Listen for `change` to read `detail.checked` and `detail.name`. [Versioned Settings package](https://github.com/duskmoon-dev/duskmoon-web/tree/v2.6.0/packages/elements/components/settings)
+The switch tile submits its `value` when checked, with `on` as the default. An unchecked tile contributes no field to `FormData`. Listen for `change` to read `detail.checked` and `detail.name`. [Versioned Settings package](https://github.com/duskmoon-dev/duskmoon-web/tree/v2.7.1/packages/elements/components/settings)
 
 ## Searchable Data Grid
 
@@ -122,4 +125,4 @@ Import `@duskmoon-dev/el-date-time-picker/register` and load the Duskmoon Core s
 ></el-dm-date-time-picker>
 ```
 
-Use `mode="date"` for calendar dates and `mode="time"` for clock times. The default mode uses local date-time strings. Read the committed value from `value` or the bubbling `change` event's `detail.value`. Apply commits a selection, and Cancel or Escape discards the draft. [Versioned picker contract](https://github.com/duskmoon-dev/duskmoon-web/blob/v2.6.0/packages/elements/components/date-time-picker/README.md)
+Use `mode="date"` for calendar dates and `mode="time"` for clock times. The default mode uses local date-time strings. Read the committed value from `value` or the bubbling `change` event's `detail.value`. Apply commits a selection, and Cancel or Escape discards the draft. [Versioned picker contract](https://github.com/duskmoon-dev/duskmoon-web/blob/v2.7.1/packages/elements/components/date-time-picker/README.md)

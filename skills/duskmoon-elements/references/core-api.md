@@ -44,21 +44,22 @@ import { css, combineStyles, cssVars, defaultTheme, resetStyles } from '@duskmoo
 
 const styles = css`:host { display: block; }`;
 const combined = combineStyles(resetStyles, defaultTheme, styles);
-const vars = cssVars({ '--my-color': 'red' });
+const vars = cssVars({ 'my-color': 'red' }); // --my-color: red
 ```
 
 ## Theme Presets
 
-Five built-in themes using oklch color system: `sunshine`, `moonlight`, `ocean`, `forest`, `rose`.
+Elements Base offers five standalone presets, `sunshine`, `moonlight`, `ocean`, `forest` and `rose`. Only the first four names also exist in Core. The two sets have different values. For a page using Core, change `data-theme` at its root. The example below scopes an Elements preset to a single host.
 
 ```typescript
 import { applyTheme } from '@duskmoon-dev/el-base';
-const element = document.documentElement;
-applyTheme(element, 'moonlight');
-applyTheme(element, '--color-primary: red;'); // custom CSS string
+const element = document.querySelector<HTMLElement>('el-dm-button');
+if (element) applyTheme(element, 'moonlight');
 ```
 
 ## CSS Custom Properties
+
+The Elements Base variables below include legacy names. In page CSS using Core, pair `--color-primary` with `--color-primary-content`. For tinted backgrounds use `--color-primary-container` with `--color-on-primary-container`.
 
 ### Colors
 - `--color-primary`, `--color-on-primary`
@@ -96,14 +97,14 @@ const result = validate('hello@example.com', [
 // → { state: 'valid', message: undefined }
 ```
 
-Available: `required`, `minLength`, `maxLength`, `pattern`, `email`, `range`, `custom`.
+Built-in validators include `required`, `minLength`, `maxLength`, `pattern`, `email`, `range`, `custom`.
 
 ## Performance Utilities
 
 ```typescript
 import { debounce, throttle, scheduleIdle } from '@duskmoon-dev/el-base';
 
-const search = debounce((q: string) => { /* ... */ }, 300);
+const searchLater = debounce((q: string) => { /* ... */ }, 300);
 const onScroll = throttle(() => { /* ... */ }, 100);
 const cancel = scheduleIdle(() => { /* cleanup */ }, { timeout: 1000 });
 ```

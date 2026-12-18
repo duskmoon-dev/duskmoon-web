@@ -5,10 +5,12 @@ description: Build a custom table renderer with the Duskmoon headless Data Grid 
 
 # Duskmoon Data Grid core
 
+Use this engine when the app draws its own rows and controls. For a complete interactive grid, start with React `DataGrid`, `el-dm-pro-data-grid`, Phoenix `dm_data_grid` or Yew `DataGrid`. For a small read-only comparison, a native table with Core CSS may be sufficient.
+
 Install the ESM package in the app that owns the grid state. The root entry works in Node.js and the browser.
 
 ```sh
-npm install --save-exact @duskmoon-dev/data-grid-core@2.6.0
+npm install --save-exact @duskmoon-dev/data-grid-core@2.7.1
 ```
 
 ## Build a client-side row model
@@ -52,4 +54,4 @@ Number and timestamp columns can opt in to `gt`, `gte`, `lt`, and `lte` through 
 - Create one `createRequestGate(instanceId)` per mounted grid. Start each request with `gate.begin(query)`, carry its token through the request, and apply a response only when `gate.accept({ request, revision })` succeeds. Destroy the gate on unmount.
 - Use `selection.rowIds` for actions across pages. Pass the current page's IDs to a page-level `select` action. Use `createViewSnapshot(gridId, schemaVersion, state.view)` and `readViewSnapshot(saved, gridId, columns)` for column order, pinning, width, density and font size.
 
-For a custom browser renderer, import `createVirtualWindow` from `@duskmoon-dev/data-grid-core/browser` after mounting the scroll element. Read its initial `snapshot()` and call `destroy()` on teardown. The `/bridge` entry exports `createGridBridge` for hosts that project records into IDs and scalar field values. [Engine API](https://github.com/duskmoon-dev/duskmoon-web/tree/v2.6.0/packages/engines/data-grid-core) · [Grid protocol and fixtures](https://github.com/duskmoon-dev/duskmoon-web/tree/v2.6.0/specs/data-grid/v1)
+For a custom browser renderer, import `createVirtualWindow` from `@duskmoon-dev/data-grid-core/browser` after mounting the scroll element. Read its initial `snapshot()` and call `destroy()` on teardown. The `/bridge` entry exports `createGridBridge` for hosts that project records into IDs and scalar field values. [Engine API](https://github.com/duskmoon-dev/duskmoon-web/tree/v2.7.1/packages/engines/data-grid-core) · [Grid protocol and fixtures](https://github.com/duskmoon-dev/duskmoon-web/tree/v2.7.1/specs/data-grid/v1)
