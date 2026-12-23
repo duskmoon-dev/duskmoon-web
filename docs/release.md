@@ -10,6 +10,14 @@ The unified Web release series starts at `2.0.0` with `2.0.0-rc.0` as its first 
 2. Run `bun install` to update the root lock and `node scripts/release.mjs check`. The checker rejects an omitted public workspace or any same-group dependency that resolves to another version.
 3. Record breaking changes, fixes and additions by package. The rest of the packages are version-alignment-only releases.
 
+## 2.7.2
+
+- `duskmoon_phoenix` now derives `dm_switch` state from the bound form field
+  when `checked` is omitted. Saving edits to other fields preserves enabled
+  switches. Explicit `checked` values still take precedence.
+  [#16](https://github.com/duskmoon-dev/duskmoon-web/issues/16)
+- The remaining public packages align at 2.7.2.
+
 ## 2.7.1
 
 - All 107 public packages align at 2.7.1. APIs, icon artwork and license

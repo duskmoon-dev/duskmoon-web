@@ -1,6 +1,6 @@
 {
   "name": "@duskmoon-dev/icons",
-  "version": "2.7.1",
+  "version": "2.7.2",
   "description": "Framework-independent renderers and generated original Duskmoon icon data",
   "type": "module",
   "license": "CC-BY-NC-ND-4.0",
