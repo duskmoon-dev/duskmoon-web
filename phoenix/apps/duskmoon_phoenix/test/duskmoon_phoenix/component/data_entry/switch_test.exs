@@ -5,6 +5,14 @@ defmodule DuskmoonPhoenix.Component.DataEntry.SwitchTest do
   import Phoenix.LiveViewTest
   import DuskmoonPhoenix.Component.DataEntry.Switch
 
+  defp assert_checked(html, expected) do
+    switch = html |> LazyHTML.from_fragment() |> LazyHTML.query("input[role=switch]")
+    checked = LazyHTML.attribute(switch, "checked") != []
+
+    assert checked == expected
+    assert LazyHTML.attribute(switch, "aria-checked") == [to_string(expected)]
+  end
+
   test "renders basic switch with checkbox input" do
     result = render_component(&dm_switch/1, %{name: "notifications"})
 
@@ -74,7 +82,7 @@ defmodule DuskmoonPhoenix.Component.DataEntry.SwitchTest do
   test "renders checked switch" do
     result = render_component(&dm_switch/1, %{name: "opt", checked: true})
 
-    assert result =~ "checked"
+    assert_checked(result, true)
   end
 
   test "renders disabled switch" do
@@ -140,7 +148,7 @@ defmodule DuskmoonPhoenix.Component.DataEntry.SwitchTest do
   test "renders unchecked switch by default" do
     result = render_component(&dm_switch/1, %{name: "opt"})
 
-    refute result =~ "checked=\"checked\""
+    assert_checked(result, false)
   end
 
   test "renders switch with checked and disabled" do
@@ -194,14 +202,31 @@ defmodule DuskmoonPhoenix.Component.DataEntry.SwitchTest do
     assert result =~ ~s(name="user[roles][]")
   end
 
-  test "renders switch with form field extracting value" do
-    field = Phoenix.Component.to_form(%{"active" => "true"}, as: "cfg")[:active]
+  test "infers the checked state from the form field when checked is omitted" do
+    for {value, checked} <- [
+          {true, true},
+          {"true", true},
+          {"1", true},
+          {false, false},
+          {"false", false}
+        ] do
+      field = Phoenix.Component.to_form(%{"active" => value}, as: :model)[:active]
+      result = render_component(&dm_switch/1, %{field: field})
 
-    result = render_component(&dm_switch/1, %{field: field})
+      assert result =~ ~s(name="model[active]")
+      assert result =~ ~s(id="model_active")
+      assert result =~ ~s[value="true"]
+      assert_checked(result, checked)
+    end
+  end
 
-    assert result =~ ~s(name="cfg[active]")
-    assert result =~ ~s(id="cfg_active")
-    assert result =~ ~s[value="true"]
+  test "explicit checked takes precedence over the form field in both directions" do
+    for checked <- [true, false] do
+      field = Phoenix.Component.to_form(%{"active" => !checked}, as: :model)[:active]
+      result = render_component(&dm_switch/1, %{field: field, checked: checked})
+
+      assert_checked(result, checked)
+    end
   end
 
   test "renders switch with all options combined" do

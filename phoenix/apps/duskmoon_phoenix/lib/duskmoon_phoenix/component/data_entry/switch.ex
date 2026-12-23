@@ -30,7 +30,11 @@ defmodule DuskmoonPhoenix.Component.DataEntry.Switch do
   attr(:name, :any, doc: "HTML name attribute for form submission")
   attr(:value, :any, doc: "the input value")
   attr(:field, Phoenix.HTML.FormField, doc: "a form field struct retrieved from the form")
-  attr(:checked, :boolean, default: false, doc: "whether the switch is toggled on")
+
+  attr(:checked, :boolean,
+    doc: "whether the switch is on. Defaults to the form field value or false"
+  )
+
   attr(:label, :string, default: nil, doc: "text label displayed next to the switch")
   attr(:size, :string, default: "md", values: ["xs", "sm", "md", "lg", "xl"], doc: "switch size")
 
@@ -67,7 +71,10 @@ defmodule DuskmoonPhoenix.Component.DataEntry.Switch do
   end
 
   def dm_switch(assigns) do
-    assigns = assign(assigns, :color, css_color(assigns.color))
+    assigns =
+      assigns
+      |> assign(:color, css_color(assigns.color))
+      |> assign_new(:checked, fn -> false end)
 
     ~H"""
     <div class={["form-group", @horizontal && "form-group-horizontal", @disabled && "form-group-disabled", @errors != [] && "form-group-error", @state && "form-group-#{@state}", @class]} phx-feedback-for={@name}>
