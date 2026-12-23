@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { version } from "../../components/src/generated/version";
 
 const base = process.env.DOCS_TEST_URL ?? "http://127.0.0.1:4334";
 
@@ -17,6 +18,10 @@ test("Core compact Appbar keeps a single 48px row across viewport sizes and them
 }) => {
   await page.goto(`${base}/components/chat/`);
   const header = page.locator("body > .site-header");
+  await expect(header.locator(".brand-version")).toHaveText(`v${version}`);
+  await expect(header.locator(".brand")).toHaveAccessibleName(
+    `DuskMoon React version ${version}`,
+  );
   for (const width of [320, 390, 800, 1280, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
     for (const theme of ["sunshine", "moonlight"]) {
