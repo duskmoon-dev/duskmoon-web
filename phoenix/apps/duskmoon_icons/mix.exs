@@ -23,7 +23,7 @@ defmodule Duskmoon.Icons.MixProject do
       docs: [main: "Duskmoon.Icons", source_url: @source_url, source_ref: "v#{@version}"],
       deps: [
         {:phoenix_html, "~> 4.4"},
-        {:phoenix_live_view, "~> 1.2"},
+        {:phoenix_live_view, ">= 1.2.17 and < 2.0.0"},
         {:telemetry, "~> 1.0"},
         {:ex_doc, "~> 0.40", only: :dev, runtime: false}
       ]

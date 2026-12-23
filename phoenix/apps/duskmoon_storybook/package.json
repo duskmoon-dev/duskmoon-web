@@ -37,8 +37,8 @@
     "@duskmoon-dev/core": "workspace:*",
     "@duskmoon-dev/components": "workspace:*",
     "@duskmoon-dev/css-art": "workspace:*",
-    "phoenix": "1.8.16",
-    "phoenix_live_view": "1.2.13",
+    "phoenix": "1.8.19",
+    "phoenix_live_view": "1.2.18",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tailwindcss": "4.3.5"

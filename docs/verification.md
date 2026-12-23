@@ -5,6 +5,7 @@
 - From the Web root, run `bun install --frozen-lockfile`, `bun run build:packages`, `bun run test:packages`, and `bun run verify:react-boundary`.
 - Run `bun scripts/js/workspace.mjs plan <base-sha>` to see the packages affected by a change. Run the same command with `check` to build prerequisites and run tests for the affected JS packages.
 - In `phoenix/`, run `mix deps.get --check-locked`, `elixir scripts/check-toolchain.exs`, and `scripts/with-precompiled-toolchain.sh mix test`. Build demo assets with `scripts/with-precompiled-toolchain.sh mix storybook.assets`. The Web CI runner uses Elixir 1.18 with OTP 28.
+- Run `mix hex.audit` in `phoenix/` to check the locked dependencies for security advisories and retirements. When updating Phoenix or LiveView, match the Storybook npm clients to the versions in `phoenix/mix.lock`.
 - Follow [release staging](release.md) to package and audit the published entry points, run clean consumers, and simulate recovery after the registry accepts a package but the caller loses the response.
 - Use [the Hologram example](../phoenix/docs/hologram-example.md) for the shared layout, navigation, theme and renderer ownership checks. Hologram starts only in the enabled Storybook example.
 
@@ -64,7 +65,7 @@ The automated native-tabs browser fixture timed out on navigation in the focused
 
 See [the paired production measurements](performance.md) for requests, transfer sizes, paint, control readiness, main-thread work and layout shift.
 
-The existing Storybook lock includes Plug 1.20.3 through an exact `gaoxy_http 0.15.1` requirement. Hex reports EEF-CVE-2026-120287 for that Plug version. Moving Storybook to Plug 1.20.4 requires a compatible Gaoxy cohort upgrade. The independent native Hex consumer resolved Plug 1.20.4.
+During migration, Storybook used Plug 1.20.3 through an exact `gaoxy_http 0.15.1` requirement. Hex reported EEF-CVE-2026-120287 for that Plug version. Storybook later moved to `gaoxy_http 0.16.7` and Plug 1.20.4.
 
 ## Shared visualization
 

@@ -40,15 +40,16 @@ defmodule DuskmoonStorybook.MixProject do
   # Type `mix help deps` for examples and options.
   defp deps do
     [
-      {:phoenix, "~> 1.8"},
+      {:phoenix, ">= 1.8.18 and < 2.0.0"},
       {:phoenix_html, "~> 4.4"},
       {:phoenix_live_reload, "~> 1.7", only: :dev},
-      {:phoenix_live_view, "~> 1.2"},
+      {:phoenix_live_view, ">= 1.2.17 and < 2.0.0"},
       {:phoenix_storybook, "~> 1.5"},
       {:phoenix_live_dashboard, "~> 0.9"},
       {:phoenix_pubsub, "~> 2.4"},
       {:lazy_html, "~> 0.1"},
       {:duskmoon_bundler_runtime, "~> 10.0"},
+      # TODO(upstream): duskmoon-dev/duskmoon-bundler#59 — adopt a cohort that accepts Plug 1.21.
       {:duskmoon_bundler, "~> 10.0", runtime: Mix.env() in [:dev, :test]},
       {:duskmoon_hologram, "~> 10.0"},
       {:telemetry_metrics, "~> 1.2"},

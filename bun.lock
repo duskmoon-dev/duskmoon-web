@@ -1644,9 +1644,9 @@
         "@lexical/plain-text": "0.53.0",
         "duskmoon_phoenix": "workspace:*",
         "lexical": "0.53.0",
-        "phoenix": "1.8.16",
+        "phoenix": "1.8.19",
         "phoenix_html": "4.4.0",
-        "phoenix_live_view": "1.2.13",
+        "phoenix_live_view": "1.2.18",
         "react": "19.3.1",
         "react-dom": "19.3.1",
         "tailwindcss": "4.3.5",
@@ -3766,11 +3766,11 @@
 
     "path-type": ["path-type@6.0.0", "", {}, "sha512-Vj7sf++t5pBD637NSfkxpHSMfWaeig5+DKWLhcqIYx6mWQz5hdJTGDVMQiJcw1ZYkhs7AazKDGpRVji1LJCZUQ=="],
 
-    "phoenix": ["phoenix@1.8.16", "", {}, "sha512-bNNJkYBnES2MHo8XjBg6ROK7iU7FeYfkANpTnYzh2ecOipI+8ZF1wiiWdvqv2YfV4MVb9yFJBE2BPF+RXgXXuw=="],
+    "phoenix": ["phoenix@1.8.19", "", {}, "sha512-sHm1ecGxB5nLTPWy4/zpuN/HIhr5cgRpclPLhw2FARqaH1elLMpG5zzb897zVaSqik5jMeMfsXy/qxu7OHQf+A=="],
 
     "phoenix_html": ["phoenix_html@4.4.0", "", {}, "sha512-PSNL+RqM1vospHIBNxaEbgtbX0Tm6XNEFQrkzQzByAl0t5ehHTvHSMNu3QU0y7gr4rODF2PpMGJMZLWNbcTGUg=="],
 
-    "phoenix_live_view": ["phoenix_live_view@1.2.13", "", {}, "sha512-HsDIXeM5R6p8ZBrcND6qZm5LtWnmp3pVF4K+zqBRsvEpL7CWPr7brJQyFXhuGhU5LuyEtOk8E2sFkomR6lz2Kw=="],
+    "phoenix_live_view": ["phoenix_live_view@1.2.18", "", {}, "sha512-22BeFFEOZLZFWb2Hg42RVbqXy2DFMRqL0UeRriFSlO8opVncOQ53ko2hqitHObQZEhT+GHOZ5597PzHTm8CrKg=="],
 
     "piccolore": ["piccolore@0.1.3", "", {}, "sha512-o8bTeDWjE086iwKrROaDf31K0qC/BENdm15/uH9usSC/uZjJOKb2YGiVHfLY4GhwsERiPI1jmwI2XrA7ACOxVw=="],
 

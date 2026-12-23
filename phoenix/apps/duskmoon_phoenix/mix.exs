@@ -170,9 +170,9 @@ defmodule DuskmoonPhoenix.Mixfile do
 
     [
       icons,
-      {:phoenix, "~> 1.8"},
+      {:phoenix, ">= 1.8.18 and < 2.0.0"},
       {:phoenix_html, "~> 4.4"},
-      {:phoenix_live_view, "~> 1.2"},
+      {:phoenix_live_view, ">= 1.2.17 and < 2.0.0"},
       {:mdex, "~> 0.14"},
       {:mdex_gfm, "~> 0.2"},
       {:mdex_mermaid, "~> 0.4"},
