@@ -66,25 +66,22 @@ defmodule DuskmoonPhoenix.Component.Icon.Original do
             dm_icon(assign(assigns, :name, reference))
 
           inner ->
-            label =
-              assigns.label || assigns.title || assigns.rest[:"aria-label"] ||
-                assigns.rest["aria-label"]
-
-            labelledby = assigns.rest[:"aria-labelledby"] || assigns.rest["aria-labelledby"]
+            attrs =
+              Icons.component_attributes(assigns, %{
+                "xmlns" => "http://www.w3.org/2000/svg",
+                "viewBox" => legacy_view_box(assigns.family),
+                "fill" => assigns.color,
+                "focusable" => "false",
+                "data-icon-provider" => "legacy-" <> assigns.family
+              })
 
             assigns =
               assigns
               |> assign(:legacy_inner, inner)
-              |> assign(:legacy_box, legacy_view_box(assigns.family))
-              |> assign(:effective_label, label)
-              |> assign(:named, label || labelledby)
+              |> assign(:svg_attrs, attrs)
 
             ~H"""
-            <svg {@rest} xmlns="http://www.w3.org/2000/svg" id={@id} class={@class}
-              width={@width} height={@height} fill={@color} viewBox={@legacy_box}
-              aria-hidden={if(@named, do: nil, else: "true")}
-              aria-label={@effective_label} role={if(@named, do: "img")}
-              focusable="false" data-icon-provider={"legacy-" <> @family}>
+            <svg {@svg_attrs}>
               <title :if={@title}>{@title}</title>
               {Phoenix.HTML.raw(@legacy_inner)}
             </svg>

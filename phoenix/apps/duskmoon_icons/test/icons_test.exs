@@ -43,6 +43,45 @@ defmodule Duskmoon.IconsTest do
     refute html =~ "aria-hidden"
   end
 
+  test "global attributes and generated SVG attributes share one name per key" do
+    for key <- [:"aria-hidden", :aria_hidden, "aria-hidden"] do
+      html = render_component(&Icons.dm_icon/1, %{:name => "ui:home", key => "true"})
+      assert [_] = Regex.scan(~r/ aria-hidden=/, html)
+      assert html =~ ~s[aria-hidden="true"]
+    end
+
+    for key <- [:"aria-label", "aria-label", :"aria-labelledby", "aria-labelledby"] do
+      html =
+        render_component(&Icons.dm_icon/1, %{
+          :name => "ui:star",
+          :role => "img",
+          key => "Stars",
+          :"data-icon" => "ui:star",
+          :phx_value_id => "42"
+        })
+
+      assert [_] = Regex.scan(~r/ #{key}="Stars"/, html)
+      assert [_] = Regex.scan(~r/ role="img"/, html)
+      assert [_] = Regex.scan(~r/ data-icon="ui:star"/, html)
+      assert html =~ ~s[phx-value-id="42"]
+      refute html =~ "aria-hidden"
+    end
+
+    html =
+      render_component(&Icons.dm_icon/1, %{
+        :name => "ui:star",
+        :label => "Stars",
+        :"aria-label" => "Fallback",
+        "aria-label" => "Fallback",
+        "aria-hidden" => "false",
+        "role" => "graphics-symbol"
+      })
+
+    assert [~s[ aria-label="Stars"]] = Regex.scan(~r/ aria-label="[^"]*"/, html) |> List.flatten()
+    assert html =~ ~s[aria-hidden="false"]
+    assert html =~ ~s[role="graphics-symbol"]
+  end
+
   test "decorative strings preserve geometry and escape caller input" do
     html = Icons.svg_string("brand:duskmoon-wordmark", color: ~s[" onclick="bad])
 

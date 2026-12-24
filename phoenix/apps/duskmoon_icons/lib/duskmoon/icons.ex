@@ -68,37 +68,49 @@ defmodule Duskmoon.Icons do
   def dm_icon(assigns) do
     {resolved, missing} = resolve_or_missing(assigns.name, assigns.variant)
 
-    label =
-      assigns.label || assigns.title || assigns.rest[:"aria-label"] || assigns.rest["aria-label"]
-
-    labelledby = assigns.rest[:"aria-labelledby"] || assigns.rest["aria-labelledby"]
-    named = label || labelledby
+    attrs =
+      root_attributes(resolved, %{
+        "color" => assigns.color,
+        "data-icon-missing" => if(missing, do: to_string(assigns.name))
+      })
 
     assigns =
       assigns
-      |> assign(
-        :svg_attrs,
-        root_attributes(resolved, %{
-          "id" => assigns.id,
-          "class" => assigns.class,
-          "width" => assigns.width,
-          "height" => assigns.height,
-          "color" => assigns.color,
-          "aria-label" => label,
-          "aria-labelledby" => labelledby,
-          "aria-hidden" => if(named, do: nil, else: "true"),
-          "role" => if(named, do: "img"),
-          "data-icon-missing" => if(missing, do: to_string(assigns.name))
-        })
-      )
+      |> assign(:svg_attrs, component_attributes(assigns, attrs))
       |> assign(:inner, node_content(resolved, assigns.direction))
 
     ~H"""
-    <svg {@rest} {@svg_attrs}>
+    <svg {@svg_attrs}>
       <title :if={@title}>{@title}</title>
       {Phoenix.HTML.raw(@inner)}
     </svg>
     """
+  end
+
+  # Shared with the Phoenix compatibility renderer. Phoenix.HTML dasherizes
+  # atom keys, so merge by their emitted names before rendering the SVG.
+  @doc false
+  def component_attributes(assigns, attrs) do
+    rest =
+      Map.new(assigns.rest, fn
+        {key, value} when is_atom(key) -> {String.replace(Atom.to_string(key), "_", "-"), value}
+        pair -> pair
+      end)
+
+    label = assigns.label || assigns.title || rest["aria-label"]
+    named = label || rest["aria-labelledby"]
+
+    %{
+      "id" => assigns.id,
+      "class" => assigns.class,
+      "width" => assigns.width,
+      "height" => assigns.height,
+      "aria-hidden" => if(named, do: nil, else: "true"),
+      "role" => if(named, do: "img")
+    }
+    |> Map.merge(rest)
+    |> Map.put("aria-label", label)
+    |> Map.merge(attrs)
   end
 
   @doc "Serializes a decorative SVG with escaped attributes for JSON and HTML slots."

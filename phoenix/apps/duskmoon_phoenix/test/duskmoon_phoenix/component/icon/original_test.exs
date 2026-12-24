@@ -52,6 +52,39 @@ defmodule DuskmoonPhoenix.Component.Icon.OriginalTest do
     refute named =~ ~s[aria-hidden="true"]
   end
 
+  test "menus and flash emit one aria-hidden attribute per decorative SVG before HTML parsing" do
+    alias DuskmoonPhoenix.Component.{Action.Menu, DataDisplay.Flash, Navigation.LeftMenu}
+
+    sidebar =
+      render_component(&LeftMenu.dm_left_menu/1, %{
+        id: "sidebar",
+        collapsible: true,
+        groups: [
+          %{
+            id: "pages",
+            label: "Pages",
+            items: [%{id: "home", label: "Home", icon: "ui:home", to: "/"}]
+          }
+        ]
+      })
+
+    item =
+      render_component(&Menu.dm_menu_item/1, %{
+        icon: "ui:edit",
+        inner_block: [%{__slot__: :inner_block, inner_block: fn _, _ -> "Rename" end}]
+      })
+
+    flash = render_component(&Flash.dm_flash_group/1, %{flash: %{}})
+    assert sidebar =~ ~s[data-icon="ui:home"]
+    assert sidebar =~ ~s[data-icon="ui:chevrons-left"]
+    assert item =~ ~s[data-icon="ui:edit"]
+    assert flash =~ ~s[data-icon="ui:refresh"]
+
+    for [svg] <- Regex.scan(~r/<svg\b[^>]*>/, sidebar <> item <> flash) do
+      assert [_] = Regex.scan(~r/ aria-hidden="true"/, svg)
+    end
+  end
+
   test "unknown dynamic names and variants are diagnosed with a visible placeholder" do
     assert {:error, {:unknown_icon, _}} = Original.resolve("unavailable-test-icon")
     assert {:error, {:unknown_variant, _, _}} = Original.resolve("ui:close", "solid")
@@ -63,7 +96,15 @@ defmodule DuskmoonPhoenix.Component.Icon.OriginalTest do
   test "compatibility uses originals for known names and preserves the provider box otherwise" do
     original = render_component(&Original.dm_icon_compat/1, %{name: "close"})
     assert original =~ ~s[data-icon="ui:close"]
-    legacy = render_component(&Original.dm_icon_compat/1, %{family: "bsi", name: "0-circle"})
+
+    legacy =
+      render_component(&Original.dm_icon_compat/1, %{
+        family: "bsi",
+        name: "0-circle",
+        "aria-hidden": "true"
+      })
+
+    assert [_] = Regex.scan(~r/ aria-hidden="true"/, legacy)
     assert legacy =~ ~s[data-icon-provider="legacy-bsi"]
     assert legacy =~ ~s[viewBox="0 0 16 16"]
     refute legacy =~ ~s[viewBox="0 0 24 24"]
