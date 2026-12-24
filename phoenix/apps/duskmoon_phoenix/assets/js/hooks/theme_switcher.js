@@ -48,9 +48,14 @@ export const ThemeSwitcher = {
         requestAnimationFrame(() => {
           applyTheme(theme);
           localStorage.setItem("theme", theme);
-          this.pushEvent("theme_changed", { theme: theme });
           // Close the <details> dropdown after selection
           this.el.removeAttribute("open");
+
+          // LiveSocket also mounts hooks outside LiveViews on controller pages.
+          const owner = this.el.closest("[data-phx-session]");
+          if (owner?.classList.contains("phx-connected")) {
+            this.pushEvent("theme_changed", { theme });
+          }
         });
       };
       input.addEventListener("change", listener);

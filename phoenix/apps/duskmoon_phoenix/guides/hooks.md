@@ -138,11 +138,14 @@ Phoenix's standard form feedback timing.
 **Used by**: `<.dm_theme_switcher />`
 
 **How it works**:
-- On mount, reads the saved theme from `localStorage` and syncs it with the
-  server-side `data-theme` attribute
-- When the user toggles the theme, persists the choice to `localStorage` and
-  pushes a `"theme_changed"` event to the LiveView
-- On update, syncs checkbox state with the `data-theme` attribute
+- On mount, uses `data-selected-theme` when supplied, then the saved choice in
+  `localStorage`, defaulting to the system color scheme.
+- Each selection updates the document theme, persists the choice, and closes
+  the dropdown. Auto follows changes to the system color scheme.
+- A connected parent LiveView receives `"theme_changed"` with `{ theme }`.
+  On controller pages and while disconnected, selections stay local.
+- Server updates to `data-selected-theme` synchronize the radio buttons and
+  the document theme.
 
 ### Spotlight
 
