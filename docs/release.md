@@ -10,6 +10,26 @@ The unified Web release series starts at `2.0.0` with `2.0.0-rc.0` as its first 
 2. Run `bun install` to update the root lock and `node scripts/release.mjs check`. The checker rejects an omitted public workspace or any same-group dependency that resolves to another version.
 3. Record breaking changes, fixes and additions by package. The rest of the packages are version-alignment-only releases.
 
+## 2.8.0
+
+- `@duskmoon-dev/icons`, `duskmoon_icons`, and `duskmoon-icons` add 77 UI
+  icons from [Design 1.1.0](https://github.com/duskmoon-dev/design/releases/tag/v1.1.0),
+  including network, database, mail, Git, security, and smart-home controls.
+  The catalog now includes 344 icons and 437 variants. `ui:home` and `ui:bug`
+  support `solid` and still default to `outline`.
+  [#18](https://github.com/duskmoon-dev/duskmoon-web/issues/18)
+- `duskmoon_icons` and the `duskmoon_phoenix` compatibility renderer merge
+  caller and generated SVG attributes so menus and reconnect indicators
+  emit a single `aria-hidden` attribute.
+  [#19](https://github.com/duskmoon-dev/duskmoon-web/issues/19)
+- `duskmoon_phoenix/react-chat` uses `ui:arrow-down` for **Jump to latest**
+  and `ui:pin` for **Stick to bottom**.
+  [#17](https://github.com/duskmoon-dev/duskmoon-web/issues/17)
+- The Phoenix `ThemeSwitcher` hook saves choices locally on controller pages
+  and sends `theme_changed` only to a connected parent LiveView.
+  [#20](https://github.com/duskmoon-dev/duskmoon-web/issues/20)
+- The remaining public packages align at 2.8.0.
+
 ## 2.7.3
 
 - `duskmoon_phoenix` requires Phoenix 1.8.18 or later in the 1.x series
