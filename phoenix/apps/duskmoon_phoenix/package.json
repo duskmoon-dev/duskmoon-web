@@ -54,7 +54,8 @@
     "registry": "https://registry.npmjs.org/"
   },
   "dependencies": {
-    "@duskmoon-dev/core": "2.7.3"
+    "@duskmoon-dev/core": "2.7.3",
+    "@duskmoon-dev/icons": "2.7.3"
   },
   "devDependencies": {
     "@mdi/svg": "7.4.47",

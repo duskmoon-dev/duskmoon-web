@@ -10,6 +10,9 @@ import { Markdown } from "@duskmoon-dev/components/markdown";
 import { Input } from "@duskmoon-dev/components/input";
 import { Button } from "@duskmoon-dev/components/button";
 import { Chat } from "@duskmoon-dev/components/chat";
+import { DmIcon } from "@duskmoon-dev/components/icon";
+import arrowDown from "@duskmoon-dev/icons/ui/arrow-down";
+import pin from "@duskmoon-dev/icons/ui/pin";
 import { requestId } from "./protocol.js";
 const h = React.createElement;
 const defaultOptions = {};
@@ -399,19 +402,7 @@ export function ReactChat({
 						disabled: atBottom,
 						onClick: jumpToLatest,
 					},
-					h(
-						"svg",
-						{
-							viewBox: "0 0 24 24",
-							className: "size-5",
-							fill: "none",
-							stroke: "currentColor",
-							strokeWidth: 2,
-							"aria-hidden": true,
-							focusable: false,
-						},
-						h("path", { d: "M12 5v14m-6-6 6 6 6-6" }),
-					),
+					h(DmIcon, { icon: arrowDown, className: "size-5" }),
 				),
 				h(
 					Button,
@@ -432,19 +423,7 @@ export function ReactChat({
 							}
 						},
 					},
-					h(
-						"svg",
-						{
-							viewBox: "0 0 24 24",
-							className: "size-5",
-							fill: "none",
-							stroke: "currentColor",
-							strokeWidth: 2,
-							"aria-hidden": true,
-							focusable: false,
-						},
-						h("path", { d: "M12 17v5M9 3h6M10 3v7l-3 4v3h10v-3l-3-4V3" }),
-					),
+					h(DmIcon, { icon: pin, className: "size-5" }),
 				),
 			),
 		),

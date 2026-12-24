@@ -1566,6 +1566,7 @@
       "version": "2.7.3",
       "dependencies": {
         "@duskmoon-dev/core": "2.7.3",
+        "@duskmoon-dev/icons": "2.7.3",
       },
       "devDependencies": {
         "@duskmoon-dev/components": "2.7.3",

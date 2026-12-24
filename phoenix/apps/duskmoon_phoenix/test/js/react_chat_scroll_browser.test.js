@@ -70,8 +70,10 @@ function mount(id, options) {
   await waitFor(() => observers.size === 2 && bottom(first.viewport) && bottom(second.viewport), 'initial transcripts did not follow to the bottom');
   assert(first.sticking() && second.sticking(), 'following should start enabled');
   for (const chat of mounts) {
-    for (const button of [chat.pin, chat.jump]) {
-      assert(button.querySelector('svg[aria-hidden="true"]') && !button.textContent.trim(), 'scroll control is not an accessible icon button');
+    for (const [button, icon] of [[chat.pin, 'ui:pin'], [chat.jump, 'ui:arrow-down']]) {
+      const svg = button.querySelector('svg[aria-hidden="true"][focusable="false"]');
+      assert(svg && !button.textContent.trim(), 'scroll control is not an accessible icon button');
+      assert(svg.dataset.icon === icon, 'expected original scroll icon ' + icon);
       assert(button.getAttribute('aria-controls') === chat.viewport.id, 'scroll control points to another transcript');
       assert(!chat.viewport.contains(button), 'floating control scrolls with the transcript');
     }
