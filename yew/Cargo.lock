@@ -59,7 +59,7 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
 name = "code-engine"
-version = "2.7.2"
+version = "2.7.3"
 dependencies = [
  "js-sys",
  "serde",
@@ -82,7 +82,7 @@ dependencies = [
 
 [[package]]
 name = "duskmoon-icons"
-version = "2.7.2"
+version = "2.7.3"
 dependencies = [
  "log",
  "yew",
@@ -1266,7 +1266,7 @@ dependencies = [
 
 [[package]]
 name = "yew-duskmoon"
-version = "2.7.2"
+version = "2.7.3"
 dependencies = [
  "code-engine",
  "duskmoon-icons",

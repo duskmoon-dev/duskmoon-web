@@ -1,6 +1,6 @@
 {
   "name": "@duskmoon-dev/el-datepicker",
-  "version": "2.7.2",
+  "version": "2.7.3",
   "description": "DuskMoon Datepicker custom element",
   "type": "module",
   "main": "./dist/cjs/index.js",
@@ -32,15 +32,15 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@duskmoon-dev/core": "2.7.2",
-    "@duskmoon-dev/el-base": "2.7.2",
-    "@duskmoon-dev/icons": "2.7.2"
+    "@duskmoon-dev/core": "2.7.3",
+    "@duskmoon-dev/el-base": "2.7.3",
+    "@duskmoon-dev/icons": "2.7.3"
   },
   "devDependencies": {
     "typescript": "6.0.3"
   },
   "peerDependencies": {
-    "@duskmoon-dev/core": "2.7.2"
+    "@duskmoon-dev/core": "2.7.3"
   },
   "publishConfig": {
     "access": "public"

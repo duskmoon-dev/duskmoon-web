@@ -1,6 +1,6 @@
 {
   "name": "@duskmoon-dev/el-select",
-  "version": "2.7.2",
+  "version": "2.7.3",
   "description": "DuskMoon Select custom element with single, multi-select, and tree-select modes",
   "type": "module",
   "main": "./dist/cjs/index.js",
@@ -34,9 +34,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@duskmoon-dev/el-base": "2.7.2",
-    "@duskmoon-dev/core": "2.7.2",
-    "@duskmoon-dev/icons": "2.7.2"
+    "@duskmoon-dev/el-base": "2.7.3",
+    "@duskmoon-dev/core": "2.7.3",
+    "@duskmoon-dev/icons": "2.7.3"
   },
   "devDependencies": {
     "typescript": "6.0.3"

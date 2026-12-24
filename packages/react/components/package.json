@@ -1,6 +1,6 @@
 {
   "name": "@duskmoon-dev/components",
-  "version": "2.7.2",
+  "version": "2.7.3",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -498,7 +498,7 @@
     }
   ],
   "peerDependencies": {
-    "@duskmoon-dev/core": "2.7.2",
+    "@duskmoon-dev/core": "2.7.3",
     "react": ">=19.0.0",
     "react-dom": ">=19.0.0",
     "lexical": "0.53.0",
@@ -506,7 +506,7 @@
     "@lexical/plain-text": "0.53.0"
   },
   "dependencies": {
-    "@duskmoon-dev/data-grid-core": "2.7.2",
+    "@duskmoon-dev/data-grid-core": "2.7.3",
     "@tanstack/react-table": "8.21.3",
     "@tanstack/react-virtual": "3.14.28",
     "clsx": "^2.1.1",
@@ -515,10 +515,10 @@
     "remark-gfm": "^4.0.1",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
-    "@duskmoon-dev/icons": "2.7.2"
+    "@duskmoon-dev/icons": "2.7.3"
   },
   "devDependencies": {
-    "@duskmoon-dev/core": "2.7.2",
+    "@duskmoon-dev/core": "2.7.3",
     "@lexical/history": "0.53.0",
     "@lexical/plain-text": "0.53.0",
     "@testing-library/react": "16.3.2",

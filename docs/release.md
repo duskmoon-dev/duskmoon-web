@@ -10,6 +10,18 @@ The unified Web release series starts at `2.0.0` with `2.0.0-rc.0` as its first 
 2. Run `bun install` to update the root lock and `node scripts/release.mjs check`. The checker rejects an omitted public workspace or any same-group dependency that resolves to another version.
 3. Record breaking changes, fixes and additions by package. The rest of the packages are version-alignment-only releases.
 
+## 2.7.3
+
+- `duskmoon_phoenix` requires Phoenix 1.8.18 or later in the 1.x series
+  and Plug `~> 1.21` when Plug is present. Plug 1.21 protects uploaded files
+  with a private temporary directory. Both `duskmoon_phoenix` and
+  `duskmoon_icons` require LiveView 1.2.17 or later in the 1.x series.
+- Phoenix Storybook uses Bundler 10.1.18 with Plug 1.21 and matches its
+  browser clients to the locked Phoenix and LiveView versions.
+  [Bundler #59](https://github.com/duskmoon-dev/duskmoon-bundler/issues/59)
+- The React docs header displays the published `@duskmoon-dev/components`
+  version. The remaining public packages align at 2.7.3.
+
 ## 2.7.2
 
 - `duskmoon_phoenix` now derives `dm_switch` state from the bound form field
