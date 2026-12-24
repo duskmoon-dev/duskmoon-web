@@ -4,6 +4,20 @@ defmodule DuskmoonPhoenix.Component.Icon.OriginalTest do
   import Phoenix.LiveViewTest
   alias DuskmoonPhoenix.Component.Icon.Original
 
+  test "network, monitoring and database icons resolve through the Phoenix adapter" do
+    for id <- ~w(ui:ethernet ui:cloud-sync ui:monitor-eye ui:process-tree ui:radar
+                 ui:folder-network ui:server-off ui:database-off ui:database-clock
+                 ui:database-export ui:calendar-sync ui:account-token) do
+      assert {:ok, %{id: ^id, variant: "outline"}} = Original.resolve(id)
+      assert Original.svg_string(id) =~ ~s[data-icon="#{id}"]
+    end
+
+    for id <- ~w(ui:home ui:bug) do
+      assert Original.state_variant(id, false) == "outline"
+      assert Original.state_variant(id, true) == "solid"
+    end
+  end
+
   test "the Phoenix adapter uses the standalone package and preserves global attributes" do
     attrs = %{
       :name => "action.disable",

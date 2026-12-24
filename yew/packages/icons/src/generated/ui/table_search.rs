@@ -1,0 +1,10 @@
+// GENERATED FROM DUSKMOON SVG + YAML — DO NOT EDIT
+use super::super::types::{IconDefinition, IconNode, IconVariant};
+pub static ICON: IconDefinition = IconDefinition {
+  id: "ui:table-search",
+  view_box: [0.0, 0.0, 24.0, 24.0],
+  rtl: false,
+  status: "draft",
+  default_variant: "outline",
+  variants: &[IconVariant { name: "outline", style: &[("fill", "none"), ("stroke", "currentColor"), ("stroke-linecap", "round"), ("stroke-linejoin", "round"), ("stroke-width", "2")], nodes: &[IconNode { tag: "path", attrs: &[("d", "M 20.5 8.75 V 5.5 Q 20.5 3.5 18.5 3.5 H 5 Q 3 3.5 3 5.5 V 17 Q 3 19 5 19 H 9")] }, IconNode { tag: "path", attrs: &[("d", "M 3 8.75 H 20.5 M 3 14 H 9 M 9 3.5 V 19")] }, IconNode { tag: "circle", attrs: &[("cx", "15.75"), ("cy", "15.5"), ("r", "3.75")] }, IconNode { tag: "line", attrs: &[("x1", "18.4"), ("x2", "21.75"), ("y1", "18.15"), ("y2", "21.5")] }], svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <!-- SPDX-License-Identifier: CC-BY-NC-ND-4.0 -->\n  <!-- Duskmoon design / OpenAI | https://github.com/duskmoon-dev/design/tree/main/icons/ui | https://creativecommons.org/licenses/by-nc-nd/4.0/ -->\n  <path d=\"M 20.5 8.75 V 5.5 Q 20.5 3.5 18.5 3.5 H 5 Q 3 3.5 3 5.5 V 17 Q 3 19 5 19 H 9\"/>\n  <path d=\"M 3 8.75 H 20.5 M 3 14 H 9 M 9 3.5 V 19\"/>\n  <circle cx=\"15.75\" cy=\"15.5\" r=\"3.75\"/>\n  <line x1=\"18.4\" y1=\"18.15\" x2=\"21.75\" y2=\"21.5\"/>\n</svg>\n" }],
+};

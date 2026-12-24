@@ -1,0 +1,10 @@
+// GENERATED FROM DUSKMOON SVG + YAML — DO NOT EDIT
+use super::super::types::{IconDefinition, IconNode, IconVariant};
+pub static ICON: IconDefinition = IconDefinition {
+  id: "ui:flame",
+  view_box: [0.0, 0.0, 24.0, 24.0],
+  rtl: false,
+  status: "draft",
+  default_variant: "outline",
+  variants: &[IconVariant { name: "outline", style: &[("fill", "none"), ("stroke", "currentColor"), ("stroke-linecap", "round"), ("stroke-linejoin", "round"), ("stroke-width", "2")], nodes: &[IconNode { tag: "path", attrs: &[("d", "M 11 2 C 16.5 5 19.5 10 19.5 14 C 19.5 18.5 16 21.5 12 21.5 C 7.5 21.5 4.5 18 4.5 14 C 4.5 11.5 6 9.25 7 8 L 8.75 11 C 11.5 8.5 12 5 11 2 Z")] }, IconNode { tag: "path", attrs: &[("d", "M 9 20.75 C 8.25 17.75 11.25 16 12.5 13 C 15 16 16.25 18.5 15 20.85")] }], svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <!-- SPDX-License-Identifier: CC-BY-NC-ND-4.0 -->\n  <!-- Duskmoon design / OpenAI | https://github.com/duskmoon-dev/design/tree/main/icons/ui | https://creativecommons.org/licenses/by-nc-nd/4.0/ -->\n  <path d=\"M 11 2 C 16.5 5 19.5 10 19.5 14 C 19.5 18.5 16 21.5 12 21.5 C 7.5 21.5 4.5 18 4.5 14 C 4.5 11.5 6 9.25 7 8 L 8.75 11 C 11.5 8.5 12 5 11 2 Z\"/>\n  <path d=\"M 9 20.75 C 8.25 17.75 11.25 16 12.5 13 C 15 16 16.25 18.5 15 20.85\"/>\n</svg>\n" }],
+};

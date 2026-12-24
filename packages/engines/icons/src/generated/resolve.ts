@@ -203,6 +203,12 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "reversed"
     ]
   },
+  "ui:account-token": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
   "ui:activity": {
     "defaultVariant": "outline",
     "variants": [
@@ -215,7 +221,25 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "outline"
     ]
   },
+  "ui:address-book": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
   "ui:agent": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:agent-off": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:air-conditioner": {
     "defaultVariant": "outline",
     "variants": [
       "outline"
@@ -355,10 +379,35 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "outline"
     ]
   },
-  "ui:bug": {
+  "ui:branch-add": {
     "defaultVariant": "outline",
     "variants": [
       "outline"
+    ]
+  },
+  "ui:briefcase": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:broadcast": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:bucket": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:bug": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline",
+      "solid"
     ]
   },
   "ui:calendar": {
@@ -369,6 +418,12 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
     ]
   },
   "ui:calendar-range": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:calendar-sync": {
     "defaultVariant": "outline",
     "variants": [
       "outline"
@@ -430,6 +485,12 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
     ]
   },
   "ui:chat": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:chat-off": {
     "defaultVariant": "outline",
     "variants": [
       "outline"
@@ -554,6 +615,12 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "outline"
     ]
   },
+  "ui:cloud-sync": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
   "ui:cloud-upload": {
     "defaultVariant": "outline",
     "variants": [
@@ -614,6 +681,12 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "outline"
     ]
   },
+  "ui:cookie": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
   "ui:copy": {
     "defaultVariant": "outline",
     "variants": [
@@ -640,6 +713,24 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
     ]
   },
   "ui:database": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:database-clock": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:database-export": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:database-off": {
     "defaultVariant": "outline",
     "variants": [
       "outline"
@@ -677,6 +768,12 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "solid"
     ]
   },
+  "ui:edit-off": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
   "ui:enable": {
     "defaultVariant": "outline",
     "variants": [
@@ -689,6 +786,12 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
     "variants": [
       "outline",
       "solid"
+    ]
+  },
+  "ui:ethernet": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
     ]
   },
   "ui:expand": {
@@ -717,11 +820,29 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "solid"
     ]
   },
+  "ui:fan": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
   "ui:file": {
     "defaultVariant": "outline",
     "variants": [
       "outline",
       "solid"
+    ]
+  },
+  "ui:file-add": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:file-archive": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
     ]
   },
   "ui:file-audio": {
@@ -748,7 +869,31 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "outline"
     ]
   },
+  "ui:file-edit": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
   "ui:file-image": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:file-json": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:file-markdown": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:file-move": {
     "defaultVariant": "outline",
     "variants": [
       "outline"
@@ -761,6 +906,12 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
     ]
   },
   "ui:file-signature": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:file-symlink": {
     "defaultVariant": "outline",
     "variants": [
       "outline"
@@ -808,6 +959,12 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "outline"
     ]
   },
+  "ui:flame": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
   "ui:folder": {
     "defaultVariant": "outline",
     "variants": [
@@ -821,13 +978,61 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "outline"
     ]
   },
+  "ui:folder-code": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:folder-edit": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
   "ui:folder-lock": {
     "defaultVariant": "outline",
     "variants": [
       "outline"
     ]
   },
+  "ui:folder-network": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
   "ui:folder-open": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:folder-settings": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:folder-up": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:folder-warning": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:form-input": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:forward": {
     "defaultVariant": "outline",
     "variants": [
       "outline"
@@ -863,13 +1068,49 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "outline"
     ]
   },
+  "ui:git-branch-remove": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
   "ui:git-commit": {
     "defaultVariant": "outline",
     "variants": [
       "outline"
     ]
   },
+  "ui:git-fork": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:git-issue": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
   "ui:git-merge": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:git-pull-request": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:git-repository": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:git-submodule": {
     "defaultVariant": "outline",
     "variants": [
       "outline"
@@ -926,7 +1167,8 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
   "ui:home": {
     "defaultVariant": "outline",
     "variants": [
-      "outline"
+      "outline",
+      "solid"
     ]
   },
   "ui:hook": {
@@ -936,6 +1178,12 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
     ]
   },
   "ui:hub": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:humidity": {
     "defaultVariant": "outline",
     "variants": [
       "outline"
@@ -955,6 +1203,12 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
     ]
   },
   "ui:image-off": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:import": {
     "defaultVariant": "outline",
     "variants": [
       "outline"
@@ -984,6 +1238,24 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
     "variants": [
       "outline",
       "solid"
+    ]
+  },
+  "ui:key-add": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:key-revoke": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:key-rotate": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
     ]
   },
   "ui:keyboard": {
@@ -1017,6 +1289,12 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
     ]
   },
   "ui:layers": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:lightbulb": {
     "defaultVariant": "outline",
     "variants": [
       "outline"
@@ -1064,7 +1342,43 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "outline"
     ]
   },
+  "ui:lock-alert": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
   "ui:logs": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:mail": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:mail-add": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:mail-draft": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:mail-open": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:mail-stack": {
     "defaultVariant": "outline",
     "variants": [
       "outline"
@@ -1131,6 +1445,12 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "outline"
     ]
   },
+  "ui:monitor-eye": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
   "ui:moon": {
     "defaultVariant": "outline",
     "variants": [
@@ -1151,6 +1471,12 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
     ]
   },
   "ui:network": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:organization": {
     "defaultVariant": "outline",
     "variants": [
       "outline"
@@ -1186,6 +1512,12 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "outline"
     ]
   },
+  "ui:password-reset": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
   "ui:paste": {
     "defaultVariant": "outline",
     "variants": [
@@ -1197,6 +1529,12 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
     "variants": [
       "outline",
       "solid"
+    ]
+  },
+  "ui:phone": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
     ]
   },
   "ui:pin": {
@@ -1242,6 +1580,12 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "outline"
     ]
   },
+  "ui:process-tree": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
   "ui:puzzle": {
     "defaultVariant": "outline",
     "variants": [
@@ -1249,6 +1593,12 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
     ]
   },
   "ui:quote": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:radar": {
     "defaultVariant": "outline",
     "variants": [
       "outline"
@@ -1284,13 +1634,43 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "outline"
     ]
   },
+  "ui:rename": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
   "ui:replace": {
     "defaultVariant": "outline",
     "variants": [
       "outline"
     ]
   },
+  "ui:reply": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:reply-all": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:restart": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
   "ui:route": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:row-density": {
     "defaultVariant": "outline",
     "variants": [
       "outline"
@@ -1314,6 +1694,12 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "outline"
     ]
   },
+  "ui:select-all": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
   "ui:send": {
     "defaultVariant": "outline",
     "variants": [
@@ -1327,7 +1713,19 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "solid"
     ]
   },
+  "ui:server-add": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
   "ui:server-network": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:server-off": {
     "defaultVariant": "outline",
     "variants": [
       "outline"
@@ -1352,6 +1750,18 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "outline"
     ]
   },
+  "ui:shield-add": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:shield-alert": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
   "ui:shield-check": {
     "defaultVariant": "outline",
     "variants": [
@@ -1365,6 +1775,12 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
     ]
   },
   "ui:shield-lock": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:shield-off": {
     "defaultVariant": "outline",
     "variants": [
       "outline"
@@ -1401,6 +1817,12 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
     ]
   },
   "ui:smartphone": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:snowflake": {
     "defaultVariant": "outline",
     "variants": [
       "outline"
@@ -1455,6 +1877,12 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "outline"
     ]
   },
+  "ui:stethoscope": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
   "ui:stop": {
     "defaultVariant": "outline",
     "variants": [
@@ -1482,6 +1910,12 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "solid"
     ]
   },
+  "ui:swap-horizontal": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
   "ui:sync": {
     "defaultVariant": "outline",
     "variants": [
@@ -1489,6 +1923,12 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
     ]
   },
   "ui:table": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:table-search": {
     "defaultVariant": "outline",
     "variants": [
       "outline"
@@ -1507,6 +1947,12 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
     ]
   },
   "ui:tags": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:target": {
     "defaultVariant": "outline",
     "variants": [
       "outline"
@@ -1612,6 +2058,12 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "outline"
     ]
   },
+  "ui:user-search": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
   "ui:user-settings": {
     "defaultVariant": "outline",
     "variants": [
@@ -1649,6 +2101,18 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
     ]
   },
   "ui:volume-off": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:vpn": {
+    "defaultVariant": "outline",
+    "variants": [
+      "outline"
+    ]
+  },
+  "ui:wallet": {
     "defaultVariant": "outline",
     "variants": [
       "outline"
