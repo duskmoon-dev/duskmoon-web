@@ -49,7 +49,6 @@ defmodule DuskmoonStorybook.MixProject do
       {:phoenix_pubsub, "~> 2.4"},
       {:lazy_html, "~> 0.1"},
       {:duskmoon_bundler_runtime, "~> 10.0"},
-      # TODO(upstream): duskmoon-dev/duskmoon-bundler#59 — adopt a cohort that accepts Plug 1.21.
       {:duskmoon_bundler, "~> 10.0", runtime: Mix.env() in [:dev, :test]},
       {:duskmoon_hologram, "~> 10.0"},
       {:telemetry_metrics, "~> 1.2"},

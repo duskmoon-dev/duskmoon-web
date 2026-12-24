@@ -176,7 +176,7 @@ defmodule DuskmoonPhoenix.Mixfile do
       {:mdex, "~> 0.14"},
       {:mdex_gfm, "~> 0.2"},
       {:mdex_mermaid, "~> 0.4"},
-      {:plug, "~> 1.20", optional: true},
+      {:plug, "~> 1.21", optional: true},
       {:jason, "~> 1.4"},
       {:http_fetch, "~> 1.0.0-rc.5", only: :test},
       {:http_web_socket, "~> 1.0.0-rc.5", only: :test},
