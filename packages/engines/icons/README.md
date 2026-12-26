@@ -12,6 +12,21 @@ For a disabled item, offer **Enable** with `@duskmoon-dev/icons/ui/enable` or th
 
 The generated design assets remain draft until their provenance and visual review are accepted. This workspace is not published by the icon sync command.
 
+## Brand marks
+
+Browse [Brands](https://duskmoon-dev.github.io/design/brands/) for the original
+organization, product and component designs. For a single mark, use the default
+export from `@duskmoon-dev/icons/brand/gsmlg-dev`. Pass it to `iconSvg` or React
+`DmIcon`. For runtime lookup, use `resolveIcon("brand:gsmlg-dev")` from the
+optional registry. Unqualified names still resolve in the UI namespace.
+
+The default variant is `mark`. Select `small` at small sizes, `mono` for
+currentColor or `reversed` on dark backgrounds. Available wordmarks and
+lockups are separate definitions such as `brand:gsmlg-dev-lockup`. Set both
+dimensions to match the original viewBox for wide artwork. The
+[GSMLG.DEV banner](https://duskmoon-dev.github.io/design/artwork/#artwork:gsmlg-dev-banner)
+is a separate composition outside the icon package.
+
 ## License
 
 The `@duskmoon-dev/icons` implementation is licensed under

@@ -29,6 +29,18 @@ let labelled = render_icon(
 `action.disable`, and explicit aliases. Unknown names and unsupported variants
 use the help-circle placeholder. Calling this helper includes the full registry.
 
+## Brand marks
+
+For a static import use `generated::brand::gsmlg_dev::ICON`. The equivalent
+runtime name is `brand:gsmlg-dev`. Marks default to `mark`. Use
+`IconOptions.variant` to select `small` for compact layouts, `mono` for
+inherited color or `reversed` for white on dark backgrounds. Lettering and
+combinations, when available, have separate definitions such as
+`generated::brand::agent_note_wordmark::ICON` and
+`generated::brand::agent_note_lockup::ICON`. Set `width` and `height` for
+wide lockups. Browse the [brand gallery](https://duskmoon-dev.github.io/design/brands/)
+to compare the designs.
+
 ## Source
 
 The [original SVGs and metadata](https://github.com/duskmoon-dev/design/tree/main/icons)

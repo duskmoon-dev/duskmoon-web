@@ -27,6 +27,43 @@ fn action_roles_match_direct_imports_and_keep_their_direction() {
 }
 
 #[test]
+fn organization_and_software_marks_match_their_static_imports_in_rtl() {
+    for definition in [
+        &generated::brand::gsmlg_dev::ICON,
+        &generated::brand::yellow_dog::ICON,
+        &generated::brand::duskmoon_icons::ICON,
+        &generated::brand::gaosense::ICON,
+    ] {
+        assert_eq!(definition.default_variant, "mark");
+        assert!(!definition.rtl);
+        for variant in ["mark", "small", "mono", "reversed"] {
+            let options = IconOptions {
+                variant: Some(variant),
+                rtl: true,
+                ..Default::default()
+            };
+            assert_eq!(
+                icon_by_name(definition.id, options),
+                render_icon(definition, options).unwrap()
+            );
+        }
+    }
+}
+
+#[test]
+fn alternate_concepts_are_specific_to_the_mark() {
+    let options = IconOptions {
+        variant: Some("alternative"),
+        ..Default::default()
+    };
+    assert_eq!(
+        icon_by_name("brand:agent-note", options),
+        render_icon(&generated::brand::agent_note::ICON, options).unwrap()
+    );
+    assert!(render_icon(&generated::brand::agent_note_wordmark::ICON, options).is_err());
+}
+
+#[test]
 fn brand_lockup_preserves_its_label_and_rectangular_view_box() {
     let options = IconOptions {
         label: Some("Duskmoon"),

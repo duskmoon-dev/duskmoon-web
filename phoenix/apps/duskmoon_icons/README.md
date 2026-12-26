@@ -24,6 +24,17 @@ and omit the label for a decorative icon next to text.
 Applications using `duskmoon_phoenix` can continue using its existing icon
 component and legacy provider fallback. Import only one `dm_icon/1` per scope.
 
+## Brand marks
+
+Use the full `brand:` ID, for example
+`<.dm_icon name="brand:gsmlg-dev" variant="small" label="GSMLG.DEV" />`.
+Marks default to `mark`. Choose `small` for the optical drawing at compact
+sizes, `mono` for inherited color or `reversed` for white on dark backgrounds.
+Where available, lettering and combinations have separate IDs such as
+`brand:agent-note-wordmark` and `brand:agent-note-lockup`. Set both `width`
+and `height` to fit a wide lockup. Check available designs in the
+[brand gallery](https://duskmoon-dev.github.io/design/brands/).
+
 ## Source
 
 Edit the [original SVG and YAML](https://github.com/duskmoon-dev/design/tree/main/icons)

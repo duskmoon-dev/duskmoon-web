@@ -16,181 +16,133 @@ export const icon: IconDefinition = {
       "nodes": [
         {
           "attrs": {
-            "d": "M 240 208 L 784 208 C 835 208 864 238 864 288 L 864 516 L 752 516 L 752 320 L 272 320 L 272 704 L 752 704 L 752 644 L 864 644 L 864 736 C 864 786 835 816 784 816 L 240 816 C 189 816 160 786 160 736 L 160 288 C 160 238 189 208 240 208 Z",
-            "fill": "#25283d"
+            "d": "M 128 192 H 896 V 496 H 784 V 304 H 240 V 720 H 784 V 672 H 896 V 832 H 128 Z",
+            "fill": "#25283d",
+            "fill-rule": "evenodd"
           },
           "tag": "path"
         },
         {
           "attrs": {
-            "d": "M 348 386 L 502 512 L 348 638 L 294 568 L 362 512 L 294 456 Z",
-            "fill": "#238f99"
-          },
-          "tag": "path"
-        },
-        {
-          "attrs": {
+            "d": "M 352 352 L 544 512 L 352 672 L 288 592 L 400 512 L 288 432 Z",
             "fill": "#238f99",
-            "height": 70,
-            "rx": 18,
-            "width": 132,
-            "x": 520,
-            "y": 576
+            "fill-rule": "evenodd"
           },
-          "tag": "rect"
+          "tag": "path"
         },
         {
           "attrs": {
+            "d": "M 576 560 H 928 V 624 H 576 Z",
             "fill": "#d6a13e",
-            "height": 62,
-            "rx": 20,
-            "width": 146,
-            "x": 782,
-            "y": 548
+            "fill-rule": "evenodd"
           },
-          "tag": "rect"
+          "tag": "path"
         }
       ],
       "style": {
         "fill": "none",
         "stroke": "none"
       },
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" fill=\"none\" stroke=\"none\">\n  <path d=\"M 240 208 L 784 208 C 835 208 864 238 864 288 L 864 516 L 752 516 L 752 320 L 272 320 L 272 704 L 752 704 L 752 644 L 864 644 L 864 736 C 864 786 835 816 784 816 L 240 816 C 189 816 160 786 160 736 L 160 288 C 160 238 189 208 240 208 Z\" fill=\"#25283d\"/>\n  <path d=\"M 348 386 L 502 512 L 348 638 L 294 568 L 362 512 L 294 456 Z\" fill=\"#238f99\"/>\n  <rect fill=\"#238f99\" height=\"70\" rx=\"18\" width=\"132\" x=\"520\" y=\"576\"/>\n  <rect fill=\"#d6a13e\" height=\"62\" rx=\"20\" width=\"146\" x=\"782\" y=\"548\"/>\n</svg>\n"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" fill=\"none\" stroke=\"none\">\n  <path fill=\"#25283d\" fill-rule=\"evenodd\" d=\"M128 192H896V496H784V304H240V720H784V672H896V832H128Z\"/>\n  <path fill=\"#238f99\" fill-rule=\"evenodd\" d=\"M352 352L544 512L352 672L288 592L400 512L288 432Z\"/>\n  <path fill=\"#d6a13e\" fill-rule=\"evenodd\" d=\"M576 560H928V624H576Z\"/>\n</svg>\n"
     },
     "mono": {
       "nodes": [
         {
           "attrs": {
-            "d": "M 240 208 L 784 208 C 835 208 864 238 864 288 L 864 516 L 752 516 L 752 320 L 272 320 L 272 704 L 752 704 L 752 644 L 864 644 L 864 736 C 864 786 835 816 784 816 L 240 816 C 189 816 160 786 160 736 L 160 288 C 160 238 189 208 240 208 Z",
-            "fill": "currentColor"
+            "d": "M 128 192 H 896 V 496 H 784 V 304 H 240 V 720 H 784 V 672 H 896 V 832 H 128 Z",
+            "fill": "currentColor",
+            "fill-rule": "evenodd"
           },
           "tag": "path"
         },
         {
           "attrs": {
-            "d": "M 348 386 L 502 512 L 348 638 L 294 568 L 362 512 L 294 456 Z",
-            "fill": "currentColor"
+            "d": "M 352 352 L 544 512 L 352 672 L 288 592 L 400 512 L 288 432 Z",
+            "fill": "currentColor",
+            "fill-rule": "evenodd"
           },
           "tag": "path"
         },
         {
           "attrs": {
+            "d": "M 576 560 H 928 V 624 H 576 Z",
             "fill": "currentColor",
-            "height": 70,
-            "rx": 18,
-            "width": 132,
-            "x": 520,
-            "y": 576
+            "fill-rule": "evenodd"
           },
-          "tag": "rect"
-        },
-        {
-          "attrs": {
-            "fill": "currentColor",
-            "height": 62,
-            "rx": 20,
-            "width": 146,
-            "x": 782,
-            "y": 548
-          },
-          "tag": "rect"
+          "tag": "path"
         }
       ],
       "style": {
         "fill": "none",
         "stroke": "none"
       },
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" fill=\"none\" stroke=\"none\">\n  <path d=\"M 240 208 L 784 208 C 835 208 864 238 864 288 L 864 516 L 752 516 L 752 320 L 272 320 L 272 704 L 752 704 L 752 644 L 864 644 L 864 736 C 864 786 835 816 784 816 L 240 816 C 189 816 160 786 160 736 L 160 288 C 160 238 189 208 240 208 Z\" fill=\"currentColor\"/>\n  <path d=\"M 348 386 L 502 512 L 348 638 L 294 568 L 362 512 L 294 456 Z\" fill=\"currentColor\"/>\n  <rect fill=\"currentColor\" height=\"70\" rx=\"18\" width=\"132\" x=\"520\" y=\"576\"/>\n  <rect fill=\"currentColor\" height=\"62\" rx=\"20\" width=\"146\" x=\"782\" y=\"548\"/>\n</svg>\n"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" fill=\"none\" stroke=\"none\">\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M128 192H896V496H784V304H240V720H784V672H896V832H128Z\"/>\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M352 352L544 512L352 672L288 592L400 512L288 432Z\"/>\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M576 560H928V624H576Z\"/>\n</svg>\n"
     },
     "reversed": {
       "nodes": [
         {
           "attrs": {
-            "d": "M 240 208 L 784 208 C 835 208 864 238 864 288 L 864 516 L 752 516 L 752 320 L 272 320 L 272 704 L 752 704 L 752 644 L 864 644 L 864 736 C 864 786 835 816 784 816 L 240 816 C 189 816 160 786 160 736 L 160 288 C 160 238 189 208 240 208 Z",
-            "fill": "#ffffff"
+            "d": "M 128 192 H 896 V 496 H 784 V 304 H 240 V 720 H 784 V 672 H 896 V 832 H 128 Z",
+            "fill": "#ffffff",
+            "fill-rule": "evenodd"
           },
           "tag": "path"
         },
         {
           "attrs": {
-            "d": "M 348 386 L 502 512 L 348 638 L 294 568 L 362 512 L 294 456 Z",
-            "fill": "#ffffff"
+            "d": "M 352 352 L 544 512 L 352 672 L 288 592 L 400 512 L 288 432 Z",
+            "fill": "#ffffff",
+            "fill-rule": "evenodd"
           },
           "tag": "path"
         },
         {
           "attrs": {
+            "d": "M 576 560 H 928 V 624 H 576 Z",
             "fill": "#ffffff",
-            "height": 70,
-            "rx": 18,
-            "width": 132,
-            "x": 520,
-            "y": 576
+            "fill-rule": "evenodd"
           },
-          "tag": "rect"
-        },
-        {
-          "attrs": {
-            "fill": "#ffffff",
-            "height": 62,
-            "rx": 20,
-            "width": 146,
-            "x": 782,
-            "y": 548
-          },
-          "tag": "rect"
+          "tag": "path"
         }
       ],
       "style": {
         "fill": "none",
         "stroke": "none"
       },
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" fill=\"none\" stroke=\"none\">\n  <path d=\"M 240 208 L 784 208 C 835 208 864 238 864 288 L 864 516 L 752 516 L 752 320 L 272 320 L 272 704 L 752 704 L 752 644 L 864 644 L 864 736 C 864 786 835 816 784 816 L 240 816 C 189 816 160 786 160 736 L 160 288 C 160 238 189 208 240 208 Z\" fill=\"#ffffff\"/>\n  <path d=\"M 348 386 L 502 512 L 348 638 L 294 568 L 362 512 L 294 456 Z\" fill=\"#ffffff\"/>\n  <rect fill=\"#ffffff\" height=\"70\" rx=\"18\" width=\"132\" x=\"520\" y=\"576\"/>\n  <rect fill=\"#ffffff\" height=\"62\" rx=\"20\" width=\"146\" x=\"782\" y=\"548\"/>\n</svg>\n"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" fill=\"none\" stroke=\"none\">\n  <path fill=\"#ffffff\" fill-rule=\"evenodd\" d=\"M128 192H896V496H784V304H240V720H784V672H896V832H128Z\"/>\n  <path fill=\"#ffffff\" fill-rule=\"evenodd\" d=\"M352 352L544 512L352 672L288 592L400 512L288 432Z\"/>\n  <path fill=\"#ffffff\" fill-rule=\"evenodd\" d=\"M576 560H928V624H576Z\"/>\n</svg>\n"
     },
     "small": {
       "nodes": [
         {
           "attrs": {
-            "d": "M 240 208 L 784 208 C 835 208 864 238 864 288 L 864 516 L 752 516 L 752 320 L 272 320 L 272 704 L 752 704 L 752 644 L 864 644 L 864 736 C 864 786 835 816 784 816 L 240 816 C 189 816 160 786 160 736 L 160 288 C 160 238 189 208 240 208 Z",
-            "fill": "#25283d"
+            "d": "M 80 160 H 944 V 464 H 816 V 288 H 208 V 752 H 816 V 704 H 944 V 880 H 80 Z",
+            "fill": "#25283d",
+            "fill-rule": "evenodd"
           },
           "tag": "path"
         },
         {
           "attrs": {
-            "d": "M 348 386 L 502 512 L 348 638 L 294 568 L 362 512 L 294 456 Z",
-            "fill": "#238f99"
-          },
-          "tag": "path"
-        },
-        {
-          "attrs": {
+            "d": "M 336 336 L 544 512 L 336 688 L 256 592 L 368 512 L 256 432 Z",
             "fill": "#238f99",
-            "height": 70,
-            "rx": 18,
-            "width": 132,
-            "x": 520,
-            "y": 576
+            "fill-rule": "evenodd"
           },
-          "tag": "rect"
+          "tag": "path"
         },
         {
           "attrs": {
+            "d": "M 576 528 H 944 V 640 H 576 Z",
             "fill": "#d6a13e",
-            "height": 62,
-            "rx": 20,
-            "width": 146,
-            "x": 782,
-            "y": 548
+            "fill-rule": "evenodd"
           },
-          "tag": "rect"
+          "tag": "path"
         }
       ],
       "style": {
         "fill": "none",
         "stroke": "none"
       },
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" fill=\"none\" stroke=\"none\">\n  <path d=\"M 240 208 L 784 208 C 835 208 864 238 864 288 L 864 516 L 752 516 L 752 320 L 272 320 L 272 704 L 752 704 L 752 644 L 864 644 L 864 736 C 864 786 835 816 784 816 L 240 816 C 189 816 160 786 160 736 L 160 288 C 160 238 189 208 240 208 Z\" fill=\"#25283d\"/>\n  <path d=\"M 348 386 L 502 512 L 348 638 L 294 568 L 362 512 L 294 456 Z\" fill=\"#238f99\"/>\n  <rect fill=\"#238f99\" height=\"70\" rx=\"18\" width=\"132\" x=\"520\" y=\"576\"/>\n  <rect fill=\"#d6a13e\" height=\"62\" rx=\"20\" width=\"146\" x=\"782\" y=\"548\"/>\n</svg>\n"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" fill=\"none\" stroke=\"none\">\n  <path fill=\"#25283d\" fill-rule=\"evenodd\" d=\"M80 160H944V464H816V288H208V752H816V704H944V880H80Z\"/>\n  <path fill=\"#238f99\" fill-rule=\"evenodd\" d=\"M336 336L544 512L336 688L256 592L368 512L256 432Z\"/>\n  <path fill=\"#d6a13e\" fill-rule=\"evenodd\" d=\"M576 528H944V640H576Z\"/>\n</svg>\n"
     }
   },
   "viewBox": [

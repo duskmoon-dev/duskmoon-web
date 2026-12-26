@@ -1,6 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import { iconSvg, iconMirrorTransform, reactSvgAttributes } from "./render";
-import { resolveIcon } from "./registry";
+import { icons, resolveIcon } from "./registry";
+import gsmlgDev from "./generated/brand/gsmlg-dev";
+import gsmlgDevLockup from "./generated/brand/gsmlg-dev-lockup";
 import star from "./generated/ui/star";
 import close from "./generated/ui/close";
 import enable from "./generated/ui/enable";
@@ -8,6 +10,56 @@ import disable from "./generated/ui/disable";
 import type { IconDefinition } from "./generated/types";
 
 describe("original icon adapter", () => {
+  test("distinguishes organizations, products and components without guessing the namespace", () => {
+    for (const name of [
+      "gsmlg-dev", "gsmlg-app", "gsmlg-opt", "gsmlg-ci", "gsmlg-games",
+      "duskmoon", "gao-os", "gaoos", "gsmlg", "duskmoon-icons",
+      "duskmoon-code-engine", "duskmoon-visualization", "backplane-host-agent",
+    ]) {
+      const id = "brand:" + name;
+      const result = resolveIcon(id);
+      expect(result?.icon.id).toBe(id);
+      expect(result?.variant).toBe("mark");
+      expect(result?.mirror).toBe(false);
+    }
+    expect(resolveIcon("gsmlg-dev")).toBeUndefined();
+    expect(resolveIcon("brand:gsmlg-dev")?.icon).toBe(gsmlgDev);
+    expect(resolveIcon("brand:gsmlg-dev", "outline")).toBeUndefined();
+    expect(resolveIcon("brand:yellow-dog", "alternative")?.variant).toBe("alternative");
+    expect(resolveIcon("artwork:gsmlg-dev-banner")).toBeUndefined();
+  });
+
+  test("renders every brand variant without mirroring, including wide lockups", () => {
+    const brands = Object.values(icons).filter(icon => icon.id.startsWith("brand:"));
+    expect(brands.length).toBeGreaterThanOrEqual(145);
+    for (const icon of brands) {
+      for (const variant of Object.keys(icon.variants)) {
+        expect(resolveIcon(icon.id, variant)?.icon).toBe(icon);
+        const svg = iconSvg(icon, { direction: "rtl", variant });
+        expect(svg).toContain('viewBox="' + icon.viewBox.join(" ") + '"');
+        expect(svg).not.toContain("scale(-1");
+      }
+    }
+    expect(iconSvg(gsmlgDev, { variant: "mono" })).toContain('fill="currentColor"');
+    expect(iconSvg(gsmlgDev, { variant: "reversed" })).toContain('fill="#ffffff"');
+    expect(iconSvg(gsmlgDev, { variant: "small" })).not.toBe(iconSvg(gsmlgDev));
+    expect(gsmlgDevLockup.viewBox[2]).toBeGreaterThan(gsmlgDevLockup.viewBox[3]);
+    expect(iconSvg(gsmlgDevLockup, { label: "GSMLG.DEV" })).toContain('aria-label="GSMLG.DEV"');
+  });
+
+  test("a static brand import leaves other brands and UI glyphs out of the bundle", async () => {
+    const bundle = await Bun.build({
+      entrypoints: [import.meta.dir + "/generated/brand/gsmlg-dev.ts"],
+      target: "browser",
+      minify: true,
+    });
+    expect(bundle.success).toBe(true);
+    const text = await bundle.outputs[0].text();
+    expect(text).toContain("brand:gsmlg-dev");
+    expect(text).not.toContain("brand:gsmlg-app");
+    expect(text).not.toContain("ui:close");
+  });
+
   test("keeps outline and selected solid geometry/styles explicit", () => {
     const outline = iconSvg(star);
     const selected = iconSvg(star, { variant: "solid" });

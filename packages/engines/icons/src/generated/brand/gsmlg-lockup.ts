@@ -16,24 +16,27 @@ export const icon: IconDefinition = {
       "nodes": [
         {
           "attrs": {
-            "d": "M 39 33 L 105 33 C 111.75 33 116.25 37.5 116.25 44.25 L 116.25 78.75 L 94.5 78.75 L 94.5 54.75 L 60.75 54.75 L 60.75 110.25 L 39 110.25 Z",
+            "d": "M 33 27 H 108 Q 117 27 117 36 V 60 H 93 V 51 H 57 V 105 H 33 Z",
             "fill": "#d6a13e",
+            "fill-rule": "evenodd",
             "stroke": "none"
           },
           "tag": "path"
         },
         {
           "attrs": {
-            "d": "M 125.25 69 L 159 69 L 159 147.75 C 159 154.5 154.5 159 147.75 159 L 113.25 159 L 113.25 137.25 L 137.25 137.25 L 137.25 90.75 L 89.25 90.75 L 89.25 69 Z",
+            "d": "M 69 72 H 141 V 57 H 165 V 153 Q 165 165 153 165 H 120 V 141 H 141 V 96 H 69 Z",
             "fill": "#238f99",
+            "fill-rule": "evenodd",
             "stroke": "none"
           },
           "tag": "path"
         },
         {
           "attrs": {
-            "d": "M 33 119.25 L 88.5 119.25 L 88.5 100.5 L 110.25 100.5 L 110.25 141 L 54.75 141 L 54.75 159 L 33 159 Z",
+            "d": "M 24 117 H 87 V 108 H 108 V 147 H 48 V 165 H 24 Z",
             "fill": "#25283d",
+            "fill-rule": "evenodd",
             "stroke": "none"
           },
           "tag": "path"
@@ -76,30 +79,33 @@ export const icon: IconDefinition = {
         "stroke-linejoin": "round",
         "stroke-width": 12
       },
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 192\" fill=\"none\" stroke=\"#25283d\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"12\">\n  <path d=\"M 39 33 L 105 33 C 111.75 33 116.25 37.5 116.25 44.25 L 116.25 78.75 L 94.5 78.75 L 94.5 54.75 L 60.75 54.75 L 60.75 110.25 L 39 110.25 Z\" fill=\"#d6a13e\" stroke=\"none\"/>\n  <path d=\"M 125.25 69 L 159 69 L 159 147.75 C 159 154.5 154.5 159 147.75 159 L 113.25 159 L 113.25 137.25 L 137.25 137.25 L 137.25 90.75 L 89.25 90.75 L 89.25 69 Z\" fill=\"#238f99\" stroke=\"none\"/>\n  <path d=\"M 33 119.25 L 88.5 119.25 L 88.5 100.5 L 110.25 100.5 L 110.25 141 L 54.75 141 L 54.75 159 L 33 159 Z\" fill=\"#25283d\" stroke=\"none\"/>\n  <polyline points=\"304 56 288 40 240 40 224 56 224 136 240 152 304 152 304 104 272 104\"/>\n  <polyline points=\"416 56 400 40 352 40 336 56 336 80 352 96 400 96 416 112 416 136 400 152 352 152 336 136\"/>\n  <polyline points=\"448 152 448 40 488 96 528 40 528 152\"/>\n  <polyline points=\"560 40 560 152 640 152\"/>\n  <polyline points=\"752 56 736 40 688 40 672 56 672 136 688 152 752 152 752 104 720 104\"/>\n</svg>\n"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 192\" fill=\"none\" stroke=\"#25283d\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"12\">\n  <path stroke=\"none\" fill=\"#d6a13e\" fill-rule=\"evenodd\" d=\"M33 27H108Q117 27 117 36V60H93V51H57V105H33Z\"/>\n  <path stroke=\"none\" fill=\"#238f99\" fill-rule=\"evenodd\" d=\"M69 72H141V57H165V153Q165 165 153 165H120V141H141V96H69Z\"/>\n  <path stroke=\"none\" fill=\"#25283d\" fill-rule=\"evenodd\" d=\"M24 117H87V108H108V147H48V165H24Z\"/>\n  <polyline points=\"304 56 288 40 240 40 224 56 224 136 240 152 304 152 304 104 272 104\"/>\n  <polyline points=\"416 56 400 40 352 40 336 56 336 80 352 96 400 96 416 112 416 136 400 152 352 152 336 136\"/>\n  <polyline points=\"448 152 448 40 488 96 528 40 528 152\"/>\n  <polyline points=\"560 40 560 152 640 152\"/>\n  <polyline points=\"752 56 736 40 688 40 672 56 672 136 688 152 752 152 752 104 720 104\"/>\n</svg>\n"
     },
     "mono": {
       "nodes": [
         {
           "attrs": {
-            "d": "M 39 33 L 105 33 C 111.75 33 116.25 37.5 116.25 44.25 L 116.25 78.75 L 94.5 78.75 L 94.5 54.75 L 60.75 54.75 L 60.75 110.25 L 39 110.25 Z",
+            "d": "M 33 27 H 108 Q 117 27 117 36 V 60 H 93 V 51 H 57 V 105 H 33 Z",
             "fill": "currentColor",
+            "fill-rule": "evenodd",
             "stroke": "none"
           },
           "tag": "path"
         },
         {
           "attrs": {
-            "d": "M 125.25 69 L 159 69 L 159 147.75 C 159 154.5 154.5 159 147.75 159 L 113.25 159 L 113.25 137.25 L 137.25 137.25 L 137.25 90.75 L 89.25 90.75 L 89.25 69 Z",
+            "d": "M 69 72 H 141 V 57 H 165 V 153 Q 165 165 153 165 H 120 V 141 H 141 V 96 H 69 Z",
             "fill": "currentColor",
+            "fill-rule": "evenodd",
             "stroke": "none"
           },
           "tag": "path"
         },
         {
           "attrs": {
-            "d": "M 33 119.25 L 88.5 119.25 L 88.5 100.5 L 110.25 100.5 L 110.25 141 L 54.75 141 L 54.75 159 L 33 159 Z",
+            "d": "M 24 117 H 87 V 108 H 108 V 147 H 48 V 165 H 24 Z",
             "fill": "currentColor",
+            "fill-rule": "evenodd",
             "stroke": "none"
           },
           "tag": "path"
@@ -142,30 +148,33 @@ export const icon: IconDefinition = {
         "stroke-linejoin": "round",
         "stroke-width": 12
       },
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 192\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"12\">\n  <path d=\"M 39 33 L 105 33 C 111.75 33 116.25 37.5 116.25 44.25 L 116.25 78.75 L 94.5 78.75 L 94.5 54.75 L 60.75 54.75 L 60.75 110.25 L 39 110.25 Z\" fill=\"currentColor\" stroke=\"none\"/>\n  <path d=\"M 125.25 69 L 159 69 L 159 147.75 C 159 154.5 154.5 159 147.75 159 L 113.25 159 L 113.25 137.25 L 137.25 137.25 L 137.25 90.75 L 89.25 90.75 L 89.25 69 Z\" fill=\"currentColor\" stroke=\"none\"/>\n  <path d=\"M 33 119.25 L 88.5 119.25 L 88.5 100.5 L 110.25 100.5 L 110.25 141 L 54.75 141 L 54.75 159 L 33 159 Z\" fill=\"currentColor\" stroke=\"none\"/>\n  <polyline points=\"304 56 288 40 240 40 224 56 224 136 240 152 304 152 304 104 272 104\"/>\n  <polyline points=\"416 56 400 40 352 40 336 56 336 80 352 96 400 96 416 112 416 136 400 152 352 152 336 136\"/>\n  <polyline points=\"448 152 448 40 488 96 528 40 528 152\"/>\n  <polyline points=\"560 40 560 152 640 152\"/>\n  <polyline points=\"752 56 736 40 688 40 672 56 672 136 688 152 752 152 752 104 720 104\"/>\n</svg>\n"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 192\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"12\">\n  <path stroke=\"none\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M33 27H108Q117 27 117 36V60H93V51H57V105H33Z\"/>\n  <path stroke=\"none\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M69 72H141V57H165V153Q165 165 153 165H120V141H141V96H69Z\"/>\n  <path stroke=\"none\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M24 117H87V108H108V147H48V165H24Z\"/>\n  <polyline points=\"304 56 288 40 240 40 224 56 224 136 240 152 304 152 304 104 272 104\"/>\n  <polyline points=\"416 56 400 40 352 40 336 56 336 80 352 96 400 96 416 112 416 136 400 152 352 152 336 136\"/>\n  <polyline points=\"448 152 448 40 488 96 528 40 528 152\"/>\n  <polyline points=\"560 40 560 152 640 152\"/>\n  <polyline points=\"752 56 736 40 688 40 672 56 672 136 688 152 752 152 752 104 720 104\"/>\n</svg>\n"
     },
     "reversed": {
       "nodes": [
         {
           "attrs": {
-            "d": "M 39 33 L 105 33 C 111.75 33 116.25 37.5 116.25 44.25 L 116.25 78.75 L 94.5 78.75 L 94.5 54.75 L 60.75 54.75 L 60.75 110.25 L 39 110.25 Z",
+            "d": "M 33 27 H 108 Q 117 27 117 36 V 60 H 93 V 51 H 57 V 105 H 33 Z",
             "fill": "#ffffff",
+            "fill-rule": "evenodd",
             "stroke": "none"
           },
           "tag": "path"
         },
         {
           "attrs": {
-            "d": "M 125.25 69 L 159 69 L 159 147.75 C 159 154.5 154.5 159 147.75 159 L 113.25 159 L 113.25 137.25 L 137.25 137.25 L 137.25 90.75 L 89.25 90.75 L 89.25 69 Z",
+            "d": "M 69 72 H 141 V 57 H 165 V 153 Q 165 165 153 165 H 120 V 141 H 141 V 96 H 69 Z",
             "fill": "#ffffff",
+            "fill-rule": "evenodd",
             "stroke": "none"
           },
           "tag": "path"
         },
         {
           "attrs": {
-            "d": "M 33 119.25 L 88.5 119.25 L 88.5 100.5 L 110.25 100.5 L 110.25 141 L 54.75 141 L 54.75 159 L 33 159 Z",
+            "d": "M 24 117 H 87 V 108 H 108 V 147 H 48 V 165 H 24 Z",
             "fill": "#ffffff",
+            "fill-rule": "evenodd",
             "stroke": "none"
           },
           "tag": "path"
@@ -208,7 +217,7 @@ export const icon: IconDefinition = {
         "stroke-linejoin": "round",
         "stroke-width": 12
       },
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 192\" fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"12\">\n  <path d=\"M 39 33 L 105 33 C 111.75 33 116.25 37.5 116.25 44.25 L 116.25 78.75 L 94.5 78.75 L 94.5 54.75 L 60.75 54.75 L 60.75 110.25 L 39 110.25 Z\" fill=\"#ffffff\" stroke=\"none\"/>\n  <path d=\"M 125.25 69 L 159 69 L 159 147.75 C 159 154.5 154.5 159 147.75 159 L 113.25 159 L 113.25 137.25 L 137.25 137.25 L 137.25 90.75 L 89.25 90.75 L 89.25 69 Z\" fill=\"#ffffff\" stroke=\"none\"/>\n  <path d=\"M 33 119.25 L 88.5 119.25 L 88.5 100.5 L 110.25 100.5 L 110.25 141 L 54.75 141 L 54.75 159 L 33 159 Z\" fill=\"#ffffff\" stroke=\"none\"/>\n  <polyline points=\"304 56 288 40 240 40 224 56 224 136 240 152 304 152 304 104 272 104\"/>\n  <polyline points=\"416 56 400 40 352 40 336 56 336 80 352 96 400 96 416 112 416 136 400 152 352 152 336 136\"/>\n  <polyline points=\"448 152 448 40 488 96 528 40 528 152\"/>\n  <polyline points=\"560 40 560 152 640 152\"/>\n  <polyline points=\"752 56 736 40 688 40 672 56 672 136 688 152 752 152 752 104 720 104\"/>\n</svg>\n"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 192\" fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"12\">\n  <path stroke=\"none\" fill=\"#ffffff\" fill-rule=\"evenodd\" d=\"M33 27H108Q117 27 117 36V60H93V51H57V105H33Z\"/>\n  <path stroke=\"none\" fill=\"#ffffff\" fill-rule=\"evenodd\" d=\"M69 72H141V57H165V153Q165 165 153 165H120V141H141V96H69Z\"/>\n  <path stroke=\"none\" fill=\"#ffffff\" fill-rule=\"evenodd\" d=\"M24 117H87V108H108V147H48V165H24Z\"/>\n  <polyline points=\"304 56 288 40 240 40 224 56 224 136 240 152 304 152 304 104 272 104\"/>\n  <polyline points=\"416 56 400 40 352 40 336 56 336 80 352 96 400 96 416 112 416 136 400 152 352 152 336 136\"/>\n  <polyline points=\"448 152 448 40 488 96 528 40 528 152\"/>\n  <polyline points=\"560 40 560 152 640 152\"/>\n  <polyline points=\"752 56 736 40 688 40 672 56 672 136 688 152 752 152 752 104 720 104\"/>\n</svg>\n"
     }
   },
   "viewBox": [

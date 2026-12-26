@@ -10,6 +10,14 @@ The unified Web release series starts at `2.0.0` with `2.0.0-rc.0` as its first 
 2. Run `bun install` to update the root lock and `node scripts/release.mjs check`. The checker rejects an omitted public workspace or any same-group dependency that resolves to another version.
 3. Record breaking changes, fixes and additions by package. The rest of the packages are version-alignment-only releases.
 
+## Unreleased
+
+- `@duskmoon-dev/icons`, Phoenix `duskmoon_icons` and Yew `duskmoon-icons`
+  sync the [public brand artwork](https://github.com/duskmoon-dev/design/commit/8c4504acdd5dad9253b16e47ac16112e4639e4ba).
+  The catalog now contains 320 UI definitions and 145 brand definitions
+  (109 marks, 18 wordmarks and 18 lockups), with 905 variants in total.
+  Existing UI names, roles and variants are unchanged.
+
 ## 2.8.0
 
 - `@duskmoon-dev/icons`, `duskmoon_icons`, and `duskmoon-icons` add 77 UI

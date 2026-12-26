@@ -24,6 +24,35 @@ defmodule Duskmoon.IconsTest do
     assert {:error, {:unknown_icon, "bsi:0-circle"}} = Icons.resolve("bsi:0-circle")
   end
 
+  test "organization and software marks retain their variants and SVG cutouts" do
+    for id <- ~w(brand:gsmlg-dev brand:yellow-dog brand:duskmoon-icons brand:gaosense) do
+      assert {:ok, %{id: ^id, variant: "mark"}} = Icons.resolve(id)
+
+      for variant <- ~w(mark small mono reversed) do
+        assert {:ok, %{id: ^id, variant: ^variant}} = Icons.resolve(id, variant)
+      end
+    end
+
+    html = render_component(&Icons.dm_icon/1, %{name: "brand:gsmlg-dev", variant: "mono"})
+    assert html =~ ~s[data-icon="brand:gsmlg-dev"]
+    assert html =~ ~s[data-icon-variant="mono"]
+    assert html =~ ~s[viewBox="0 0 64 64"]
+    assert html =~ ~s[fill-rule="evenodd"]
+    assert html =~ ~s[fill="currentColor"]
+  end
+
+  test "concepts and lettering keep separate brand IDs and variant sets" do
+    assert {:ok, %{variant: "alternative"}} = Icons.resolve("brand:agent-note", "alternative")
+
+    assert {:error, {:unknown_variant, "brand:agent-note-wordmark", "small"}} =
+             Icons.resolve("brand:agent-note-wordmark", "small")
+
+    html = Icons.svg_string("brand:agent-note-lockup", variant: "reversed", direction: "rtl")
+    assert html =~ ~s[viewBox="0 0 349 64"]
+    assert html =~ ~s[fill="#ffffff"]
+    refute html =~ "scale(-1 1)"
+  end
+
   test "the HEEx component preserves global attributes and escapes labels and titles" do
     html =
       render_component(&Icons.dm_icon/1, %{

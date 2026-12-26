@@ -16,78 +16,39 @@ export const icon: IconDefinition = {
       "nodes": [
         {
           "attrs": {
+            "d": "M 33 30 H 54 V 162 H 33 Z M 54 42 H 129 V 60 H 51 Z M 54 87 H 108 V 105 H 51 Z M 54 132 H 141 V 150 H 51 Z",
             "fill": "#25283d",
-            "height": 123,
-            "rx": 7.3125,
-            "stroke": "none",
-            "width": 14.625,
-            "x": 43.5,
-            "y": 34.5
+            "fill-rule": "nonzero",
+            "stroke": "none"
           },
-          "tag": "rect"
+          "tag": "path"
         },
         {
           "attrs": {
-            "fill": "#25283d",
-            "height": 13.5,
-            "rx": 6.75,
-            "stroke": "none",
-            "width": 77.25,
-            "x": 51.75,
-            "y": 47.625
-          },
-          "tag": "rect"
-        },
-        {
-          "attrs": {
-            "fill": "#25283d",
-            "height": 13.5,
-            "rx": 6.75,
-            "stroke": "none",
-            "width": 61.875,
-            "x": 51.75,
-            "y": 89.25
-          },
-          "tag": "rect"
-        },
-        {
-          "attrs": {
-            "fill": "#25283d",
-            "height": 13.5,
-            "rx": 6.75,
-            "stroke": "none",
-            "width": 85.5,
-            "x": 51.75,
-            "y": 130.875
-          },
-          "tag": "rect"
-        },
-        {
-          "attrs": {
-            "cx": 133.125,
-            "cy": 54.375,
+            "cx": 135,
+            "cy": 51,
             "fill": "#238f99",
-            "r": 15.375,
+            "r": 19.5,
             "stroke": "none"
           },
           "tag": "circle"
         },
         {
           "attrs": {
-            "cx": 117.75,
+            "cx": 114,
             "cy": 96,
             "fill": "#d6a13e",
-            "r": 15.375,
+            "r": 19.5,
             "stroke": "none"
           },
           "tag": "circle"
         },
         {
           "attrs": {
-            "cx": 141.375,
-            "cy": 137.625,
+            "cx": 147,
+            "cy": 141,
             "fill": "#238f99",
-            "r": 15.375,
+            "r": 19.5,
             "stroke": "none"
           },
           "tag": "circle"
@@ -190,84 +151,45 @@ export const icon: IconDefinition = {
         "stroke-linejoin": "round",
         "stroke-width": 12
       },
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1248 192\" fill=\"none\" stroke=\"#25283d\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"12\">\n  <rect fill=\"#25283d\" height=\"123\" rx=\"7.3125\" stroke=\"none\" width=\"14.625\" x=\"43.5\" y=\"34.5\"/>\n  <rect fill=\"#25283d\" height=\"13.5\" rx=\"6.75\" stroke=\"none\" width=\"77.25\" x=\"51.75\" y=\"47.625\"/>\n  <rect fill=\"#25283d\" height=\"13.5\" rx=\"6.75\" stroke=\"none\" width=\"61.875\" x=\"51.75\" y=\"89.25\"/>\n  <rect fill=\"#25283d\" height=\"13.5\" rx=\"6.75\" stroke=\"none\" width=\"85.5\" x=\"51.75\" y=\"130.875\"/>\n  <circle cx=\"133.125\" cy=\"54.375\" fill=\"#238f99\" r=\"15.375\" stroke=\"none\"/>\n  <circle cx=\"117.75\" cy=\"96\" fill=\"#d6a13e\" r=\"15.375\" stroke=\"none\"/>\n  <circle cx=\"141.375\" cy=\"137.625\" fill=\"#238f99\" r=\"15.375\" stroke=\"none\"/>\n  <polyline points=\"224 152 224 40 280 40 304 64 304 72 280 96 224 96\"/>\n  <polyline points=\"280 96 304 120 304 128 280 152 224 152\"/>\n  <polyline points=\"336 152 376 40 416 152\"/>\n  <polyline points=\"352 112 400 112\"/>\n  <polyline points=\"528 56 512 40 464 40 448 56 448 136 464 152 512 152 528 136\"/>\n  <polyline points=\"560 40 560 152\"/>\n  <polyline points=\"640 40 560 104\"/>\n  <polyline points=\"592 78.4 640 152\"/>\n  <polyline points=\"672 152 672 40 736 40 752 56 752 80 736 96 672 96\"/>\n  <polyline points=\"784 40 784 152 864 152\"/>\n  <polyline points=\"896 152 936 40 976 152\"/>\n  <polyline points=\"912 112 960 112\"/>\n  <polyline points=\"1008 152 1008 40 1088 152 1088 40\"/>\n  <polyline points=\"1200 40 1120 40 1120 152 1200 152\"/>\n  <polyline points=\"1120 96 1184 96\"/>\n</svg>\n"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1248 192\" fill=\"none\" stroke=\"#25283d\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"12\">\n  <path stroke=\"none\" fill=\"#25283d\" fill-rule=\"nonzero\" d=\"M33 30H54V162H33Z M54 42H129V60H51Z M54 87H108V105H51Z M54 132H141V150H51Z\"/>\n  <circle stroke=\"none\" fill=\"#238f99\" cx=\"135\" cy=\"51\" r=\"19.5\"/>\n  <circle stroke=\"none\" fill=\"#d6a13e\" cx=\"114\" cy=\"96\" r=\"19.5\"/>\n  <circle stroke=\"none\" fill=\"#238f99\" cx=\"147\" cy=\"141\" r=\"19.5\"/>\n  <polyline points=\"224 152 224 40 280 40 304 64 304 72 280 96 224 96\"/>\n  <polyline points=\"280 96 304 120 304 128 280 152 224 152\"/>\n  <polyline points=\"336 152 376 40 416 152\"/>\n  <polyline points=\"352 112 400 112\"/>\n  <polyline points=\"528 56 512 40 464 40 448 56 448 136 464 152 512 152 528 136\"/>\n  <polyline points=\"560 40 560 152\"/>\n  <polyline points=\"640 40 560 104\"/>\n  <polyline points=\"592 78.4 640 152\"/>\n  <polyline points=\"672 152 672 40 736 40 752 56 752 80 736 96 672 96\"/>\n  <polyline points=\"784 40 784 152 864 152\"/>\n  <polyline points=\"896 152 936 40 976 152\"/>\n  <polyline points=\"912 112 960 112\"/>\n  <polyline points=\"1008 152 1008 40 1088 152 1088 40\"/>\n  <polyline points=\"1200 40 1120 40 1120 152 1200 152\"/>\n  <polyline points=\"1120 96 1184 96\"/>\n</svg>\n"
     },
     "mono": {
       "nodes": [
         {
           "attrs": {
+            "d": "M 33 30 H 54 V 162 H 33 Z M 54 42 H 129 V 60 H 51 Z M 54 87 H 108 V 105 H 51 Z M 54 132 H 141 V 150 H 51 Z",
             "fill": "currentColor",
-            "height": 123,
-            "rx": 7.3125,
-            "stroke": "none",
-            "width": 14.625,
-            "x": 43.5,
-            "y": 34.5
+            "fill-rule": "nonzero",
+            "stroke": "none"
           },
-          "tag": "rect"
+          "tag": "path"
         },
         {
           "attrs": {
+            "cx": 135,
+            "cy": 51,
             "fill": "currentColor",
-            "height": 13.5,
-            "rx": 6.75,
-            "stroke": "none",
-            "width": 77.25,
-            "x": 51.75,
-            "y": 47.625
-          },
-          "tag": "rect"
-        },
-        {
-          "attrs": {
-            "fill": "currentColor",
-            "height": 13.5,
-            "rx": 6.75,
-            "stroke": "none",
-            "width": 61.875,
-            "x": 51.75,
-            "y": 89.25
-          },
-          "tag": "rect"
-        },
-        {
-          "attrs": {
-            "fill": "currentColor",
-            "height": 13.5,
-            "rx": 6.75,
-            "stroke": "none",
-            "width": 85.5,
-            "x": 51.75,
-            "y": 130.875
-          },
-          "tag": "rect"
-        },
-        {
-          "attrs": {
-            "cx": 133.125,
-            "cy": 54.375,
-            "fill": "currentColor",
-            "r": 15.375,
+            "r": 19.5,
             "stroke": "none"
           },
           "tag": "circle"
         },
         {
           "attrs": {
-            "cx": 117.75,
+            "cx": 114,
             "cy": 96,
             "fill": "currentColor",
-            "r": 15.375,
+            "r": 19.5,
             "stroke": "none"
           },
           "tag": "circle"
         },
         {
           "attrs": {
-            "cx": 141.375,
-            "cy": 137.625,
+            "cx": 147,
+            "cy": 141,
             "fill": "currentColor",
-            "r": 15.375,
+            "r": 19.5,
             "stroke": "none"
           },
           "tag": "circle"
@@ -370,84 +292,45 @@ export const icon: IconDefinition = {
         "stroke-linejoin": "round",
         "stroke-width": 12
       },
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1248 192\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"12\">\n  <rect fill=\"currentColor\" height=\"123\" rx=\"7.3125\" stroke=\"none\" width=\"14.625\" x=\"43.5\" y=\"34.5\"/>\n  <rect fill=\"currentColor\" height=\"13.5\" rx=\"6.75\" stroke=\"none\" width=\"77.25\" x=\"51.75\" y=\"47.625\"/>\n  <rect fill=\"currentColor\" height=\"13.5\" rx=\"6.75\" stroke=\"none\" width=\"61.875\" x=\"51.75\" y=\"89.25\"/>\n  <rect fill=\"currentColor\" height=\"13.5\" rx=\"6.75\" stroke=\"none\" width=\"85.5\" x=\"51.75\" y=\"130.875\"/>\n  <circle cx=\"133.125\" cy=\"54.375\" fill=\"currentColor\" r=\"15.375\" stroke=\"none\"/>\n  <circle cx=\"117.75\" cy=\"96\" fill=\"currentColor\" r=\"15.375\" stroke=\"none\"/>\n  <circle cx=\"141.375\" cy=\"137.625\" fill=\"currentColor\" r=\"15.375\" stroke=\"none\"/>\n  <polyline points=\"224 152 224 40 280 40 304 64 304 72 280 96 224 96\"/>\n  <polyline points=\"280 96 304 120 304 128 280 152 224 152\"/>\n  <polyline points=\"336 152 376 40 416 152\"/>\n  <polyline points=\"352 112 400 112\"/>\n  <polyline points=\"528 56 512 40 464 40 448 56 448 136 464 152 512 152 528 136\"/>\n  <polyline points=\"560 40 560 152\"/>\n  <polyline points=\"640 40 560 104\"/>\n  <polyline points=\"592 78.4 640 152\"/>\n  <polyline points=\"672 152 672 40 736 40 752 56 752 80 736 96 672 96\"/>\n  <polyline points=\"784 40 784 152 864 152\"/>\n  <polyline points=\"896 152 936 40 976 152\"/>\n  <polyline points=\"912 112 960 112\"/>\n  <polyline points=\"1008 152 1008 40 1088 152 1088 40\"/>\n  <polyline points=\"1200 40 1120 40 1120 152 1200 152\"/>\n  <polyline points=\"1120 96 1184 96\"/>\n</svg>\n"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1248 192\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"12\">\n  <path stroke=\"none\" fill=\"currentColor\" fill-rule=\"nonzero\" d=\"M33 30H54V162H33Z M54 42H129V60H51Z M54 87H108V105H51Z M54 132H141V150H51Z\"/>\n  <circle stroke=\"none\" fill=\"currentColor\" cx=\"135\" cy=\"51\" r=\"19.5\"/>\n  <circle stroke=\"none\" fill=\"currentColor\" cx=\"114\" cy=\"96\" r=\"19.5\"/>\n  <circle stroke=\"none\" fill=\"currentColor\" cx=\"147\" cy=\"141\" r=\"19.5\"/>\n  <polyline points=\"224 152 224 40 280 40 304 64 304 72 280 96 224 96\"/>\n  <polyline points=\"280 96 304 120 304 128 280 152 224 152\"/>\n  <polyline points=\"336 152 376 40 416 152\"/>\n  <polyline points=\"352 112 400 112\"/>\n  <polyline points=\"528 56 512 40 464 40 448 56 448 136 464 152 512 152 528 136\"/>\n  <polyline points=\"560 40 560 152\"/>\n  <polyline points=\"640 40 560 104\"/>\n  <polyline points=\"592 78.4 640 152\"/>\n  <polyline points=\"672 152 672 40 736 40 752 56 752 80 736 96 672 96\"/>\n  <polyline points=\"784 40 784 152 864 152\"/>\n  <polyline points=\"896 152 936 40 976 152\"/>\n  <polyline points=\"912 112 960 112\"/>\n  <polyline points=\"1008 152 1008 40 1088 152 1088 40\"/>\n  <polyline points=\"1200 40 1120 40 1120 152 1200 152\"/>\n  <polyline points=\"1120 96 1184 96\"/>\n</svg>\n"
     },
     "reversed": {
       "nodes": [
         {
           "attrs": {
+            "d": "M 33 30 H 54 V 162 H 33 Z M 54 42 H 129 V 60 H 51 Z M 54 87 H 108 V 105 H 51 Z M 54 132 H 141 V 150 H 51 Z",
             "fill": "#ffffff",
-            "height": 123,
-            "rx": 7.3125,
-            "stroke": "none",
-            "width": 14.625,
-            "x": 43.5,
-            "y": 34.5
+            "fill-rule": "nonzero",
+            "stroke": "none"
           },
-          "tag": "rect"
+          "tag": "path"
         },
         {
           "attrs": {
+            "cx": 135,
+            "cy": 51,
             "fill": "#ffffff",
-            "height": 13.5,
-            "rx": 6.75,
-            "stroke": "none",
-            "width": 77.25,
-            "x": 51.75,
-            "y": 47.625
-          },
-          "tag": "rect"
-        },
-        {
-          "attrs": {
-            "fill": "#ffffff",
-            "height": 13.5,
-            "rx": 6.75,
-            "stroke": "none",
-            "width": 61.875,
-            "x": 51.75,
-            "y": 89.25
-          },
-          "tag": "rect"
-        },
-        {
-          "attrs": {
-            "fill": "#ffffff",
-            "height": 13.5,
-            "rx": 6.75,
-            "stroke": "none",
-            "width": 85.5,
-            "x": 51.75,
-            "y": 130.875
-          },
-          "tag": "rect"
-        },
-        {
-          "attrs": {
-            "cx": 133.125,
-            "cy": 54.375,
-            "fill": "#ffffff",
-            "r": 15.375,
+            "r": 19.5,
             "stroke": "none"
           },
           "tag": "circle"
         },
         {
           "attrs": {
-            "cx": 117.75,
+            "cx": 114,
             "cy": 96,
             "fill": "#ffffff",
-            "r": 15.375,
+            "r": 19.5,
             "stroke": "none"
           },
           "tag": "circle"
         },
         {
           "attrs": {
-            "cx": 141.375,
-            "cy": 137.625,
+            "cx": 147,
+            "cy": 141,
             "fill": "#ffffff",
-            "r": 15.375,
+            "r": 19.5,
             "stroke": "none"
           },
           "tag": "circle"
@@ -550,7 +433,7 @@ export const icon: IconDefinition = {
         "stroke-linejoin": "round",
         "stroke-width": 12
       },
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1248 192\" fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"12\">\n  <rect fill=\"#ffffff\" height=\"123\" rx=\"7.3125\" stroke=\"none\" width=\"14.625\" x=\"43.5\" y=\"34.5\"/>\n  <rect fill=\"#ffffff\" height=\"13.5\" rx=\"6.75\" stroke=\"none\" width=\"77.25\" x=\"51.75\" y=\"47.625\"/>\n  <rect fill=\"#ffffff\" height=\"13.5\" rx=\"6.75\" stroke=\"none\" width=\"61.875\" x=\"51.75\" y=\"89.25\"/>\n  <rect fill=\"#ffffff\" height=\"13.5\" rx=\"6.75\" stroke=\"none\" width=\"85.5\" x=\"51.75\" y=\"130.875\"/>\n  <circle cx=\"133.125\" cy=\"54.375\" fill=\"#ffffff\" r=\"15.375\" stroke=\"none\"/>\n  <circle cx=\"117.75\" cy=\"96\" fill=\"#ffffff\" r=\"15.375\" stroke=\"none\"/>\n  <circle cx=\"141.375\" cy=\"137.625\" fill=\"#ffffff\" r=\"15.375\" stroke=\"none\"/>\n  <polyline points=\"224 152 224 40 280 40 304 64 304 72 280 96 224 96\"/>\n  <polyline points=\"280 96 304 120 304 128 280 152 224 152\"/>\n  <polyline points=\"336 152 376 40 416 152\"/>\n  <polyline points=\"352 112 400 112\"/>\n  <polyline points=\"528 56 512 40 464 40 448 56 448 136 464 152 512 152 528 136\"/>\n  <polyline points=\"560 40 560 152\"/>\n  <polyline points=\"640 40 560 104\"/>\n  <polyline points=\"592 78.4 640 152\"/>\n  <polyline points=\"672 152 672 40 736 40 752 56 752 80 736 96 672 96\"/>\n  <polyline points=\"784 40 784 152 864 152\"/>\n  <polyline points=\"896 152 936 40 976 152\"/>\n  <polyline points=\"912 112 960 112\"/>\n  <polyline points=\"1008 152 1008 40 1088 152 1088 40\"/>\n  <polyline points=\"1200 40 1120 40 1120 152 1200 152\"/>\n  <polyline points=\"1120 96 1184 96\"/>\n</svg>\n"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1248 192\" fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"12\">\n  <path stroke=\"none\" fill=\"#ffffff\" fill-rule=\"nonzero\" d=\"M33 30H54V162H33Z M54 42H129V60H51Z M54 87H108V105H51Z M54 132H141V150H51Z\"/>\n  <circle stroke=\"none\" fill=\"#ffffff\" cx=\"135\" cy=\"51\" r=\"19.5\"/>\n  <circle stroke=\"none\" fill=\"#ffffff\" cx=\"114\" cy=\"96\" r=\"19.5\"/>\n  <circle stroke=\"none\" fill=\"#ffffff\" cx=\"147\" cy=\"141\" r=\"19.5\"/>\n  <polyline points=\"224 152 224 40 280 40 304 64 304 72 280 96 224 96\"/>\n  <polyline points=\"280 96 304 120 304 128 280 152 224 152\"/>\n  <polyline points=\"336 152 376 40 416 152\"/>\n  <polyline points=\"352 112 400 112\"/>\n  <polyline points=\"528 56 512 40 464 40 448 56 448 136 464 152 512 152 528 136\"/>\n  <polyline points=\"560 40 560 152\"/>\n  <polyline points=\"640 40 560 104\"/>\n  <polyline points=\"592 78.4 640 152\"/>\n  <polyline points=\"672 152 672 40 736 40 752 56 752 80 736 96 672 96\"/>\n  <polyline points=\"784 40 784 152 864 152\"/>\n  <polyline points=\"896 152 936 40 976 152\"/>\n  <polyline points=\"912 112 960 112\"/>\n  <polyline points=\"1008 152 1008 40 1088 152 1088 40\"/>\n  <polyline points=\"1200 40 1120 40 1120 152 1200 152\"/>\n  <polyline points=\"1120 96 1184 96\"/>\n</svg>\n"
     }
   },
   "viewBox": [

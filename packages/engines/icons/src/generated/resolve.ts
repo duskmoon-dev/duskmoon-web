@@ -3,7 +3,51 @@ import type { IconReference } from './types.js';
 import { aliases } from './aliases.js';
 import { roles } from './roles.js';
 const available: Readonly<Record<string, { readonly defaultVariant: string; readonly variants: readonly string[] }>> = {
+  "brand:agent-note": {
+    "defaultVariant": "mark",
+    "variants": [
+      "alternative",
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:agent-note-lockup": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed"
+    ]
+  },
+  "brand:agent-note-wordmark": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed"
+    ]
+  },
+  "brand:air-bridge": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
   "brand:backplane": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:backplane-host-agent": {
     "defaultVariant": "mark",
     "variants": [
       "mark",
@@ -28,7 +72,241 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "reversed"
     ]
   },
+  "brand:beam-vm": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:bosonos": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:bosonos-gluon": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:caddy-app": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:caddy-plugins": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:concord": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:concord-ex-turso": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:concord-viewstamped-replication": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:domex": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
   "brand:duskmoon": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:duskmoon-adaptive-scaffold": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:duskmoon-art-elements": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:duskmoon-bundler": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:duskmoon-bundler-runtime": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:duskmoon-code-engine": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:duskmoon-core": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:duskmoon-css-art": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:duskmoon-data-grid": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:duskmoon-design": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:duskmoon-elements": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:duskmoon-feedback": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:duskmoon-flutter": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:duskmoon-form": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:duskmoon-hex-solver": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:duskmoon-highlight": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:duskmoon-hologram": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:duskmoon-icons": {
     "defaultVariant": "mark",
     "variants": [
       "mark",
@@ -45,12 +323,323 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "reversed"
     ]
   },
+  "brand:duskmoon-mermaid-renderer": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:duskmoon-npm": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:duskmoon-oxc": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:duskmoon-oxide": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:duskmoon-phoenix": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:duskmoon-quickbeam": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:duskmoon-react": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:duskmoon-settings": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:duskmoon-theme": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:duskmoon-visualization": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:duskmoon-vize": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:duskmoon-web": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:duskmoon-widgets": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
   "brand:duskmoon-wordmark": {
     "defaultVariant": "mark",
     "variants": [
       "mark",
       "mono",
       "reversed"
+    ]
+  },
+  "brand:duskmoon-yew": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:emacs-duskmoon-theme": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:ex-storage-service": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:ex-storage-service-ess": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:formata": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:fornacast": {
+    "defaultVariant": "mark",
+    "variants": [
+      "alternative",
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:fornacast-lockup": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed"
+    ]
+  },
+  "brand:fornacast-wordmark": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed"
+    ]
+  },
+  "brand:gao-os": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:gao-os-lockup": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed"
+    ]
+  },
+  "brand:gao-os-wordmark": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed"
+    ]
+  },
+  "brand:gao-vm-gaovm-cli": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:gao-vm-gaovmd": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:gaofs": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:gaoos": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:gaoos-installer": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:gaosense": {
+    "defaultVariant": "mark",
+    "variants": [
+      "alternative",
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:gaosense-lockup": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed"
+    ]
+  },
+  "brand:gaosense-wordmark": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed"
+    ]
+  },
+  "brand:gaovm": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:gaoxy": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:graviton-mq": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
     ]
   },
   "brand:gsmlg": {
@@ -62,6 +651,124 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "small"
     ]
   },
+  "brand:gsmlg-app": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:gsmlg-app-backend": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:gsmlg-app-lockup": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed"
+    ]
+  },
+  "brand:gsmlg-app-wordmark": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed"
+    ]
+  },
+  "brand:gsmlg-ci": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:gsmlg-ci-lockup": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed"
+    ]
+  },
+  "brand:gsmlg-ci-wordmark": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed"
+    ]
+  },
+  "brand:gsmlg-cli": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:gsmlg-dev": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:gsmlg-dev-lockup": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed"
+    ]
+  },
+  "brand:gsmlg-dev-wordmark": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed"
+    ]
+  },
+  "brand:gsmlg-games": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:gsmlg-games-lockup": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed"
+    ]
+  },
+  "brand:gsmlg-games-wordmark": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed"
+    ]
+  },
   "brand:gsmlg-lockup": {
     "defaultVariant": "mark",
     "variants": [
@@ -70,12 +777,289 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "reversed"
     ]
   },
+  "brand:gsmlg-monitor-agent": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:gsmlg-opt": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:gsmlg-opt-lockup": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed"
+    ]
+  },
+  "brand:gsmlg-opt-wordmark": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed"
+    ]
+  },
+  "brand:gsmlg-umbrella": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:gsmlg-umbrella-admin-web": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:gsmlg-umbrella-browser": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:gsmlg-umbrella-browser-agent": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:gsmlg-umbrella-commander": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:gsmlg-umbrella-gao-knowledge": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:gsmlg-umbrella-scout-server": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
   "brand:gsmlg-wordmark": {
     "defaultVariant": "mark",
     "variants": [
       "mark",
       "mono",
       "reversed"
+    ]
+  },
+  "brand:hex-hub": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:http-fetch": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:lib-litert-lm": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:lib-llama-cpp": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:lib-mlx": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:lib-onnx": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:lineageos-ayaneo-pocket-ds": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:manifold": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:manifold-manifold-edge": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:mobile-beam-otp": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:mobile-gaoos": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:nixpkgs": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:npm-lite": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:os-bus": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:phoenix-session-process": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:phoenix-socket-client": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:postmarket-os": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:repub": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:rocknix": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:rocknix-os": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
     ]
   },
   "brand:sanctum": {
@@ -104,6 +1088,15 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
     ]
   },
   "brand:secrethub": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:secrethub-agent": {
     "defaultVariant": "mark",
     "variants": [
       "mark",
@@ -153,6 +1146,42 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "reversed"
     ]
   },
+  "brand:singularity": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:static-beam-otp": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:strata": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:styx": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
   "brand:synapsis": {
     "defaultVariant": "mark",
     "variants": [
@@ -168,6 +1197,15 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "mark",
       "mono",
       "reversed"
+    ]
+  },
+  "brand:synapsis-synapsis-cli": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
     ]
   },
   "brand:synapsis-wordmark": {
@@ -201,6 +1239,41 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "mark",
       "mono",
       "reversed"
+    ]
+  },
+  "brand:yellow-dog": {
+    "defaultVariant": "mark",
+    "variants": [
+      "alternative",
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
+  "brand:yellow-dog-lockup": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed"
+    ]
+  },
+  "brand:yellow-dog-wordmark": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed"
+    ]
+  },
+  "brand:yellow-dogxy": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
     ]
   },
   "ui:account-token": {
