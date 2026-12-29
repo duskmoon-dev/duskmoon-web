@@ -443,6 +443,7 @@ pub mod brand {
   pub mod repub;
   pub mod rocknix;
   pub mod rocknix_os;
+  pub mod samgita;
   pub mod sanctum;
   pub mod sanctum_lockup;
   pub mod sanctum_wordmark;

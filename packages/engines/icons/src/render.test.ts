@@ -3,6 +3,7 @@ import { iconSvg, iconMirrorTransform, reactSvgAttributes } from "./render";
 import { icons, resolveIcon } from "./registry";
 import gsmlgDev from "./generated/brand/gsmlg-dev";
 import gsmlgDevLockup from "./generated/brand/gsmlg-dev-lockup";
+import samgita from "./generated/brand/samgita";
 import star from "./generated/ui/star";
 import close from "./generated/ui/close";
 import enable from "./generated/ui/enable";
@@ -24,6 +25,9 @@ describe("original icon adapter", () => {
     }
     expect(resolveIcon("gsmlg-dev")).toBeUndefined();
     expect(resolveIcon("brand:gsmlg-dev")?.icon).toBe(gsmlgDev);
+    expect(resolveIcon("brand:samgita", "small")).toEqual({
+      icon: samgita, variant: "small", mirror: false,
+    });
     expect(resolveIcon("brand:gsmlg-dev", "outline")).toBeUndefined();
     expect(resolveIcon("brand:yellow-dog", "alternative")?.variant).toBe("alternative");
     expect(resolveIcon("artwork:gsmlg-dev-banner")).toBeUndefined();
@@ -43,6 +47,7 @@ describe("original icon adapter", () => {
     expect(iconSvg(gsmlgDev, { variant: "mono" })).toContain('fill="currentColor"');
     expect(iconSvg(gsmlgDev, { variant: "reversed" })).toContain('fill="#ffffff"');
     expect(iconSvg(gsmlgDev, { variant: "small" })).not.toBe(iconSvg(gsmlgDev));
+    expect(samgita.variants.small.nodes).not.toEqual(samgita.variants.mark.nodes);
     expect(gsmlgDevLockup.viewBox[2]).toBeGreaterThan(gsmlgDevLockup.viewBox[3]);
     expect(iconSvg(gsmlgDevLockup, { label: "GSMLG.DEV" })).toContain('aria-label="GSMLG.DEV"');
   });

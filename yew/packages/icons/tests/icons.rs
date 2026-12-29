@@ -33,6 +33,7 @@ fn organization_and_software_marks_match_their_static_imports_in_rtl() {
         &generated::brand::yellow_dog::ICON,
         &generated::brand::duskmoon_icons::ICON,
         &generated::brand::gaosense::ICON,
+        &generated::brand::samgita::ICON,
     ] {
         assert_eq!(definition.default_variant, "mark");
         assert!(!definition.rtl);
