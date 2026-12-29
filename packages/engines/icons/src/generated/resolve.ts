@@ -1062,6 +1062,15 @@ const available: Readonly<Record<string, { readonly defaultVariant: string; read
       "small"
     ]
   },
+  "brand:samgita": {
+    "defaultVariant": "mark",
+    "variants": [
+      "mark",
+      "mono",
+      "reversed",
+      "small"
+    ]
+  },
   "brand:sanctum": {
     "defaultVariant": "mark",
     "variants": [

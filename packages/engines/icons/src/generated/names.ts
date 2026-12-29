@@ -120,6 +120,7 @@ export const iconNames = [
   "brand:repub",
   "brand:rocknix",
   "brand:rocknix-os",
+  "brand:samgita",
   "brand:sanctum",
   "brand:sanctum-lockup",
   "brand:sanctum-wordmark",

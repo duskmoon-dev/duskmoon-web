@@ -121,6 +121,7 @@ pub static ICONS: &[&IconDefinition] = &[
   &super::brand::repub::ICON,
   &super::brand::rocknix::ICON,
   &super::brand::rocknix_os::ICON,
+  &super::brand::samgita::ICON,
   &super::brand::sanctum::ICON,
   &super::brand::sanctum_lockup::ICON,
   &super::brand::sanctum_wordmark::ICON,

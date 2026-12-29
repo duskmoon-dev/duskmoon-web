@@ -25,7 +25,9 @@ defmodule Duskmoon.IconsTest do
   end
 
   test "organization and software marks retain their variants and SVG cutouts" do
-    for id <- ~w(brand:gsmlg-dev brand:yellow-dog brand:duskmoon-icons brand:gaosense) do
+    ids = ~w(brand:gsmlg-dev brand:yellow-dog brand:duskmoon-icons brand:gaosense brand:samgita)
+
+    for id <- ids do
       assert {:ok, %{id: ^id, variant: "mark"}} = Icons.resolve(id)
 
       for variant <- ~w(mark small mono reversed) do
