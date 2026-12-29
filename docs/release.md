@@ -10,6 +10,17 @@ The unified Web release series starts at `2.0.0` with `2.0.0-rc.0` as its first 
 2. Run `bun install` to update the root lock and `node scripts/release.mjs check`. The checker rejects an omitted public workspace or any same-group dependency that resolves to another version.
 3. Record breaking changes, fixes and additions by package. The rest of the packages are version-alignment-only releases.
 
+## 2.10.0
+
+- `@duskmoon-dev/icons`, Phoenix `duskmoon_icons` and Yew `duskmoon-icons`
+  add [`brand:samgita`](https://github.com/duskmoon-dev/design/issues/19)
+  from [Design 21bdd4a](https://github.com/duskmoon-dev/design/commit/21bdd4a6e2cf67e9ecd2e9d7d3c42932e120f38b).
+  Use the default `mark` beside the app title and `small` for 16 px navigation.
+  The `mono` and `reversed` variants retain the same orientation in RTL.
+  The catalog now contains 320 UI definitions and 146 brand definitions
+  with 909 SVG variants. Existing names, roles and artwork are unchanged.
+- The remaining public packages align at 2.10.0.
+
 ## 2.9.0
 
 - `@duskmoon-dev/icons`, Phoenix `duskmoon_icons` and Yew `duskmoon-icons`
